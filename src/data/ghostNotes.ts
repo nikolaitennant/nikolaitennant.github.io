@@ -191,7 +191,7 @@ function explicitNotes(question: string): Note[] {
   return [];
 }
 
-export type ChatMessage = { role: "ai" | "user"; text: string; references?: PortfolioLink[]; sourceIds?: string[]; fallback?: boolean };
+export type ChatMessage = { role: "ai" | "user"; text: string; references?: PortfolioLink[]; sourceIds?: string[]; viewId?: string; fallback?: boolean };
 
 export function notesForQuestion(question: string, history: ChatMessage[]): Note[] {
   const matches = explicitNotes(question);

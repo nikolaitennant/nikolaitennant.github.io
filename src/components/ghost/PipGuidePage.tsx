@@ -15,7 +15,7 @@ export default function GuidePageContent() {
         </p>
         <details className="role-workflow">
           <summary>How Pip answers</summary>
-          <p>When you ask about a specific figure, mine or career stop, Pip gets its published facts. For a broader question, a language model chooses relevant portfolio sources. The answer links back to the material it used.</p>
+          <p>When you point to a figure, a mine or an iPhone screen, Pip uses the facts for that item. Naming a project takes you straight to its sources. For a broader question, the model first chooses which portfolio sources to read. You can open the evidence underneath the answer.</p>
           <p>Ask to see the paper and Pip can take you there. “Show me around” starts a short tour. When the model is unavailable, Pip can still share the original notes.</p>
         </details>
       </div>

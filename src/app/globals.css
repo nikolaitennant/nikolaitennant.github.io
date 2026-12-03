@@ -1099,7 +1099,6 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
 .ghost-guide-prompts { display: flex; flex-wrap: wrap; gap: 0 1.05rem; margin-top: 0.16rem; }
 .ghost-guide-prompts button { display: inline-flex; align-items: center; gap: 0.22rem; min-height: 2.1rem; color: var(--guide-ink); font-size: 0.78rem; font-weight: 550; }
 .ghost-guide-prompts button:hover, .ghost-guide-heading button:hover { text-decoration: underline; text-underline-offset: 0.22em; }
-.ghost-guide-prompts button[aria-disabled="true"] { opacity: 0.7; }
 
 .ghost-guide-log {
   display: flex;
@@ -1543,6 +1542,9 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
 .pip-wing, .pip-far-wing { transform-box: view-box; transform-origin: 57px 71px; }
 .pip-far-wing { transform-origin: 65px 66px; }
 @media (prefers-reduced-motion: no-preference) {
+  .ghost-flight-float { scale: 1 1; transition: scale 180ms ease-out; }
+  .ghost-flight-body[data-facing="right"] .ghost-flight-float { scale: -1 1; }
+  .ghost-guide-stage[data-mood="listening"] .pip-head { transform-origin: 46px 66px; transform: rotate(-8deg); transition: transform 180ms ease-out; }
   .ghost-flight-body[data-flying] .pip-wing, .ghost-guide-stage:is([data-mood="hello"],[data-mood="reply"]) .pip-wing, .pip-arrival .pip-wing { animation: pip-wingbeat 285ms ease-in-out 2; }
   .ghost-flight-body[data-flying] .pip-far-wing, .ghost-guide-stage:is([data-mood="hello"],[data-mood="reply"]) .pip-far-wing, .pip-arrival .pip-far-wing { animation: pip-far-beat 285ms 25ms ease-in-out 2; }
   .pip-arrival { animation: pip-land 650ms cubic-bezier(.18,.7,.25,1) both; }

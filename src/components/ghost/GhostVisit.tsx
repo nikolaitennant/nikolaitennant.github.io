@@ -12,12 +12,21 @@ export default function GhostVisit() {
   const { visit, nextStop, endVisit, messages } = useGhostConversation();
   const pathname = usePathname();
   const [chatOpen, setChatOpen] = useState(false);
+  const launcher = useRef<HTMLButtonElement>(null);
+  const companion = useRef<HTMLElement>(null);
+  const focusOnOpen = useRef(false);
   const [dismissed, setDismissed] = useState(false);
   const [pastHero, setPastHero] = useState(false);
   const guidePage = pathname === "/" || pathname === "/guide/" || pathname === "/projects/ghost/";
   const arrived = useRef("");
   const stop = visit?.stops[visit.index];
   const here = Boolean(stop && stop.href.split("#")[0] === pathname);
+  useEffect(() => {
+    if (chatOpen && focusOnOpen.current) {
+      companion.current?.querySelector("input")?.focus({ preventScroll: true });
+      focusOnOpen.current = false;
+    }
+  }, [chatOpen]);
   useEffect(() => {
     if (pathname !== "/") return;
     const hero = document.getElementById("hero");
@@ -48,10 +57,20 @@ export default function GhostVisit() {
   if (!visit || !stop || !here) {
     if (visit || (guidePage && !(pathname === "/" && pastHero)) || dismissed) return null;
     return (
-      <aside className="pip-companion" aria-label="Pip companion" data-open={chatOpen} data-no-swipe>
+      <aside ref={companion} className="pip-companion" aria-label="Pip companion" data-open={chatOpen} data-no-swipe
+        onKeyDown={event => {
+          if (event.key === "Escape" && chatOpen) {
+            event.stopPropagation();
+            setChatOpen(false);
+            launcher.current?.focus({ preventScroll: true });
+          }
+        }}>
         {chatOpen && <GhostGuide dock />}
         <div className="pip-companion-bar">
-          <button type="button" onClick={() => setChatOpen(!chatOpen)} aria-expanded={chatOpen}>
+          <button type="button" ref={launcher} onClick={event => {
+            focusOnOpen.current = !chatOpen && event.detail === 0;
+            setChatOpen(!chatOpen);
+          }} aria-expanded={chatOpen}>
             <svg key={pathname} className="visit-character pip-arrival" viewBox="0 0 160 132" aria-hidden="true"><GhostArtwork /></svg>
             {chatOpen ? "Close conversation" : messages.length ? "Continue with Pip" : "Ask Pip"}
           </button>

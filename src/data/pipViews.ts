@@ -2,7 +2,7 @@ import { portfolioNotes, type PortfolioLink } from "./ghostNotes";
 import { mineSites } from "./mineSites";
 import { education, experience, publication, senidResearch } from "./portfolio";
 
-type View = { noteId: string; label: string; fact?: string; link?: PortfolioLink };
+type View = { noteId: string; label: string; fact?: string; link?: PortfolioLink; question?: string };
 
 // Only these published topics can become page context. The browser sends one
 // ID, never the visitor's screen, form values or arbitrary page text.
@@ -10,8 +10,8 @@ const views = new Map<string, View>(portfolioNotes.map(note => [
   note.id, { noteId: note.id, label: note.reference.label, fact: note.summary, link: note.reference },
 ]));
 
-function detail(id: string, noteId: string, label: string, fact: string, href: string) {
-  views.set(id, { noteId, label, fact, link: { label, href } });
+function detail(id: string, noteId: string, label: string, fact: string, href: string, question?: string) {
+  views.set(id, { noteId, label, fact, link: { label, href }, question });
 }
 
 export type GlobeCell = [number, number, number, string, string, number, string];
@@ -39,21 +39,23 @@ for (const site of mineSites) {
     site.measure + ": " + site.capacity + " " + site.unit + " (" + site.reporting + ").",
     site.context, "Commodity: " + site.commodity + ". Operator: " + site.operator + ".",
     "The view is " + site.width + " across and uses satellite imagery from " + site.date + ".",
-  ].join(" "), site.source);
+  ].join(" "), site.source, "What does that capacity measure?");
 }
-detail("timeflies-1", "timeflies", "Figure 1 · Age and gene importance", "Figure 1 shows accuracy and F1 across cell types, ranks influential genes, and shows gene-set enrichment and the top genes for each cell type. It connects donor-age prediction with the genes that carry that signal.", publication.link + "/figures/1");
-detail("timeflies-6", "timeflies", "Figure 6 · The TimeFlies model", "Figure 6 compares held-out F1 for five model families and diagrams the one-dimensional convolutional network. A single nucleus’s gene expression is the input and the output is one of four donor age groups.", publication.link + "/figures/6");
+detail("timeflies-1", "timeflies", "Figure 1 · Age and gene importance", "Figure 1 shows accuracy and F1 across cell types, ranks influential genes, and shows gene-set enrichment and the top genes for each cell type. It connects donor-age prediction with the genes that carry that signal.", publication.link + "/figures/1", "What do the genes in this figure tell us?");
+detail("timeflies-6", "timeflies", "Figure 6 · The TimeFlies model", "Figure 6 compares held-out F1 for five model families and diagrams the one-dimensional convolutional network. A single nucleus’s gene expression is the input and the output is one of four donor age groups.", publication.link + "/figures/6", "How does this model read one cell?");
+detail("rag-answer", "rag-scholar", "RAG Scholar · Cited answer", "The iPhone screenshot uses sample data. The question asks what cognitive biases are. The answer gives confirmation bias and anchoring as examples. Its expanded citation shows a passage from page 45 of Cognitive Psychology Chapter 3.pdf. The displayed 92% is a relevance score for the passage.", "/projects/rag-scholar/ios-answer.webp", "How do I check this answer?");
+detail("rag-home", "rag-scholar", "RAG Scholar · Class home", "The iPhone class selector is set to Introduction to Psychology. The sample workspace shows learning progress and recent conversations called Understanding Cognitive Biases and Memory and Learning. The class groups documents and chats by subject.", "/projects/rag-scholar/ios-home.webp", "What’s on this iPhone screen?");
 detail("senid-results", "senid", "SenID · Cross-species results", "The ResNet50 ROC AUC was 0.947 from human to human, and 0.848 from mouse to human. Training on both species and testing on mouse gave 0.960 in a later stratified split. Those evaluations used different splits.", "/research/#senid-results");
 detail("senid-follow-up", "senid", "Anthony’s follow-up at Brown", senidResearch.followUp, senidResearch.followUpUrl);
 detail("art", "about", "Nikolai’s artwork", "The two pieces shown are an orange street painting and a charcoal still life from Nikolai’s AP Studio Art portfolio. The three-dimensional stained-glass plague doctor’s mask is a separate artwork he made.", "/about/#art");
-detail("cv", "career", "Nikolai’s CV", "The web CV brings together his experience, publication, education and projects. The Download PDF link opens his original CV.", "/cv/");
+detail("cv", "career", "Nikolai’s CV", "The web CV brings together his experience, publication, education and projects. Download the one-page CV as a PDF.", "/cv/");
 
-export function pipView(id: unknown) {
+export function pipView(id: unknown): View | undefined {
   if (typeof id !== "string") return;
   const cell = plantCells.get(id);
   if (!cell) return views.get(id);
   const [, , count, name, fuel, mw, country] = cell;
-  return { noteId: "asset-globe", label: name, link: { label: "WRI power plant data", href: plantSource },
+  return { noteId: "asset-globe", label: name, question: "What is this plant’s installed capacity?", link: { label: "WRI power plant data", href: plantSource },
     fact: name + " in " + country + " uses " + fuel.toLowerCase() + " as its primary fuel. WRI lists its installed capacity as " + mw.toLocaleString("en-GB") + " MW. It is the largest plant in this map cell, which contains " + count + (count === 1 ? " plant." : " plants.") };
 }
 

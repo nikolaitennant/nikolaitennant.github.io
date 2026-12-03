@@ -65,6 +65,9 @@ export function useGhostAI() {
     const view = pipView(scope);
     const referring = Boolean(view && asksAboutView(question));
     let notes = withViewSource(notesForQuestion(question, history), view, question);
+    const namesOneSubject = notes.length === 1 && notes[0].match.test(question)
+      && /\b(?:naturealpha|alphax|dunnhumby|time\s?flies|senid|rag\s?scholar|earendil|flow studio)\b/i.test(question)
+      && !/\b(?:compare|relate|difference|different|both|other|than|versus|vs)\b/i.test(question);
     const previous = history.slice(-6).map(message => message.role + ": " + message.text.slice(0, 500)).join("\n");
     const page = pathname + window.location.hash;
     const context = { question, page, scope, history: history.slice(-6).map(({ role, text }) => ({ role, text: text.slice(0, 500) })) };
@@ -73,7 +76,7 @@ export function useGhostAI() {
     let fallback = false;
 
     try {
-      if (PROXY_URL && options.selectSources && !referring) {
+      if (PROXY_URL && options.selectSources && !referring && !namesOneSubject) {
         options.onActivity?.("Choosing portfolio sources…");
         const selection = readSelection(await modelText(selectInstructions, input, { ...context, action: "select" }));
         if (selection) notes = selection;

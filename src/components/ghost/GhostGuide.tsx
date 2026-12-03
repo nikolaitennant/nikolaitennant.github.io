@@ -45,7 +45,7 @@ export default function GhostGuide({ dock = false, mine }: { dock?: boolean; min
     };
     const main = document.querySelector("main");
     const observer = new MutationObserver(update);
-    if (main) observer.observe(main, { attributes: true, attributeFilter: ["data-pip-view"], subtree: true });
+    if (main) observer.observe(main, { attributes: true, attributeFilter: ["data-pip-view", "data-pip-selected"], subtree: true });
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
@@ -56,9 +56,13 @@ export default function GhostGuide({ dock = false, mine }: { dock?: boolean; min
       window.removeEventListener("resize", update);
     };
   }, [dock]);
-  const subject = pipView(mine ?? section);
-  const suggestions = mine ? [{ label: "What does that capacity measure?", question: "What does that capacity measure?" }]
+  const viewId = mine ?? section;
+  const subject = pipView(viewId);
+  const contextPrompt = subject?.question;
+  const suggestions = contextPrompt ? [{ label: contextPrompt, question: contextPrompt }]
     : dock && subject ? [{ label: "Explain this section", question: "What am I looking at in this section?" }] : prompts;
+  const lastQuestion = messages.slice().reverse().find(message => message.role === "user");
+  const suggestAgain = (dock || mine) && subject && viewId !== lastQuestion?.viewId;
 
   useEffect(() => {
     if (reaction === "idle") return;
@@ -73,11 +77,12 @@ export default function GhostGuide({ dock = false, mine }: { dock?: boolean; min
   async function send(question: string, shortcut = false) {
     const text = question.trim();
     if (!text || pending.current) return;
+    const scope = mine ?? visiblePipView();
 
     followLog.current = true;
     setDraft("");
     setMinimised(false);
-    setMessages(previous => [...previous, { role: "user", text }]);
+    setMessages(previous => [...previous, { role: "user", text, viewId: scope }]);
     setReaction("idle");
 
     if (/^(?:please )?(?:show me around|give me a tour|tour the portfolio)[.!?]?$/i.test(text)) {
@@ -95,7 +100,7 @@ export default function GhostGuide({ dock = false, mine }: { dock?: boolean; min
     setThinking(true);
     try {
       const visit = /^(?:please\s+)?(?:(?:can|could|would) you\s+)?(?:take me to\b|open\b|go to\b|show me (?:the |his |your )?(?:paper|research page|education page|projects page|career (?:map|path))\b)/i.test(text);
-      const reply = await requestReply(text, messages, { selectSources: !shortcut, visit, viewId: mine, onActivity: setActivity });
+      const reply = await requestReply(text, messages, { selectSources: !shortcut, visit, viewId: scope, onActivity: setActivity });
       setMessages(previous => [...previous, { role: "ai", ...reply }]);
       setReaction("reply");
       if (visit && mounted.current && reply.references.length) startVisit(reply.references);
@@ -109,7 +114,7 @@ export default function GhostGuide({ dock = false, mine }: { dock?: boolean; min
   return (
     <section id={mine || dock ? undefined : "pip"} className="ghost-guide" data-embedded={mine ? true : undefined} data-no-swipe aria-labelledby={heading}>
       {!mine && !dock && <span id="ghost-guide" aria-hidden="true" className="block h-0" />}
-      <div id={scene} className="ghost-guide-stage" data-thread={open} data-mood={thinking ? "thinking" : reaction} hidden={Boolean(mine && !open)}>
+      <div id={scene} className="ghost-guide-stage" data-thread={open} data-mood={thinking ? "thinking" : reaction === "idle" && draft.trim() ? "listening" : reaction} hidden={Boolean(mine && !open)}>
         {!mine && <GhostFlight compact={open} onGreet={() => { if (!thinking) setReaction("hello"); }} />}
         {open ? (
           <div
@@ -162,10 +167,10 @@ export default function GhostGuide({ dock = false, mine }: { dock?: boolean; min
           />
           {draft && <kbd aria-hidden="true" className="ghost-enter-hint">Enter ↵</kbd>}
         </form>
-        {!hasThread && <div className="ghost-guide-prompts" aria-label="Suggested questions">
+        {(!hasThread || suggestAgain) && !thinking && <div className="ghost-guide-prompts" aria-label="Suggested questions">
           {suggestions.map(({ label, question }) => (
             <button
-              type="button" key={label} aria-disabled={thinking}
+              type="button" key={label}
               aria-label={label} title={question}
               onPointerEnter={event => { if (event.pointerType !== "touch") setPreview(question); }}
               onPointerLeave={() => setPreview("")} onFocus={() => setPreview(question)} onBlur={() => setPreview("")}

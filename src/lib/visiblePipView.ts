@@ -9,6 +9,9 @@ export function visiblePipView() {
     element, rect: element.getBoundingClientRect(),
   })).filter(({ rect }) => rect.width > 0 && rect.height > 0 && rect.top < height && rect.bottom > 0);
   if (!sections.length) return;
+  const picked = sections.find(({ element, rect }) => element.hasAttribute("data-pip-selected") &&
+    Math.min(rect.bottom, height) - Math.max(rect.top, 0) >= Math.min(height * 0.22, rect.height * 0.45));
+  if (picked) return picked.element.dataset.pipView;
 
   // A selected career stop, manuscript figure or individual project takes
   // precedence over the larger article that contains it.

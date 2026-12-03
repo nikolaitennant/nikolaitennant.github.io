@@ -39,6 +39,7 @@ export default function GhostFlight({ compact, onGreet }: { compact: boolean; on
       window.clearTimeout(blinkTimer);
       window.clearTimeout(wingTimer);
       delete body.dataset.flying;
+      delete body.dataset.facing;
       if (immediate || preference.matches) { x.jump(0); y.jump(0); }
       else { x.set(0); y.set(0); }
       surface.style.removeProperty("--look-x");
@@ -50,10 +51,12 @@ export default function GhostFlight({ compact, onGreet }: { compact: boolean; on
       const bounds = surface.getBoundingClientRect();
       const dx = clientX - (bounds.left + bounds.width / 2);
       const dy = clientY - (bounds.top + bounds.height / 2);
+      const lead = dx - x.get();
+      if (Math.abs(lead) > 17) body.dataset.facing = lead > 0 ? "right" : "left";
       const rangeX = Math.max(0, (bounds.width - body.offsetWidth) / 2 - 7);
       const rangeY = Math.max(0, (bounds.height - body.offsetHeight) / 2 - 7);
       if (Math.hypot(clamp(dx * .91, rangeX) - x.get(), clamp(dy * .88, rangeY) - y.get()) > 16) fly();
-      surface.style.setProperty("--look-x", `${6.5 * Math.tanh((dx - x.get()) / 60)}px`);
+      surface.style.setProperty("--look-x", `${(body.dataset.facing === "right" ? -1 : 1) * 6.5 * Math.tanh(lead / 60)}px`);
       surface.style.setProperty("--look-y", `${4.8 * Math.tanh((dy - y.get()) / 50)}px`);
       x.set(clamp(dx * 0.91, rangeX));
       y.set(clamp(dy * 0.88, rangeY));

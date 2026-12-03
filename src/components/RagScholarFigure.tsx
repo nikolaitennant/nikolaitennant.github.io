@@ -6,12 +6,14 @@ import { Maximize2 } from "lucide-react";
 
 const screens = [
   {
+    view: "rag-answer",
     label: "Cited answer",
     file: "ios-answer.webp",
     alt: "The iPhone chat explains cognitive biases. Its expanded source shows a passage from page 45 of Cognitive Psychology Chapter 3.",
     caption: "In the app’s sample psychology course, a question about cognitive biases leads to page 45.",
   },
   {
+    view: "rag-home",
     label: "Class home",
     file: "ios-home.webp",
     alt: "The RAG Scholar iPhone home screen for Introduction to Psychology, with recent conversations about cognitive biases and memory.",
@@ -20,15 +22,16 @@ const screens = [
 ];
 
 export default function RagScholarFigure() {
-  const [selected, setSelected] = useState(0);
+  const [picked, setPicked] = useState<number | null>(null);
+  const selected = picked ?? 0;
   const screen = screens[selected];
   const imageUrl = `/projects/rag-scholar/${screen.file}`;
 
   return (
-    <figure className="scholar-figure">
+    <figure className="scholar-figure" data-pip-view={screen.view} data-pip-selected={picked !== null || undefined}>
       <div role="group" aria-label="Choose an iPhone screen" className="scholar-screen-choices">
         {screens.map((item, index) => (
-          <button key={item.file} type="button" aria-pressed={selected === index} onClick={() => setSelected(index)}>
+          <button key={item.file} type="button" aria-pressed={selected === index} onClick={() => setPicked(index)}>
             {item.label}
           </button>
         ))}

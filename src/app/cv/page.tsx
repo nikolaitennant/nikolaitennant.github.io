@@ -6,7 +6,7 @@ import { education, experience, personalInfo, publication, skills } from "@/data
 export const metadata = pageMetadata(
   "/cv/",
   "CV · Nikolai Tennant | AI Engineer",
-  "Nikolai Tennant’s web résumé, including AI engineering experience, research publications, education and his original downloadable CV.",
+  "Nikolai Tennant’s AI engineering experience, research publication and education, with a downloadable one-page CV.",
   "Nikolai Tennant’s CV",
 );
 
@@ -15,7 +15,7 @@ export default function CVPage() {
     <article data-pip-view="cv" className="web-cv mx-auto max-w-5xl px-5 sm:px-8">
       <header>
         <div><p className="work-credit">Curriculum vitae</p><h1>Nikolai Tennant</h1><p className="cv-role">AI Engineer · London, UK</p></div>
-        <a className="hero-primary cv-download" href="/resume.pdf" download="Nikolai-Tennant-CV.pdf"><Download size={16} aria-hidden="true" /> Download original PDF</a>
+        <a className="hero-primary cv-download" href="/resume.pdf" download="Nikolai-Tennant-CV.pdf"><Download size={16} aria-hidden="true" /> Download CV (PDF)</a>
       </header>
       <p className="cv-links"><a href={`mailto:${personalInfo.email}`}>{personalInfo.email}</a><a href={personalInfo.linkedin}>LinkedIn</a><a href={personalInfo.github}>GitHub</a></p>
       <section><h2>Experience</h2>

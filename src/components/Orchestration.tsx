@@ -12,11 +12,11 @@ const workflows = {
   },
   scholar: {
     name: "RAG Scholar",
-    question: "Where in my notes is this explained?",
+    question: "What evidence supports the model’s answer?",
     steps: [
-      ["Retrieve", "Search the material uploaded for the student’s class and collect the passages relevant to their question."],
-      ["Answer", "Give the model the passages and the question so it can write an answer grounded in the course material."],
-      ["Verify", "Return the document and page citation alongside the answer so the student can check the passage."],
+      ["Retrieve", "Search the uploaded documents for passages relevant to the question, keeping track of where each passage came from."],
+      ["Answer", "Give the model the retrieved passages. The document-mode prompt asks it to cite each factual claim and acknowledge gaps in the material."],
+      ["Check", "Open the citation to compare the model’s claim with the passage on the original page."],
     ],
   },
 };

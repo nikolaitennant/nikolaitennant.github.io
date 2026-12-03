@@ -51,10 +51,10 @@ const benchmark: Note = {
 };
 const rag: Note = {
   id: "rag-scholar",
-  match: /\b(rag\s?scholar|study app|lecture notes|course material|swiftui|ios|firestore)\b/i,
+  match: /\b(rag\s?scholar|hallucinat\w*|document grounding|study app|course material|swiftui|ios|ipad|iphone app|app store|firestore)\b/i,
   reference: { href: "/projects/#rag-scholar", label: "Inside RAG Scholar" },
-  summary: "Nikolai built the SwiftUI app and the Python/FastAPI retrieval backend for RAG Scholar. Students ask questions about their own material and can check each answer against the cited document and page.",
-  details: [ragScholar.description, ragScholar.longDescription].join(" "),
+  summary: "Nikolai built RAG Scholar to reduce hallucinations in AI answers for students. It retrieves passages from uploaded documents and lets the reader check a claim against its source and page. He wrote the Python/FastAPI service and built the SwiftUI app for iPhone and iPad.",
+  details: [ragScholar.description, ragScholar.longDescription, "The iPhone screenshots use the app’s sample course data. The question about cognitive biases cites page 45 of Cognitive Psychology Chapter 3."].join(" "),
 };
 const senid: Note = {
   id: "senid",
@@ -122,7 +122,7 @@ const methods: Note = {
   id: "orchestration",
   match: /\b(orchestrat\w*|agentic|agents?|rag|retrieval|langgraph|langchain)\b/i,
   reference: { href: "/experience/#naturealpha", label: "The AlphaX workflow" },
-  summary: "At NatureAlpha, Nikolai builds the orchestration, research tools and run software that let agents discover a company’s physical footprint. The agents divide the search, reconcile findings, check what is missing and return to the investigation before delivery. In RAG Scholar he connects document retrieval to answers with page citations.",
+  summary: "At NatureAlpha, Nikolai builds the orchestration, research tools and run software that let agents discover a company’s physical footprint. The agents divide the search, reconcile findings, check what is missing and return to the investigation before delivery. He designed RAG Scholar to reduce hallucinations by grounding answers in the user’s documents.",
   details: [currentRole.summary, rag.summary].join(" "),
 };
 const toolkit: Note = {

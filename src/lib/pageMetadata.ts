@@ -9,6 +9,10 @@ export const manuscriptImage = {
   url: "/research/timeflies/figure-6.png", width: 2008, height: 902, type: "image/png",
   alt: "The TimeFlies manuscript’s comparison of age-prediction models and diagram of the convolutional network.",
 };
+export const ragScholarImage = {
+  url: "/projects/rag-scholar/native-preview.jpg", width: 1200, height: 630, type: "image/jpeg",
+  alt: "RAG Scholar for iPhone and iPad, with the class home and a cited answer from the native app.",
+};
 
 export function pageMetadata(path: string, title: string, description: string, shareTitle: string, image = identityImage): Metadata {
   const imageUrl = new URL(image.url, siteOrigin).href;

@@ -115,8 +115,9 @@ export const education = [
 
 export const ragScholar = {
   title: "RAG Scholar",
-  description: "Ask a question about your lecture notes and see the passage and page behind the answer. I built RAG Scholar for iPhone and iPad in SwiftUI, with a Python and FastAPI service that searches each student’s course material.",
-  longDescription: "Materials, chats and progress stay organised by class, with Firebase authentication and Firestore persistence. A companion web demo is also available.",
+  description: "I built RAG Scholar to reduce hallucinations in AI answers. Designed for students, it uses retrieval-augmented generation (RAG) to find relevant passages in the documents they upload. A citation opens the passage and page, so the reader can check whether the evidence supports the answer.",
+  longDescription: "I wrote the retrieval service in Python and FastAPI and built the iPhone and iPad app in SwiftUI. In document mode the model is instructed to cite factual claims and say when the documents lack an answer. People can organise sources by subject. The native app has no public App Store release. The source code is public and the separate web demo requires sign-in.",
+  iosSource: "https://github.com/nikolaitennant/rag_scholar/tree/feature/sidebar-navigation/ios-native/RAGScholar",
   github: "https://github.com/nikolaitennant/rag_scholar",
   demo: "https://ragscholarai.web.app",
 };

@@ -6,7 +6,7 @@ const title = "Nikolai Tennant | AI Engineer";
 const description = "Nikolai Tennant is an AI engineer in London. Explore his work at NatureAlpha and dunnhumby, published machine-learning research at Brown, and independent software projects.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://nikolaitennant.github.io"),
+  metadataBase: new URL("https://nikolaitennant.com"),
   title,
   description,
   openGraph: { title, description, type: "website", url: "/" },

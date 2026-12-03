@@ -4,7 +4,7 @@ import { education } from "@/data/portfolio";
 
 export default function Education() {
   return (
-    <section id="education" className="brown-education" aria-labelledby="education-heading">
+    <section data-pip-view="education" id="education" className="brown-education" aria-labelledby="education-heading">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <h2 id="education-heading">Education</h2>
         <div className="brown-layout">
@@ -16,8 +16,8 @@ export default function Education() {
             <p>Providence, Rhode Island<br />2018–2023</p>
           </div>
           <div className="brown-degrees">
-            {education.map(degree => (
-              <section key={degree.degree}>
+            {education.map((degree, index) => (
+              <section key={degree.degree} data-pip-view={index === 0 ? "brown-masters" : "brown-history"}>
                 <p className="brown-period">{degree.period.replace(" - ", " – ")}</p>
                 <h3>{degree.degree}</h3>
                 <p>GPA {degree.gpa}</p>

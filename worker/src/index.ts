@@ -1,5 +1,7 @@
 import { notesForQuestion, portfolioNotes, type ChatMessage } from "../../src/data/ghostNotes";
 import { selectInstructions, answerInstructions, answerInput } from "../../src/lib/pipPrompts";
+import { pipView, registerGlobeCells, viewLine, withViewSource, type GlobeCell } from "../../src/data/pipViews";
+import globe from "../../public/portfolio-globe.json";
 import { limits } from "./limits";
 export { PipUsage } from "./limits";
 
@@ -12,12 +14,15 @@ interface Env {
 }
 const origins = new Set([
   "https://nikolaitennant.github.io",
+  "https://nikolaitennant.com",
+  "https://www.nikolaitennant.com",
   "http://localhost:3000",
   "http://localhost:3001",
   "http://localhost:3002",
 ]);
 const encoder = new TextEncoder();
 const maxRequestBytes = 16000;
+registerGlobeCells(globe.coverage as GlobeCell[]);
 
 async function readBody(request: Request): Promise<unknown> {
   if (!request.body || Number(request.headers.get("content-length") ?? 0) > maxRequestBytes)
@@ -66,7 +71,8 @@ function prepare(raw: unknown) {
   }
   const page = typeof data.page === "string" && /^\/[\w/#-]{0,100}$/.test(data.page) ? data.page : "/";
   const thread = history.map((h) => h.role + ": " + h.text).join("\n");
-  const context = `Page being viewed: ${page}\n${thread ? "Recent conversation:\n" + thread + "\n" : ""}Latest question: ${q.trim()}`;
+  const view = pipView(data.scope);
+  const context = `Page being viewed: ${page}\n${viewLine(view)}${thread ? "Recent conversation:\n" + thread + "\n" : ""}Latest question: ${q.trim()}`;
   if (action === "select")
     return { instructions: selectInstructions, input: context, max_output_tokens: 150 };
   const ids = data.ids ?? [];
@@ -81,7 +87,7 @@ function prepare(raw: unknown) {
     : notesForQuestion(q, history).slice(0, 3);
   return {
     instructions: answerInstructions,
-    input: answerInput(sources, context),
+    input: answerInput(withViewSource(sources, view, q), context),
     max_output_tokens: limits.outputTokens,
   };
 }
@@ -132,7 +138,7 @@ export default {
         method: "POST",
         headers: { Authorization: "Bearer " + env.OPENAI_API_KEY, "Content-Type": "application/json" },
         body: JSON.stringify({
-          model: "gpt-5-mini",
+          model: "gpt-5-nano",
           store: false,
           reasoning: { effort: "minimal" },
           ...prompt,
@@ -140,7 +146,7 @@ export default {
         signal: AbortSignal.timeout(14000),
       });
       if (!upstream.ok) {
-        const message = (await upstream.json().catch(() => ({}))) as { error?: { code?: unknown } };
+        const message = (await upstream.json().catch(() => ({}))) as { error?: { code?: unknown; param?: unknown } };
         const code = message.error?.code;
         const reason =
           code === "insufficient_quota"
@@ -148,7 +154,8 @@ export default {
             : upstream.status === 401 || upstream.status === 403
               ? "provider_setup"
               : "provider_unavailable";
-        console.warn("Pip model request failed", { status: upstream.status, reason });
+        const label = (value: unknown) => typeof value === "string" && /^[a-z_][a-z0-9_.]{0,60}$/i.test(value) ? value : undefined;
+        console.warn("Pip model request failed", { status: upstream.status, reason, code: label(code), param: label(message.error?.param) });
         return Response.json({ error: reason }, { status: 503, headers });
       }
       const data = (await upstream.json()) as {

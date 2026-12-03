@@ -1,0 +1,74 @@
+import { portfolioNotes, type PortfolioLink } from "./ghostNotes";
+import { mineSites } from "./mineSites";
+import { education, experience, publication, senidResearch } from "./portfolio";
+
+type View = { noteId: string; label: string; fact?: string; link?: PortfolioLink };
+
+// Only these published topics can become page context. The browser sends one
+// ID, never the visitor's screen, form values or arbitrary page text.
+const views = new Map<string, View>(portfolioNotes.map(note => [
+  note.id, { noteId: note.id, label: note.reference.label, fact: note.summary, link: note.reference },
+]));
+
+function detail(id: string, noteId: string, label: string, fact: string, href: string) {
+  views.set(id, { noteId, label, fact, link: { label, href } });
+}
+
+export type GlobeCell = [number, number, number, string, string, number, string];
+const plantCells = new Map<string, GlobeCell>();
+const plantSource = "https://datasets.wri.org/datasets/global-power-plant-database";
+export const plantViewId = (cell: GlobeCell) => "plant-" + cell[0] + "_" + cell[1];
+export function registerGlobeCells(cells: GlobeCell[]) {
+  for (const cell of cells) plantCells.set(plantViewId(cell), cell);
+}
+detail("globe-density", "asset-globe", "Power plant density", "The dots group power plants geographically. Larger dots represent areas with more plants in the WRI database. Select a dot to see its largest plant.", plantSource);
+detail("globe-fuel", "asset-globe", "Primary fuel", "Each dot is coloured by the primary fuel of the largest plant in its area. Selecting it shows the plant name, fuel and installed capacity in megawatts.", plantSource);
+detail("globe-capacity", "asset-globe", "Installed plant capacity", "Brighter dots indicate a larger installed capacity for the largest plant in each area. Capacity is expressed in megawatts and differs from electricity generated over a year.", plantSource);
+
+for (const role of experience) {
+  const note = role.id === "naturealpha" ? "alphax" : role.id === "singh-lab" ? "timeflies" : "dunnhumby";
+  detail(role.id, note, role.title + " at " + role.company, role.period + ". " + role.description, "/experience/#" + role.id);
+}
+education.forEach((degree, i) => {
+  const id = i === 0 ? "brown-masters" : "brown-history";
+  detail(id, "education", degree.degree + " at Brown", [degree.period, "GPA " + degree.gpa, "Coursework included " + degree.coursework.join(", ")].join(". "), "/experience/#" + id);
+});
+for (const site of mineSites) {
+  detail(site.id, "asset-globe", site.name, [
+    site.name + " in " + site.region + ".",
+    site.measure + ": " + site.capacity + " " + site.unit + " (" + site.reporting + ").",
+    site.context, "Commodity: " + site.commodity + ". Operator: " + site.operator + ".",
+    "The view is " + site.width + " across and uses satellite imagery from " + site.date + ".",
+  ].join(" "), site.source);
+}
+detail("timeflies-1", "timeflies", "Figure 1 · Age and gene importance", "Figure 1 shows accuracy and F1 across cell types, ranks influential genes, and shows gene-set enrichment and the top genes for each cell type. It connects donor-age prediction with the genes that carry that signal.", publication.link + "/figures/1");
+detail("timeflies-6", "timeflies", "Figure 6 · The TimeFlies model", "Figure 6 compares held-out F1 for five model families and diagrams the one-dimensional convolutional network. A single nucleus’s gene expression is the input and the output is one of four donor age groups.", publication.link + "/figures/6");
+detail("senid-results", "senid", "SenID · Cross-species results", "The ResNet50 ROC AUC was 0.947 from human to human, and 0.848 from mouse to human. Training on both species and testing on mouse gave 0.960 in a later stratified split. Those evaluations used different splits.", "/research/#senid-results");
+detail("senid-follow-up", "senid", "Anthony’s follow-up at Brown", senidResearch.followUp, senidResearch.followUpUrl);
+detail("art", "about", "Nikolai’s artwork", "The two pieces shown are an orange street painting and a charcoal still life from Nikolai’s AP Studio Art portfolio. The three-dimensional stained-glass plague doctor’s mask is a separate artwork he made.", "/about/#art");
+detail("cv", "career", "Nikolai’s CV", "The web CV brings together his experience, publication, education and projects. The Download PDF link opens his original CV.", "/cv/");
+
+export function pipView(id: unknown) {
+  if (typeof id !== "string") return;
+  const cell = plantCells.get(id);
+  if (!cell) return views.get(id);
+  const [, , count, name, fuel, mw, country] = cell;
+  return { noteId: "asset-globe", label: name, link: { label: "WRI power plant data", href: plantSource },
+    fact: name + " in " + country + " uses " + fuel.toLowerCase() + " as its primary fuel. WRI lists its installed capacity as " + mw.toLocaleString("en-GB") + " MW. It is the largest plant in this map cell, which contains " + count + (count === 1 ? " plant." : " plants.") };
+}
+
+export function asksAboutView(question: string) {
+  return /\b(?:this|these|on (?:the |my )?(?:screen|page)|looking at|what(?:’s|'s| is) (?:its|the) capacity|what does (?:that|the) (?:capacity|figure|chart|number) (?:mean|measure|show))\b/i.test(question);
+}
+
+export function withViewSource(notes: typeof portfolioNotes, view: View | undefined, question: string) {
+  if (!view || !asksAboutView(question)) return notes;
+  const note = portfolioNotes.find(item => item.id === view.noteId);
+  if (!note) return notes;
+  const comparing = /\b(?:compare|comparison|different|differ|both|versus|similar|relate|other)\b/i.test(question);
+  return comparing ? [note, ...notes.filter(item => item.id !== note.id)].slice(0, 3) : [note];
+}
+
+export function viewLine(view: View | undefined) {
+  return view ? "Visible portfolio section: " + view.label + ". " + (view.fact ?? "") + "\n" : "";
+}

@@ -1,11 +1,13 @@
 const workflows = {
   alphax: {
     name: "AlphaX",
-    question: "How do you build a reliable record of a company’s facilities?",
+    question: "How do you find the operating sites behind a company name?",
     steps: [
-      ["Discover", "Profile the company and its subsidiaries, then search registries and filings for candidate sites. Capture the source and what it says about each facility."],
-      ["Compare", "Names and addresses vary across sources. Entity matching helps decide whether two records describe the same site."],
-      ["Review", "A location is more useful when someone can trace it back to the source and check which company operates it."],
+      ["Profile", "Establish the company’s subsidiaries, trading names, business lines and operating regions. These determine where and how the agents search."],
+      ["Discover", "Match the business to sector datasets. In parallel, agents search for operating sites that those datasets miss, following evidence under local and subsidiary names."],
+      ["Locate", "Combine the findings, resolve duplicate facilities and establish the most precise supported location. Carry the source, operating status and capacity when available."],
+      ["Check coverage", "Compare the sites found with what is known about the business. An unexplained gap sends the agents back out to look again."],
+      ["Deliver", "Publish the company’s facility data with its locations, corporate links and evidence. Later runs can update the records as operations change."],
     ],
   },
   scholar: {

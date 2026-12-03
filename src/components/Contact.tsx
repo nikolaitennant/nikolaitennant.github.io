@@ -17,7 +17,7 @@ export default function Contact() {
     catch { setCopyState("Select the email address above to copy it."); }
   }
   return (
-    <section className="contact-page mx-auto max-w-6xl px-5 sm:px-8" aria-labelledby="contact-heading">
+    <section data-pip-view="contact" className="contact-page mx-auto max-w-6xl px-5 sm:px-8" aria-labelledby="contact-heading">
       <div>
         <h1 id="contact-heading">Get in touch</h1>
         <p className="contact-intro">For an AI engineering opportunity, a research collaboration, or a question about something I’ve built, email is the best way to reach me.</p>

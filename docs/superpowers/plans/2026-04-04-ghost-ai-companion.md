@@ -1,5 +1,7 @@
 # Ghost AI Companion Implementation Plan
 
+> Archived design for the original ghost prototype. Pip now calls a Cloudflare Worker. Keep its OpenAI key in the Worker’s `OPENAI_API_KEY` secret. The frontend only needs the public Worker URL.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Replace the Spline robot with an LLM-powered ghost AI companion that roams the About section, peeks from edges on other sections, and answers questions about Nikolai via OpenAI API. Add a dedicated Education section. Clean up dead code.

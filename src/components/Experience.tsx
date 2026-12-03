@@ -92,12 +92,12 @@ export default function Experience() {
   }
 
   return (
-    <section id="experience" className="journey mx-auto max-w-6xl px-5 sm:px-8" aria-labelledby="journey-heading">
+    <section data-pip-view="career" id="experience" className="journey mx-auto max-w-6xl px-5 sm:px-8" aria-labelledby="journey-heading">
       <header className="journey-heading">
         <h1 id="journey-heading">Experience</h1>
         <p>I started at Brown in 2018, studying history before a master’s in data science. My path since then runs from ageing research to retail and AI engineering in London.</p>
       </header>
-      <div className="journey-layout">
+      <div className="journey-layout" data-pip-view={role.id}>
         <nav data-no-swipe className="journey-navigation" aria-label="Career stops">
           <p className="journey-instruction">Choose a stop from Brown to NatureAlpha.</p>
           <div className="journey-board">

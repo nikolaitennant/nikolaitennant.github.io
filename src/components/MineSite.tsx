@@ -3,6 +3,7 @@
 import { createElement, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowUpRight, Minus, Plus, RotateCcw, X } from "lucide-react";
 import type { MineSite as Site } from "@/data/mineSites";
+import GhostGuide from "./ghost/GhostGuide";
 
 type TerrainViewer = HTMLElement & {
   zoom: (steps: number) => void;
@@ -16,6 +17,7 @@ export default function MineSite({ site, onClose }: { site: Site; onClose: () =>
   const model = useRef<TerrainViewer>(null);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [asking, setAsking] = useState(false);
   const image = "/models/" + site.id + "-satellite.webp";
   useEffect(() => {
     dialog.current?.showModal();
@@ -40,7 +42,7 @@ export default function MineSite({ site, onClose }: { site: Site; onClose: () =>
   }, [ready]);
 
   return (
-    <dialog ref={dialog} className="mine-dialog" aria-labelledby="mine-title" onClose={onClose}>
+    <dialog ref={dialog} data-pip-view={site.id} className="mine-dialog" aria-labelledby="mine-title" onClose={onClose}>
       <header className="mine-heading">
         <div>
           <p className="work-credit">{site.region}</p>
@@ -117,6 +119,10 @@ export default function MineSite({ site, onClose }: { site: Site; onClose: () =>
           </a>
         </div>
       </div>
+      <details className="mine-ask" onToggle={event => setAsking(event.currentTarget.open)}>
+        <summary>Ask Pip about this mine</summary>
+        {asking && <GhostGuide mine={site.id} />}
+      </details>
       <div className="mine-foot">
         <button className="work-link" onClick={() => dialog.current?.close()}>
           <ArrowLeft size={14} aria-hidden="true" /> Back to globe

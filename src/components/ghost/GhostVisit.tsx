@@ -13,10 +13,23 @@ export default function GhostVisit() {
   const pathname = usePathname();
   const [chatOpen, setChatOpen] = useState(false);
   const [dismissed, setDismissed] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
   const guidePage = pathname === "/" || pathname === "/guide/" || pathname === "/projects/ghost/";
   const arrived = useRef("");
   const stop = visit?.stops[visit.index];
   const here = Boolean(stop && stop.href.split("#")[0] === pathname);
+  useEffect(() => {
+    if (pathname !== "/") return;
+    const hero = document.getElementById("hero");
+    if (!hero) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      const past = entry.boundingClientRect.bottom <= 0;
+      setPastHero(past);
+      if (!past) setChatOpen(false);
+    });
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, [pathname]);
 
   useEffect(() => {
     if (!stop) { arrived.current = ""; return; }
@@ -33,10 +46,10 @@ export default function GhostVisit() {
   }, [pathname, guidePage]);
 
   if (!visit || !stop || !here) {
-    if (visit || guidePage || dismissed) return null;
+    if (visit || (guidePage && !(pathname === "/" && pastHero)) || dismissed) return null;
     return (
       <aside className="pip-companion" aria-label="Pip companion" data-open={chatOpen} data-no-swipe>
-        {chatOpen && <GhostGuide />}
+        {chatOpen && <GhostGuide dock />}
         <div className="pip-companion-bar">
           <button type="button" onClick={() => setChatOpen(!chatOpen)} aria-expanded={chatOpen}>
             <svg key={pathname} className="visit-character pip-arrival" viewBox="0 0 160 132" aria-hidden="true"><GhostArtwork /></svg>

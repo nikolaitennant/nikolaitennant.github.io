@@ -1601,3 +1601,17 @@ html:not(.dark) .ghost-guide { --guide-ink: #4e4c36; --guide-bubble: #e7dfcc; --
   .web-cv h2, .web-cv h3 { break-after: avoid; }
   .cv-entry { break-inside: avoid; }
 }
+
+.pip-subject { margin: 0 0 .55rem; color: hsl(var(--muted-foreground)); font-size: .78rem; line-height: 1.35; }
+.mine-ask { border-top: 1px solid hsl(var(--border)); padding-block: .5rem; }
+.mine-ask > summary { width: fit-content; cursor: pointer; padding-block: .5rem; font-weight: 600; font-size: .88rem; }
+.mine-ask .ghost-guide { width: 100%; max-width: 34rem; margin: .4rem 0 .7rem; }
+.mine-ask .ghost-guide-stage[data-thread="true"] { height: clamp(7rem, 24vh, 13rem); }
+.mine-ask .ghost-guide-stage[hidden] { display: none; }
+.mine-ask .ghost-guide-log { inset: 0; width: 100%; }
+.mine-ask .ghost-guide-controls { margin-top: .35rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .pip-arrival .pip-head { transform-origin: 46px 66px; animation: pip-peek 950ms 460ms ease-in-out 1; }
+  .pip-companion[data-open="false"] button:is(:hover,:focus-visible) .pip-head { transform-origin: 46px 66px; transform: rotate(-9deg); }
+  @keyframes pip-peek { 0%,100% { transform: rotate(0); } 40%,66% { transform: translate(-2px,-1px) rotate(-13deg); } }
+}

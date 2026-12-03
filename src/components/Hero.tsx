@@ -320,7 +320,7 @@ const GlitchText: React.FC<{ text: string; className?: string; delay?: number }>
 
 export default function Hero() {
   return (
-    <section id="hero" data-ghost-world aria-label="About Nikolai Tennant" className="hero-home relative isolate overflow-hidden bg-background">
+    <section data-pip-view="about" id="hero" data-ghost-world aria-label="About Nikolai Tennant" className="hero-home relative isolate overflow-hidden bg-background">
       <WavyCanvas />
       <ParticleField />
       <div className="absolute inset-x-0 bottom-0 z-[2] h-[32%] bg-gradient-to-t from-background to-transparent pointer-events-none" />
@@ -333,7 +333,7 @@ export default function Hero() {
           </div>
           <GlitchText text={personalInfo.name.replace(" ", "\n").toUpperCase()} className="hero-name" delay={105} />
           <p className="hero-specialty">{personalInfo.subtitle}</p>
-          <p className="hero-bio">At NatureAlpha, I build AI that connects companies to the places they operate. At Brown, I helped build a model that traced signs of ageing down to individual genes.</p>
+          <p className="hero-bio">At NatureAlpha, I build teams of AI agents that discover where companies operate around the world. At Brown, I helped build a model that traced signs of ageing down to individual genes.</p>
           <div className="hero-credentials"><Link className="hero-paper" href="/research/">Co-first author in <i>Scientific Reports</i><span> · Nature Portfolio</span> <ArrowRight size={15} aria-hidden="true" /></Link>
             <Link className="hero-degree" href="/experience/#brown-masters">MSc in Data Science, Brown University <ArrowRight size={13} aria-hidden="true" /></Link></div>
 

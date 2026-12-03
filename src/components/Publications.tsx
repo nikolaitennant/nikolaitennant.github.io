@@ -19,7 +19,7 @@ const figures = {
 function ManuscriptFigure({ figure }: { figure: typeof figures.results }) {
   const file = `/research/timeflies/figure-${figure.number}.png`;
   return (
-    <figure className="paper-figure">
+    <figure data-pip-view={`timeflies-${figure.number}`} className="paper-figure">
       <a href={file} className="paper-figure-image" aria-label={`Open full-size manuscript figure ${figure.number}`}>
         <Image src={file} alt={figure.alt} width={2008} height={figure.height} sizes="(max-width: 700px) 100vw, 60vw" />
       </a>
@@ -33,7 +33,7 @@ function ManuscriptFigure({ figure }: { figure: typeof figures.results }) {
 
 export function ResearchHighlight() {
   return (
-    <section id="publications" className="home-research" aria-labelledby="home-research-title">
+    <section data-pip-view="timeflies" id="publications" className="home-research" aria-labelledby="home-research-title">
       <div className="mx-auto grid max-w-6xl items-center gap-7 px-5 sm:px-8 md:grid-cols-2 md:gap-12">
         <div>
           <p className="work-credit">Singh Lab, Brown University</p>
@@ -41,11 +41,11 @@ export function ResearchHighlight() {
           <p className="work-description">I co-developed TimeFlies to predict a fly’s age group from gene activity in a single cell. Two RNAs that regulate the X chromosome stood out across cell types. When our collaborators disrupted that pathway, the flies lived shorter lives. The model had picked up a signal that mattered for the whole animal.</p>
           <Link href="/research/" className="work-link">TimeFlies in Scientific Reports <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
-        <figure>
+        <figure data-pip-view="timeflies-6">
           <Link href="/research/#model-heading"><Image src="/research/timeflies/figure-6.png" alt="TimeFlies model comparison and convolutional architecture from the published paper" width={2008} height={902} sizes="(max-width: 700px) 100vw, 50vw" /></Link>
           <figcaption>Figure 6, Tennant, Pavuluri et al. (2026). <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.</figcaption>
         </figure>
-        <Link href="/research/#senid" className="home-senid">
+        <Link data-pip-view="senid" href="/research/#senid" className="home-senid">
           <span className="home-nuclei" aria-hidden="true">
             <Image src="/research/senid/cycling.jpg" alt="" width={200} height={200} />
             <Image src="/research/senid/senescent.jpg" alt="" width={200} height={200} />
@@ -61,7 +61,7 @@ export function ResearchHighlight() {
 export default function Publications() {
   return (
     <>
-    <article id="publications" className="paper-page mx-auto max-w-6xl px-5 sm:px-8">
+    <article data-pip-view="timeflies" id="publications" className="paper-page mx-auto max-w-6xl px-5 sm:px-8">
       <header className="paper-header">
         <p className="paper-journal"><a href="https://www.nature.com/srep/"><i>Scientific Reports</i> · Nature Portfolio</a><time dateTime="2026-04-14">14 April 2026</time></p>
         <h1>TimeFlies</h1>
@@ -101,7 +101,7 @@ export default function Publications() {
         <p>Figures 1 and 6 reproduced in full from Tennant, Pavuluri et al. © The Author(s) 2026. <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">Creative Commons Attribution–NonCommercial–NoDerivatives 4.0</a>.</p>
       </footer>
     </article>
-    <section id="alzheimers" className="research-followup mx-auto max-w-6xl px-5 sm:px-8" aria-labelledby="alzheimers-heading">
+    <section data-pip-view="alzheimers" id="alzheimers" className="research-followup mx-auto max-w-6xl px-5 sm:px-8" aria-labelledby="alzheimers-heading">
       <header>
         <p className="work-credit">Ongoing work · Singh Lab</p>
         <h2 id="alzheimers-heading">Do cells in Alzheimer’s-model flies look their age?</h2>
@@ -112,11 +112,11 @@ export default function Publications() {
         <a href={publication.link + "/figures/4"} className="work-link">See the published comparison in Figure 4 <ArrowUpRight size={14} aria-hidden="true" /></a>
       </div>
     </section>
-    <section id="benchmark" className="research-followup mx-auto max-w-6xl px-5 sm:px-8" aria-labelledby="benchmark-heading">
+    <section data-pip-view="clock-benchmark" id="benchmark" className="research-followup mx-auto max-w-6xl px-5 sm:px-8" aria-labelledby="benchmark-heading">
       <header><p className="work-credit">Benchmark invitation</p><h2 id="benchmark-heading">How do you compare clocks that tell time differently?</h2></header>
       <div><p>{publication.benchmark}</p></div>
     </section>
-    <section id="senid" className="senid-section" aria-labelledby="senid-heading">
+    <section data-pip-view="senid" id="senid" className="senid-section" aria-labelledby="senid-heading">
       <div className="mx-auto grid max-w-6xl gap-7 px-5 sm:px-8 md:grid-cols-2 md:items-center md:gap-14">
         <div>
           <p className="work-credit">Unpublished research project · 2023</p>
@@ -134,7 +134,7 @@ export default function Publications() {
           ))}
         </div>
       </div>
-      <div className="senid-study mx-auto max-w-6xl px-5 sm:px-8">
+      <div id="senid-results" data-pip-view="senid-results" className="senid-study mx-auto max-w-6xl px-5 sm:px-8">
         <div>
           <h3>Does the model transfer between species?</h3>
           <p>ResNet50 separated the two cell states well within one species. When we trained on mouse nuclei and tested on human nuclei, performance fell. LIME, a method for inspecting individual predictions, often highlighted the nuclear rim. Differences in shape and size were a possible explanation.</p>
@@ -155,11 +155,11 @@ export default function Publications() {
           </a>
           <figcaption><p><strong>Figure 8.</strong> The revised mouse test from our 2023 report.</p><a href="/research/senid/resnet-results.png">Full size <Maximize2 size={12} aria-hidden="true" /></a></figcaption>
         </figure>
-        <div className="senid-bottleneck">
+        <div data-pip-view="senid" className="senid-bottleneck">
           <h3>What limited the experiment</h3>
           <p>Our cultures yielded roughly 40,000 cycling cells and 2,000 senescent cells. The bottleneck started at the lab bench. To balance the training set, we could use only a fraction of the cycling cells we had imaged.</p>
         </div>
-        <div id="senid-follow-up">
+        <div data-pip-view="senid-follow-up" id="senid-follow-up">
           <h3>Where Anthony took the question next</h3>
           <p>{senidResearch.followUp}</p>
           <a className="work-link" href={senidResearch.followUpUrl}>Anthony’s research at Brown <ArrowUpRight size={14} aria-hidden="true" /></a>

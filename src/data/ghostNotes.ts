@@ -18,7 +18,7 @@ const currentRole: Note = {
   id: "alphax",
   match: /\b(alpha\s?x|nature\s?alpha|geospatial|asset(?:s| intelligence)?|current role|facilit(?:y|ies)|entity (?:resolution|matching)|statistical matching)\b/i,
   reference: { href: "/experience/#naturealpha", label: "My role at NatureAlpha" },
-  summary: "At NatureAlpha, Nikolai builds end-to-end multi-agent systems for AlphaX, from company research and extraction through matching, geospatial validation, map-based review and delivery. The published platform reports 3.2 million asset locations linked to securities.",
+  summary: "At NatureAlpha, Nikolai builds the multi-agent systems behind AlphaX’s asset-location data. Starting with a company, agents profile its subsidiaries, find and geolocate its operating sites, check for missing facilities and deliver the results. AlphaX reports 3.2 million locations linked to securities across the platform.",
   details: roleFacts(experience[0]),
 };
 const pastRoles: Note = {
@@ -106,9 +106,9 @@ const flow: Note = {
 };
 const ghost: Note = {
   id: "pip",
-  match: /\b(pip|ghost|paper bird|origami|this (?:chatbot|assistant|chat)|roaming prototype|cursor)\b/i,
+  match: /\b(pip|ghost|paper bird|origami|this (?:chatbot|assistant|chat)|cursor)\b/i,
   reference: { href: "/guide/", label: "How Pip works" },
-  summary: "Pip is the folded-paper bird guiding visitors around this portfolio. It watches the pointer and hops when clicked. Ask a question and the language model selects relevant sources, answers and links to the work.",
+  summary: "Pip is the folded-paper bird guiding visitors around this portfolio. Pip follows the pointer, flaps and hops when clicked. Ask about the current manuscript figure, mine or career stop and Pip uses that section’s facts. For broader questions a language model selects sources, answers and links to the work.",
   details: "After you speak to Pip, you can continue the same conversation on other pages or dismiss it. The hosted service uses an OpenAI model through a rate-limited Cloudflare Worker. The optional Mac preview runs an Apple language model on-device. Pip can show sourced portfolio notes when a model is unavailable.",
 };
 const background: Note = {
@@ -122,7 +122,7 @@ const methods: Note = {
   id: "orchestration",
   match: /\b(orchestrat\w*|agentic|agents?|rag|retrieval|langgraph|langchain)\b/i,
   reference: { href: "/experience/#naturealpha", label: "The AlphaX workflow" },
-  summary: "Nikolai specialises in agentic orchestration. At NatureAlpha he connects retrieval, entity resolution and validation. In RAG Scholar he connects document retrieval to answers with page citations.",
+  summary: "At NatureAlpha, Nikolai builds the orchestration, research tools and run software that let agents discover a company’s physical footprint. The agents divide the search, reconcile findings, check what is missing and return to the investigation before delivery. In RAG Scholar he connects document retrieval to answers with page citations.",
   details: [currentRole.summary, rag.summary].join(" "),
 };
 const toolkit: Note = {

@@ -4,6 +4,8 @@ import { useCallback } from "react";
 import { usePathname } from "next/navigation";
 import { personalInfo } from "@/data/portfolio";
 import { notesForQuestion, portfolioNotes, type ChatMessage } from "@/data/ghostNotes";
+import { asksAboutView, pipView, viewLine, withViewSource } from "@/data/pipViews";
+import { visiblePipView } from "@/lib/visiblePipView";
 
 import { selectInstructions, answerInstructions, answerInput } from "@/lib/pipPrompts";
 
@@ -31,9 +33,9 @@ function readReply(data: unknown): string {
     .trim();
 }
 
-type ReplyOptions = { selectSources?: boolean; visit?: boolean; onActivity?: (message: string) => void };
+type ReplyOptions = { selectSources?: boolean; visit?: boolean; viewId?: string; onActivity?: (message: string) => void };
 
-type ModelRequest = { action: "select" | "answer"; question: string; page: string; history: { role: string; text: string }[]; ids?: string[] };
+type ModelRequest = { action: "select" | "answer"; question: string; page: string; scope?: string; history: { role: string; text: string }[]; ids?: string[] };
 
 async function modelText(instructions: string, input: string, ticket: ModelRequest) {
   const response = await fetch(PROXY_URL.replace(/\/+$/, "") + "/api/chat", {
@@ -59,16 +61,19 @@ function readSelection(raw: string) {
 export function useGhostAI() {
   const pathname = usePathname();
   const requestReply = useCallback(async (question: string, history: ChatMessage[] = [], options: ReplyOptions = {}) => {
-    let notes = notesForQuestion(question, history);
+    const scope = options.viewId ?? visiblePipView();
+    const view = pipView(scope);
+    const referring = Boolean(view && asksAboutView(question));
+    let notes = withViewSource(notesForQuestion(question, history), view, question);
     const previous = history.slice(-6).map(message => message.role + ": " + message.text.slice(0, 500)).join("\n");
     const page = pathname + window.location.hash;
-    const context = { question, page, history: history.slice(-6).map(({ role, text }) => ({ role, text: text.slice(0, 500) })) };
-    const input = `Page being viewed: ${page}\n${previous ? "Recent conversation:\n" + previous + "\n\n" : ""}Latest question: ${question}`;
+    const context = { question, page, scope, history: history.slice(-6).map(({ role, text }) => ({ role, text: text.slice(0, 500) })) };
+    const input = `Page being viewed: ${page}\n${viewLine(view)}${previous ? "Recent conversation:\n" + previous + "\n\n" : ""}Latest question: ${question}`;
     let text = "";
     let fallback = false;
 
     try {
-      if (PROXY_URL && options.selectSources) {
+      if (PROXY_URL && options.selectSources && !referring) {
         options.onActivity?.("Choosing portfolio sources…");
         const selection = readSelection(await modelText(selectInstructions, input, { ...context, action: "select" }));
         if (selection) notes = selection;
@@ -80,12 +85,13 @@ export function useGhostAI() {
       }
     } catch { fallback = true; }
 
-    const references = Array.from(new Map(notes.map(note => [note.reference.href, note.reference])).values());
+    const links = notes.map(note => referring && note.id === view?.noteId && view.link ? view.link : note.reference);
+    const references = Array.from(new Map(links.map(link => [link.href, link])).values());
     if (options.visit && references.length) {
       text = "I’ll take you there. You can come back to this conversation afterwards.";
     } else if (!text) {
       fallback = true;
-      text = notes.length ? notes.slice(0, 2).map(note => note.summary).join(" ")
+      text = referring && view?.fact ? view.fact : notes.length ? notes.slice(0, 2).map(note => note.summary).join(" ")
         : `I can help with ${personalInfo.name}’s experience, education, research and projects. Which would you like to explore?`;
     }
     return { text, references, sourceIds: notes.map(note => note.id), fallback };

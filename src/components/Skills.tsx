@@ -11,7 +11,7 @@ export default function Skills() {
   const allSkills = Object.entries(skills);
 
   return (
-    <section id="skills" className="relative scroll-mt-20 px-6 py-16 sm:py-24 overflow-hidden" ref={ref}>
+    <section data-pip-view="skills" id="skills" className="relative scroll-mt-20 px-6 py-16 sm:py-24 overflow-hidden" ref={ref}>
       <div className="mx-auto max-w-4xl">
         <motion.h2
           initial={{ opacity: 0, y: 30 }}

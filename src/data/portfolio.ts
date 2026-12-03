@@ -18,12 +18,13 @@ export const experience = [
     companyUrl: "https://www.naturealpha.ai/about",
     period: "Jan 2026 – Present",
     description:
-      "I build the multi-agent systems behind AlphaX’s asset-location data. Starting with a company, the agents research its operations, extract facilities from sources, reconcile conflicting records and validate the locations. My work spans that whole process and the map-based software our team uses to inspect the results.",
+      "Give the system a company and it works out where that business operates. I build the agents, tools and software that run that investigation for AlphaX. A mine can operate under a local subsidiary’s name, appear twice in industry data and still be missing from the parent company’s map. Finding it, placing it accurately and knowing what else to look for are all part of the job.",
     product: { name: "AlphaX’s published methodology", href: "https://alphax.ai/asset-location-data.html" },
     highlights: [
-      { label: "Orchestrating the work", text: "I build the software that lets agents coordinate a run from start to finish. They divide the research, extract the evidence and check each other’s results. Routine cases move through automatically, and the team can pick up the exceptions with the evidence already attached." },
-      { label: "Matching and validation", text: "I combine statistical matching, language models and geographic checks to establish which site a source describes and who operates it. I evaluate both the matches we get wrong and the facilities we miss." },
-      { label: "From a run to a usable dataset", text: "I build review software that puts locations on a map alongside their evidence, makes changes between runs visible and lets our team resolve exceptions. AlphaX reports 3.2 million asset locations linked to securities across the platform." },
+      { label: "Directing the investigation", text: "I build the orchestration that lets a lead agent profile a company and its subsidiaries, divide the search between agents and bring their findings back together. The plan changes as they learn which businesses, countries and types of site the company actually operates." },
+      { label: "Finding and placing sites", text: "I develop the tools agents use to match operators across industry datasets, discover facilities on the web and establish their coordinates. A match on a company name and a pin at its head office can both look convincing. The system checks the operating site, its evidence and how precisely it has been located." },
+      { label: "Knowing what’s missing", text: "I build checks for duplicate sites, implausible coordinates and gaps in a company’s footprint. If a business operates in a country where the agents found nothing, the system can send them back to investigate before it delivers the data." },
+      { label: "Running and delivering the work", text: "I build the software that queues companies, runs and resumes investigations, tracks their cost and delivers the resulting datasets. Each site carries its operating context and sources into AlphaX, where investors can assess exposure to nature, climate and geopolitical risk. AlphaX reports 3.2 million locations linked to securities across the platform." },
     ],
     technologies: ["Python", "Agentic Orchestration", "MCP", "Entity Resolution", "Model Evaluation"],
   },
@@ -114,7 +115,7 @@ export const education = [
 
 export const ragScholar = {
   title: "RAG Scholar",
-  description: "Ask a question about your lecture notes and jump straight to the page behind the answer. I built the native iOS app in SwiftUI and the document retrieval service in Python and FastAPI.",
+  description: "Ask a question about your lecture notes and see the passage and page behind the answer. I built RAG Scholar for iPhone and iPad in SwiftUI, with a Python and FastAPI service that searches each student’s course material.",
   longDescription: "Materials, chats and progress stay organised by class, with Firebase authentication and Firestore persistence. A companion web demo is also available.",
   github: "https://github.com/nikolaitennant/rag_scholar",
   demo: "https://ragscholarai.web.app",

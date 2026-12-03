@@ -1,5 +1,7 @@
 # Ghost AI Companion + Site Improvements
 
+> Archived design for the original ghost prototype. Pip now calls a Cloudflare Worker. Keep its OpenAI key in the Worker’s `OPENAI_API_KEY` secret. The frontend only needs the public Worker URL.
+
 ## Overview
 
 Replace the Spline robot in the Interactive3D/About section with an LLM-powered ghost AI companion that roams the portfolio site, and add a dedicated Education section. Clean up unused code and dependencies.

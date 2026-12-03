@@ -11,12 +11,12 @@ import {
 } from "react";
 import { ArrowUpRight, Minus, Plus, RotateCcw } from "lucide-react";
 import { mineSites, type MineSite as Site } from "@/data/mineSites";
+import { plantViewId, registerGlobeCells, type GlobeCell as Cell } from "@/data/pipViews";
 import MineSite from "./MineSite";
 
 const initialView = { longitude: -62, latitude: 18, zoom: 1 };
 type View = typeof initialView;
 type Position = { x: number; y: number };
-type Cell = [number, number, number, string, string, number, string];
 type Point = { x: number; y: number; z: number; cell?: Cell };
 type Layer = "density" | "fuel" | "capacity";
 const rad = Math.PI / 180;
@@ -137,11 +137,12 @@ export default function FootprintGlobe() {
             return r.json();
           })
           .then((d: { land: [number, number][]; coverage: Cell[] }) => {
-            if (!abort.signal.aborted)
-              setPoints([
+            if (abort.signal.aborted) return;
+            registerGlobeCells(d.coverage);
+            setPoints([
                 ...d.land.map(([lon, lat]) => coordinates(lon, lat)),
                 ...d.coverage.map((c) => ({ ...coordinates(c[0], c[1]), cell: c })),
-              ]);
+            ]);
           })
           .catch(() => {});
       },
@@ -341,7 +342,7 @@ export default function FootprintGlobe() {
   }
 
   return (
-    <figure id="asset-globe" className="footprint-globe scroll-mt-28" data-no-swipe>
+    <figure data-pip-view={cell ? plantViewId(cell) : "globe-" + layer} id="asset-globe" className="footprint-globe scroll-mt-28" data-no-swipe>
       <div className="globe-stage">
         <div
           className="globe-surface"

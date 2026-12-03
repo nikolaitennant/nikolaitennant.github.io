@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import GhostDemo from "@/components/ghost/GhostDemo";
+import PipGuidePage from "@/components/ghost/PipGuidePage";
 
 export const metadata: Metadata = {
   title: "Pip, my portfolio guide | Nikolai Tennant",
@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function GuidePage() {
-  return <GhostDemo />;
+  return <PipGuidePage />;
 }

@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import SiteFrame from "@/components/SiteFrame";
+import { pageMetadata, siteOrigin } from "@/lib/pageMetadata";
 
 const title = "Nikolai Tennant | AI Engineer";
 const description = "Nikolai Tennant is an AI engineer in London. Explore his work at NatureAlpha and dunnhumby, published machine-learning research at Brown, and independent software projects.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://nikolaitennant.com"),
-  title,
-  description,
-  openGraph: { title, description, type: "website", url: "/" },
+  metadataBase: siteOrigin,
+  ...pageMetadata("/", title, description, "Nikolai Tennant, AI Engineer"),
+  icons: {
+    icon: { url: process.env.NODE_ENV === "development" ? "/icon-local.svg" : "/icon.svg", type: "image/svg+xml" },
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
+  },
 };
 
 const initTheme = `
@@ -26,7 +29,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
       <head>
-        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
         <script dangerouslySetInnerHTML={{ __html: initTheme }} />
       </head>
       <body className="min-h-screen bg-background antialiased"><SiteFrame>{children}</SiteFrame></body>

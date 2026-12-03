@@ -1,10 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/pageMetadata";
 import About from "@/components/About";
 
-export const metadata: Metadata = {
-  title: "About me | Nikolai Tennant",
-  description: "Meet Nikolai, a London-based AI engineer. From studying history at Brown to ageing research, retail machine learning at dunnhumby and building AI at NatureAlpha.",
-};
+export const metadata = pageMetadata(
+  "/about/",
+  "About me | Nikolai Tennant",
+  "Meet Nikolai, a London-based AI engineer. From studying history at Brown to ageing research, retail machine learning at dunnhumby and building AI at NatureAlpha.",
+  "About Nikolai Tennant",
+);
 
 export default function AboutPage() {
   return <About />;

@@ -1,9 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/pageMetadata";
 import Link from "next/link";
 import { Download } from "lucide-react";
 import { education, experience, personalInfo, publication, skills } from "@/data/portfolio";
 
-export const metadata: Metadata = { title: "CV · Nikolai Tennant | AI Engineer", description: "Nikolai Tennant’s web résumé, including AI engineering experience, research publications, education and his original downloadable CV." };
+export const metadata = pageMetadata(
+  "/cv/",
+  "CV · Nikolai Tennant | AI Engineer",
+  "Nikolai Tennant’s web résumé, including AI engineering experience, research publications, education and his original downloadable CV.",
+  "Nikolai Tennant’s CV",
+);
 
 export default function CVPage() {
   return (

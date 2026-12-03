@@ -11,7 +11,7 @@ import { selectInstructions, answerInstructions, answerInput } from "@/lib/pipPr
 
 export type { ChatMessage } from "@/data/ghostNotes";
 
-const PROXY_URL = process.env.NEXT_PUBLIC_GHOST_PROXY_URL || "";
+const PROXY_URL = process.env.NEXT_PUBLIC_GHOST_PROXY_URL ?? "https://ghost-ai-proxy.nikolaitennant.workers.dev";
 
 function readReply(data: unknown): string {
   if (!data || typeof data !== "object") return "";

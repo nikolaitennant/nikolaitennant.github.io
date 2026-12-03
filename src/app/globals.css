@@ -1523,8 +1523,12 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
 .scholar-screen-choices { display: inline-flex; gap: 1.25rem; margin-bottom: 0.85rem; }
 .scholar-screen-choices button { min-height: 2.75rem; border-bottom: 2px solid transparent; color: hsl(var(--muted-foreground)); font-size: 0.86rem; }
 .scholar-screen-choices button[aria-pressed="true"] { border-color: currentColor; color: hsl(var(--foreground)); font-weight: 600; }
-.scholar-screen { display: block; width: min(100%, 16rem); margin-inline: auto; border: 1px solid hsl(var(--foreground) / 0.18); border-radius: 1.05rem; overflow: hidden; }
+.scholar-screen-wrap { position: relative; width: min(100%, 16rem); margin-inline: auto; }
+.scholar-screen { display: block; border: 1px solid hsl(var(--foreground) / 0.18); border-radius: 1.05rem; overflow: hidden; }
 .scholar-screen img { height: auto; width: 100%; }
+.scholar-source-toggle { position: absolute; left: 4.2%; top: 63.5%; width: 74.5%; height: 11.2%; min-height: 2.75rem; border-radius: 0.45rem; cursor: pointer; }
+.scholar-source-toggle[aria-expanded="false"] { height: 6.7%; }
+.scholar-source-toggle:is(:hover,:focus-visible) { outline: 2px solid #c4b6ff; outline-offset: 2px; }
 .scholar-figure figcaption { display: grid; justify-items: center; gap: 0.15rem; line-height: 1.45; }
 .scholar-figure figcaption a { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 2.75rem; text-decoration: underline; text-underline-offset: 0.18em; }
 .football-project { display: grid; gap: 1.5rem clamp(2rem, 6vw, 6rem); align-items: center; margin-top: clamp(2.1rem, 5vw, 4rem); border-top: 1px solid hsl(var(--border)); padding-top: clamp(1.6rem, 4vw, 3rem); scroll-margin-top: 7rem; }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import Image from "next/image";
 import { Maximize2 } from "lucide-react";
 
@@ -10,7 +10,7 @@ const screens = [
     label: "Cited answer",
     file: "ios-answer.webp",
     alt: "The iPhone chat explains cognitive biases. Its expanded source shows a passage from page 45 of Cognitive Psychology Chapter 3.",
-    caption: "In the app’s sample psychology course, a question about cognitive biases leads to page 45.",
+    caption: "In the sample psychology course, the answer cites page 45. Select its source row to open or close the passage.",
   },
   {
     view: "rag-home",
@@ -22,13 +22,17 @@ const screens = [
 ];
 
 export default function RagScholarFigure() {
+  const passage = useId();
   const [picked, setPicked] = useState<number | null>(null);
+  const [sourceOpen, setSourceOpen] = useState(true);
   const selected = picked ?? 0;
   const screen = screens[selected];
-  const imageUrl = `/projects/rag-scholar/${screen.file}`;
+  const isAnswer = screen.view === "rag-answer";
+  const closed = isAnswer && !sourceOpen;
+  const imageUrl = "/projects/rag-scholar/" + (closed ? "ios-answer-closed.webp" : screen.file);
 
   return (
-    <figure className="scholar-figure" data-pip-view={screen.view} data-pip-selected={picked !== null || undefined}>
+    <figure className="scholar-figure" data-pip-view={closed ? "rag-source-closed" : screen.view} data-pip-selected={picked !== null || undefined}>
       <div role="group" aria-label="Choose an iPhone screen" className="scholar-screen-choices">
         {screens.map((item, index) => (
           <button key={item.file} type="button" aria-pressed={selected === index} onClick={() => setPicked(index)}>
@@ -36,11 +40,22 @@ export default function RagScholarFigure() {
           </button>
         ))}
       </div>
-      <a className="scholar-screen" href={imageUrl} aria-label={`Open the full-size ${screen.label.toLowerCase()} screenshot`}>
-        <Image src={imageUrl} width={804} height={1748} sizes="(max-width: 699px) 68vw, 16rem" alt={screen.alt} />
-      </a>
+      <div className="scholar-screen-wrap">
+        <a className="scholar-screen" href={imageUrl} aria-label={`Open the full-size ${screen.label.toLowerCase()} screenshot`}>
+          <Image src={imageUrl} width={804} height={1748} sizes="(max-width: 699px) 68vw, 16rem" alt={closed ? "The iPhone answer about cognitive biases with its page 45 citation collapsed." : screen.alt} />
+        </a>
+        {isAnswer && <button
+          type="button"
+          className="scholar-source-toggle"
+          aria-expanded={sourceOpen}
+          aria-controls={passage}
+          aria-label={sourceOpen ? "Close the cited passage on page 45" : "Open the cited passage on page 45"}
+          onClick={() => { setPicked(selected); setSourceOpen(!sourceOpen); }}
+        />}
+        <span id={passage} className="sr-only" hidden={!isAnswer || !sourceOpen}>Cognitive Psychology Chapter 3, page 45. “Cognitive biases are systematic errors in thinking that affect decisions and judgments…”</span>
+      </div>
       <figcaption>
-        <span aria-live="polite">{screen.caption}</span>
+        <span aria-live="polite">{closed ? "Select the source row to open the passage behind this sample answer." : screen.caption}</span>
         <a href={imageUrl} aria-label={`View ${screen.label.toLowerCase()} at full size`}><Maximize2 size={13} aria-hidden="true" /> Full size</a>
       </figcaption>
     </figure>

@@ -1,28 +1,35 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import SiteFrame from "@/components/SiteFrame";
+
+const title = "Nikolai Tennant | AI Engineer";
+const description = "Nikolai Tennant is an AI engineer in London. Explore his work at NatureAlpha and dunnhumby, published machine-learning research at Brown, and independent software projects.";
 
 export const metadata: Metadata = {
-  title: "Nikolai Tennant | LLM Engineer",
-  description:
-    "LLM Engineer building agentic AI systems. MSc Data Science from Brown University. Published researcher in computational biology.",
-  openGraph: {
-    title: "Nikolai Tennant | LLM Engineer",
-    description: "Building agentic AI systems at NatureAlpha",
-    type: "website",
-  },
+  metadataBase: new URL("https://nikolaitennant.github.io"),
+  title,
+  description,
+  openGraph: { title, description, type: "website", url: "/" },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+const initTheme = `
+  (() => {
+    let theme;
+    try { theme = localStorage.getItem("portfolio-theme"); } catch {}
+    document.documentElement.classList.toggle(
+      "dark", theme !== "light"
+    );
+  })();
+`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
       <head>
-        <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
+        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+        <script dangerouslySetInnerHTML={{ __html: initTheme }} />
       </head>
-      <body className="min-h-screen bg-background antialiased">{children}</body>
+      <body className="min-h-screen bg-background antialiased"><SiteFrame>{children}</SiteFrame></body>
     </html>
   );
 }

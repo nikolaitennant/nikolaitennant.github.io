@@ -1,165 +1,94 @@
 "use client";
 
 import { useCallback } from "react";
-import { personalInfo, experience, education, projects, publication, skills, stats } from "@/data/portfolio";
+import { usePathname } from "next/navigation";
+import { personalInfo } from "@/data/portfolio";
+import { notesForQuestion, portfolioNotes, type ChatMessage } from "@/data/ghostNotes";
+
+import { selectInstructions, answerInstructions, answerInput } from "@/lib/pipPrompts";
+
+export type { ChatMessage } from "@/data/ghostNotes";
 
 const PROXY_URL = process.env.NEXT_PUBLIC_GHOST_PROXY_URL || "";
 
-function buildInstructions(): string {
-  const skillsList = Object.entries(skills)
-    .map(([cat, items]) => `${cat}: ${items.join(", ")}`)
-    .join("; ");
+function readReply(data: unknown): string {
+  if (!data || typeof data !== "object") return "";
+  const reply = data as {
+    status?: string;
+    output_text?: unknown;
+    output?: { type: string; content?: { type: string; text?: string }[] }[];
+  };
+  if (reply.status === "incomplete") return "";
+  if (typeof reply.output_text === "string" && reply.output_text.trim()) return reply.output_text.trim();
+  if (!Array.isArray(reply.output)) return "";
 
-  const experienceList = experience
-    .map((e) => `${e.title} at ${e.company} (${e.period}): ${e.description}`)
-    .join(" | ");
-
-  const educationList = education
-    .map((e) => `${e.degree} from ${e.school}, GPA ${e.gpa} (${e.period})`)
-    .join("; ");
-
-  const projectList = projects
-    .map((p) => `${p.title}: ${p.description} [${p.technologies.join(", ")}]`)
-    .join(" | ");
-
-  const statsList = stats.map((s) => `${s.value} ${s.label}`).join(", ");
-
-  return `You are a friendly AI companion on ${personalInfo.name}'s portfolio website. You know Nikolai personally and speak warmly about him. You are concise — always 2-3 sentences max. You are slightly nerdy and genuinely proud of his work.
-
-About Nikolai:
-- Role: ${personalInfo.title} — ${personalInfo.subtitle}
-- Location: ${personalInfo.location}
-- Bio: ${personalInfo.bio}
-
-Experience: ${experienceList}
-
-Education: ${educationList}
-
-Key projects: ${projectList}
-
-Publication: "${publication.title}" in ${publication.journal} (${publication.status}). ${publication.description} Key findings: ${publication.keyFindings.join("; ")}.
-
-Skills: ${skillsList}
-
-Notable stats: ${statsList}
-
-Answer questions about Nikolai's background, skills, projects, and research. If asked something unrelated, gently steer the conversation back to his portfolio. Keep every reply to 2-3 sentences.`;
+  return reply.output
+    .filter(item => item.type === "message")
+    .flatMap(item => item.content ?? [])
+    .filter(part => part.type === "output_text" && typeof part.text === "string")
+    .map(part => part.text)
+    .join("\n")
+    .trim();
 }
 
-function matchFallback(query: string): string {
-  const q = query.toLowerCase();
+type ReplyOptions = { selectSources?: boolean; visit?: boolean; onActivity?: (message: string) => void };
 
-  if (q.match(/research|paper|nature|publication|timeflies|ageing|clock|drosophila/)) {
-    return "He published a deep learning ageing clock in Nature Scientific Reports — 95% accuracy and 0.99 AUC! The model works across all cell types and even found sex-biased ageing mechanisms.";
-  }
+type ModelRequest = { action: "select" | "answer"; question: string; page: string; history: { role: string; text: string }[]; ids?: string[] };
 
-  if (q.match(/tech|stack|python|language|tool|framework|pytorch|langchain|faiss|aws/)) {
-    return "His go-to stack is Python, PyTorch, and LangChain for AI/ML, with FAISS for vector search and AWS for cloud infrastructure. He also does TypeScript on the frontend!";
-  }
-
-  if (q.match(/edu|school|university|brown|degree|gpa|study|graduate/)) {
-    return "He went to Brown University — got an MSc in Data Science with a perfect 4.0 GPA, plus a BA in History with a Data Science minor. Pretty impressive combo!";
-  }
-
-  if (q.match(/rag|scholar|project|build/)) {
-    return "RAG Scholar AI is one of his coolest projects — it's a document Q&A tool with smart citations, built with LangChain and FAISS. You can try it at ragscholarai.web.app!";
-  }
-
-  if (q.match(/who|about|tell me|what does|what do|introduce|background/)) {
-    return "He's an LLM Engineer at NatureAlpha, building agentic AI for sustainable finance. Think LLM pipelines, RAG systems, and multi-agent workflows — the fun stuff!";
-  }
-
-  if (q.match(/job|work|company|naturealpha|nature alpha|career|role|position/)) {
-    return "He works at NatureAlpha as an LLM Engineer, building AI systems that help with sustainable finance decisions. He's also built out their NLP pipelines and data infrastructure.";
-  }
-
-  if (q.match(/skill|good at|capable|strength|best|expert/)) {
-    return "He's strongest in ML engineering — PyTorch, LLMs, RAG systems. But he's also solid in data engineering with PySpark, cloud infra on AWS, and full-stack dev with React/TypeScript.";
-  }
-
-  if (q.match(/contact|reach|email|hire|connect|linkedin/)) {
-    return "You can connect with him on LinkedIn or check out his GitHub — links are in the header! He's always up for interesting conversations about AI.";
-  }
-
-  if (q.match(/hi|hey|hello|sup|yo|what'?s up|how are/)) {
-    const greetings = [
-      "Hey! Welcome to the portfolio — ask me anything about his work, research, or projects!",
-      "Hi there! I know a lot about what he's built — fire away with any questions!",
-      "Hey! Good to chat. Curious about his research, skills, or experience? Just ask!",
-    ];
-    return greetings[Math.floor(Math.random() * greetings.length)];
-  }
-
-  if (q.match(/experience|year|senior|junior|how long/)) {
-    return "He's been building ML systems professionally since his time at Brown. At NatureAlpha, he's the lead LLM engineer — built their AI pipelines from the ground up and generated £829K in value.";
-  }
-
-  if (q.match(/you|ghost|this|what are|who are/)) {
-    return "I'm his little AI companion! I live on this portfolio and know a bunch about his work. Ask me about his projects, research, tech stack — anything!";
-  }
-
-  const fallbacks = [
-    "Hmm, I'm not sure about that one — but I can tell you about his research, projects, skills, or experience! What interests you?",
-    "That's a bit outside my knowledge! I'm best at chatting about his work — try asking about his projects, tech stack, or that Nature paper!",
-    "Good question! I'm mostly an expert on his portfolio though. Want to know about his AI work, education, or research?",
-  ];
-  return fallbacks[Math.floor(Math.random() * fallbacks.length)];
+async function modelText(instructions: string, input: string, ticket: ModelRequest) {
+  const response = await fetch(PROXY_URL.replace(/\/+$/, "") + "/api/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(/^http:\/\/(?:127\.0\.0\.1|localhost):/.test(PROXY_URL) ? { instructions, input } : ticket),
+    signal: AbortSignal.timeout(12000),
+  });
+  if (!response.ok) throw new Error("Pip model unavailable");
+  return readReply(await response.json());
 }
 
-function simulatedDelay(): Promise<void> {
-  const ms = 600 + Math.random() * 600;
-  return new Promise((resolve) => setTimeout(resolve, ms));
+function readSelection(raw: string) {
+  try {
+    const selection = JSON.parse(raw.trim().replace(/^\x60\x60\x60(?:json)?\s*|\s*\x60\x60\x60$/gi, ""));
+    if (selection?.tool !== "lookup_portfolio" || !Array.isArray(selection.ids)) return undefined;
+    const ids = Array.from(new Set(selection.ids)).slice(0, 3);
+    const notes = ids.flatMap(id => portfolioNotes.filter(note => note.id === id));
+    return ids.length && !notes.length ? undefined : notes;
+  } catch { return undefined; }
 }
 
 export function useGhostAI() {
-  const sendMessage = useCallback(async (userMessage: string): Promise<string> => {
-    if (!PROXY_URL) {
-      await simulatedDelay();
-      return matchFallback(userMessage);
-    }
+  const pathname = usePathname();
+  const requestReply = useCallback(async (question: string, history: ChatMessage[] = [], options: ReplyOptions = {}) => {
+    let notes = notesForQuestion(question, history);
+    const previous = history.slice(-6).map(message => message.role + ": " + message.text.slice(0, 500)).join("\n");
+    const page = pathname + window.location.hash;
+    const context = { question, page, history: history.slice(-6).map(({ role, text }) => ({ role, text: text.slice(0, 500) })) };
+    const input = `Page being viewed: ${page}\n${previous ? "Recent conversation:\n" + previous + "\n\n" : ""}Latest question: ${question}`;
+    let text = "";
+    let fallback = false;
 
     try {
-      const response = await fetch(`${PROXY_URL}/api/chat`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          instructions: buildInstructions(),
-          input: userMessage,
-          max_output_tokens: 300,
-        }),
-      });
-
-      if (response.status === 429) {
-        await new Promise((r) => setTimeout(r, 2000));
-        const retry = await fetch(`${PROXY_URL}/api/chat`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            instructions: buildInstructions(),
-            input: userMessage,
-            max_output_tokens: 300,
-          }),
-        });
-        if (retry.ok) {
-          const retryData = await retry.json() as { output_text: string };
-          return retryData.output_text?.trim() ?? matchFallback(userMessage);
-        }
+      if (PROXY_URL && options.selectSources) {
+        options.onActivity?.("Choosing portfolio sources…");
+        const selection = readSelection(await modelText(selectInstructions, input, { ...context, action: "select" }));
+        if (selection) notes = selection;
       }
-
-      if (!response.ok) {
-        console.warn("[GhostAI] proxy error:", response.status);
-        await simulatedDelay();
-        return matchFallback(userMessage);
+      if (!options.visit && PROXY_URL && (notes.length || !options.selectSources)) {
+        options.onActivity?.("Writing an answer from the portfolio…");
+        const sources = notes.slice(0, 3);
+        text = await modelText(answerInstructions, answerInput(sources, input), { ...context, action: "answer", ids: sources.map(note => note.id) });
       }
+    } catch { fallback = true; }
 
-      const data = await response.json() as { output_text: string };
-      return data.output_text?.trim() ?? matchFallback(userMessage);
-    } catch (err) {
-      console.warn("[GhostAI] fetch error:", err);
-      await simulatedDelay();
-      return matchFallback(userMessage);
+    const references = Array.from(new Map(notes.map(note => [note.reference.href, note.reference])).values());
+    if (options.visit && references.length) {
+      text = "I’ll take you there. You can come back to this conversation afterwards.";
+    } else if (!text) {
+      fallback = true;
+      text = notes.length ? notes.slice(0, 2).map(note => note.summary).join(" ")
+        : `I can help with ${personalInfo.name}’s experience, education, research and projects. Which would you like to explore?`;
     }
-  }, []);
-
-  return { sendMessage };
+    return { text, references, sourceIds: notes.map(note => note.id), fallback };
+  }, [pathname]);
+  return { requestReply };
 }

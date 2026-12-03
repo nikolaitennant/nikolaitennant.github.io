@@ -1,119 +1,75 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Sun, Moon } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ArrowLeft, ArrowRight, Moon, Sun } from "lucide-react";
+import { chapters } from "@/data/navigation";
 
-const links = [
-  { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
-];
-
-export default function Nav() {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+export default function Nav({ index, onStep }: { index: number; onStep: (direction: number) => void }) {
+  const pathname = usePathname();
   const [dark, setDark] = useState(true);
+  const directions = index < 0 ? [] : [
+    { page: chapters[index - 1], direction: -1, name: "Previous", icon: ArrowLeft },
+    { page: chapters[index + 1], direction: 1, name: "Next", icon: ArrowRight },
+  ];
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    setDark(document.documentElement.classList.contains("dark"));
   }, []);
 
-  const toggleTheme = () => {
+  function toggleTheme() {
     const next = !dark;
     setDark(next);
     document.documentElement.classList.toggle("dark", next);
-  };
+    try { localStorage.setItem("portfolio-theme", next ? "dark" : "light"); } catch {}
+  }
 
   return (
-    <motion.nav
-      initial={{ y: -100, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, delay: 0.5 }}
-      className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        scrolled
-          ? "bg-background/60 backdrop-blur-xl border-b border-border/50"
-          : "bg-transparent"
-      )}
-    >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <a href="#" className="font-heading text-lg font-bold tracking-tight text-foreground">
-          NT
-        </a>
+    <header className="site-header sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-xl">
+      <nav aria-label="Main navigation" className="site-header-inner mx-auto max-w-6xl">
+        <Link href="/" aria-label="NT, Nikolai Tennant home" className="site-brand">
+          NT<span aria-hidden="true">.</span>
+        </Link>
 
-        {/* Desktop */}
-        <div className="hidden items-center gap-8 md:flex">
-          {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {link.label}
-            </a>
-          ))}
-          <a
-            href="/resume.pdf"
-            target="_blank"
-            className="rounded-full border border-border bg-secondary/50 px-4 py-1.5 text-sm font-medium text-foreground transition-all hover:bg-secondary"
-          >
-            Resume
-          </a>
+        <ul className="site-pages">
+          {chapters.filter(chapter => chapter.href !== "/contact/").map(({ label, href }) => {
+            const current = pathname === href ? "page" : href !== "/" && pathname.startsWith(href) ? "location" : undefined;
+
+            return (
+              <li key={href}>
+                <Link href={href} aria-current={current} className="site-page-link">
+                  {label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="site-header-actions">
+          <Link href="/contact/" aria-current={pathname === "/contact/" ? "page" : undefined} className="site-cv-link">Contact</Link>
+          <Link href="/cv/" aria-current={pathname === "/cv/" ? "page" : undefined} className="site-cv-link">CV</Link>
           <button
+            type="button"
             onClick={toggleTheme}
-            className="p-2 text-muted-foreground hover:text-foreground transition-colors"
+            className="site-theme-button"
             aria-label="Toggle theme"
+            aria-pressed={!dark}
           >
-            {dark ? <Sun size={16} /> : <Moon size={16} />}
+            {dark ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
           </button>
+          {directions.map(({ page, direction, name, icon: Icon }) => page && (
+            <Link
+              key={name} href={page.href} aria-label={`${name} page, ${page.label}`}
+              className={`page-arrow ${direction < 0 ? "page-arrow-back" : "page-arrow-next"}`}
+              onClick={event => { if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) onStep(direction); }}
+            >
+              <Icon size={23} strokeWidth={1.6} aria-hidden="true" />
+              <span className="page-arrow-hint" aria-hidden="true">{page.label}</span>
+            </Link>
+          ))}
         </div>
-
-        {/* Mobile toggle */}
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="relative z-50 p-2 md:hidden"
-          aria-label="Toggle menu"
-        >
-          {mobileOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
-      </div>
-
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="absolute inset-x-0 top-full border-b border-border bg-background/95 backdrop-blur-xl md:hidden"
-          >
-            <div className="flex flex-col gap-4 px-6 py-6">
-              {links.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="text-lg text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  {link.label}
-                </a>
-              ))}
-              <a
-                href="/resume.pdf"
-                target="_blank"
-                className="w-fit rounded-full border border-border px-4 py-2 text-sm font-medium"
-              >
-                Resume
-              </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.nav>
+      </nav>
+    </header>
   );
 }

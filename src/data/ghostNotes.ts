@@ -1,0 +1,215 @@
+import { airbnb, cityStudy, earendil, education, experience, flowStudio, personalInfo, premierLeague, publication, ragScholar, senidResearch, skills } from "./portfolio";
+import { mineSites } from "./mineSites";
+
+export type PortfolioLink = { href: string; label: string };
+
+type Note = {
+  id: string;
+  match: RegExp;
+  reference: PortfolioLink;
+  summary: string;
+  details: string;
+};
+
+const roleFacts = (role: typeof experience[number]) =>
+  [role.title, role.company, role.period, role.description, ...(role.highlights ?? []).map(item => item.text)].join(" ");
+
+const currentRole: Note = {
+  id: "alphax",
+  match: /\b(alpha\s?x|nature\s?alpha|geospatial|asset(?:s| intelligence)?|current role|facilit(?:y|ies)|entity (?:resolution|matching)|statistical matching)\b/i,
+  reference: { href: "/experience/#naturealpha", label: "My role at NatureAlpha" },
+  summary: "At NatureAlpha, Nikolai builds end-to-end multi-agent systems for AlphaX, from company research and extraction through matching, geospatial validation, map-based review and delivery. The published platform reports 3.2 million asset locations linked to securities.",
+  details: roleFacts(experience[0]),
+};
+const pastRoles: Note = {
+  id: "dunnhumby",
+  match: /\b(dunnhumby|tesco|829k|5m|promotion|promoted|reporting|customer profiling|previous role)\b/i,
+  reference: { href: "/experience/#dunnhumby", label: "The dunnhumby roles" },
+  summary: "At dunnhumby, Nikolai progressed from Associate Research Engineer to Research Engineer. The Tesco Mobile modelling used data from five million customers. Separate customer profiling projects generated £829K+ in measured value.",
+  details: [experience[1], experience[2]].map(roleFacts).join("\n"),
+};
+const research: Note = {
+  id: "timeflies",
+  match: /\b(time\s?flies|scientific reports|fruit fl(?:y|ies)|ageing|aging|singh lab|iisage|snrna-seq)\b/i,
+  reference: { href: "/research/", label: "TimeFlies research and paper" },
+  summary: "TimeFlies predicts the age group of a fruit fly from gene expression in a single nucleus. Nikolai and Ananya Pavuluri are co-first authors of the paper in Scientific Reports, a Nature Portfolio journal. The held-out accuracy was 94.6%.",
+  details: [publication.title, publication.status, publication.contribution, "The study classified four donor ages with an F1 score of 0.945. Two long noncoding RNAs, roX1 and roX2, helped distinguish ages across cell types. Both regulate X-chromosome dosage compensation. When collaborators disrupted that pathway, survival fell in flies of both sexes."].join(" "),
+};
+const alzheimers: Note = {
+  id: "alzheimers",
+  match: /\b(alzheimer\w*|dementia|age gap|disease model)\b/i,
+  reference: { href: "/research/#alzheimers", label: "Ongoing Alzheimer’s fly research" },
+  summary: "In ongoing work, Nikolai and the Singh Lab are testing whether TimeFlies predicts an older or younger age group than expected for flies modelling Alzheimer’s disease. The direction of any age gap is an open question.",
+  details: [publication.alzheimersFinding, publication.alzheimersQuestion].join(" "),
+};
+const benchmark: Note = {
+  id: "clock-benchmark",
+  match: /\b(benchmark\w*|registered report|university of washington)\b/i,
+  reference: { href: "/research/#benchmark", label: "The ageing clock benchmark invitation" },
+  summary: "A University of Washington team invited the group to include TimeFlies in a proposed ageing-clock comparison. How to evaluate its four age classes alongside continuous predictions is still under discussion.",
+  details: publication.benchmark,
+};
+const rag: Note = {
+  id: "rag-scholar",
+  match: /\b(rag\s?scholar|study app|lecture notes|course material|swiftui|ios|firestore)\b/i,
+  reference: { href: "/projects/#rag-scholar", label: "Inside RAG Scholar" },
+  summary: "Nikolai built the SwiftUI app and the Python/FastAPI retrieval backend for RAG Scholar. Students ask questions about their own material and can check each answer against the cited document and page.",
+  details: [ragScholar.description, ragScholar.longDescription].join(" "),
+};
+const senid: Note = {
+  id: "senid",
+  match: /\b(senid|senescen\w*|nuclei|nuclear morphology|hackathon|anthony|agudelo|murakami|neretti|spatial omics)\b/i,
+  reference: { href: "/research/#senid", label: "The SenID research project" },
+  summary: "Nikolai built SenID with Anthony Agudelo and Matt Murakami. This unpublished project used microscope images of nuclei to predict whether cells were cycling or senescent. Anthony later studied the same question with spatial omics at Brown.",
+  details: [senidResearch.motivation, "The team cultured human and mouse cells, prepared samples and used fluorescence microscopy to image their nuclei. The cultures yielded roughly 40,000 cycling and 2,000 senescent cells.", senidResearch.description, senidResearch.followUp].join(" "),
+};
+const experiments: Note = {
+  id: "football",
+  match: /\b(premier league|shap|football)\b/i,
+  reference: { href: "/projects/#premier-league", label: "Premier League projections" },
+  summary: "Premier League Projections is Nikolai’s football forecasting project, with SHAP explanations for the model outputs.",
+  details: [premierLeague.description, premierLeague.result].join(" "),
+};
+const cities: Note = {
+  id: "city-study",
+  match: /\b(homicides?|crime|cities|city study|tableau)\b/i,
+  reference: { href: "/projects/#city-study", label: "Homicide rates in US cities" },
+  summary: cityStudy.description.replace("Our team", "Nikolai’s team"),
+  details: "This was a collaborative historical data analysis using Python and Tableau. The report and notebook are public.",
+};
+const pricing: Note = {
+  id: "airbnb",
+  match: /\b(airbnb|rental pric\w*|lasso|nightly pric\w*)\b/i,
+  reference: { href: "/projects/#airbnb", label: "Los Angeles Airbnb pricing study" },
+  summary: "Nikolai worked on the regression models and amenity data for a Brown team study of Airbnb prices in Los Angeles. Lasso’s mean absolute error was about $50 per night, compared with $88 for a mean-price baseline.",
+  details: [airbnb.description, airbnb.result].join(" "),
+};
+const atlas: Note = {
+  id: "asset-globe",
+  match: /\b(globe|terrain|mines?|escondida|highland valley|fimiston|super pit|power plants?|milling capacity)\b/i,
+  reference: { href: "/#asset-globe", label: "Explore the asset globe" },
+  summary: "Nikolai’s portfolio globe shows open power-plant data and three real mines. Selecting a mine opens its satellite terrain, operator and dated processing-capacity figure.",
+  details: mineSites.map(site => [site.name, site.region, site.commodity, site.measure, site.capacity + " " + site.unit, site.reporting, site.context].join(". ")).join("\n") + " The portfolio examples use open WRI and Copernicus data and published mine operator disclosures.",
+};
+const simulation: Note = {
+  id: "earendil", match: /\b(e[aä]rendil|erendil|simulation|scenario)\b/i,
+  reference: { href: "/projects/#earendil", label: "Earendil simulation project" },
+  summary: "Nikolai and a friend are building Earendil, a work-in-progress multi-agent simulation project based on MiroFish.",
+  details: earendil.description,
+};
+const flow: Note = {
+  id: "flow-studio",
+  match: /\b(flow studio|vinyasa|yoga|class planner|pose graph)\b/i,
+  reference: { href: "/projects/#flow-studio", label: "Flow Studio class planner" },
+  summary: "Flow Studio is Nikolai’s private, rule-based Vinyasa class-planning prototype. An instructor can lock part of a sequence and regenerate the rest.",
+  details: flowStudio.description,
+};
+const ghost: Note = {
+  id: "pip",
+  match: /\b(pip|ghost|paper bird|origami|this (?:chatbot|assistant|chat)|roaming prototype|cursor)\b/i,
+  reference: { href: "/guide/", label: "How Pip works" },
+  summary: "Pip is the folded-paper bird guiding visitors around this portfolio. It watches the pointer and hops when clicked. Ask a question and the language model selects relevant sources, answers and links to the work.",
+  details: "After you speak to Pip, you can continue the same conversation on other pages or dismiss it. The hosted service uses an OpenAI model through a rate-limited Cloudflare Worker. The optional Mac preview runs an Apple language model on-device. Pip can show sourced portfolio notes when a model is unavailable.",
+};
+const background: Note = {
+  id: "education",
+  match: /\b(education|degrees?|gpa|school|brown|university|studied|graduate|history|msc)\b/i,
+  reference: { href: "/experience/#education", label: "Education at Brown" },
+  summary: "Nikolai earned an MSc in Data Science with a 4.0 GPA at Brown University, after a BA in History with a Data Science minor.",
+  details: education.map(e => [e.degree, e.school, e.gpa, e.period, ...e.coursework, ...e.achievements].join(", ")).join("\n"),
+};
+const methods: Note = {
+  id: "orchestration",
+  match: /\b(orchestrat\w*|agentic|agents?|rag|retrieval|langgraph|langchain)\b/i,
+  reference: { href: "/experience/#naturealpha", label: "The AlphaX workflow" },
+  summary: "Nikolai specialises in agentic orchestration. At NatureAlpha he connects retrieval, entity resolution and validation. In RAG Scholar he connects document retrieval to answers with page citations.",
+  details: [currentRole.summary, rag.summary].join(" "),
+};
+const toolkit: Note = {
+  id: "skills",
+  match: /\b(tech|stack|skills?|python|languages?|tools?|evaluation|aws|pytorch|machine learning)\b/i,
+  reference: { href: "/experience/#skills", label: "Technical toolkit" },
+  summary: "Nikolai works across language models, machine learning and computational biology. His tools include Python, PyTorch, SQL and PySpark, and he built the RAG Scholar iOS app in SwiftUI.",
+  details: Object.entries(skills).map(([name, list]) => name + ": " + list.join(", ")).join(". "),
+};
+const about: Note = {
+  id: "about",
+  match: /\b(who is (?:he|nikolai)|meet nikolai|about (?:him|nikolai)$|background|his story|about me|outside (?:of )?work|lacrosse|chelsea|films?|movies?|cinema|stained glass|art|solder\w*|electronics|los angeles|sports?|hobb(?:y|ies)|become an? (?:ai )?engineer)\b/i,
+  reference: { href: "/about/", label: "About Nikolai" },
+  summary: "Nikolai grew up in Los Angeles in a family that worked in film, studied history and data science at Brown, and now works as an AI engineer in London. He supports Chelsea FC, loves film and storytelling, and played club lacrosse at Brown.",
+  details: personalInfo.bio + " His history coursework included the history of law, colonial America and Stalinism. He repairs and solders electronics, did AP Studio Art and made a three-dimensional plague doctor’s mask from stained glass. His lacrosse team won the D2 regionals and finished fifth at nationals.",
+};
+const career: Note = {
+  id: "career",
+  match: /\b(who|about nikolai|job|employer|career|experience|work|role|based|location|london)\b/i,
+  reference: { href: "/experience/", label: "Full experience" },
+  summary: "Nikolai is a London-based AI engineer. He joined NatureAlpha in January 2026 after two research engineering roles at dunnhumby.",
+  details: experience.map(roleFacts).join("\n"),
+};
+const contact: Note = {
+  id: "contact",
+  match: /\b(contact|reach|email|hire|linkedin|cv|resume|résumé)\b/i,
+  reference: { href: "/contact/", label: "Contact Nikolai" },
+  summary: "You can email Nikolai at " + personalInfo.email + ". His CV, GitHub and LinkedIn are on the Contact page.",
+  details: personalInfo.linkedin,
+};
+
+const namedNotes = [currentRole, pastRoles, research, alzheimers, benchmark, rag, senid, experiments, cities, pricing, simulation, flow, atlas, ghost];
+export const portfolioNotes = [...namedNotes, about, background, methods, toolkit, career, contact];
+
+const commonWords = new Set("the and with how who what which where when why his him her you your for can could would should tell take please show find from about that this work project projects portfolio nikolai tennant".split(" "));
+function terms(text: string) {
+  return new Set((text.toLowerCase().match(/[a-z0-9£]+/g) ?? []).filter(word => word.length > 2 && !commonWords.has(word)));
+}
+const index = portfolioNotes.map(note => ({ note, words: terms(note.summary + " " + note.details) }));
+function searchNotes(question: string) {
+  const scores = new Map<Note, number>();
+  terms(question).forEach(word => {
+    const hits = index.filter(entry => entry.words.has(word));
+    const weight = Math.log((index.length + 1) / (hits.length + 1));
+    hits.forEach(({ note }) => scores.set(note, (scores.get(note) ?? 0) + weight));
+  });
+  const best = Array.from(scores).sort((a, b) => b[1] - a[1])[0];
+  return best && best[1] >= 1.5 ? [best[0]] : [];
+}
+
+function explicitNotes(question: string): Note[] {
+  const specific = namedNotes.filter(note => note.match.test(question));
+  if (specific.length) return specific;
+  if (contact.match.test(question)) return [contact];
+  if (about.match.test(question.replace(/[.?!]+$/, "").trim())) return [about];
+  if (background.match.test(question)) return [background];
+  if (/\bresearch(?: projects?)?\b/i.test(question)) return [research, senid];
+  if (/\b(papers?|publications?|co-first|f1)\b/i.test(question)) return [research];
+  if (/\b(projects?|side project)\b/i.test(question)) {
+    const projects = [rag, simulation, flow, experiments, pricing, cities];
+    const specificProject = searchNotes(question).filter(note => projects.includes(note));
+    return specificProject.length ? specificProject : projects;
+  }
+  if (methods.match.test(question)) return [methods];
+  if (toolkit.match.test(question)) return [toolkit];
+  return [];
+}
+
+export type ChatMessage = { role: "ai" | "user"; text: string; references?: PortfolioLink[]; sourceIds?: string[]; fallback?: boolean };
+
+export function notesForQuestion(question: string, history: ChatMessage[]): Note[] {
+  const matches = explicitNotes(question);
+  if (matches.length) return matches;
+
+  const isFollowUp = /\b(it|its|that|those|there|this one|both|the (?:model|result|source|data|system))\b|^(?:and (?:then|why|how)|tell me more|go on|why)[.!?\s]*$/i.test(question);
+  if (isFollowUp) {
+    for (const message of history.slice(-6).reverse()) {
+      if (message.role === "user") {
+        const prior = explicitNotes(message.text);
+        if (prior.length) return prior;
+        if (career.match.test(message.text)) return [career];
+        break;
+      }
+      const cited = portfolioNotes.filter(note => message.sourceIds ? message.sourceIds.includes(note.id) : message.references?.some(link => link.href === note.reference.href));
+      if (cited.length) return cited;
+    }
+  }
+  const found = searchNotes(question);
+  return found.length ? found : career.match.test(question) ? [career] : [];
+}

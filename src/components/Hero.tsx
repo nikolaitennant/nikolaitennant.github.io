@@ -1,10 +1,12 @@
 "use client";
 
+import Link from "next/link";
+import Image from "next/image";
 import React, { useEffect, useRef, useState, useCallback } from "react";
-import { motion } from "framer-motion";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { ArrowDown, ArrowRight, Github, Linkedin, Mail } from "lucide-react";
 import { createNoise3D } from "simplex-noise";
 import { personalInfo } from "@/data/portfolio";
+import GhostGuide from "@/components/ghost/GhostGuide";
 
 // ── Layer 1: Wavy Canvas Background ──────────────────────────────
 const WavyCanvas: React.FC = () => {
@@ -21,21 +23,27 @@ const WavyCanvas: React.FC = () => {
     let h = (canvas.height = window.innerHeight);
     ctx.filter = "blur(14px)";
     let nt = 0;
-    let frameId: number;
+    let frameId = 0;
 
     const isDark = () => document.documentElement.classList.contains("dark");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = true;
     const darkColors = ["#1a1a2e", "#16213e", "#0f3460", "#1a1a2e", "#1b1b3a"];
-    const lightColors = ["#dbeafe", "#c7d2fe", "#e0e7ff", "#ddd6fe", "#ede9fe"];
+    const lightColors = ["#e8dcc5", "#e5ddca", "#e8decd", "#e6d9c4", "#e9e0ce"];
 
     const handleResize = () => {
       w = canvas.width = window.innerWidth;
       h = canvas.height = window.innerHeight;
       ctx.filter = "blur(14px)";
+      if (reducedMotion.matches) render();
     };
     window.addEventListener("resize", handleResize);
 
     const render = () => {
-      ctx.fillStyle = isDark() ? "hsl(0, 0%, 2%)" : "hsl(0, 0%, 98%)";
+      frameId = 0;
+      if (reducedMotion.matches) ctx.clearRect(0, 0, w, h);
+      const dark = isDark();
+      ctx.fillStyle = dark ? "hsl(0, 0%, 2%)" : "hsl(43, 42%, 93%)";
       ctx.globalAlpha = 0.4;
       ctx.fillRect(0, 0, w, h);
       nt += 0.0008;
@@ -43,7 +51,7 @@ const WavyCanvas: React.FC = () => {
       for (let i = 0; i < 5; i++) {
         ctx.beginPath();
         ctx.lineWidth = 60;
-        const colors = isDark() ? darkColors : lightColors;
+        const colors = dark ? darkColors : lightColors;
         ctx.strokeStyle = colors[i];
         for (let x = 0; x < w; x += 5) {
           const y = noise(x / 900, 0.3 * i, nt) * 120;
@@ -52,17 +60,33 @@ const WavyCanvas: React.FC = () => {
         ctx.stroke();
         ctx.closePath();
       }
-      frameId = requestAnimationFrame(render);
+      if (visible && !reducedMotion.matches) frameId = requestAnimationFrame(render);
     };
-    render();
+    function refresh() {
+      cancelAnimationFrame(frameId);
+      render();
+    }
+
+    refresh();
+    const themeObserver = new MutationObserver(refresh);
+    themeObserver.observe(document.documentElement, { attributeFilter: ["class"] });
+    const visibility = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && !frameId) refresh();
+    });
+    visibility.observe(canvas);
+    reducedMotion.addEventListener("change", refresh);
 
     return () => {
       cancelAnimationFrame(frameId);
+      themeObserver.disconnect();
+      visibility.disconnect();
+      reducedMotion.removeEventListener("change", refresh);
       window.removeEventListener("resize", handleResize);
     };
   }, []);
 
-  return <canvas ref={canvasRef} className="absolute inset-0 z-0 opacity-60" />;
+  return <canvas ref={canvasRef} className="absolute inset-0 z-0 h-full w-full opacity-60" aria-hidden="true" />;
 };
 
 // ── Layer 2: Interactive Particle Field ──────────────────────────
@@ -107,20 +131,22 @@ const ParticleField: React.FC = () => {
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     const mouse = mouseRef.current;
+    const time = Date.now() * 0.0003;
+    const dark = document.documentElement.classList.contains("dark");
+    ctx.fillStyle = dark ? "rgba(255, 255, 255, 0.3)" : "rgba(0, 0, 0, 0.15)";
 
     for (const p of particlesRef.current) {
       const dx = mouse.x - p.x;
       const dy = mouse.y - p.y;
       const dist = Math.sqrt(dx * dx + dy * dy);
 
-      if (mouse.isActive && dist < 150) {
+      if (mouse.isActive && dist > 0 && dist < 150) {
         const force = (150 - dist) / 150;
         p.vx -= (dx / dist) * force * 4;
         p.vy -= (dy / dist) * force * 4;
       }
 
       // Gentle ambient drift — origins slowly wander
-      const time = Date.now() * 0.0003;
       const driftX = Math.sin(time + p.originX * 0.01) * 0.15;
       const driftY = Math.cos(time + p.originY * 0.01) * 0.15;
       p.vx += driftX;
@@ -135,8 +161,6 @@ const ParticleField: React.FC = () => {
 
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-      const dark = document.documentElement.classList.contains("dark");
-      ctx.fillStyle = dark ? "rgba(255, 255, 255, 0.3)" : "rgba(0, 0, 0, 0.15)";
       ctx.fill();
     }
 
@@ -162,8 +186,32 @@ const ParticleField: React.FC = () => {
   }, [initParticles]);
 
   useEffect(() => {
-    frameIdRef.current = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(frameIdRef.current);
+    const container = containerRef.current;
+    if (!container) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+
+    function syncAnimation() {
+      cancelAnimationFrame(frameIdRef.current);
+      if (visible && !reducedMotion.matches) {
+        frameIdRef.current = requestAnimationFrame(animate);
+      } else if (visible) {
+        const canvas = canvasRef.current;
+        canvas?.getContext("2d")?.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncAnimation();
+    });
+    observer.observe(container);
+    reducedMotion.addEventListener("change", syncAnimation);
+    return () => {
+      cancelAnimationFrame(frameIdRef.current);
+      observer.disconnect();
+      reducedMotion.removeEventListener("change", syncAnimation);
+    };
   }, [animate]);
 
   const handleMouseMove = (e: React.MouseEvent) => {
@@ -179,7 +227,7 @@ const ParticleField: React.FC = () => {
       onMouseMove={handleMouseMove}
       onMouseLeave={() => { mouseRef.current.isActive = false; }}
     >
-      <canvas ref={canvasRef} className="block w-full h-full" />
+      <canvas ref={canvasRef} className="block w-full h-full" aria-hidden="true" />
     </div>
   );
 };
@@ -188,8 +236,7 @@ const ParticleField: React.FC = () => {
 const GlitchText: React.FC<{ text: string; className?: string; delay?: number }> = ({
   text, className = "", delay = 0,
 }) => {
-  const [display, setDisplay] = useState("");
-  const [started, setStarted] = useState(false);
+  const [display, setDisplay] = useState(text);
   const h1Ref = useRef<HTMLHeadingElement>(null);
   const lastMouse = useRef({ x: 0, y: 0, t: 0 });
   const target = useRef({ x: 3, y: -1.5 });
@@ -198,41 +245,41 @@ const GlitchText: React.FC<{ text: string; className?: string; delay?: number }>
   const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%&";
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let interval: ReturnType<typeof setInterval>;
     const timeout = setTimeout(() => {
-      setStarted(true);
       let iteration = 0;
-      const interval = setInterval(() => {
+      interval = setInterval(() => {
         setDisplay(
-          text.split("").map((_, idx) =>
-            idx < iteration ? text[idx] : chars[Math.floor(Math.random() * chars.length)]
+          text.split("").map((char, idx) =>
+            idx < iteration || /\s/.test(char) ? char : chars[Math.floor(Math.random() * chars.length)]
           ).join("")
         );
         if (iteration >= text.length) clearInterval(interval);
-        iteration += 1 / 3;
-      }, 30);
-      return () => clearInterval(interval);
+        iteration += 0.8;
+      }, 68);
     }, delay);
-    return () => clearTimeout(timeout);
+    return () => { clearTimeout(timeout); clearInterval(interval); };
   }, [text, delay]);
 
-  // Spring animation loop — always running, smoothly interpolates
-  useEffect(() => {
-    const tick = () => {
-      current.current.x += (target.current.x - current.current.x) * 0.1;
-      current.current.y += (target.current.y - current.current.y) * 0.1;
+  useEffect(() => () => cancelAnimationFrame(frameRef.current), []);
 
-      if (h1Ref.current && started) {
-        const x = current.current.x;
-        const y = current.current.y;
-        h1Ref.current.style.textShadow =
-          `${x}px ${y}px 0 rgba(0,229,255,0.8), ${-x}px ${-y}px 0 rgba(255,0,64,0.65), ` +
-          `${x * 0.5}px ${y * 0.5}px 8px rgba(0,229,255,0.25), ${-x * 0.5}px ${-y * 0.5}px 8px rgba(255,0,64,0.15)`;
-      }
-      frameRef.current = requestAnimationFrame(tick);
-    };
+  function animateShadow() {
+    if (frameRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    function tick() {
+      frameRef.current = 0;
+      const dx = target.current.x - current.current.x;
+      const dy = target.current.y - current.current.y;
+      const settled = Math.abs(dx) + Math.abs(dy) < 0.1;
+      current.current.x = settled ? target.current.x : current.current.x + dx * 0.16;
+      current.current.y = settled ? target.current.y : current.current.y + dy * 0.16;
+      h1Ref.current?.style.setProperty("--glitch-x", `${current.current.x}px`);
+      h1Ref.current?.style.setProperty("--glitch-y", `${current.current.y}px`);
+      if (!settled) frameRef.current = requestAnimationFrame(tick);
+    }
     frameRef.current = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frameRef.current);
-  }, [started]);
+  }
 
   const handleMouseMove = (e: React.MouseEvent) => {
     const now = Date.now();
@@ -246,19 +293,21 @@ const GlitchText: React.FC<{ text: string; className?: string; delay?: number }>
 
     if (speed > 0.3) {
       target.current = { x: (vx / speed) * force, y: (vy / speed) * force };
+      animateShadow();
     }
   };
 
   const handleMouseLeave = () => {
     target.current = { x: 3, y: -1.5 };
+    animateShadow();
   };
 
   return (
-    <div className="relative inline select-none">
+    <div className="select-none">
       <h1
         ref={h1Ref}
-        className={`font-bold tracking-tighter inline ${className}`}
-        style={{ textShadow: "3px -1.5px 0 rgba(0,229,255,0.5), -3px 1.5px 0 rgba(255,0,64,0.4)" }}
+        className={`hero-glitch font-bold tracking-tighter ${className}`}
+        aria-label={text.replace(/\s+/g, " ")}
         onMouseEnter={(e) => { lastMouse.current = { x: e.clientX, y: e.clientY, t: Date.now() }; }}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
@@ -269,153 +318,47 @@ const GlitchText: React.FC<{ text: string; className?: string; delay?: number }>
   );
 };
 
-// ── Layer 4: Typing Cursor ───────────────────────────────────────
-const TypingText: React.FC<{ text: string; className?: string; delay?: number }> = ({
-  text, className = "", delay = 2000,
-}) => {
-  const [displayed, setDisplayed] = useState("");
-  const [cursor, setCursor] = useState(true);
-
-  useEffect(() => {
-    const timeout = setTimeout(() => {
-      let i = 0;
-      const interval = setInterval(() => {
-        if (i < text.length) {
-          setDisplayed(text.substring(0, i + 1));
-          i++;
-        } else {
-          clearInterval(interval);
-        }
-      }, 80);
-      return () => clearInterval(interval);
-    }, delay);
-    return () => clearTimeout(timeout);
-  }, [text, delay]);
-
-  useEffect(() => {
-    const blink = setInterval(() => setCursor((p) => !p), 530);
-    return () => clearInterval(blink);
-  }, []);
-
-  return (
-    <div className={className}>
-      {displayed}
-      <span className={`inline-block w-[2px] h-[1em] bg-white/70 ml-1 align-middle transition-opacity ${cursor ? "opacity-100" : "opacity-0"}`} />
-    </div>
-  );
-};
-
-// ── Main Hero ────────────────────────────────────────────────────
 export default function Hero() {
   return (
-    <section id="hero" className="relative w-full h-screen bg-background overflow-hidden">
-      {/* Layer 1: Deep wavy canvas */}
+    <section id="hero" data-ghost-world aria-label="About Nikolai Tennant" className="hero-home relative isolate overflow-hidden bg-background">
       <WavyCanvas />
-
-      {/* Layer 2: Interactive particles */}
       <ParticleField />
+      <div className="absolute inset-x-0 bottom-0 z-[2] h-[32%] bg-gradient-to-t from-background to-transparent pointer-events-none" />
 
-      {/* Bottom fade — dots gradually dissolve instead of hard cutoff */}
-      <div className="absolute bottom-0 left-0 right-0 h-[40%] bg-gradient-to-t from-background via-background/60 to-transparent z-[2] pointer-events-none" />
+      <div className="hero-home-grid relative z-10 mx-auto grid max-w-6xl items-center">
+        <div id="about" className="hero-intro">
+          <div className="hero-identity">
+            <Image src="/nikolai-tennant.jpg" alt="" width={42} height={42} priority />
+            <p className="hero-location">{personalInfo.title} <span aria-hidden="true">/</span> {personalInfo.location}</p>
+          </div>
+          <GlitchText text={personalInfo.name.replace(" ", "\n").toUpperCase()} className="hero-name" delay={105} />
+          <p className="hero-specialty">{personalInfo.subtitle}</p>
+          <p className="hero-bio">At NatureAlpha, I build AI that connects companies to the places they operate. At Brown, I helped build a model that traced signs of ageing down to individual genes.</p>
+          <div className="hero-credentials"><Link className="hero-paper" href="/research/">Co-first author in <i>Scientific Reports</i><span> · Nature Portfolio</span> <ArrowRight size={15} aria-hidden="true" /></Link>
+            <Link className="hero-degree" href="/experience/#brown-masters">MSc in Data Science, Brown University <ArrowRight size={13} aria-hidden="true" /></Link></div>
 
-      {/* Layer 3: Content */}
-      <div className="relative z-10 flex flex-col items-center justify-center h-full px-4">
-        <div className="max-w-5xl w-full text-center space-y-6">
-          {/* Badge */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5, duration: 1 }}
-            className="text-[10px] uppercase tracking-[0.3em] text-foreground/30 font-mono"
-          >
-            {personalInfo.citizenship} &middot; {personalInfo.location}
-          </motion.div>
-
-          {/* Name with glitch decode + anaglyph + scan lines */}
-          <div className="relative inline-block">
-            <GlitchText
-              text={personalInfo.name.toUpperCase()}
-              className="text-[clamp(2.5rem,8vw,7rem)] text-foreground leading-[0.9] whitespace-nowrap"
-              delay={800}
-            />
-            {/* Scan lines — clipped to text shape only */}
-            <div
-              className="absolute inset-0 pointer-events-none font-bold tracking-tighter text-[clamp(2.5rem,8vw,7rem)] leading-[0.9] whitespace-nowrap select-none"
-              aria-hidden="true"
-              style={{
-                background: "repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(128,128,128,0.35) 2px, rgba(128,128,128,0.35) 4px)",
-                WebkitBackgroundClip: "text",
-                backgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                opacity: 0.3,
-              }}
-            >
-              {personalInfo.name.toUpperCase()}
-            </div>
+          <div className="hero-actions">
+            <Link href="/about/" className="hero-primary">
+              About me <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            <Link href="/#selected-work" className="hero-secondary">Explore my work <ArrowDown size={16} aria-hidden="true" /></Link>
           </div>
 
-          {/* Title with typing effect */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.5, duration: 0.8 }}
-          >
-            <TypingText
-              text={personalInfo.title}
-              className="text-lg md:text-xl text-foreground/50 font-light tracking-widest uppercase font-mono"
-              delay={2500}
-            />
-          </motion.div>
-
-          {/* Subtitle */}
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 4, duration: 1 }}
-            className="text-sm text-foreground/25 tracking-wide"
-          >
-            {personalInfo.subtitle}
-          </motion.p>
-
-          {/* Social links */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 4.5, duration: 0.8 }}
-            className="flex justify-center items-center gap-6 pt-4"
-          >
+          <div className="hero-socials">
             {[
-              { icon: Github, href: personalInfo.github },
-              { icon: Linkedin, href: personalInfo.linkedin },
-              { icon: Mail, href: `mailto:${personalInfo.email}` },
-            ].map(({ icon: Icon, href }) => (
-              <a
-                key={href}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-foreground/30 hover:text-foreground transition-colors duration-300"
-              >
-                <Icon size={18} />
+              { icon: Github, href: personalInfo.github, label: "GitHub" },
+              { icon: Linkedin, href: personalInfo.linkedin, label: "LinkedIn" },
+              { icon: Mail, href: `mailto:${personalInfo.email}`, label: "Email" },
+            ].map(({ icon: Icon, href, label }) => (
+              <a key={href} href={href} aria-label={label} className="hover:text-foreground">
+                <Icon size={17} aria-hidden="true" />
               </a>
             ))}
-          </motion.div>
+          </div>
         </div>
-      </div>
 
-      {/* Bottom hint */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 5, duration: 1 }}
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10"
-      >
-        <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-          className="w-[1px] h-8 bg-gradient-to-b from-white/30 to-transparent"
-        />
-      </motion.div>
+        <GhostGuide />
+      </div>
     </section>
   );
 }

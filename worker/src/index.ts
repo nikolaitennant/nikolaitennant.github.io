@@ -1,87 +1,175 @@
-interface Env {
-  OPENAI_API_KEY: string;
-}
+import { notesForQuestion, portfolioNotes, type ChatMessage } from "../../src/data/ghostNotes";
+import { selectInstructions, answerInstructions, answerInput } from "../../src/lib/pipPrompts";
+import { limits } from "./limits";
+export { PipUsage } from "./limits";
 
-const ALLOWED_ORIGINS = [
+interface Env {
+  OPENAI_API_KEY?: string;
+  PIP_USAGE?: {
+    idFromName(name: string): unknown;
+    get(id: unknown): { fetch(req: Request): Promise<Response> };
+  };
+}
+const origins = new Set([
   "https://nikolaitennant.github.io",
   "http://localhost:3000",
   "http://localhost:3001",
   "http://localhost:3002",
-];
+]);
+const encoder = new TextEncoder();
+const maxRequestBytes = 16000;
 
-function corsHeaders(origin: string): Record<string, string> {
-  const allowed = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
+async function readBody(request: Request): Promise<unknown> {
+  if (!request.body || Number(request.headers.get("content-length") ?? 0) > maxRequestBytes)
+    throw new Error();
+  const reader = request.body.getReader(),
+    decoder = new TextDecoder();
+  let length = 0,
+    text = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    length += value.byteLength;
+    if (length > maxRequestBytes) {
+      await reader.cancel();
+      throw new Error();
+    }
+    text += decoder.decode(value, { stream: true });
+  }
+  return JSON.parse(text + decoder.decode());
+}
+
+function prepare(raw: unknown) {
+  if (!raw || typeof raw !== "object") return;
+  const data = raw as Record<string, unknown>;
+  // The previous portfolio sent a single input string. Treat it as a visitor
+  // question and supply our own sources and instructions for that version too.
+  const legacy = data.action === undefined && typeof data.input === "string";
+  const q = legacy
+    ? (data.input as string)
+        .split(/(?:Latest question:|User:)/i)
+        .pop()
+        ?.trim()
+        .slice(0, 500)
+    : data.question;
+  if (typeof q !== "string" || !q.trim() || q.length > 500) return;
+  const action = legacy ? "answer" : data.action;
+  if (action !== "select" && action !== "answer") return;
+  const history: ChatMessage[] = [];
+  if (data.history !== undefined) {
+    if (!Array.isArray(data.history) || data.history.length > 6) return;
+    for (const h of data.history) {
+      if (!h || (h.role !== "user" && h.role !== "ai") || typeof h.text !== "string" || h.text.length > 500)
+        return;
+      history.push({ role: h.role, text: h.text });
+    }
+  }
+  const page = typeof data.page === "string" && /^\/[\w/#-]{0,100}$/.test(data.page) ? data.page : "/";
+  const thread = history.map((h) => h.role + ": " + h.text).join("\n");
+  const context = `Page being viewed: ${page}\n${thread ? "Recent conversation:\n" + thread + "\n" : ""}Latest question: ${q.trim()}`;
+  if (action === "select")
+    return { instructions: selectInstructions, input: context, max_output_tokens: 150 };
+  const ids = data.ids ?? [];
+  if (
+    !Array.isArray(ids) ||
+    ids.length > 3 ||
+    ids.some((id) => typeof id !== "string" || !portfolioNotes.some((n) => n.id === id))
+  )
+    return;
+  const sources = ids.length
+    ? Array.from(new Set(ids)).flatMap((id) => portfolioNotes.filter((n) => n.id === id))
+    : notesForQuestion(q, history).slice(0, 3);
   return {
-    "Access-Control-Allow-Origin": allowed,
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
+    instructions: answerInstructions,
+    input: answerInput(sources, context),
+    max_output_tokens: limits.outputTokens,
   };
 }
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
-    const origin = request.headers.get("Origin") || "";
-    const headers = corsHeaders(origin);
-
-    // Handle CORS preflight
-    if (request.method === "OPTIONS") {
-      return new Response(null, { status: 204, headers });
-    }
-
-    if (request.method !== "POST") {
-      return new Response("Method not allowed", { status: 405, headers });
-    }
-
-    const url = new URL(request.url);
-    if (url.pathname !== "/api/chat") {
-      return new Response("Not found", { status: 404, headers });
-    }
-
-    // Validate origin
-    if (!ALLOWED_ORIGINS.includes(origin)) {
-      return new Response("Forbidden", { status: 403, headers });
-    }
-
+    const origin = request.headers.get("Origin") ?? "";
+    if (!origins.has(origin)) return new Response(null, { status: 403 });
+    const headers = {
+      "Access-Control-Allow-Origin": origin,
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+      Vary: "Origin",
+      "Cache-Control": "no-store",
+    };
+    const status = (code: number, extra: Record<string, string> = {}) =>
+      new Response(null, { status: code, headers: { ...headers, ...extra } });
+    if (new URL(request.url).pathname !== "/api/chat") return status(404);
+    if (request.method === "OPTIONS") return status(204);
+    if (request.method !== "POST") return status(405);
+    if (!request.headers.get("content-type")?.startsWith("application/json")) return status(415);
+    if (!env.OPENAI_API_KEY || !env.PIP_USAGE) return status(503);
+    let raw: unknown;
     try {
-      const body = await request.json() as {
-        instructions?: string;
-        input?: string;
-        max_output_tokens?: number;
-      };
-
-      // Proxy to OpenAI Responses API
-      const openaiRes = await fetch("https://api.openai.com/v1/responses", {
+      raw = await readBody(request);
+    } catch {
+      return status(400);
+    }
+    const prompt = prepare(raw);
+    if (!prompt) return status(400);
+    if (encoder.encode(prompt.instructions + prompt.input).length > limits.inputBytes) return status(413);
+    const ip = request.headers.get("CF-Connecting-IP");
+    if (!ip) return status(503);
+    try {
+      const key = await crypto.subtle.digest(
+        "SHA-256",
+        encoder.encode(new Date().toISOString().slice(0, 10) + "/" + ip),
+      );
+      const visitor = Array.from(new Uint8Array(key), (v) => v.toString(16).padStart(2, "0")).join("");
+      const ledger = env.PIP_USAGE.get(env.PIP_USAGE.idFromName("portfolio-usage-v1"));
+      const reservation = await ledger.fetch(
+        new Request("https://usage/reserve", { method: "POST", headers: { "X-Pip-Visitor": visitor } }),
+      );
+      if (reservation.status === 429)
+        return status(429, { "Retry-After": reservation.headers.get("Retry-After") ?? "600" });
+      if (reservation.status !== 204) return status(503);
+      const upstream = await fetch("https://api.openai.com/v1/responses", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${env.OPENAI_API_KEY}`,
-        },
+        headers: { Authorization: "Bearer " + env.OPENAI_API_KEY, "Content-Type": "application/json" },
         body: JSON.stringify({
           model: "gpt-5-mini",
-          instructions: body.instructions || "",
-          input: body.input || "",
-          max_output_tokens: body.max_output_tokens || 300,
+          store: false,
+          reasoning: { effort: "minimal" },
+          ...prompt,
         }),
+        signal: AbortSignal.timeout(14000),
       });
-
-      const data = await openaiRes.json();
-
-      if (!openaiRes.ok) {
-        return new Response(JSON.stringify(data), {
-          status: openaiRes.status,
-          headers: { ...headers, "Content-Type": "application/json" },
-        });
+      if (!upstream.ok) {
+        const message = (await upstream.json().catch(() => ({}))) as { error?: { code?: unknown } };
+        const code = message.error?.code;
+        const reason =
+          code === "insufficient_quota"
+            ? "provider_quota"
+            : upstream.status === 401 || upstream.status === 403
+              ? "provider_setup"
+              : "provider_unavailable";
+        console.warn("Pip model request failed", { status: upstream.status, reason });
+        return Response.json({ error: reason }, { status: 503, headers });
       }
-
-      return new Response(JSON.stringify(data), {
-        status: 200,
-        headers: { ...headers, "Content-Type": "application/json" },
-      });
-    } catch (err) {
-      return new Response(JSON.stringify({ error: "Proxy error" }), {
-        status: 500,
-        headers: { ...headers, "Content-Type": "application/json" },
-      });
+      const data = (await upstream.json()) as {
+        status?: string;
+        output?: { type: string; content?: { type: string; text?: string }[] }[];
+      };
+      const text = data.output
+        ?.filter((item) => item.type === "message")
+        .flatMap((item) => item.content ?? [])
+        .filter((part) => part.type === "output_text")
+        .map((part) => part.text ?? "")
+        .join("\n")
+        .trim()
+        .slice(0, 2400);
+      if (data.status === "incomplete" || !text) return status(503);
+      return Response.json(
+        { output_text: text, output: [{ type: "message", content: [{ type: "output_text", text }] }] },
+        { headers },
+      );
+    } catch {
+      return status(503);
     }
   },
 };

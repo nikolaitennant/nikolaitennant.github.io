@@ -1,0 +1,18 @@
+export default function RetailFigure() {
+  const inputs = [17, 27, 37, 47, 57], hidden = [24, 37, 50];
+  return (
+    <figure className="retail-figure">
+      <svg viewBox="0 0 340 90" role="img" aria-label="Tesco Mobile modelling workflow. A five-million-customer dataset fed an autoencoder used to optimise the handset assortment.">
+        <g fill="none" stroke="currentColor" strokeWidth="1.1">
+          {[19, 29, 39, 49].map(y => <path key={y} d={`M12 ${y}h38m4 0h13`} />)}
+          <path d="M76 37h23m-4-3 4 3-4 3M207 37h23m-4-3 4 3-4 3" />
+          <g opacity=".48">{inputs.flatMap((y,i) => hidden.map((h,j) => <path key={i+"-"+j} d={`M112 ${y}L136 ${h}L157 37L178 ${h}L198 ${y}`} />))}</g>
+          <g fill="currentColor">{inputs.map(y => <g key={y}><circle cx="112" cy={y} r="2.3"/><circle cx="198" cy={y} r="2.3"/></g>)}{hidden.map(y => <g key={y}><circle cx="136" cy={y} r="2"/><circle cx="178" cy={y} r="2"/></g>)}<circle cx="157" cy="37" r="3.1"/></g>
+          {[245, 269, 293].map((x,i) => <g key={x}><rect x={x} y={18+i*2} width={18+i} height={35-i*2} rx="2.2" /><path d={`M${x+6} ${22+i*2}h6`}/></g>)}
+        </g>
+        <g fill="currentColor" fontSize="9.4" textAnchor="middle"><text x="39" y="77">5M customers</text><text x="155" y="77">Autoencoder</text><text x="277" y="77">Handset assortment</text></g>
+      </svg>
+      <figcaption>Tesco Mobile assortment modelling</figcaption>
+    </figure>
+  );
+}

@@ -1,47 +1,72 @@
 export const personalInfo = {
   name: "Nikolai Tennant",
-  title: "LLM Engineer",
-  subtitle: "Building agentic AI systems at NatureAlpha",
+  title: "AI Engineer",
+  subtitle: "I build things that think.",
   location: "London, UK",
   email: "nikolaitennant@gmail.com",
   linkedin: "https://www.linkedin.com/in/nikolai-tennant/",
   github: "https://github.com/nikolaitennant",
-  bio: "I build agentic AI systems at NatureAlpha, designing and deploying LLM-powered pipelines for sustainable finance data. Previously, I was a Research Engineer at dunnhumby working on customer data science, and a Research Assistant at Singh Lab using deep learning to study ageing biology. I hold an MSc in Data Science and a BA in History from Brown University.",
+  bio: "Nikolai is an AI engineer in London. He studied history and data science at Brown, built machine-learning and business reporting systems at dunnhumby, and now develops AI at NatureAlpha. He also studies ageing with Brown’s Singh Lab and builds independent software projects.",
   citizenship: "Dual US/UK citizen",
 };
 
 export const experience = [
   {
-    title: "LLM Engineer",
+    id: "naturealpha",
+    title: "AI Engineer",
     company: "NatureAlpha",
-    period: "2025 - Present",
+    companyUrl: "https://www.naturealpha.ai/about",
+    period: "Jan 2026 – Present",
     description:
-      "Building agentic AI systems for sustainable finance. Designing and deploying LLM-powered data pipelines, RAG systems, and multi-agent workflows for ESG and biodiversity data analysis.",
-    technologies: ["Python", "LLMs", "LangChain", "RAG", "Agentic Systems", "AWS"],
+      "I build the multi-agent systems behind AlphaX’s asset-location data. Starting with a company, the agents research its operations, extract facilities from sources, reconcile conflicting records and validate the locations. My work spans that whole process and the map-based software our team uses to inspect the results.",
+    product: { name: "AlphaX’s published methodology", href: "https://alphax.ai/asset-location-data.html" },
+    highlights: [
+      { label: "Orchestrating the work", text: "I build the software that lets agents coordinate a run from start to finish. They divide the research, extract the evidence and check each other’s results. Routine cases move through automatically, and the team can pick up the exceptions with the evidence already attached." },
+      { label: "Matching and validation", text: "I combine statistical matching, language models and geographic checks to establish which site a source describes and who operates it. I evaluate both the matches we get wrong and the facilities we miss." },
+      { label: "From a run to a usable dataset", text: "I build review software that puts locations on a map alongside their evidence, makes changes between runs visible and lets our team resolve exceptions. AlphaX reports 3.2 million asset locations linked to securities across the platform." },
+    ],
+    technologies: ["Python", "Agentic Orchestration", "MCP", "Entity Resolution", "Model Evaluation"],
   },
   {
+    id: "dunnhumby",
     title: "Research Engineer",
     company: "dunnhumby",
-    period: "2025",
+    period: "Mar 2025 – Jan 2026",
     description:
-      "Developed NLP and LLM systems for data insight synthesis. Contributed to core functionality involving vector embeddings, cost modelling, impact prediction, and dynamic product ranking.",
+      "After my promotion in Customer Decision Sciences, I designed and maintained a language-model system for automated business reporting and analysis.",
+    highlights: [
+      { label: "Decision modelling", text: "Built modules for cost modelling, impact prediction and dynamic product ranking." },
+      { label: "Teaching", text: "Trained new hires in Python and PySpark." },
+    ],
     technologies: ["Python", "SQL", "PySpark", "AWS", "GCP", "Machine Learning"],
     promotion: true,
   },
   {
+    id: "dunnhumby-associate",
     title: "Associate Research Engineer",
     company: "dunnhumby",
-    period: "2023 - 2025",
+    period: "Sep 2023 – Mar 2025",
     description:
-      "Built a complete ML pipeline using autoencoders on a 5M customer dataset for Tesco Mobile handset assortment. Delivered projects generating £829K in business value. Refactored codebases and removed external API dependencies.",
+      "I worked on customer decision science in retail, from choosing a handset assortment to understanding customer groups.",
+    highlights: [
+      { label: "Tesco Mobile", text: "Used autoencoders to optimise handset assortment on a dataset of five million customers." },
+      { label: "Customer profiling", text: "Generated £829K+ in measured business value through customer profiling projects." },
+      { label: "Engineering", text: "Refactored code, introduced tests and removed external API dependencies." },
+    ],
     technologies: ["Python", "SQL", "PySpark", "AWS", "GCP", "Data Pipelines"],
   },
   {
+    id: "singh-lab",
     title: "Research Assistant",
     company: "Singh Lab, Brown University",
-    period: "2022 - 2023",
+    period: "May 2023 – Present",
     description:
-      "Conducted X chromosome dosage compensation research as part of the NSF-funded IISAGE initiative. Developed computational models for cross-species ageing biomarker analysis across 11 research laboratories.",
+      "Developed deep-learning and computational genomics pipelines for ageing research as part of IISAGE, an NSF-funded collaboration across 11 laboratories.",
+    highlights: [
+      { label: "TimeFlies", text: "Co-first author of a Scientific Reports paper on predicting a fruit fly’s age from gene expression." },
+      { label: "My contribution", text: "Developed the computational methods, model and software, and worked on explaining the model’s predictions." },
+      { label: "Ongoing research", text: "Testing whether TimeFlies assigns cells from Alzheimer’s-model flies an older or younger age than the fly’s known age." },
+    ],
     technologies: ["Python", "Deep Learning", "CNN", "Genomics", "Single-cell Analysis"],
   },
 ];
@@ -87,68 +112,82 @@ export const education = [
   },
 ];
 
-export const projects = [
-  {
-    title: "RAG Scholar AI",
-    description:
-      "RAG-based study tool for document Q&A with smart citations and subject-based organisation. Students upload papers and get targeted answers with exact source references.",
-    longDescription:
-      "Students upload research papers, textbooks, and lecture notes, then ask questions to get targeted answers with exact citations. Organizes materials by subject for domain-specific responses and maintains chat history across study sessions.",
-    technologies: ["Python", "LangChain", "FAISS", "NLP"],
-    github: "https://github.com/nikolaitennant/rag_scholar",
-    demo: "https://ragscholarai.web.app",
-    features: [
-      "Upload and chat with PDFs, textbooks, and lecture notes",
-      "Smart citations showing exact source and page numbers",
-      "Subject-based organization for domain-specific responses",
-      "Chat history and session memory across study sessions",
-    ],
-  },
-  {
-    title: "Premier League Projections",
-    description:
-      "ML pipeline analysing 457 data points across Premier League seasons using LightGBM, Random Forest, and SVC with SHAP interpretability.",
-    technologies: ["Python", "LightGBM", "Random Forest", "SHAP"],
-    github: "https://github.com/nikolaitennant/Premier-League-Result-Projections",
-  },
-  {
-    title: "SenID - Senescence Detection",
-    description:
-      "Computer vision for identifying senescent cells using nuclear morphology. Achieved 0.96 AUC with 1/100th the training samples. 2nd place, hackathon (225+ participants).",
-    technologies: ["Python", "Computer Vision", "Deep Learning", "CNN"],
-  },
-];
+export const ragScholar = {
+  title: "RAG Scholar",
+  description: "Ask a question about your lecture notes and jump straight to the page behind the answer. I built the native iOS app in SwiftUI and the document retrieval service in Python and FastAPI.",
+  longDescription: "Materials, chats and progress stay organised by class, with Firebase authentication and Firestore persistence. A companion web demo is also available.",
+  github: "https://github.com/nikolaitennant/rag_scholar",
+  demo: "https://ragscholarai.web.app",
+};
+
+export const premierLeague = {
+  title: "Premier League projections",
+  description: "I combined player performance and bookmaker odds to forecast the outcome of Premier League matches. I compared models on data from 457 games across the 2021/22 and 2022/23 seasons.",
+  result: "Draws were the hardest call. In this LightGBM evaluation, the model picked 55 of 61 home wins and only 2 of 30 draws.",
+  github: "https://github.com/nikolaitennant/Premier-League-Result-Projections",
+  report: "https://github.com/nikolaitennant/Premier-League-Result-Projections/blob/main/report/final%20report.pdf",
+};
+
+export const flowStudio = {
+  title: "Flow Studio",
+  description: "A prototype for planning a timed Vinyasa class. An instructor can lock a sequence they like, change the time available and regenerate the other sections. The planner uses a graph of poses and transitions and keeps a history of edits.",
+};
+export const earendil = {
+  title: "Earendil",
+  description: "A friend and I are building a tool for exploring how a real-world event might unfold. It brings news and source material into a multi-agent simulation, then lets you inspect the run and question the agents about their responses.",
+  foundation: "Our prototype builds on the open-source MiroFish simulation engine.",
+};
+
+export const senidResearch = {
+  motivation: "Senescent cells have stopped dividing, but cells can stop dividing for other reasons. Researchers usually look for several molecular signs together. We asked how much of that distinction a model could recover from one image of the nucleus, and whether what it learned in mice would hold up in humans.",
+  description: "In this unpublished team project, we used Cellpose to isolate individual nuclei and compared a custom CNN with a fine-tuned ResNet50. With the revised split, training on human and mouse images and testing on mouse images gave a ROC AUC of 0.96. The earlier mouse-to-human evaluation gave 0.848. LIME frequently highlighted the nuclear rim. We placed second at a hackathon with over 225 participants.",
+  followUp: "After we built SenID, Anthony Agudelo continued investigating how to recognise a senescent cell. At Brown, he and Nicola Neretti studied hundreds of molecular markers in human cells. Anthony built a classifier using those measurements, taking the question we first explored through nuclear shape into spatial omics.",
+  followUpUrl: "https://aging.brown.edu/news/2026-10-15/students-identifying-senescent-cells",
+  github: "https://github.com/nikolaitennant/SenID",
+  report: "https://github.com/nikolaitennant/SenID/blob/main/Report/SenID%20-%20Write%20up.pdf",
+};
+
+export const airbnb = {
+  title: "What sets the nightly price of an LA Airbnb?",
+  description: "For a team project at Brown, we studied 2022 listings across Los Angeles County. I worked on amenity data, principal component analysis, forward selection, and the linear and lasso regression models.",
+  result: "Lasso missed the nightly price by about $50 on average. Predicting the same mean price for every listing missed by $88. Ordinary linear regression finished within a few cents of lasso.",
+  poster: "/projects/airbnb/poster.pdf",
+  github: "https://github.com/xinrui-wang1/AirbnbPrice",
+};
+
+export const cityStudy = {
+  title: "Homicide rates in US cities",
+  description: "Our team compared homicide rates per 100,000 residents in 1975, 1995 and 2014. We kept cities with a full year of reporting and used k-means and Tableau maps to explore which cities changed groups over time.",
+  github: "https://github.com/nikolaitennant/homiciderates",
+  report: "https://github.com/nikolaitennant/homiciderates/blob/main/report/Report.pdf",
+};
 
 export const publication = {
-  title: "TimeFlies: an RNA-seq ageing clock for Drosophila",
-  authors: "Tennant, N.*, Okonkwo, A.*, O'Connor-Giles, K., Larshen, E., & Singh, P.",
-  journal: "Nature Scientific Reports",
-  status: "Accepted",
-  link: "https://pubmed.ncbi.nlm.nih.gov/39896546/",
+  title: "An snRNA-seq aging clock for the fruit fly head sheds light on sex-biased aging",
+  authors: "Tennant, N.*, Pavuluri, A.*, Singh, G., Cortez, K., O’Connor-Giles, K., Larschan, E. & Singh, R. (*Equal contribution)",
+  journal: "Scientific Reports",
+  status: "Published · 2026",
+  contribution: "I worked on the computational methodology, model development, and software, and contributed to model explanation and visualisation.",
+  alzheimersFinding: "In the published study, several genes that helped TimeFlies recognise ageing also showed altered activity in neurons from fly models of Alzheimer’s disease compared with flies of the same age.",
+  alzheimersQuestion: "We’re now testing whether the clock assigns those cells to an older or younger age group than we’d expect from the fly’s actual age. A consistent gap could show us which cell types change most in ways that resemble ageing.",
+  benchmark: "A team at the University of Washington has invited us to include TimeFlies in a proposed comparison of transcriptomic ageing clocks. Our clock predicts four age groups. Many others give an age in days or years. With few independent fly datasets available, we’re discussing how to make that comparison fair.",
+  link: "https://www.nature.com/articles/s41598-026-48613-0",
   description:
-    "Developed a deep learning ageing clock achieving 95% accuracy and 0.99 AUC on Drosophila age prediction. Identified ageing biomarker genes with in vivo validation.",
+    "Co-developed TimeFlies, a deep-learning model that estimates donor age from single-nucleus RNA sequencing data. It achieved 94.6% accuracy and a 0.945 F1 score in the fruit fly head.",
   longDescription:
     "As part of the NSF-funded IISAGE initiative, developed TimeFlies as a single-cell transcriptomic ageing clock that classifies donor age based on genome-wide gene expression. Used explainability methods to identify key biomarker genes including lncRNA:roX1, validated experimentally with in vivo survival studies. Sex-specific clocks revealed significant differences in ageing pathways between males and females.",
   keyFindings: [
-    "1D CNN achieving 95% accuracy, 0.99 AUC",
-    "Model generalises across all cell types",
-    "Identified sex-biased ageing mechanisms",
+    "1D CNN with 94.6% accuracy and 0.945 F1",
+    "Model generalises across cell types in the fly head",
+    "Identified sex-biased ageing signatures",
     "Validated with in vivo survival studies",
   ],
   collaboration: "NSF-funded IISAGE initiative across 11 research institutions",
 };
 
 export const skills = {
-  "Languages": ["Python", "SQL", "R", "TypeScript", "Bash", "Git"],
-  "ML & AI": ["PyTorch", "TensorFlow", "LangChain", "FAISS", "NLP", "Computer Vision", "Deep Learning"],
-  "Mathematics": ["Linear Algebra", "Statistical Modelling", "Bayesian Analysis"],
-  "Data & Cloud": ["PySpark", "Pandas", "NumPy", "AWS", "GCP", "Databricks", "Docker"],
-  "Specialised": ["RAG Systems", "LLMs", "Agentic AI", "Genomics", "MLOps"],
+  "Agentic AI": ["Orchestration", "RAG", "Entity Resolution", "LangGraph", "LangChain", "FAISS"],
+  "Model development": ["Evaluation", "PyTorch", "TensorFlow", "NLP", "Computer Vision", "Statistical Modelling"],
+  "Data & infrastructure": ["Geospatial Validation", "PySpark", "BigQuery", "Databricks", "Docker", "AWS", "Google Cloud", "CI/CD"],
+  "Languages": ["Python", "SQL", "R", "Rust", "TypeScript", "Swift"],
 };
-
-export const stats = [
-  { value: "4.0", label: "MSc GPA, Brown" },
-  { value: "1st", label: "Author, Nature" },
-  { value: "Top 1%", label: "Hackathon, 225+" },
-  { value: "£829K", label: "Business Value" },
-];

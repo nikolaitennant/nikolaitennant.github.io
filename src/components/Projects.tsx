@@ -1,98 +1,78 @@
-"use client";
-
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import { ExternalLink, Github, Code, Brain, Eye } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import { GlowingEffect } from "@/components/ui/glowing-effect";
-import { projects } from "@/data/portfolio";
-
-const icons = [Code, Brain, Eye];
+import { airbnb, cityStudy, earendil, flowStudio, premierLeague, ragScholar } from "@/data/portfolio";
+import Orchestration from "./Orchestration";
 
 export default function Projects() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.1 });
-
   return (
-    <section id="projects" className="relative px-6 py-32" ref={ref} data-peeks='[{"msg":"RAG Scholar AI is his proudest side project","s":"r","y":"50%"},{"msg":"0.96 AUC on SenID — impressive","s":"l","y":"40%"},{"msg":"225 people in that hackathon!","s":"r","y":"60%"}]'>
-      <div className="mx-auto max-w-6xl">
-        <motion.h2
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="mb-16 text-center font-heading text-4xl font-bold tracking-tight sm:text-5xl"
-        >
-          Projects
-        </motion.h2>
+    <section id="projects" aria-labelledby="projects-heading" className="projects-page mx-auto max-w-6xl px-5 sm:px-8">
+      <h1 id="projects-heading">Projects</h1>
 
-        <ul className="grid grid-cols-1 gap-4 md:grid-cols-12 lg:gap-4">
-          {projects.map((project, idx) => {
-            const Icon = icons[idx % icons.length];
-            // Make first card span more columns
-            const area = idx === 0
-              ? "md:[grid-area:1/1/2/7]"
-              : idx === 1
-              ? "md:[grid-area:1/7/2/13]"
-              : "md:[grid-area:2/1/3/13]";
+      <article id="rag-scholar" aria-labelledby="scholar-heading" className="relative scroll-mt-28 rounded-[1.25rem] border border-border p-2 md:rounded-[1.5rem] md:p-3">
+        <GlowingEffect className="portfolio-project-glow" spread={40} glow disabled={false} proximity={64} inactiveZone={0.01} borderWidth={3} />
+        <div className="relative grid items-center gap-6 rounded-xl border border-border bg-background p-5 md:grid-cols-[1fr_1.1fr] md:gap-9 md:p-8">
+          <div>
+            <p className="work-credit">Independent app · Since 2025</p>
+            <h2 id="scholar-heading">{ragScholar.title}</h2>
+            <p className="work-description">{ragScholar.description}</p>
+            <Orchestration example="scholar" />
+            <div className="paper-links">
+              <a href={ragScholar.demo}>Try the web demo <ArrowUpRight size={14} aria-hidden="true" /></a>
+              <a href={ragScholar.github}>RAG Scholar code <ArrowUpRight size={14} aria-hidden="true" /></a>
+            </div>
+          </div>
+          <figure>
+            <Image src="/rag-scholar-preview.png" width={1728} height={988} sizes="(max-width: 767px) 90vw, 46vw" alt="RAG Scholar’s web interface with course materials and recent chats" className="h-auto w-full rounded-lg border border-border" />
+            <figcaption>The companion web app, open to a student’s workspace.</figcaption>
+          </figure>
+        </div>
+      </article>
 
-            return (
-              <motion.li
-                key={project.title}
-                initial={{ opacity: 0, y: 40 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: 0.2 + idx * 0.15 }}
-                className={`min-h-[14rem] list-none ${area}`}
-              >
-                <div className="relative h-full rounded-[1.25rem] border-[0.75px] border-border p-2 md:rounded-[1.5rem] md:p-3">
-                  <GlowingEffect
-                    spread={40}
-                    glow={true}
-                    disabled={false}
-                    proximity={64}
-                    inactiveZone={0.01}
-                    borderWidth={3}
-                  />
-                  <div className="relative flex h-full flex-col justify-between gap-6 overflow-hidden rounded-xl border-[0.75px] bg-background p-6 shadow-sm dark:shadow-[0px_0px_27px_0px_rgba(45,45,45,0.3)] md:p-6">
-                    <div className="relative flex flex-1 flex-col justify-between gap-3">
-                      <div className="w-fit rounded-lg border-[0.75px] border-border bg-muted p-2">
-                        <Icon className="h-4 w-4" />
-                      </div>
-                      <div className="space-y-3">
-                        <h3 className="pt-0.5 text-xl leading-[1.375rem] font-semibold tracking-[-0.04em] md:text-2xl md:leading-[1.875rem] text-balance text-foreground">
-                          {project.title}
-                        </h3>
-                        <p className="text-sm leading-[1.125rem] md:text-base md:leading-[1.375rem] text-muted-foreground">
-                          {project.description}
-                        </p>
-                      </div>
-                      <div className="flex flex-wrap gap-2 pt-2">
-                        {project.technologies.map((tech) => (
-                          <span key={tech} className="rounded-full border border-border px-3 py-1 text-[11px] text-muted-foreground font-mono">
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                      <div className="flex items-center gap-4 pt-2">
-                        {project.github && (
-                          <a href={project.github} target="_blank" rel="noopener noreferrer"
-                            className="flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground">
-                            <Github size={14} /> Code
-                          </a>
-                        )}
-                        {project.demo && (
-                          <a href={project.demo} target="_blank" rel="noopener noreferrer"
-                            className="flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground">
-                            <ExternalLink size={14} /> Demo
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </motion.li>
-            );
-          })}
-        </ul>
-      </div>
+      <article id="earendil" aria-labelledby="earendil-heading" className="city-project">
+        <div><p className="work-credit">Work in progress · Built with a friend</p><h2 id="earendil-heading">{earendil.title}</h2></div>
+        <div><p className="work-description">{earendil.description}</p><p className="work-description">{earendil.foundation}</p></div>
+      </article>
+      <article id="flow-studio" aria-labelledby="flow-heading" className="city-project">
+        <div><p className="work-credit">Private prototype · Class planning</p><h2 id="flow-heading">{flowStudio.title}</h2></div>
+        <p className="work-description">{flowStudio.description}</p>
+      </article>
+
+      <article id="premier-league" aria-labelledby="football-heading" className="football-project">
+        <div>
+          <p className="work-credit">Sports modelling</p>
+          <h2 id="football-heading">{premierLeague.title}</h2>
+          <p className="work-description">{premierLeague.description}</p>
+          <p className="work-description">{premierLeague.result}</p>
+          <div className="paper-links">
+            <a href={premierLeague.report}>Read my report <ArrowUpRight size={14} aria-hidden="true" /></a>
+            <a href={premierLeague.github}>Forecasting code <ArrowUpRight size={14} aria-hidden="true" /></a>
+          </div>
+        </div>
+        <figure>
+          <a href="/premier-league-matrix.png" aria-label="Open the full-size match prediction matrix">
+            <Image src="/premier-league-matrix.png" width={1864} height={1454} sizes="(max-width: 767px) 80vw, 25vw" alt="LightGBM confusion matrix. Of 30 draws, 10 were predicted as away wins, 2 as draws and 18 as home wins." className="h-auto w-full" />
+          </a>
+          <figcaption>Predicted and actual outcomes for 150 matches.</figcaption>
+        </figure>
+      </article>
+      <article id="airbnb" aria-labelledby="airbnb-heading" className="football-project">
+        <div><p className="work-credit">Statistical learning · Brown University, 2023</p><h2 id="airbnb-heading">{airbnb.title}</h2>
+          <p className="work-description">{airbnb.description}</p><p className="work-description">{airbnb.result}</p>
+          <div className="paper-links"><a href={airbnb.poster}>View our poster (PDF) <ArrowUpRight size={14} aria-hidden="true" /></a><a href={airbnb.github}>Analysis in R <ArrowUpRight size={14} aria-hidden="true" /></a></div>
+        </div>
+        <figure><a href={airbnb.poster}><Image src="/projects/airbnb/regression.webp" width={988} height={557} alt="Predicted versus observed nightly prices for linear and lasso regression, from the team poster" sizes="(max-width: 767px) 85vw, 24rem" /></a><figcaption>Both models tended to underestimate the most expensive listings.</figcaption></figure>
+      </article>
+      <article id="city-study" aria-labelledby="city-heading" className="city-project">
+        <div><p className="work-credit">Collaborative data analysis</p><h2 id="city-heading">{cityStudy.title}</h2></div>
+        <div>
+          <p className="work-description">{cityStudy.description}</p>
+          <div className="paper-links">
+            <a href={cityStudy.report}>Report and maps <ArrowUpRight size={14} aria-hidden="true" /></a>
+            <a href={cityStudy.github}>Data and notebook <ArrowUpRight size={14} aria-hidden="true" /></a>
+          </div>
+        </div>
+      </article>
     </section>
   );
 }

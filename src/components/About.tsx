@@ -34,7 +34,7 @@ export default function About() {
       </div>
       <aside data-pip-view="timeflies" className="about-aside" aria-label="Selected publication">
         <p className="work-credit">Selected publication</p>
-        <Link className="about-paper-image" href="/research/"><Image src="/research/timeflies/figure-6.png" alt="Model evaluation and architecture from the TimeFlies paper" width={2008} height={902} sizes="(max-width: 699px) 85vw, 28vw" /></Link>
+        <Link className="about-paper-image" href="/research/"><Image src="/research/timeflies/figure-6.webp" alt="Model evaluation and architecture from the TimeFlies paper" width={2008} height={902} sizes="(max-width: 699px) 85vw, 28vw" /></Link>
         <h2>TimeFlies</h2>
         <p>Ananya Pavuluri and I share first authorship on our paper in <i>Scientific Reports</i>, a Nature Portfolio journal.</p>
         <Link href="/research/" className="work-link">Read about the paper <ArrowRight size={15} aria-hidden="true" /></Link>

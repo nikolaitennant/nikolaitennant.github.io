@@ -18,15 +18,16 @@ const figures = {
 };
 
 function ManuscriptFigure({ figure }: { figure: typeof figures.results }) {
-  const file = `/research/timeflies/figure-${figure.number}.png`;
+  const file = `/research/timeflies/figure-${figure.number}`;
+  const original = file + ".png";
   return (
     <figure data-pip-view={`timeflies-${figure.number}`} className="paper-figure">
-      <a href={file} className="paper-figure-image" aria-label={`Open full-size manuscript figure ${figure.number}`}>
-        <Image src={file} alt={figure.alt} width={2008} height={figure.height} sizes="(max-width: 700px) 100vw, 60vw" />
+      <a href={original} className="paper-figure-image" aria-label={`Open full-size manuscript figure ${figure.number}`}>
+        <Image src={file + ".webp"} alt={figure.alt} width={2008} height={figure.height} sizes="(max-width: 700px) 100vw, 60vw" />
       </a>
       <figcaption>
         <p><strong>Figure {figure.number}.</strong> {figure.caption}</p>
-        <a href={file} aria-label={`View figure ${figure.number} at full size`}><Maximize2 size={13} aria-hidden="true" /> Full size</a>
+        <a href={original} aria-label={`View figure ${figure.number} at full size`}><Maximize2 size={13} aria-hidden="true" /> Full size</a>
       </figcaption>
     </figure>
   );
@@ -43,7 +44,7 @@ export function ResearchHighlight() {
           <Link href="/research/" className="work-link">TimeFlies in Scientific Reports <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
         <figure data-pip-view="timeflies-6">
-          <Link href="/research/#model-heading"><Image src="/research/timeflies/figure-6.png" alt="TimeFlies model comparison and convolutional architecture from the published paper" width={2008} height={902} sizes="(max-width: 700px) 100vw, 50vw" /></Link>
+          <Link href="/research/#model-heading"><Image src="/research/timeflies/figure-6.webp" alt="TimeFlies model comparison and convolutional architecture from the published paper" width={2008} height={902} sizes="(max-width: 700px) 100vw, 50vw" /></Link>
           <figcaption>Figure 6, Tennant, Pavuluri et al. (2026). <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.</figcaption>
         </figure>
         <Link data-pip-view="senid" href="/research/#senid" className="home-senid">

@@ -49,7 +49,7 @@ function Role({ id }: { id: string }) {
     {id === "dunnhumby-associate" && <RetailFigure />}
     {id === "singh-lab" && <figure className="career-paper" data-pip-view="timeflies-6">
       <Link href="/research/#model-heading" aria-label="Explore the published TimeFlies model">
-        <Image src="/research/timeflies/figure-6.png" width={2008} height={902} sizes="(max-width:600px) 78vw, 350px" alt="Figure 6 compares five model families and diagrams the neural network that predicts donor age." />
+        <Image src="/research/timeflies/figure-6.webp" width={2008} height={902} sizes="(max-width:600px) 78vw, 350px" alt="Figure 6 compares five model families and diagrams the neural network that predicts donor age." />
       </Link>
       <figcaption><Link href="/research/#model-heading">TimeFlies, Fig. 6 <ArrowRight size={13} aria-hidden="true" /></Link><br />Tennant, Pavuluri et al. · <i>Scientific Reports</i> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></figcaption>
     </figure>}

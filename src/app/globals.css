@@ -1386,7 +1386,7 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
 .ghost-enter-hint { margin-right: 0.3rem; font-family: inherit; font-size: 0.72rem; color: hsl(var(--muted-foreground)); }
 @media (hover: none) { .ghost-enter-hint { display: none; } }
 /* Pip's perch shares the chapter's bottom edge and clears the footer as it enters. */
-.companion-position { height: 0; position: sticky; bottom: 0; z-index: 55; pointer-events: none; }
+.companion-position { height: 0; position: sticky; bottom: 0; z-index: 55; overflow-x: clip; pointer-events: none; }
 .companion-position > aside { position: absolute; right: max(1rem, env(safe-area-inset-right)); bottom: max(.85rem, env(safe-area-inset-bottom)); pointer-events: auto; }
 .pip-companion, .ghost-visit { --pip-paper: #f8f2e5; --pip-edge: #cabfa9; --pip-accent: #66593d; max-width: calc(100vw - 2rem); }
 .dark :is(.pip-companion,.ghost-visit) { --pip-paper: #151a20; --pip-edge: #404c57; --pip-accent: #b6cdd9; }

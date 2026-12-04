@@ -31,7 +31,7 @@ test("each model call reserves quota and tools resolve only to published evidenc
     assert.equal(url, "https://api.openai.com/v1/responses");
     const payload = JSON.parse(init.body);
     assert.equal(payload.store, false);
-    assert.equal(payload.model, "gpt-5-nano");
+    assert.equal(payload.model, "gpt-6-luna");
     assert(payload.max_output_tokens <= limits.outputTokens);
     calls.push(payload);
     return Response.json({ status: "completed", output: outputs.shift() ?? [{ type: "message", content: [{ type: "output_text", text: "A model answer." }] }] });
@@ -52,7 +52,10 @@ test("each model call reserves quota and tools resolve only to published evidenc
   const figure = await (await post("Show me the TimeFlies diagram")).json();
   assert.equal(figure.mediaId, "timeflies-6");
   assert.equal(calls[1].tool_choice.name, "show_figure");
-  assert(calls[2].input.includes("four donor ages"));
+  const figureInput = calls[2].input[0].content;
+  assert(figureInput[0].text.includes("four donor ages"));
+  assert.deepEqual(figureInput[1], { type: "input_image", image_url: "https://nikolaitennant.com/research/timeflies/figure-6.png", detail: "low" });
+  assert.equal(figureInput.length, 2);
   assert(figure.references.every(link => link.href.startsWith("/research/")));
   outputs.push([toolCall("guide_visit", { ids: ["cv", "alphax"] })]);
   const tour = await (await post("Show me around")).json();
@@ -60,6 +63,7 @@ test("each model call reserves quota and tools resolve only to published evidenc
   outputs.push([toolCall("read_current_section", {})]);
   const view = await (await post("What does this show?", undefined, { scope: "rag-answer" })).json();
   assert(view.references.some(link => link.href.endsWith("ios-answer.webp")));
+  assert.equal(calls[6].input[0].content[1].image_url, "https://nikolaitennant.com/projects/rag-scholar/ios-answer.webp");
   assert.equal(calls.length, 7);
   const last = await Promise.all([post("Hi"), post("Hello")]);
   assert.deepEqual(last.map(result => result.status).sort(), [200, 429]);

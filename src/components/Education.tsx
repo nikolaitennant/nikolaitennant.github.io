@@ -16,7 +16,7 @@ export default function Education({ level }: { level: "bachelors" | "masters" })
       <p>{masters
         ? "I stayed at Brown for statistical learning and data engineering. For our final statistical learning project, my teammates and I modelled nightly Airbnb prices in Los Angeles and studied which listings our predictions missed."
         : "My history coursework covered law, colonial America and Stalinism. Alongside it, I became a Data Science Fellow, led a team in Brown’s Data Science Club and worked on machine learning for the Earth and environment."}</p>
-      {masters && <Link className="degree-project" href="/projects/#airbnb">
+      {masters && <Link className="degree-project" href="/projects/#airbnb" data-pip-view="airbnb-results">
         <Image src="/projects/airbnb/regression.webp" width={988} height={557} sizes="92px" alt="Two plots comparing predicted and observed prices" />
         <span>Our Los Angeles pricing study <ArrowRight size={14} aria-hidden="true" /></span>
       </Link>}

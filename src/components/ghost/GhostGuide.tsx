@@ -150,7 +150,7 @@ export default function GhostGuide({ dock = false, mine }: { dock?: boolean; min
           </div>
         ) : !mine && (
           <p className="ghost-flight-hint" aria-hidden="true">
-            {reaction === "hello" ? "Hi there." : preview || <span className="tap-hint">Tap Pip to say hello</span>}
+            {preview || <span className="tap-hint">Tap to call Pip over</span>}
           </p>
         )}
       </div>

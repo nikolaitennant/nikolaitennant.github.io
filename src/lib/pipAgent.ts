@@ -1,10 +1,10 @@
 import { alphaMethodology, portfolioNotes, type ChatMessage, type PortfolioLink } from "../data/ghostNotes";
-import { mediaById, pipMedia } from "../data/pipMedia";
+import { mediaById, pipMedia, type PipMedia } from "../data/pipMedia";
 import { pipView } from "../data/pipViews";
 import { usableAnswer } from "./pipPrompts";
 
 type Tool = { type: "function"; name: string; description: string; strict: true; parameters: Record<string, unknown> };
-export type ModelStep = { instructions: string; input: string; tools?: readonly Tool[]; tool_choice?: "required" | { type: "function"; name: string }; max_output_tokens: number };
+export type ModelStep = { instructions: string; input: string; imageId?: PipMedia["id"]; tools?: readonly Tool[]; tool_choice?: "required" | { type: "function"; name: string }; max_output_tokens: number };
 export type ToolCall = { name: string; arguments: string };
 type Generate = (step: ModelStep) => Promise<{ text: string; calls: ToolCall[] }>;
 export type Turn = { question: string; history: Pick<ChatMessage, "role" | "text">[]; scope?: string; page: string };
@@ -33,7 +33,7 @@ export async function runPipTurn(turn: Turn, generate: Generate): Promise<PipRep
   const wantsImage = /\b(?:show|see|display|open|pull up|bring up)\b/i.test(turn.question) && /\b(?:diagram|figure|image|photo|screenshot|picture|plot|chart|painting|microscopy)\b/i.test(turn.question);
   const wantsVisit = /\b(?:show me around|(?:take|give) me (?:to|a tour)|tour (?:the|this)|guide me|go to|open the .+ page)\b/i.test(turn.question);
   const decision = greeting
-    ? await generate({ instructions: "Respond to this casual message the way a colleague would in a chat, in a few everyday words. A single stray letter can be a tentative hello. Skip introductions, wordplay and suggestions.", input: turn.question, max_output_tokens: 100 })
+    ? await generate({ instructions: "Greet this visitor to a professional portfolio in a few everyday words. A single stray letter can be a tentative hello. Use normal sentence case. Skip personal questions, introductions and wordplay.", input: turn.question, max_output_tokens: 100 })
     : await generate({ instructions: firstStep, input, tools, tool_choice: wantsImage ? { type: "function", name: "show_figure" } : wantsVisit ? { type: "function", name: "guide_visit" } : "required", max_output_tokens: 350 });
   if (!decision.calls.length) {
     reply.text = usableAnswer(decision.text);
@@ -42,6 +42,7 @@ export async function runPipTurn(turn: Turn, generate: Generate): Promise<PipRep
   }
 
   const evidence: object[] = [];
+  let image: PipMedia | undefined;
   function cite(link?: PortfolioLink) {
     if (link && !reply.references.some(existing => existing.href === link.href)) reply.references.push(link);
   }
@@ -64,11 +65,13 @@ export async function runPipTurn(turn: Turn, generate: Generate): Promise<PipRep
     } else if (call.name === "read_current_section" && view) {
       source(view.noteId); cite(view.link);
       evidence.push({ section: view.label, facts: view.fact });
+      image ??= mediaById(turn.scope);
     } else if (call.name === "show_figure" && !reply.mediaId) {
       const item = mediaById(args.id);
       if (!item) continue;
       source(item.topic); cite({ href: item.href, label: item.label });
       reply.mediaId = item.id;
+      image = item;
       evidence.push({ displayed: item.label, caption: item.caption });
     } else if (call.name === "guide_visit" && !reply.stops.length) {
       const wanted = /\b(?:take|tour|visit|show|guide|open|jump|bring|go|navigate|around|lead|walk|explore|yes|please do)\b/i.test(turn.question);
@@ -81,10 +84,10 @@ export async function runPipTurn(turn: Turn, generate: Generate): Promise<PipRep
       evidence.push({ destinations: reply.stops.map(stop => stop.label) });
     }
   }
-  const instructions = reply.mediaId
-    ? finalStep + " The image and its title are visible. Add one short sentence explaining a specific detail or relationship in the caption so the visitor knows what to look at."
+  const instructions = image
+    ? finalStep + " The visitor can see this image. Give one concrete observation supported by the figure and its caption. Use the published caption for fine labels and measurements. Leave out guesses about colours, locations or clusters."
     : finalStep;
-  const result = await generate({ instructions, input: input + "\nPublished tool results\n" + JSON.stringify(evidence).slice(0, 6600), max_output_tokens: 420 });
+  const result = await generate({ instructions, input: input + "\nPublished tool results\n" + JSON.stringify(evidence).slice(0, 6600), imageId: image?.id, max_output_tokens: 420 });
   reply.text = usableAnswer(result.text);
   if (!reply.text) throw new Error("Empty model answer");
   return reply;

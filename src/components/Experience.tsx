@@ -2,10 +2,12 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, ChevronDown, GraduationCap, LineChart, Microscope, Smartphone, Waypoints } from "lucide-react";
 import { education, experience } from "@/data/portfolio";
 import Education from "./Education";
 import GhostArtwork from "./ghost/GhostArtwork";
+import RetailFigure from "./RetailFigure";
 
 const roleIcons: Record<string, typeof Microscope> = {
   "singh-lab": Microscope,
@@ -22,6 +24,12 @@ const stops = [
   })),
 ];
 const current = stops.length - 1;
+const landmarks = [
+  { id: "brown-history", short: "Brown", art: "brown", caption: "Van Wickle Gates, Providence" },
+  { id: "singh-lab", short: "Singh Lab", art: "lab", caption: "Drosophila melanogaster" },
+  { id: "dunnhumby-associate", short: "dunnhumby", art: "retail", caption: "The handset assortment study" },
+  { id: "naturealpha", short: "AlphaX", art: "mine", caption: "An open-pit copper mine" },
+];
 
 function Role({ id }: { id: string }) {
   const role = experience.find(item => item.id === id);
@@ -32,9 +40,18 @@ function Role({ id }: { id: string }) {
       <ul className="timeline-facts">{role.highlights.map(item => <li key={item.label}>{item.text}</li>)}</ul>}
     {role.product && <div className="station-links">
       <a href={role.product.href} className="work-link">{role.product.name} <ArrowUpRight size={14} aria-hidden="true" /></a>
-      <Link className="work-link" href="/#asset-globe">Explore my public-data globe <ArrowRight size={14} aria-hidden="true" /></Link>
+      <Link className="degree-project" href="/#asset-globe">
+        <Image src="/models/escondida-satellite.webp" width={768} height={768} sizes="92px" alt="Satellite view of the terraced Escondida copper mine in Chile" />
+        <span>Explore an operating site on my public-data globe <ArrowRight size={14} aria-hidden="true" /></span>
+      </Link>
     </div>}
-    {id === "singh-lab" && <Link className="work-link" href="/research/#model-heading">See the published TimeFlies model <ArrowRight size={14} aria-hidden="true" /></Link>}
+    {id === "dunnhumby-associate" && <RetailFigure />}
+    {id === "singh-lab" && <figure className="career-paper" data-pip-view="timeflies-6">
+      <Link href="/research/#model-heading" aria-label="Explore the published TimeFlies model">
+        <Image src="/research/timeflies/figure-6.png" width={2008} height={902} sizes="(max-width:600px) 78vw, 350px" alt="Figure 6 compares five model families and diagrams the neural network that predicts donor age." />
+      </Link>
+      <figcaption><Link href="/research/#model-heading">TimeFlies, Fig. 6 <ArrowRight size={13} aria-hidden="true" /></Link><br />Tennant, Pavuluri et al. · <i>Scientific Reports</i> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></figcaption>
+    </figure>}
   </>;
 }
 
@@ -126,9 +143,10 @@ export default function Experience() {
   }
   return <section data-pip-view="career" className="career-path mx-auto max-w-6xl px-5 sm:px-8" id="experience" aria-labelledby="path-heading">
     <header className="path-intro">
-      <h1 id="path-heading">Experience</h1>
-      <p>I studied history at Brown. Since then I’ve built an ageing clock with biologists, helped retailers decide which phones to stock and built AI that finds where companies operate.</p>
-      <a className="work-link" href="#naturealpha" onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); choose(current, true); }}>My current role at AlphaX <ArrowDown size={15} aria-hidden="true" /></a>
+      <div className="path-title"><p>Providence <span aria-hidden="true">⟶</span> London</p><h1 id="path-heading">Experience</h1></div>
+      <div className="path-preface"><p>I studied history at Brown. Since then I’ve built an ageing clock with biologists, helped retailers decide which phones to stock and built AI that finds where companies operate.</p>
+        <a className="work-link" href="#naturealpha" onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); choose(current, true); }}>My current role at AlphaX <ArrowDown size={15} aria-hidden="true" /></a>
+      </div>
       <svg className="path-tide" aria-hidden="true" viewBox="0 0 360 96" preserveAspectRatio="none">
         <path d="M-8 32C60 4 108 9 160 41S288 82 369 27V43C295 99 223 88 157 58S55 18-8 52Z"/>
         <path d="M-8 54C74 8 115 33 171 61S297 90 369 44V66C302 99 233 109 163 80S60 42-8 75Z"/>
@@ -136,7 +154,13 @@ export default function Experience() {
       </svg>
     </header>
     <div className="route-column">
-      <p className="road-instruction" id="road-instruction">Open a stop along the road.</p>
+      <nav className="route-index" aria-label="Jump to an institution">
+        {landmarks.map(place => <a key={place.id} href={"#" + place.id} onClick={event => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault(); choose(stops.findIndex(stop => stop.id === place.id), true);
+        }}>{place.short} <ArrowDown size={12} aria-hidden="true" /></a>)}
+      </nav>
+      <p className="sr-only" id="road-instruction">Open a stop along the road.</p>
       <div className="career-strip" ref={strip}>
       <svg className="strip-road" aria-hidden="true">
         <defs><path id="career-road-path" className="map-track"/></defs>
@@ -146,7 +170,12 @@ export default function Experience() {
       <ol className="map-stations" aria-label="Career stops" aria-describedby="road-instruction">
         {stops.map((stop, index) => {
           const active = selected === index, Icon = stop.icon;
-          return <li key={stop.id} className="map-station" data-active={active}>
+          const place = landmarks.find(item => item.id === stop.id);
+          return <li key={stop.id} className="map-station" data-pip-view={stop.id} data-active={active} data-landmark={place?.art}>
+            {place && <figure className="route-landmark">
+              <Image src={"/experience/" + place.art + ".webp"} width={590} height={365} alt="" sizes="(max-width:650px) 80px, (max-width:959px) 145px, 235px" />
+              <figcaption>{place.caption}</figcaption>
+            </figure>}
             <h2 className="station-heading"><button type="button" className="map-stop" onClick={() => choose(index)} aria-expanded={active} aria-controls={stop.id} aria-label={stop.label + ", " + stop.title}
               aria-describedby={active ? stop.id + "-date" : stop.id + "-date " + stop.id + "-summary"}>
               <span className="map-date" id={stop.id + "-date"}>{stop.period}</span>

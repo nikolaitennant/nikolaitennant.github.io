@@ -111,7 +111,7 @@ const ghost: Note = {
   match: /\b(pip|ghost|paper bird|origami|this (?:chatbot|assistant|chat)|cursor)\b/i,
   reference: { href: "/guide/", label: "How Pip works" },
   summary: "Pip is the folded-paper bird guiding visitors around this portfolio. Pip follows the pointer, flaps and hops when clicked. Ask about the current manuscript figure, mine or career stop and Pip uses that section’s facts. For broader questions a language model selects sources, answers and links to the work.",
-  details: "Pip uses a language model for every reply. It can read public portfolio and CV entries, look up the currently selected section, show a published figure, and choose stops for a requested tour. Its hosted model uses a rate-limited server. The conversation follows you between chapters, and returning Home starts fresh unless you select Back to chat during a tour.",
+  details: "Pip uses a language model for every chat reply. Its tools can read public portfolio and CV entries, look up the current section, inspect an original public image alongside its caption and choose stops for a tour. Between questions the paper bird sometimes makes a flight and lands on a branch. The animation runs in the browser. The conversation follows you between chapters, and returning Home starts fresh unless you select Back to chat during a tour.",
 };
 const background: Note = {
   id: "education",
@@ -146,7 +146,7 @@ const career: Note = {
   match: /\b(who|about nikolai|job|employer|career|experience|work|role|based|location|london)\b/i,
   reference: { href: "/experience/", label: "Full experience" },
   summary: "Nikolai is a London-based AI engineer. He joined AlphaX (NatureAlpha) in January 2026 after two research engineering roles at dunnhumby.",
-  details: experience.map(roleFacts).join("\n"),
+  details: "The career road has six stops. Its four paper illustrations mark Brown’s Van Wickle Gates, a fruit fly in Singh Lab, the dunnhumby handset study and an open-pit mine for AlphaX. Open a stop to see the credentials or original work, including the TimeFlies manuscript figure and a statistical learning poster." + "\n" + experience.map(roleFacts).join("\n"),
 };
 const cv: Note = {
   id: "cv",

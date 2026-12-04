@@ -1,6 +1,6 @@
 export const pipMedia = [
   { id: "timeflies-6", topic: "timeflies", label: "TimeFlies · Figure 6", src: "/research/timeflies/figure-6.png", href: "/research/#model-heading",
-    caption: "The right side shows how the convolutional network maps a nucleus’s gene expression to one of four donor ages. The left compares five model families on held-out data." },
+    caption: "Panel A compares test F1 scores for five model families. The CNN has the highest bar. Panel B shows one nucleus’s expression across 15,992 genes entering a one-dimensional convolutional network and a softmax layer assigning one of four donor ages." },
   { id: "timeflies-1", topic: "timeflies", label: "TimeFlies · Figure 1", src: "/research/timeflies/figure-1.png", href: "/research/#publications",
     caption: "These panels compare performance across cell types and identify genes that contributed to the age predictions." },
   { id: "rag-answer", topic: "rag-scholar", label: "RAG Scholar · Cited answer", src: "/projects/rag-scholar/ios-answer.webp", href: "/projects/#rag-scholar",

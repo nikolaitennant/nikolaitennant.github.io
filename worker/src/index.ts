@@ -132,7 +132,14 @@ export default {
       const ledger = env.PIP_USAGE.get(env.PIP_USAGE.idFromName("portfolio-usage-v1"));
       async function generate(step: ModelStep) {
         if (request.signal.aborted) throw status(499);
-        if (encoder.encode(JSON.stringify(step)).length > limits.inputBytes) throw status(413);
+        const { imageId, ...parameters } = step;
+        const image = mediaById(imageId);
+        const input = image ? [{ role: "user", content: [
+          { type: "input_text", text: step.input },
+          { type: "input_image", image_url: "https://nikolaitennant.com" + image.src, detail: "low" },
+        ] }] : step.input;
+        const payload = JSON.stringify({ ...parameters, input, model: "gpt-6-luna", store: false, text: { verbosity: "low" }, reasoning: { effort: "none" } });
+        if (encoder.encode(payload).length > limits.inputBytes) throw status(413);
         const reservation = await ledger.fetch(new Request("https://usage/reserve", {
           method: "POST", headers: { "X-Pip-Visitor": visitor },
         }));
@@ -140,7 +147,7 @@ export default {
         if (reservation.status !== 204) throw status(503);
         const upstream = await fetch("https://api.openai.com/v1/responses", {
           method: "POST", headers: { Authorization: "Bearer " + env.OPENAI_API_KEY, "Content-Type": "application/json" },
-          body: JSON.stringify({ model: "gpt-5-nano", store: false, text: { verbosity: "low" }, reasoning: { effort: "minimal" }, ...step }),
+          body: payload,
           signal: AbortSignal.timeout(15000),
         });
         if (!upstream.ok) {

@@ -1,5 +1,6 @@
 import { portfolioNotes, type PortfolioLink } from "./ghostNotes";
 import { mineSites } from "./mineSites";
+import { pipMedia } from "./pipMedia";
 import { education, experience, publication, senidResearch } from "./portfolio";
 
 type View = { noteId: string; label: string; fact?: string; link?: PortfolioLink; question?: string };
@@ -50,6 +51,9 @@ detail("senid-results", "senid", "SenID · Cross-species results", "The ResNet50
 detail("senid-follow-up", "senid", "Anthony’s follow-up at Brown", senidResearch.followUp, senidResearch.followUpUrl);
 detail("art", "about", "Nikolai’s artwork", "The two pieces shown are an orange street painting and a charcoal still life from Nikolai’s AP Studio Art portfolio. The three-dimensional stained-glass plague doctor’s mask is a separate artwork he made.", "/about/#art");
 detail("cv", "cv", "Nikolai’s CV", "The web CV brings together his experience, publication, education and projects. Download the one-page CV as a PDF.", "/cv/");
+for (const image of pipMedia) {
+  if (!views.has(image.id)) detail(image.id, image.topic, image.label, image.caption, image.href);
+}
 
 export function pipView(id: unknown): View | undefined {
   if (typeof id !== "string") return;

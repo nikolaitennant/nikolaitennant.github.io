@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { motion, useSpring, useTransform, useVelocity } from "framer-motion";
 
 import GhostArtwork from "./GhostArtwork";
+import PaperBranch from "./PaperBranch";
 
 const glide = { stiffness: 135, damping: 19, mass: 0.85, restDelta: 0.15 };
 
@@ -27,6 +28,41 @@ export default function GhostFlight({ compact, onGreet }: { compact: boolean; on
     const clamp = (v: number, limit: number) => Math.max(-limit, Math.min(limit, v));
     let blinkTimer: number | undefined;
     let wingTimer: number | undefined;
+    let idleTimer: number | undefined;
+    let landTimer: number | undefined;
+    let returnTimer: number | undefined;
+    let lastAttention = performance.now();
+
+    function leaveBranch() {
+      clearTimeout(landTimer);
+      clearTimeout(returnTimer);
+      delete surface.dataset.perched;
+    }
+
+    function scheduleGlide(first = false) {
+      clearTimeout(idleTimer);
+      if (compact || preference.matches || document.hidden) return;
+      idleTimer = window.setTimeout(() => {
+        const bounds = surface.getBoundingClientRect();
+        if (bounds.bottom > 0 && bounds.top < innerHeight && performance.now() - lastAttention > 6000
+          && !world.querySelector("input:focus, textarea:focus") && !document.querySelector("dialog[open]")) {
+          const range = Math.max(0, (bounds.width - body.offsetWidth) / 2 - 8);
+          const perchX = (Math.random() > .5 ? 1 : -1) * range * (.48 + Math.random() * .45);
+          const perchY = Math.max(0, (bounds.height - body.offsetHeight) / 2) * .5;
+          surface.style.setProperty("--landing-x", (perchX - body.offsetWidth * .14) + "px");
+          surface.style.setProperty("--landing-y", (perchY + body.offsetWidth * .21) + "px");
+          surface.dataset.perched = "approaching";
+          body.dataset.facing = perchX < 0 ? "right" : "left";
+          x.set(-perchX * .37); y.set(-Math.max(9,perchY)); fly();
+          landTimer = window.setTimeout(() => {
+            body.dataset.facing = perchX < 0 ? "left" : "right";
+            x.set(perchX); y.set(perchY); fly(); surface.dataset.perched = "landing";
+          }, 730);
+          returnTimer = window.setTimeout(() => { leaveBranch(); fly(); x.set(0); y.set(0); }, 4600 + Math.random() * 2100);
+        }
+        scheduleGlide();
+      }, first ? 8500 + Math.random() * 4000 : 19000 + Math.random() * 17000);
+    }
 
     function fly() {
       if (preference.matches) return;
@@ -36,6 +72,7 @@ export default function GhostFlight({ compact, onGreet }: { compact: boolean; on
     }
 
     function settle(immediate = false) {
+      leaveBranch();
       window.clearTimeout(blinkTimer);
       window.clearTimeout(wingTimer);
       delete body.dataset.flying;
@@ -48,6 +85,8 @@ export default function GhostFlight({ compact, onGreet }: { compact: boolean; on
 
     function approach(clientX: number, clientY: number) {
       if (preference.matches) return;
+      lastAttention = performance.now();
+      leaveBranch();
       const bounds = surface.getBoundingClientRect();
       const dx = clientX - (bounds.left + bounds.width / 2);
       const dy = clientY - (bounds.top + bounds.height / 2);
@@ -90,7 +129,7 @@ export default function GhostFlight({ compact, onGreet }: { compact: boolean; on
       approach(bounds.left + bounds.width / 2, bounds.top + bounds.height / 2);
     }
     const returnHome = () => settle();
-    const reset = () => settle(true);
+    const reset = () => { settle(true); scheduleGlide(true); };
     let width = surface.clientWidth;
     let height = surface.clientHeight;
     const resize = new ResizeObserver(() => {
@@ -100,17 +139,21 @@ export default function GhostFlight({ compact, onGreet }: { compact: boolean; on
       reset();
     });
     resize.observe(surface);
+    scheduleGlide(true);
     world.addEventListener("pointermove", follow, { passive: true });
     world.addEventListener("pointerleave", returnHome);
     world.addEventListener("focusin", attend);
     surface.addEventListener("click", beckon);
     preference.addEventListener("change", reset);
+    document.addEventListener("visibilitychange", reset);
     return () => {
       world.removeEventListener("pointermove", follow);
       world.removeEventListener("pointerleave", returnHome);
       world.removeEventListener("focusin", attend);
       surface.removeEventListener("click", beckon);
       preference.removeEventListener("change", reset);
+      document.removeEventListener("visibilitychange", reset);
+      window.clearTimeout(idleTimer);
       resize.disconnect();
       settle(true);
     };
@@ -118,6 +161,7 @@ export default function GhostFlight({ compact, onGreet }: { compact: boolean; on
 
   return (
     <button ref={field} type="button" className="ghost-flight" aria-label="Call Pip over" onClick={onGreet}>
+      {!compact && <PaperBranch className="ghost-landing-twig" />}
       <motion.span aria-hidden="true" className="ghost-flight-shadow" style={{ x, scale: shadowScale }} />
       <motion.span ref={figure} aria-hidden="true" className="ghost-flight-body" style={{ x, y, rotate: lean }}>
         <span className="ghost-flight-float">

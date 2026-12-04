@@ -19,15 +19,15 @@ export default function HomeHighlights() {
 
         <article data-pip-view="alphax" id="experience" className="work-lead">
           <div className="work-byline">
-            <a href={experience[0].companyUrl} className="work-source">NatureAlpha <ArrowUpRight size={14} aria-hidden="true" /></a>
+            <a href={experience[0].companyUrl} className="work-source">AlphaX (NatureAlpha) <ArrowUpRight size={14} aria-hidden="true" /></a>
             <p>AI Engineer</p>
           </div>
           <div className="work-lead-copy">
-            <h3>Building the agents behind AlphaX</h3>
+            <h3>Where does a company actually operate?</h3>
             <p className="work-description">
-              A company name is the starting point. I build agents that follow its subsidiaries, discover mines, plants and other operating sites, and check what their search missed. AlphaX uses the resulting locations to measure risks such as flood or drought site by site.
+              I build the multi-agent system that discovers and validates companies’ operating sites. A company can be headquartered in London while its exposure to drought lies at a mine half a world away.
             </p>
-            <Link className="work-link" href="/experience/#naturealpha">My role at NatureAlpha <ArrowRight size={16} aria-hidden="true" /></Link>
+            <Link className="work-link" href="/experience/#naturealpha">My role at AlphaX <ArrowRight size={16} aria-hidden="true" /></Link>
             <p className="asset-data-note">Explore open power-plant and mine data on this globe, or visit <a href="https://alphax.ai/#platform">AlphaX’s own map</a>.</p>
           </div>
           <FootprintGlobe />

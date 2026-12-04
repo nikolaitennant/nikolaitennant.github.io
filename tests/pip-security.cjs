@@ -1,0 +1,92 @@
+const { after, test } = require("node:test");
+const assert = require("node:assert/strict");
+const { execFileSync } = require("node:child_process");
+const { mkdtempSync, rmSync } = require("node:fs");
+const { tmpdir } = require("node:os");
+const { join } = require("node:path");
+
+const compiled = mkdtempSync(join(tmpdir(), "pip-test-"));
+after(() => rmSync(compiled, { recursive: true, force: true }));
+execFileSync(process.execPath, [require.resolve("typescript/bin/tsc"), "worker/src/index.ts", "--outDir", compiled,
+  "--target", "es2022", "--module", "commonjs", "--resolveJsonModule", "--esModuleInterop", "--skipLibCheck"]);
+const { default: worker, PipUsage } = require(join(compiled, "worker/src/index.js"));
+const { limits } = require(join(compiled, "worker/src/limits.js"));
+
+function ledger() {
+  const records = new Map();
+  let lock = Promise.resolve();
+  return new PipUsage({ storage: {
+    transaction(task) {
+      const run = lock.then(() => task({ get: key => structuredClone(records.get(key)), put: (key, value) => records.set(key, structuredClone(value)) }));
+      lock = run.catch(() => {});
+      return run;
+    },
+  } });
+}
+
+test("each model call reserves quota and tools resolve only to published evidence", async t => {
+  const usage = ledger(), calls = [], outputs = [];
+  const env = { OPENAI_API_KEY: "fixture", PIP_USAGE: { idFromName: n => n, get: () => usage } };
+  t.mock.method(globalThis, "fetch", async (url, init) => {
+    assert.equal(url, "https://api.openai.com/v1/responses");
+    const payload = JSON.parse(init.body);
+    assert.equal(payload.store, false);
+    assert.equal(payload.model, "gpt-5-nano");
+    assert(payload.max_output_tokens <= limits.outputTokens);
+    calls.push(payload);
+    return Response.json({ status: "completed", output: outputs.shift() ?? [{ type: "message", content: [{ type: "output_text", text: "A model answer." }] }] });
+  });
+  function post(question, origin = "https://nikolaitennant.com", fields = {}) {
+    return worker.fetch(new Request("https://worker.test/api/chat", {
+      method: "POST", headers: { Origin: origin, "Content-Type": "application/json", "CF-Connecting-IP": "192.0.2.1" },
+      body: JSON.stringify({ action: "turn", question, history: [], page: "/", ...fields }),
+    }), env);
+  }
+  assert.equal((await post("Hi", "https://unrelated.example")).status, 403);
+  assert.equal((await post("x".repeat(501))).status, 400);
+  assert.equal(calls.length, 0);
+  assert.equal((await (await post("h")).json()).text, "A model answer.");
+  assert.equal(calls[0].tools, undefined);
+  const toolCall = (name, args) => ({ type: "function_call", name, arguments: JSON.stringify(args) });
+  outputs.push([toolCall("show_figure", { id: "timeflies-6" })]);
+  const figure = await (await post("Show me the TimeFlies diagram")).json();
+  assert.equal(figure.mediaId, "timeflies-6");
+  assert.equal(calls[1].tool_choice.name, "show_figure");
+  assert(calls[2].input.includes("four donor ages"));
+  assert(figure.references.every(link => link.href.startsWith("/research/")));
+  outputs.push([toolCall("guide_visit", { ids: ["cv", "alphax"] })]);
+  const tour = await (await post("Show me around")).json();
+  assert.deepEqual(tour.stops.map(stop => stop.href), ["/cv/", "/experience/#naturealpha"]);
+  outputs.push([toolCall("read_current_section", {})]);
+  const view = await (await post("What does this show?", undefined, { scope: "rag-answer" })).json();
+  assert(view.references.some(link => link.href.endsWith("ios-answer.webp")));
+  assert.equal(calls.length, 7);
+  const last = await Promise.all([post("Hi"), post("Hello")]);
+  assert.deepEqual(last.map(result => result.status).sort(), [200, 429]);
+  assert.equal(calls.length, 8);
+});
+
+test("visitor, daily and monthly limits apply across windows and roll over at UTC boundaries", async t => {
+  const usage = ledger();
+  let now = Date.UTC(2026, 10, 1, 0);
+  t.mock.method(Date, "now", () => now);
+  const reserve = visitor => usage.fetch(new Request("https://usage/reserve", {
+    method: "POST", headers: { "X-Pip-Visitor": visitor.toString(16).padStart(64, "0") },
+  }));
+  for (let i = 0; i < limits.perVisitorDay; i++) {
+    if (i && i % limits.perWindow === 0) now += 600000;
+    assert.equal((await reserve(1)).status, 204);
+  }
+  assert.equal((await reserve(1)).status, 429);
+  for (let i = limits.perVisitorDay; i < limits.perDay; i++) assert.equal((await reserve(i + 1)).status, 204);
+  assert.equal((await reserve(100)).status, 429);
+  for (let i = limits.perDay; i < limits.perMonth; i++) {
+    if (i % limits.perDay === 0) now += 86400000;
+    assert.equal((await reserve(i + 1)).status, 204);
+  }
+  const full = await reserve(1000);
+  assert.equal(full.status, 429);
+  assert(Number(full.headers.get("Retry-After")) > 86400);
+  now = Date.UTC(2026, 11, 1);
+  assert.equal((await reserve(1)).status, 204);
+});

@@ -6,7 +6,7 @@ export const personalInfo = {
   email: "nikolaitennant@gmail.com",
   linkedin: "https://www.linkedin.com/in/nikolai-tennant/",
   github: "https://github.com/nikolaitennant",
-  bio: "Nikolai is an AI engineer in London. He studied history and data science at Brown, built machine-learning and business reporting systems at dunnhumby, and now develops AI at NatureAlpha. He also studies ageing with Brown’s Singh Lab and builds independent software projects.",
+  bio: "Nikolai is an AI engineer in London. He studied history and data science at Brown, built machine-learning and business reporting systems at dunnhumby, and now builds AI at AlphaX (NatureAlpha). He also studies ageing with Brown’s Singh Lab and builds independent software projects.",
   citizenship: "Dual US/UK citizen",
 };
 
@@ -14,19 +14,21 @@ export const experience = [
   {
     id: "naturealpha",
     title: "AI Engineer",
-    company: "NatureAlpha",
-    companyUrl: "https://www.naturealpha.ai/about",
+    company: "AlphaX (NatureAlpha)",
+    companyUrl: "https://alphax.ai/about.html",
     period: "Jan 2026 – Present",
     description:
-      "Give the system a company and it works out where that business operates. I build the agents, tools and software that run that investigation for AlphaX. A mine can operate under a local subsidiary’s name, appear twice in industry data and still be missing from the parent company’s map. Finding it, placing it accurately and knowing what else to look for are all part of the job.",
-    product: { name: "AlphaX’s published methodology", href: "https://alphax.ai/asset-location-data.html" },
-    highlights: [
-      { label: "Directing the investigation", text: "I build the orchestration that lets a lead agent profile a company and its subsidiaries, divide the search between agents and bring their findings back together. The plan changes as they learn which businesses, countries and types of site the company actually operates." },
-      { label: "Finding and placing sites", text: "I develop the tools agents use to match operators across industry datasets, discover facilities on the web and establish their coordinates. A match on a company name and a pin at its head office can both look convincing. The system checks the operating site, its evidence and how precisely it has been located." },
-      { label: "Knowing what’s missing", text: "I build checks for duplicate sites, implausible coordinates and gaps in a company’s footprint. If a business operates in a country where the agents found nothing, the system can send them back to investigate before it delivers the data." },
-      { label: "Running and delivering the work", text: "I build the software that queues companies, runs and resumes investigations, tracks their cost and delivers the resulting datasets. Each site carries its operating context and sources into AlphaX, where investors can assess exposure to nature, climate and geopolitical risk. AlphaX reports 3.2 million locations linked to securities across the platform." },
+      "I build the multi-agent system that takes a company name and finds its operating sites around the world. Those sites are the starting point for measuring nature and climate risk in AlphaX.",
+    story: [
+      "Take a mining group. Its annual report might name a subsidiary, a registry might list the local operator, and both might refer to the same mine. I build the software that orchestrates that research and the statistical models that help decide when records describe the same place.",
+      "Finding a name is only part of the job. I work on geospatial validation and coverage so we can tell whether a coordinate belongs to the mine and whether we’ve missed other operations. I also build the mapping and delivery software that turns that research into asset data people can use in AlphaX.",
     ],
-    technologies: ["Python", "Agentic Orchestration", "MCP", "Entity Resolution", "Model Evaluation"],
+    product: { name: "Read AlphaX’s published methodology", href: "https://alphax.ai/asset-location-data.html#process" },
+    highlights: [
+      { label: "Discovery and matching", text: "Build multi-agent orchestration for company research and statistical models to match records across sources." },
+      { label: "Validation and delivery", text: "Develop geospatial validation, coverage evaluation and production software to deliver operating-site data in AlphaX." },
+    ],
+    technologies: ["Python", "Multi-agent orchestration", "Statistical modelling", "Geospatial validation"],
   },
   {
     id: "dunnhumby",
@@ -77,7 +79,8 @@ export const education = [
     degree: "MSc Data Science",
     school: "Brown University",
     location: "Providence, RI",
-    gpa: "4.0/4.0",
+    academicRecord: "All A grades in graded MSc coursework",
+    awarded: "October 2023",
     period: "2022 - 2023",
     achievements: [
       "Singh Lab Research Assistant",
@@ -93,10 +96,11 @@ export const education = [
     ],
   },
   {
-    degree: "BA History (Data Science minor)",
+    degree: "BA in History · Undergraduate Certificate in Data Fluency",
     school: "Brown University",
     location: "Providence, RI",
-    gpa: "3.6/4.0",
+    academicRecord: "Undergraduate Certificate in Data Fluency",
+    awarded: "May 2023",
     period: "2018 - 2022",
     achievements: [
       "Data Science Club Team Lead",
@@ -169,7 +173,7 @@ export const publication = {
   authors: "Tennant, N.*, Pavuluri, A.*, Singh, G., Cortez, K., O’Connor-Giles, K., Larschan, E. & Singh, R. (*Equal contribution)",
   journal: "Scientific Reports",
   status: "Published · 2026",
-  contribution: "I worked on the computational methodology, model development, and software, and contributed to model explanation and visualisation.",
+  contribution: "I developed the computational methods, model and software for TimeFlies. Ananya Pavuluri and I worked together on explaining and visualising its predictions.",
   alzheimersFinding: "In the published study, several genes that helped TimeFlies recognise ageing also showed altered activity in neurons from fly models of Alzheimer’s disease compared with flies of the same age.",
   alzheimersQuestion: "We’re now testing whether the clock assigns those cells to an older or younger age group than we’d expect from the fly’s actual age. A consistent gap could show us which cell types change most in ways that resemble ageing.",
   benchmark: "A team at the University of Washington has invited us to include TimeFlies in a proposed comparison of transcriptomic ageing clocks. Our clock predicts four age groups. Many others give an age in days or years. With few independent fly datasets available, we’re discussing how to make that comparison fair.",

@@ -109,7 +109,7 @@ export default function FootprintGlobe() {
     beforeFlight = useRef(initialView);
   const current = useRef(initialView);
   const pointers = useRef(new Map<number, Position>());
-  const press = useRef<Position>();
+  const press = useRef<Position | undefined>(undefined);
   const focusReturn = useRef<HTMLElement | null>(null);
   const [view, setView] = useState(initialView);
   const [points, setPoints] = useState<Point[]>([]);

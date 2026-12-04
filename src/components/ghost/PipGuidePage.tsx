@@ -15,8 +15,8 @@ export default function GuidePageContent() {
         </p>
         <details className="role-workflow">
           <summary>How Pip answers</summary>
-          <p>When you point to a figure, a mine or an iPhone screen, Pip uses the facts for that item. Naming a project takes you straight to its sources. For a broader question, the model first chooses which portfolio sources to read. You can open the evidence underneath the answer.</p>
-          <p>Ask to see the paper and Pip can take you there. “Show me around” starts a short tour. When the model is unavailable, Pip can still share the original notes.</p>
+          <p>Pip uses a language model. It can read your selected section, look up facts in the public portfolio and CV, show an original figure, or choose stops for a guided visit. Try “Show me the TimeFlies model diagram”. You can follow the sources beneath the answer.</p>
+          <p>Your conversation follows you between chapters. Home starts a fresh conversation. “Back to chat” at the end of a tour returns to the thread you started.</p>
         </details>
       </div>
       <GhostGuide />

@@ -31,7 +31,7 @@ for (const role of experience) {
 }
 education.forEach((degree, i) => {
   const id = i === 0 ? "brown-masters" : "brown-history";
-  detail(id, "education", degree.degree + " at Brown", [degree.period, "GPA " + degree.gpa, "Coursework included " + degree.coursework.join(", ")].join(". "), "/experience/#" + id);
+  detail(id, "education", degree.degree + " at Brown", [degree.period, "Awarded " + degree.awarded, degree.academicRecord, "Coursework included " + degree.coursework.join(", ")].join(". "), "/experience/#" + id);
 });
 for (const site of mineSites) {
   detail(site.id, "asset-globe", site.name, [
@@ -49,7 +49,7 @@ detail("rag-home", "rag-scholar", "RAG Scholar · Class home", "The iPhone class
 detail("senid-results", "senid", "SenID · Cross-species results", "The ResNet50 ROC AUC was 0.947 from human to human, and 0.848 from mouse to human. Training on both species and testing on mouse gave 0.960 in a later stratified split. Those evaluations used different splits.", "/research/#senid-results");
 detail("senid-follow-up", "senid", "Anthony’s follow-up at Brown", senidResearch.followUp, senidResearch.followUpUrl);
 detail("art", "about", "Nikolai’s artwork", "The two pieces shown are an orange street painting and a charcoal still life from Nikolai’s AP Studio Art portfolio. The three-dimensional stained-glass plague doctor’s mask is a separate artwork he made.", "/about/#art");
-detail("cv", "career", "Nikolai’s CV", "The web CV brings together his experience, publication, education and projects. Download the one-page CV as a PDF.", "/cv/");
+detail("cv", "cv", "Nikolai’s CV", "The web CV brings together his experience, publication, education and projects. Download the one-page CV as a PDF.", "/cv/");
 
 export function pipView(id: unknown): View | undefined {
   if (typeof id !== "string") return;

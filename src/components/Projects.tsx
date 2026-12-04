@@ -18,7 +18,7 @@ export default function Projects() {
         <RagScholarFigure />
         <div className="scholar-method">
           <p className="work-description">I wrote the retrieval service in Python and FastAPI and built the iPhone and iPad app in SwiftUI. In document mode, the model is instructed to cite its claims and say when the supplied documents don’t answer the question.</p>
-          <Orchestration example="scholar" />
+          <Orchestration />
           <div className="paper-links">
             <a href={ragScholar.iosSource}>Read the iOS source <ArrowUpRight size={14} aria-hidden="true" /></a>
             <a href={ragScholar.github}>Retrieval code <ArrowUpRight size={14} aria-hidden="true" /></a>

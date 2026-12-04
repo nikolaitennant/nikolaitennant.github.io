@@ -1,14 +1,30 @@
 import { portfolioNotes } from "../data/ghostNotes";
+import { pipMedia, type PipMedia } from "../data/pipMedia";
 
-const catalogue = portfolioNotes
-  .map((note) => note.id + " — " + note.reference.label + ". " + note.summary.split(". ")[0])
-  .join("\n");
-export const selectInstructions = `You route questions for Nikolai's portfolio guide. Use the read-only lookup_portfolio tool. Return only a JSON object {"tool":"lookup_portfolio","ids":["one-id"]}. Choose at most three relevant IDs from the catalogue. Use recent turns to resolve follow-ups. Use an empty list for unrelated questions.\n\nCatalogue:\n${catalogue}`;
-export const answerInstructions =
-  "You are Pip, the paper bird on Nikolai Tennant’s portfolio. Reply conversationally in one short paragraph. Start with the answer and finish as soon as the question is answered. Use only the supplied evidence. When the visitor points to something on screen, describe the selected item and what it means. Distinguish an image of an app from controls a visitor can use on this website. Suggest an action only when the sources say it is available here and the visitor asks how to do it. A named subject or a follow-up about your previous answer takes precedence over unrelated content on screen. For a comparison, address both subjects. Preserve units, dates, study conditions and release status. Only mention missing information needed to answer the question. The interface adds source links.";
+const catalogue = portfolioNotes.map(note => note.id + " — " + note.reference.label).join("\n");
+const pictures = pipMedia.map(image => image.id + " — " + image.label).join("\n");
+export const selectInstructions = `Choose the public portfolio sources that answer the visitor. Use the recent conversation for a follow-up. Select a visual only when the visitor wants to see or discuss one. Each selection must come from the catalogue.\nSources:\n${catalogue}\nVisuals:\n${pictures}`;
+export const lookupTool = {
+  type: "function", name: "lookup_portfolio", strict: true,
+  description: "Retrieve up to three verified portfolio entries and optionally a published image by ID.",
+  parameters: {
+    type: "object", additionalProperties: false, required: ["ids", "visual"],
+    properties: {
+      ids: { type: "array", items: { type: "string", enum: portfolioNotes.map(note => note.id) }, maxItems: 3 },
+      visual: { type: ["string", "null"], enum: [...pipMedia.map(image => image.id), null] },
+    },
+  },
+} as const;
 
-export function answerInput(notes: typeof portfolioNotes, conversation: string) {
-  const overview = notes.map((note) => note.reference.label + ": " + note.summary).join("\n");
-  const evidence = notes.map((note) => note.reference.label + ": " + note.details).join("\n\n");
-  return `Portfolio sources\n${overview}\n\nSupporting details\n${evidence}\n\n${conversation}`;
+export const answerInstructions = "You are Pip, Nikolai Tennant’s paper bird. Speak to one visitor as a knowledgeable colleague. Answer their latest question in one to three short sentences, usually under 55 words. Use the supplied published evidence. Keep who did the work, study conditions, units and dates accurate. Use recent turns to understand follow-ups. If the evidence lacks an answer, say which fact is unknown. Return only the answer. Links and images appear separately.";
+
+export function answerInput(notes: typeof portfolioNotes, conversation: string, image?: PipMedia) {
+  const facts = notes.map(note => note.reference.label + "\n" + note.summary + "\n" + note.details).join("\n\n");
+  return `Published evidence\n${facts}\n${image ? "Figure caption: " + image.caption + "\n" : ""}\n${conversation}`;
+}
+
+// If a provider returns its directions as prose, fall back to the selected published evidence.
+export function usableAnswer(text: string) {
+  if (/\b(?:supplied (?:portfolio )?evidence|system (?:prompt|instructions)|describe the selected item|the interface adds|you are pip|visitor messages provide|return only the answer)\b/i.test(text)) return "";
+  return text.trim();
 }

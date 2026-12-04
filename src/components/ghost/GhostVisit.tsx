@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowRight, X } from "lucide-react";
 import GhostArtwork from "./GhostArtwork";
+import PipPerch from "./PipPerch";
 import { useGhostConversation } from "./GhostConversation";
 import GhostGuide from "./GhostGuide";
 
@@ -12,6 +13,21 @@ export default function GhostVisit() {
   const { visit, nextStop, endVisit, messages } = useGhostConversation();
   const pathname = usePathname();
   const [chatOpen, setChatOpen] = useState(false);
+  const panelId = useId();
+  const returnFocus = useRef(false);
+  const [closedOn, setClosedOn] = useState("");
+  useEffect(() => { setClosedOn(""); }, [pathname]);
+  function closeChat() {
+    returnFocus.current = true;
+    setClosedOn(pathname);
+    setChatOpen(false);
+  }
+  useLayoutEffect(() => {
+    if (!chatOpen && returnFocus.current) {
+      launcher.current?.focus({ preventScroll: true });
+      returnFocus.current = false;
+    }
+  }, [chatOpen]);
   const launcher = useRef<HTMLButtonElement>(null);
   const companion = useRef<HTMLElement>(null);
   const focusOnOpen = useRef(false);
@@ -59,30 +75,33 @@ export default function GhostVisit() {
     return (
       <aside ref={companion} className="pip-companion" aria-label="Pip companion" data-open={chatOpen} data-no-swipe
         onKeyDown={event => {
-          if (event.key === "Escape" && chatOpen) {
-            event.stopPropagation();
-            setChatOpen(false);
-            launcher.current?.focus({ preventScroll: true });
-          }
+          if (event.key === "Escape" && chatOpen) { event.stopPropagation(); closeChat(); }
         }}>
-        {chatOpen && <GhostGuide dock />}
-        <div className="pip-companion-bar">
-          <button type="button" ref={launcher} onClick={event => {
-            focusOnOpen.current = !chatOpen && event.detail === 0;
-            setChatOpen(!chatOpen);
-          }} aria-expanded={chatOpen}>
-            <svg key={pathname} className="visit-character pip-arrival" viewBox="0 0 160 132" aria-hidden="true"><GhostArtwork /></svg>
-            {chatOpen ? "Close conversation" : messages.length ? "Continue with Pip" : "Ask Pip"}
+        {chatOpen ? <div className="pip-chat-panel" id={panelId}>
+          <header className="pip-chat-header">
+            <svg className="visit-character" viewBox="0 0 160 132" aria-hidden="true"><GhostArtwork /></svg>
+            <h2>Pip</h2>
+            <Link href="/guide/" aria-label="About Pip">About</Link>
+            <button type="button" aria-label="Close conversation" onClick={closeChat}><X size={18} /></button>
+          </header>
+          <GhostGuide dock />
+        </div> : <div className="pip-launcher">
+          <button type="button" aria-label="Dismiss Pip" className="pip-dismiss" onClick={() => setDismissed(true)}><X size={13} /></button>
+          <button type="button" ref={launcher} className="pip-call" aria-expanded={false} onClick={event => {
+            focusOnOpen.current = event.detail === 0;
+            setChatOpen(true);
+          }}>
+            <span className="pip-call-label">{messages.length ? "Continue with Pip" : "Ask Pip"}</span>
+            <PipPerch key={pathname} arrive={closedOn !== pathname} />
           </button>
-          {chatOpen ? <Link href="/guide/">How Pip works</Link> : <button type="button" aria-label="Dismiss Pip" onClick={() => setDismissed(true)}><X size={14} aria-hidden="true" /></button>}
-        </div>
+        </div>}
       </aside>
     );
   }
   return (
     <aside className="ghost-visit" aria-label="Pip guided visit" data-no-swipe>
-      <svg className="visit-character" viewBox="0 0 160 132" aria-hidden="true"><GhostArtwork /></svg>
-      <div>
+      <PipPerch key={stop.href} />
+      <div className="pip-tour-copy">
         <p>Pip {visit.stops.length > 1 && <span> · {visit.index + 1} of {visit.stops.length}</span>}</p>
         <strong>{stop.label}</strong>
         <button onClick={() => visit.index < visit.stops.length - 1 ? nextStop() : endVisit(true)}>

@@ -5,9 +5,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowLeft, ArrowRight, Moon, Sun } from "lucide-react";
 import { chapters } from "@/data/navigation";
+import { useGhostConversation } from "./ghost/GhostConversation";
 
 export default function Nav({ index, onStep }: { index: number; onStep: (direction: number) => void }) {
   const pathname = usePathname();
+  const { reset } = useGhostConversation();
   const [dark, setDark] = useState(true);
   const directions = index < 0 ? [] : [
     { page: chapters[index - 1], direction: -1, name: "Previous", icon: ArrowLeft },
@@ -28,7 +30,7 @@ export default function Nav({ index, onStep }: { index: number; onStep: (directi
   return (
     <header className="site-header sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-xl">
       <nav aria-label="Main navigation" className="site-header-inner mx-auto max-w-6xl">
-        <Link href="/" aria-label="NT, Nikolai Tennant home" className="site-brand">
+        <Link href="/" onNavigate={() => { if (pathname === "/") reset(); }} aria-label="NT, Nikolai Tennant home" className="site-brand">
           NT<span aria-hidden="true">.</span>
         </Link>
 
@@ -38,7 +40,7 @@ export default function Nav({ index, onStep }: { index: number; onStep: (directi
 
             return (
               <li key={href}>
-                <Link href={href} aria-current={current} className="site-page-link">
+                <Link href={href} onNavigate={() => { if (href === "/" && current) reset(); }} aria-current={current} className="site-page-link">
                   {label}
                 </Link>
               </li>

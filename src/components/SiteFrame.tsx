@@ -17,7 +17,7 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
   const index = chapters.findIndex(({ href }) => href === pathname);
   const showChapters = index >= 0;
   const main = useRef<HTMLElement>(null);
-  const touchStart = useRef<{ id: number; x: number; y: number }>();
+  const touchStart = useRef<{ id: number; x: number; y: number } | undefined>(undefined);
   const swipeDirection = useRef(0);
 
   useEffect(() => {

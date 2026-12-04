@@ -1,150 +1,147 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, GraduationCap, LineChart, Microscope, Smartphone, Waypoints, type LucideIcon } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, ChevronDown, GraduationCap, LineChart, Microscope, Smartphone, Waypoints } from "lucide-react";
 import { education, experience } from "@/data/portfolio";
-import Orchestration from "./Orchestration";
+import Education from "./Education";
 import GhostArtwork from "./ghost/GhostArtwork";
 
-type Entry = {
-  id: string; title: string; company: string; companyUrl?: string; period: string; description: string;
-  highlights?: { label: string; text: string }[]; technologies: string[]; product?: { name: string; href: string };
-};
-function degreeEntry(index: number, id: string, description: string): Entry {
-  const degree = education[index];
-  return { id, title: degree.degree, company: degree.school, companyUrl: "https://www.brown.edu/", period: degree.period.replace(" - ", " – "), description,
-    highlights: [{ label: "Grade point average", text: degree.gpa }], technologies: degree.coursework };
-}
-const stops: {role: Entry; label: string; shortRole: string; icon: LucideIcon; x: number; y: number}[] = [
-  { role: degreeEntry(1, "brown-history", "I studied history alongside computer science, from the history of law to Stalinism and colonial America. My minor was in data science."), label: "Brown", shortRole: "BA History", icon: BookOpen, x: 96, y: 78 },
-  { role: degreeEntry(0, "brown-masters", "I stayed at Brown for a master’s in data science, studying statistics, machine learning and data engineering. I also joined the Singh Lab to work on ageing."), label: "Brown", shortRole: "MSc Data Science", icon: GraduationCap, x: 300, y: 78 },
-  { role: experience[3], label: "Singh Lab", shortRole: "Ageing research", icon: Microscope, x: 504, y: 78 },
-  { role: experience[2], label: "dunnhumby", shortRole: "Associate", icon: Smartphone, x: 504, y: 217 },
-  { role: experience[1], label: "dunnhumby", shortRole: "Research Engineer", icon: LineChart, x: 300, y: 217 },
-  { role: experience[0], label: "NatureAlpha", shortRole: "AI engineering", icon: Waypoints, x: 96, y: 217 },
+const stops = [
+  { id: "brown-history", label: "Brown", title: "BA in History", period: education[1].period.replace(" - ", " – "), icon: BookOpen },
+  { id: "brown-masters", label: "Brown", title: "MSc in Data Science", period: education[0].period.replace(" - ", " – "), icon: GraduationCap },
+  ...[...experience].reverse().map((role, index) => ({ id: role.id, label: role.company, title: role.title, period: role.period,
+    icon: [Microscope, Smartphone, LineChart, Waypoints][index] })),
 ];
+const current = stops.length - 1;
 
-const legs = ["M96 78H300", "M300 78H504", "M504 78C591 78 591 217 504 217", "M504 217H300", "M300 217H96"];
-const road = legs.join(" ");
-const currentStop = stops.length - 1;
+function Role({ id }: { id: string }) {
+  const role = experience.find(item => item.id === id);
+  if (!role) return <Education level={id === "brown-masters" ? "masters" : "bachelors"} />;
+  return <>
+    <p className="timeline-place">{role.companyUrl ? <a href={role.companyUrl}>{role.company} <ArrowUpRight size={13} aria-hidden="true" /></a> : role.company}</p>
+    <h2>{role.title}</h2><p>{role.description}</p>
+    {role.story ? role.story.map(paragraph => <p key={paragraph}>{paragraph}</p>) :
+      <ul className="timeline-facts">{role.highlights.map(item => <li key={item.label}>{item.text}</li>)}</ul>}
+    {role.product && <a href={role.product.href} className="work-link">{role.product.name} <ArrowUpRight size={14} aria-hidden="true" /></a>}
+    {id === "singh-lab" && <Link className="work-link" href="/research/">TimeFlies in <i>Scientific Reports</i><ArrowRight size={14} aria-hidden="true" /></Link>}
+  </>;
+}
 
 export default function Experience() {
-  const [selected, setSelected] = useState(currentStop);
-  const route = useRef<SVGPathElement>(null);
-  const token = useRef<HTMLSpanElement>(null);
-  const detail = useRef<HTMLElement>(null);
-  const position = useRef<number>();
-  const { role } = stops[selected];
-
-  useEffect(() => {
-    function syncHash() {
-      const hash = window.location.hash.slice(1);
-      const index = stops.findIndex(stop => stop.role.id === hash);
-      if (index >= 0 || !hash) setSelected(index < 0 ? currentStop : index);
-    }
-    syncHash();
-    window.addEventListener("hashchange", syncHash);
-    window.addEventListener("popstate", syncHash);
-    return () => {
-      window.removeEventListener("hashchange", syncHash);
-      window.removeEventListener("popstate", syncHash);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!route.current || !token.current) return;
-    const path = route.current;
-    const piece = token.current;
-    const tracks = path.ownerSVGElement?.querySelectorAll<SVGPathElement>("[data-leg]");
-    if (!tracks) return;
-    const target = Array.from(tracks).slice(0, selected).reduce((sum, leg) => sum + leg.getTotalLength(), 0);
-    const start = position.current ?? target;
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    function place(distance: number) {
-      const point = path.getPointAtLength(distance);
-      piece.style.left = (point.x / 600) * 100 + "%";
-      piece.style.top = (point.y / 310) * 100 + "%";
-      position.current = distance;
-    }
-    if (preference.matches || Math.abs(target - start) < 1) {
-      place(target);
-      return;
-    }
-    const begin = performance.now();
-    const duration = Math.min(850, 300 + Math.abs(start - target) * 0.55);
-    let frame = 0;
-    function tick(now: number) {
-      const t = preference.matches ? 1 : Math.min(1, (now - begin) / duration);
-      place(start + (target - start) * (t * t * (3 - 2 * t)));
-      if (t < 1) frame = requestAnimationFrame(tick);
-    }
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [selected]);
-
-  function visit(event: MouseEvent<HTMLAnchorElement>, index: number) {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
-    event.preventDefault();
-    const hash = "#" + stops[index].role.id;
-    if (window.location.hash !== hash) window.history.pushState(window.history.state, "", hash);
-    setSelected(index);
+  const [selected, setSelected] = useState<number | null>(0);
+  const strip = useRef<HTMLDivElement>(null);
+  const bird = useRef<HTMLSpanElement>(null);
+  const previous = useRef(0);
+  const jump = useRef<string | null>(null);
+  const alignButton = useRef<number | null>(null);
+  function readStop(id: string) {
+    const panel = document.getElementById(id);
+    const stop = panel?.closest(".map-station")?.querySelector<HTMLButtonElement>(".map-stop");
+    stop?.focus({ preventScroll: true });
+    stop?.scrollIntoView({ block: "start", behavior: "instant" });
   }
-
-  return (
-    <section data-pip-view="career" id="experience" className="journey mx-auto max-w-6xl px-5 sm:px-8" aria-labelledby="journey-heading">
-      <header className="journey-heading">
-        <h1 id="journey-heading">Experience</h1>
-        <p>I started at Brown in 2018, studying history before a master’s in data science. My path since then runs from ageing research to retail and AI engineering in London.</p>
-      </header>
-      <div className="journey-layout" data-pip-view={role.id}>
-        <nav data-no-swipe className="journey-navigation" aria-label="Career stops">
-          <p className="journey-instruction">Choose a stop from Brown to NatureAlpha.</p>
-          <div className="journey-board">
-            <svg aria-hidden="true" viewBox="0 0 600 310" preserveAspectRatio="none">
-              <defs>{legs.map(leg => <path data-leg key={leg} d={leg} />)}</defs>
-              <path className="route-edge" d={road} />
-              <path className="route-paving" ref={route} d={road} />
-              <path className="route-line" d={road} />
-              <path className="route-direction" d="m193 73 7 5-7 5m203-10 7 5-7 5m169 59 4 7 4-7m-168 71-7 5 7 5m-204-10-7 5 7 5" />
-            </svg>
-            <span className="journey-piece" ref={token} aria-hidden="true"><svg viewBox="0 0 160 132"><GhostArtwork /></svg></span>
-            <ol>
-              {stops.map(({ role: stop, label, shortRole, icon: Icon, x, y }, index) => (
-                <li key={stop.id} style={{ left: (x / 600) * 100 + "%", top: (y / 310) * 100 + "%" }}>
-                  <a id={stop.id} href={"#" + stop.id} onClick={event => visit(event, index)} aria-current={selected === index ? "step" : undefined} aria-controls="role-detail" aria-label={stop.company + ", " + stop.title}>
-                    <span className="journey-stop-date">{stop.period.split(" – ")[0]}</span>
-                    <span className="journey-marker"><Icon size={20} aria-hidden="true" /></span>
-                    <span className="journey-stop-name">{label}</span>
-                    <span className="journey-stop-role">{shortRole}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <div className="journey-controls">
-            {selected > 0 && <a href={"#" + stops[selected - 1].role.id} onClick={event => visit(event, selected - 1)}><ArrowLeft size={15} aria-hidden="true" /> Previous stop</a>}
-            <button className="journey-read" type="button" onClick={() => { detail.current?.focus({ preventScroll: true }); detail.current?.scrollIntoView({ block: "start" }); }}>
-              {role.id.startsWith("brown-") ? "Read degree" : "Read role"} <ArrowDown size={14} aria-hidden="true" />
-            </button>
-            {selected < currentStop && <a className="journey-forward" href={"#" + stops[selected + 1].role.id} onClick={event => visit(event, selected + 1)}>Next stop <ArrowRight size={15} aria-hidden="true" /></a>}
-          </div>
-        </nav>
-
-        <section ref={detail} id="role-detail" tabIndex={-1} className="journey-detail" aria-labelledby="role-title">
-          <p className="journey-date">{role.period}</p>
-          <h2 id="role-title">{role.title}</h2>
-          {role.companyUrl ? <a href={role.companyUrl} className="journey-company">{role.company} <ArrowUpRight size={14} aria-hidden="true" /></a> : <p className="journey-company">{role.company}</p>}
-          <p className="journey-description">{role.description}</p>
-          {role.highlights && <dl className="journey-facts">{role.highlights.map(fact => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.text}</dd></div>)}</dl>}
-          {role.id === "naturealpha" && <Orchestration example="alphax" />}
-          {role.id === "singh-lab" && <Link href="/research/" className="work-link">My co-first-author paper <ArrowRight size={15} aria-hidden="true" /></Link>}
-          {role.id.startsWith("brown-") && <a href="#education" className="work-link">Full education at Brown <ArrowDown size={15} aria-hidden="true" /></a>}
-          {role.product && <a className="work-link" href={role.product.href}>{role.product.name} <ArrowUpRight size={15} aria-hidden="true" /></a>}
-          <p className="journey-tools">{role.technologies.join(" · ")}</p>
-        </section>
-        <span className="sr-only" role="status">{role.title} at {role.company}</span>
-      </div>
-    </section>
-  );
+  useEffect(() => {
+    let frame = 0;
+    function fromLocation() {
+      const hash = location.hash.slice(1);
+      const id = hash === "education" ? "brown-history" : hash;
+      const index = stops.findIndex(stop => stop.id === id);
+      if (index < 0) return;
+      setSelected(index);
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => readStop(id));
+    }
+    fromLocation();
+    window.addEventListener("hashchange", fromLocation);
+    window.addEventListener("popstate", fromLocation);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("hashchange", fromLocation); window.removeEventListener("popstate", fromLocation); };
+  }, []);
+  useLayoutEffect(() => {
+    const root = strip.current, token = bird.current;
+    if (!root || !token) return;
+    const markers = Array.from(root.querySelectorAll<HTMLElement>(".map-pin"));
+    const track = root.querySelector<SVGPathElement>(".map-track")!;
+    let frame = 0;
+    function draw(animate: boolean) {
+      cancelAnimationFrame(frame);
+      const bounds = root!.getBoundingClientRect();
+      const points = markers.map(marker => { const r = marker.getBoundingClientRect(); return { x: r.left + r.width / 2 - bounds.left, y: r.top + r.height / 2 - bounds.top }; });
+      let d = "M" + points[0].x + " " + points[0].y;
+      const positions = [0];
+      for (let i = 1; i < points.length; i++) {
+        const a = points[i - 1], b = points[i], mid = (a.y + b.y) / 2;
+        d += " C" + a.x + " " + mid + " " + b.x + " " + mid + " " + b.x + " " + b.y;
+        track.setAttribute("d", d);
+        positions.push(track.getTotalLength());
+      }
+      if (selected === null) { token!.hidden = true; return; }
+      token!.hidden = false;
+      const target = positions[selected], start = positions[previous.current] ?? target;
+      const place = (length: number) => {
+        const point = track.getPointAtLength(length);
+        token!.style.transform = "translate(" + point.x + "px," + point.y + "px)";
+      };
+      if (!animate || start === target || matchMedia("(prefers-reduced-motion: reduce)").matches) { place(target); return; }
+      const begin = performance.now(), duration = Math.min(900, 330 + Math.abs(target - start) * .6);
+      function tick(now: number) { const t = Math.min(1, (now - begin) / duration); place(start + (target - start) * t * t * (3 - 2 * t)); if (t < 1) frame = requestAnimationFrame(tick); }
+      frame = requestAnimationFrame(tick);
+    }
+    draw(true);
+    if (selected !== null) previous.current = selected;
+    // ResizeObserver reports initial geometry too. Redraw only for an actual size change.
+    let size = root.offsetWidth + ":" + root.offsetHeight;
+    const observer = new ResizeObserver(() => {
+      const next = root.offsetWidth + ":" + root.offsetHeight;
+      if (next !== size) { size = next; draw(false); }
+    });
+    observer.observe(root);
+    if (jump.current) { readStop(jump.current); jump.current = null; }
+    else if (selected !== null && alignButton.current !== null) {
+      const delta = markers[selected].getBoundingClientRect().top - alignButton.current;
+      if (Math.abs(delta) > 1) window.scrollBy({ top:delta, behavior:"instant" });
+    }
+    alignButton.current = null;
+    return () => { cancelAnimationFrame(frame); observer.disconnect(); };
+  }, [selected]);
+  function choose(index: number, scroll = false) {
+    const id = stops[index].id;
+    if (scroll && selected === index) { readStop(id); return; }
+    const close = selected === index && !scroll;
+    if (scroll) jump.current = id;
+    else alignButton.current = strip.current?.querySelectorAll(".map-pin")[index].getBoundingClientRect().top ?? null;
+    window.history.replaceState(window.history.state, "", close ? location.pathname : "#" + id);
+    setSelected(close ? null : index);
+  }
+  return <section data-pip-view="career" className="career-path mx-auto max-w-6xl px-5 sm:px-8" id="experience" aria-labelledby="path-heading">
+    <header className="path-intro">
+      <svg aria-hidden="true" viewBox="0 0 750 110" preserveAspectRatio="none"><path d="M-30 51C113-18 205 101 367 54S616 8 797 69V87C609 32 507 89 376 93S105 22-30 81Z"/><path d="M-33 89C112 29 229 126 389 91S632 38 790 83V106C632 69 539 119 398 128S110 71-33 117Z"/></svg>
+      <h1 id="path-heading">Experience</h1><p>From a history degree at Brown to building production AI in London.</p>
+      <a className="work-link" href="#naturealpha" onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); choose(current, true); }}>My current role at AlphaX <ArrowDown size={15} aria-hidden="true" /></a>
+    </header>
+    <p className="road-instruction">Choose a stop to explore my work and education.</p>
+    <div className="career-strip" ref={strip}>
+      <svg className="strip-road" aria-hidden="true">
+        <defs><path id="career-road-path" className="map-track"/></defs>
+        <use href="#career-road-path" className="map-edge"/><use href="#career-road-path" className="map-paving"/><use href="#career-road-path" className="map-centre"/>
+      </svg>
+      <span ref={bird} className="strip-bird journey-piece" aria-hidden="true"><svg viewBox="0 0 160 132"><GhostArtwork /></svg></span>
+      <ol className="map-stations" aria-label="Career stops">
+        {stops.map((stop, index) => {
+          const active = selected === index, Icon = stop.icon;
+          return <li key={stop.id} className="map-station" data-active={active}>
+            <h2 className="station-heading"><button type="button" className="map-stop" onClick={() => choose(index)} aria-expanded={active} aria-controls={stop.id} aria-label={stop.label + ", " + stop.title}>
+              <span className="map-date">{stop.period}</span>
+              <span className="map-pin"><Icon size={18} aria-hidden="true" /></span>
+              <span className="map-label"><span>{stop.label}</span><strong>{stop.title}</strong></span>
+              <ChevronDown className="map-chevron" size={16} aria-hidden="true" />
+            </button></h2>
+            <section tabIndex={-1} id={stop.id} data-pip-view={stop.id} className="timeline-content map-detail" hidden={!active} aria-label={stop.label + " · " + stop.title}>
+              {index === 0 && <span id="education" />}<Role id={stop.id} />
+            </section>
+          </li>;
+        })}
+      </ol>
+    </div>
+  </section>;
 }

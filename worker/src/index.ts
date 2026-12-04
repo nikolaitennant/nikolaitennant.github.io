@@ -1,7 +1,9 @@
 import { notesForQuestion, portfolioNotes, type ChatMessage } from "../../src/data/ghostNotes";
-import { selectInstructions, answerInstructions, answerInput } from "../../src/lib/pipPrompts";
-import { pipView, registerGlobeCells, viewLine, withViewSource, type GlobeCell } from "../../src/data/pipViews";
+import { selectInstructions, answerInstructions, answerInput, lookupTool, usableAnswer } from "../../src/lib/pipPrompts";
+import { asksAboutView, pipView, registerGlobeCells, viewLine, withViewSource, type GlobeCell } from "../../src/data/pipViews";
+import { mediaById } from "../../src/data/pipMedia";
 import globe from "../../public/portfolio-globe.json";
+import { runPipTurn, type ModelStep, type ToolCall } from "../../src/lib/pipAgent";
 import { limits } from "./limits";
 export { PipUsage } from "./limits";
 
@@ -59,7 +61,7 @@ function prepare(raw: unknown) {
     : data.question;
   if (typeof q !== "string" || !q.trim() || q.length > 500) return;
   const action = legacy ? "answer" : data.action;
-  if (action !== "select" && action !== "answer") return;
+  if (action !== "turn" && action !== "select" && action !== "answer") return;
   const history: ChatMessage[] = [];
   if (data.history !== undefined) {
     if (!Array.isArray(data.history) || data.history.length > 6) return;
@@ -72,9 +74,10 @@ function prepare(raw: unknown) {
   const page = typeof data.page === "string" && /^\/[\w/#-]{0,100}$/.test(data.page) ? data.page : "/";
   const thread = history.map((h) => h.role + ": " + h.text).join("\n");
   const view = pipView(data.scope);
-  const context = `Page being viewed: ${page}\n${viewLine(view)}${thread ? "Recent conversation:\n" + thread + "\n" : ""}Latest question: ${q.trim()}`;
+  if (action === "turn") return { turn: { question: q.trim(), history, scope: typeof data.scope === "string" ? data.scope : undefined, page } };
+  const context = `Portfolio page: ${page}\n${asksAboutView(q) ? viewLine(view) : ""}${thread ? "Recent conversation:\n" + thread + "\n" : ""}Latest question: ${q.trim()}`;
   if (action === "select")
-    return { instructions: selectInstructions, input: context, max_output_tokens: 150 };
+    return { instructions: selectInstructions, input: context, tools: [lookupTool], tool_choice: { type: "function", name: lookupTool.name }, parallel_tool_calls: false, max_output_tokens: 220 };
   const ids = data.ids ?? [];
   if (
     !Array.isArray(ids) ||
@@ -87,7 +90,7 @@ function prepare(raw: unknown) {
     : notesForQuestion(q, history).slice(0, 3);
   return {
     instructions: answerInstructions,
-    input: answerInput(withViewSource(sources, view, q), context),
+    input: answerInput(withViewSource(sources, view, q), context, mediaById(data.visual)),
     max_output_tokens: limits.outputTokens,
   };
 }
@@ -109,7 +112,6 @@ export default {
     if (request.method === "OPTIONS") return status(204);
     if (request.method !== "POST") return status(405);
     if (!request.headers.get("content-type")?.startsWith("application/json")) return status(415);
-    if (!env.OPENAI_API_KEY || !env.PIP_USAGE) return status(503);
     let raw: unknown;
     try {
       raw = await readBody(request);
@@ -118,7 +120,7 @@ export default {
     }
     const prompt = prepare(raw);
     if (!prompt) return status(400);
-    if (encoder.encode(prompt.instructions + prompt.input).length > limits.inputBytes) return status(413);
+    if (!env.OPENAI_API_KEY || !env.PIP_USAGE) return status(503);
     const ip = request.headers.get("CF-Connecting-IP");
     if (!ip) return status(503);
     try {
@@ -128,54 +130,45 @@ export default {
       );
       const visitor = Array.from(new Uint8Array(key), (v) => v.toString(16).padStart(2, "0")).join("");
       const ledger = env.PIP_USAGE.get(env.PIP_USAGE.idFromName("portfolio-usage-v1"));
-      const reservation = await ledger.fetch(
-        new Request("https://usage/reserve", { method: "POST", headers: { "X-Pip-Visitor": visitor } }),
-      );
-      if (reservation.status === 429)
-        return status(429, { "Retry-After": reservation.headers.get("Retry-After") ?? "600" });
-      if (reservation.status !== 204) return status(503);
-      const upstream = await fetch("https://api.openai.com/v1/responses", {
-        method: "POST",
-        headers: { Authorization: "Bearer " + env.OPENAI_API_KEY, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          model: "gpt-5-nano",
-          store: false,
-          reasoning: { effort: "minimal" },
-          ...prompt,
-        }),
-        signal: AbortSignal.timeout(14000),
-      });
-      if (!upstream.ok) {
-        const message = (await upstream.json().catch(() => ({}))) as { error?: { code?: unknown; param?: unknown } };
-        const code = message.error?.code;
-        const reason =
-          code === "insufficient_quota"
-            ? "provider_quota"
-            : upstream.status === 401 || upstream.status === 403
-              ? "provider_setup"
-              : "provider_unavailable";
-        const label = (value: unknown) => typeof value === "string" && /^[a-z_][a-z0-9_.]{0,60}$/i.test(value) ? value : undefined;
-        console.warn("Pip model request failed", { status: upstream.status, reason, code: label(code), param: label(message.error?.param) });
-        return Response.json({ error: reason }, { status: 503, headers });
+      async function generate(step: ModelStep) {
+        if (request.signal.aborted) throw status(499);
+        if (encoder.encode(JSON.stringify(step)).length > limits.inputBytes) throw status(413);
+        const reservation = await ledger.fetch(new Request("https://usage/reserve", {
+          method: "POST", headers: { "X-Pip-Visitor": visitor },
+        }));
+        if (reservation.status === 429) throw status(429, { "Retry-After": reservation.headers.get("Retry-After") ?? "600" });
+        if (reservation.status !== 204) throw status(503);
+        const upstream = await fetch("https://api.openai.com/v1/responses", {
+          method: "POST", headers: { Authorization: "Bearer " + env.OPENAI_API_KEY, "Content-Type": "application/json" },
+          body: JSON.stringify({ model: "gpt-5-nano", store: false, text: { verbosity: "low" }, reasoning: { effort: "minimal" }, ...step }),
+          signal: AbortSignal.timeout(15000),
+        });
+        if (!upstream.ok) {
+          console.warn("Pip provider unavailable", { status: upstream.status });
+          throw status(503);
+        }
+        const data = await upstream.json() as { status?: string; output?: { type: string; name?: string; arguments?: string; content?: { type: string; text?: string }[] }[] };
+        if (data.status === "incomplete" || !Array.isArray(data.output)) throw status(503);
+        const calls: ToolCall[] = data.output.flatMap(item => item.type === "function_call" && item.name && item.arguments ? [{ name: item.name, arguments: item.arguments }] : []);
+        const text = data.output.filter(item => item.type === "message").flatMap(item => item.content ?? [])
+          .filter(part => part.type === "output_text").map(part => part.text).join("\n").trim().slice(0, 2400);
+        return { calls, text };
       }
-      const data = (await upstream.json()) as {
-        status?: string;
-        output?: { type: string; content?: { type: string; text?: string }[] }[];
-      };
-      const text = data.output
-        ?.filter((item) => item.type === "message")
-        .flatMap((item) => item.content ?? [])
-        .filter((part) => part.type === "output_text")
-        .map((part) => part.text ?? "")
-        .join("\n")
-        .trim()
-        .slice(0, 2400);
-      if (data.status === "incomplete" || !text) return status(503);
-      return Response.json(
-        { output_text: text, output: [{ type: "message", content: [{ type: "output_text", text }] }] },
-        { headers },
-      );
-    } catch {
+      if (prompt.turn) return Response.json(await runPipTurn(prompt.turn, generate), { headers });
+      // Cached versions of the site used separate source selection and answer requests.
+      const result = await generate(prompt as ModelStep);
+      let text = usableAnswer(result.text);
+      if (prompt.tools) {
+        const call = result.calls.find(item => item.name === lookupTool.name);
+        if (!call) return status(503);
+        const args = JSON.parse(call.arguments);
+        if (!Array.isArray(args.ids) || args.ids.length > 3 || args.ids.some((id: unknown) => !portfolioNotes.some(note => note.id === id))) return status(503);
+        text = JSON.stringify({ tool: lookupTool.name, ids: args.ids, visual: mediaById(args.visual)?.id ?? null });
+      }
+      if (!text) return status(503);
+      return Response.json({ output_text: text, output: [{ type: "message", content: [{ type: "output_text", text }] }] }, { headers });
+    } catch (error) {
+      if (error instanceof Response) return error;
       return status(503);
     }
   },

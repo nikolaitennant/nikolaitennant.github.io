@@ -14,12 +14,14 @@ type Note = {
 const roleFacts = (role: typeof experience[number]) =>
   [role.title, role.company, role.period, role.description, ...(role.highlights ?? []).map(item => item.text)].join(" ");
 
+export const alphaMethodology = { href: "https://alphax.ai/asset-location-data.html#process", label: "AlphaX’s published methodology" };
+const publicMethod = "AlphaX’s public methodology starts with the corporate group, combines sector registries with web research, adds location and asset information, checks coverage and verifies coordinates. The company describes both statistical deduplication and spatial plausibility checks.";
 const currentRole: Note = {
   id: "alphax",
   match: /\b(alpha\s?x|nature\s?alpha|geospatial|asset(?:s| intelligence)?|current role|facilit(?:y|ies)|entity (?:resolution|matching)|statistical matching)\b/i,
-  reference: { href: "/experience/#naturealpha", label: "My role at NatureAlpha" },
-  summary: "At NatureAlpha, Nikolai builds the multi-agent systems behind AlphaX’s asset-location data. Starting with a company, agents profile its subsidiaries, find and geolocate its operating sites, check for missing facilities and deliver the results. AlphaX reports 3.2 million locations linked to securities across the platform.",
-  details: roleFacts(experience[0]),
+  reference: { href: "/experience/#naturealpha", label: "My role at AlphaX (NatureAlpha)" },
+  summary: "Nikolai is an AI engineer at AlphaX (NatureAlpha). He builds the multi-agent system that takes a company name and finds its operating sites worldwide. His work spans agent orchestration, statistical modelling for matching records, geospatial validation and delivery of asset-location data in AlphaX. Investors use the platform to understand how nature and climate risks affect the places where companies operate.",
+  details: roleFacts(experience[0]) + " " + publicMethod,
 };
 const pastRoles: Note = {
   id: "dunnhumby",
@@ -109,20 +111,20 @@ const ghost: Note = {
   match: /\b(pip|ghost|paper bird|origami|this (?:chatbot|assistant|chat)|cursor)\b/i,
   reference: { href: "/guide/", label: "How Pip works" },
   summary: "Pip is the folded-paper bird guiding visitors around this portfolio. Pip follows the pointer, flaps and hops when clicked. Ask about the current manuscript figure, mine or career stop and Pip uses that section’s facts. For broader questions a language model selects sources, answers and links to the work.",
-  details: "After you speak to Pip, you can continue the same conversation on other pages or dismiss it. The hosted service uses an OpenAI model through a rate-limited Cloudflare Worker. The optional Mac preview runs an Apple language model on-device. Pip can show sourced portfolio notes when a model is unavailable.",
+  details: "Pip uses a language model for every reply. It can read public portfolio and CV entries, look up the currently selected section, show a published figure, and choose stops for a requested tour. Its hosted model uses a rate-limited server. The conversation follows you between chapters, and returning Home starts fresh unless you select Back to chat during a tour.",
 };
 const background: Note = {
   id: "education",
   match: /\b(education|degrees?|gpa|school|brown|university|studied|graduate|history|msc)\b/i,
   reference: { href: "/experience/#education", label: "Education at Brown" },
-  summary: "Nikolai earned an MSc in Data Science with a 4.0 GPA at Brown University, after a BA in History with a Data Science minor.",
-  details: education.map(e => [e.degree, e.school, e.gpa, e.period, ...e.coursework, ...e.achievements].join(", ")).join("\n"),
+  summary: "Nikolai earned an MSc in Data Science at Brown University, receiving As in every letter-graded MSc course, after a BA in History and an Undergraduate Certificate in Data Fluency.",
+  details: education.map(e => [e.degree, e.school, e.academicRecord, "Awarded " + e.awarded, e.period, ...e.coursework, ...e.achievements].join(", ")).join("\n"),
 };
 const methods: Note = {
   id: "orchestration",
   match: /\b(orchestrat\w*|agentic|agents?|rag|retrieval|langgraph|langchain)\b/i,
-  reference: { href: "/experience/#naturealpha", label: "The AlphaX workflow" },
-  summary: "At NatureAlpha, Nikolai builds the orchestration, research tools and run software that let agents discover a company’s physical footprint. The agents divide the search, reconcile findings, check what is missing and return to the investigation before delivery. He designed RAG Scholar to reduce hallucinations by grounding answers in the user’s documents.",
+  reference: { href: "/experience/#naturealpha", label: "AI engineering at AlphaX" },
+  summary: "Nikolai builds production multi-agent systems at AlphaX (NatureAlpha). His independent project RAG Scholar shows another side of his engineering work. It grounds answers in the reader’s documents and links each citation back to the source.",
   details: [currentRole.summary, rag.summary].join(" "),
 };
 const toolkit: Note = {
@@ -143,8 +145,15 @@ const career: Note = {
   id: "career",
   match: /\b(who|about nikolai|job|employer|career|experience|work|role|based|location|london)\b/i,
   reference: { href: "/experience/", label: "Full experience" },
-  summary: "Nikolai is a London-based AI engineer. He joined NatureAlpha in January 2026 after two research engineering roles at dunnhumby.",
+  summary: "Nikolai is a London-based AI engineer. He joined AlphaX (NatureAlpha) in January 2026 after two research engineering roles at dunnhumby.",
   details: experience.map(roleFacts).join("\n"),
+};
+const cv: Note = {
+  id: "cv",
+  match: /\b(?:cv|résumé|resume|curriculum vitae|qualifications)\b/i,
+  reference: { href: "/cv/", label: "Nikolai’s CV and PDF" },
+  summary: "Nikolai is an AI engineer in London with an MSc in Data Science from Brown, with As in every letter-graded MSc course. His CV covers production AI at AlphaX (NatureAlpha), more than two years at dunnhumby and a co-first-author paper in Scientific Reports.",
+  details: [currentRole.summary, pastRoles.summary, research.summary, background.summary, rag.summary, senid.summary].join(" "),
 };
 const contact: Note = {
   id: "contact",
@@ -155,7 +164,7 @@ const contact: Note = {
 };
 
 const namedNotes = [currentRole, pastRoles, research, alzheimers, benchmark, rag, senid, experiments, cities, pricing, simulation, flow, atlas, ghost];
-export const portfolioNotes = [...namedNotes, about, background, methods, toolkit, career, contact];
+export const portfolioNotes = [...namedNotes, about, background, methods, toolkit, career, cv, contact];
 
 const commonWords = new Set("the and with how who what which where when why his him her you your for can could would should tell take please show find from about that this work project projects portfolio nikolai tennant".split(" "));
 function terms(text: string) {
@@ -176,6 +185,7 @@ function searchNotes(question: string) {
 function explicitNotes(question: string): Note[] {
   const specific = namedNotes.filter(note => note.match.test(question));
   if (specific.length) return specific;
+  if (cv.match.test(question)) return [cv];
   if (contact.match.test(question)) return [contact];
   if (about.match.test(question.replace(/[.?!]+$/, "").trim())) return [about];
   if (background.match.test(question)) return [background];
@@ -191,7 +201,7 @@ function explicitNotes(question: string): Note[] {
   return [];
 }
 
-export type ChatMessage = { role: "ai" | "user"; text: string; references?: PortfolioLink[]; sourceIds?: string[]; viewId?: string; fallback?: boolean };
+export type ChatMessage = { role: "ai" | "user"; text: string; references?: PortfolioLink[]; sourceIds?: string[]; viewId?: string; mediaId?: string };
 
 export function notesForQuestion(question: string, history: ChatMessage[]): Note[] {
   const matches = explicitNotes(question);

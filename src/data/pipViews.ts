@@ -28,7 +28,7 @@ detail("globe-capacity", "asset-globe", "Installed plant capacity", "Brighter do
 
 for (const role of experience) {
   const note = role.id === "naturealpha" ? "alphax" : role.id === "singh-lab" ? "timeflies" : "dunnhumby";
-  detail(role.id, note, role.title + " at " + role.company, role.period + ". " + role.description, "/experience/#" + role.id);
+  detail(role.id, note, role.title + " at " + role.company, role.period + ". " + role.company + " " + role.companyContext + " " + role.description, "/experience/#" + role.id);
 }
 education.forEach((degree, i) => {
   const id = i === 0 ? "brown-masters" : "brown-history";
@@ -49,7 +49,7 @@ detail("rag-source-closed", "rag-scholar", "RAG Scholar · Source closed", "The 
 detail("rag-home", "rag-scholar", "RAG Scholar · Class home", "The iPhone class selector is set to Introduction to Psychology. The sample workspace shows learning progress and recent conversations called Understanding Cognitive Biases and Memory and Learning. The class groups documents and chats by subject.", "/projects/rag-scholar/ios-home.webp", "What’s on this iPhone screen?");
 detail("senid-results", "senid", "SenID · Cross-species results", "The ResNet50 ROC AUC was 0.947 from human to human, and 0.848 from mouse to human. Training on both species and testing on mouse gave 0.960 in a later stratified split. Those evaluations used different splits.", "/research/#senid-results");
 detail("senid-follow-up", "senid", "Anthony’s follow-up at Brown", senidResearch.followUp, senidResearch.followUpUrl);
-detail("art", "about", "Nikolai’s artwork", "The two pieces shown are an orange street painting and a charcoal still life from Nikolai’s AP Studio Art portfolio. The three-dimensional stained-glass plague doctor’s mask is a separate artwork he made.", "/about/#art");
+detail("art", "about", "Nikolai’s artwork", "There are two works here, Baby Octopus in watercolour and a charcoal still life. Nikolai painted a dish he liked to cook on visits to his grandmother in Australia.", "/about/#art");
 detail("cv", "cv", "Nikolai’s CV", "The web CV brings together his experience, publication, education and projects. Download the one-page CV as a PDF.", "/cv/");
 for (const image of pipMedia) {
   if (!views.has(image.id)) detail(image.id, image.topic, image.label, image.caption, image.href);

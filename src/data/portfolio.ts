@@ -6,8 +6,14 @@ export const personalInfo = {
   email: "nikolaitennant@gmail.com",
   linkedin: "https://www.linkedin.com/in/nikolai-tennant/",
   github: "https://github.com/nikolaitennant",
-  bio: "Nikolai is an AI engineer in London. He studied history and data science at Brown, built machine-learning and business reporting systems at dunnhumby, and now builds AI at AlphaX (NatureAlpha). He also studies ageing with Brown’s Singh Lab and builds independent software projects.",
+  bio: "Nikolai is an AI engineer in London. He studied history and data science at Brown, built machine-learning and business reporting systems at dunnhumby, and now builds AI at AlphaX (NatureAlpha). He continues the ageing research he began at Brown with the Singh Lab and builds independent software projects.",
   citizenship: "Dual US/UK citizen",
+};
+
+const dunnhumby = {
+  company: "dunnhumby",
+  companyUrl: "https://www.dunnhumby.com/who-we-are/",
+  companyContext: "helps retailers and brands use shopper data to decide what to stock and how to promote it.",
 };
 
 export const experience = [
@@ -16,10 +22,11 @@ export const experience = [
     title: "AI Engineer",
     company: "AlphaX (NatureAlpha)",
     companyUrl: "https://alphax.ai/about.html",
+    companyContext: "provides investors with geospatial data on nature, climate and geopolitical risk.",
     period: "Jan 2026 – Present",
     mapSummary: "Finding where companies operate, down to the individual site.",
     description:
-      "I build and run the multi-agent system that takes a company name, traces its subsidiaries and finds their operating sites around the world. Investors use those locations in AlphaX to assess nature and climate risk site by site.",
+      "I build and run the multi-agent system behind AlphaX’s asset-location data. Starting with a company name, it traces the corporate group, discovers what each business operates and establishes where those sites are.",
     story: [
       "Take a mining group. A mine can appear under the group name in one source and the local operator’s name in another. I develop the statistical models that help decide when those records describe the same site, and the geospatial checks that test whether its coordinates make sense.",
       "I also build the orchestration that sends research agents back to investigate gaps in coverage, and the mapping and delivery software that gets the results into people’s hands. Across the platform, AlphaX reports 3.2 million asset locations linked to securities.",
@@ -34,7 +41,7 @@ export const experience = [
   {
     id: "dunnhumby",
     title: "Research Engineer",
-    company: "dunnhumby",
+    ...dunnhumby,
     period: "Mar 2025 – Jan 2026",
     mapSummary: "Explaining retail performance with language models.",
     description:
@@ -49,7 +56,7 @@ export const experience = [
   {
     id: "dunnhumby-associate",
     title: "Associate Research Engineer",
-    company: "dunnhumby",
+    ...dunnhumby,
     period: "Sep 2023 – Mar 2025",
     mapSummary: "Customer profiling and Tesco Mobile’s handset range.",
     description:
@@ -63,12 +70,14 @@ export const experience = [
   },
   {
     id: "singh-lab",
-    title: "Research Assistant",
-    company: "Singh Lab, Brown University",
+    title: "TimeFlies research collaboration",
+    company: "Singh Lab",
+    companyUrl: "https://rsinghlab.org/",
+    companyContext: "develops machine-learning methods to combine biological datasets and interpret a model’s predictions.",
     period: "May 2023 – Present",
     mapSummary: "TimeFlies, a single-cell ageing clock published in Scientific Reports.",
     description:
-      "At Brown’s Singh Lab, Ananya Pavuluri and I co-led TimeFlies. We asked whether the gene expression in a single nucleus could tell us how old the fruit fly was. I developed the computational method, neural network and software.",
+      "I joined the lab as a Research Assistant at Brown. Ananya Pavuluri and I co-led TimeFlies, and I developed the computational method and neural network. I still maintain the software.",
     highlights: [
       { label: "TimeFlies", text: "Our model identified the donor’s age group with 94.6% accuracy on held-out fly nuclei. We published the work as co-first authors in Scientific Reports." },
       { label: "Interpreting the model", text: "Ananya and I used SHAP to identify which genes contributed to an age prediction. Our collaborators then tested one of the biological leads in living flies." },
@@ -174,7 +183,8 @@ export const cityStudy = {
 
 export const publication = {
   title: "An snRNA-seq aging clock for the fruit fly head sheds light on sex-biased aging",
-  authors: "Tennant, N.*, Pavuluri, A.*, Singh, G., Cortez, K., O’Connor-Giles, K., Larschan, E. & Singh, R. (*Equal contribution)",
+  authors: "Tennant, N., Pavuluri, A., Singh, G., Cortez, K., O’Connor-Giles, K., Larschan, E., & Singh, R.",
+  doi: "https://doi.org/10.1038/s41598-026-48613-0",
   journal: "Scientific Reports",
   status: "Published · 2026",
   contribution: "I developed the computational methods, model and software for TimeFlies. Ananya Pavuluri and I worked together on explaining and visualising its predictions.",
@@ -195,9 +205,33 @@ export const publication = {
   collaboration: "NSF-funded IISAGE initiative across 11 research institutions",
 };
 
+export const citation = `${publication.authors} (2026). ${publication.title}. ${publication.journal}, 16, Article 17434. ${publication.doi}`;
+
 export const skills = {
-  "Agentic AI": ["Orchestration", "RAG", "Entity Resolution", "LangGraph", "LangChain", "FAISS"],
-  "Model development": ["Evaluation", "PyTorch", "TensorFlow", "NLP", "Computer Vision", "Statistical Modelling"],
-  "Data & infrastructure": ["Geospatial Validation", "PySpark", "BigQuery", "Databricks", "Docker", "AWS", "Google Cloud", "CI/CD"],
+  "AI systems": ["Multi-agent orchestration", "Tool calling", "Retrieval-augmented generation", "LangGraph", "LangChain", "FAISS"],
+  "Modelling and validation": ["Statistical modelling", "Entity matching and record linkage", "Geospatial validation", "Computer vision", "Natural language processing", "Model evaluation and interpretation", "scikit-learn", "PyTorch", "TensorFlow", "SHAP"],
+  "Data engineering": ["Database configuration", "Data lake ingestion", "Catalogue loading", "PySpark", "BigQuery", "Databricks"],
+  "Web and mobile": ["React", "HTML", "CSS", "SwiftUI", "API development with FastAPI"],
+  "Infrastructure and delivery": ["Docker", "AWS", "Google Cloud", "Git", "Automated testing", "CI/CD"],
   "Languages": ["Python", "SQL", "R", "Rust", "TypeScript", "Swift"],
 };
+
+export const skillExamples = [
+  { area: "AI systems", detail: "Agent orchestration, tool use and retrieval from source documents.", work: [
+    { place: "AlphaX", href: "/experience/#naturealpha", text: "Orchestrate research agents to find operating sites and investigate gaps in coverage." },
+    { place: "dunnhumby", href: "/experience/#dunnhumby", text: "Built a language-model system that explains retail performance in writing." },
+  ] },
+  { area: "Modelling and evaluation", detail: "Statistical learning, computer vision and testing how well a model generalises.", work: [
+    { place: "AlphaX", href: "/experience/#naturealpha", text: "Develop statistical models for entity matching and test whether coordinates fit the physical site." },
+    { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "Used an autoencoder to help choose Tesco Mobile’s handset range from a dataset of five million customers." },
+    { place: "SenID", href: "/research/#senid-results", text: "Tested how well a classifier trained on images of mouse nuclei could distinguish senescent cells in humans." },
+  ] },
+  { area: "Data engineering", detail: "Database configuration, ingestion pipelines for data lakes and catalogue loading.", work: [
+    { place: "Singh Lab", href: "/research/#contribution", text: "Built research software that turns single-nucleus gene expression into inputs for an age classifier." },
+    { place: "dunnhumby", href: "/experience/#dunnhumby", text: "Taught new colleagues to work with data in Python and PySpark." },
+  ] },
+  { area: "Software and infrastructure", detail: "APIs, web and mobile applications, cloud deployment and automated testing.", work: [
+    { place: "AlphaX", href: "/experience/#naturealpha", text: "Build the mapping and delivery software for site-level asset data." },
+    { place: "RAG Scholar", href: "/projects/#rag-scholar", text: "Built the React web interface and SwiftUI app around a Python retrieval service packaged with Docker." },
+  ] },
+];

@@ -1,4 +1,4 @@
-import { airbnb, cityStudy, earendil, education, experience, flowStudio, personalInfo, premierLeague, publication, ragScholar, senidResearch, skills } from "./portfolio";
+import { airbnb, cityStudy, earendil, education, experience, flowStudio, personalInfo, premierLeague, publication, ragScholar, senidResearch, skillExamples, skills } from "./portfolio";
 import { mineSites } from "./mineSites";
 
 export type PortfolioLink = { href: string; label: string };
@@ -12,7 +12,7 @@ type Note = {
 };
 
 const roleFacts = (role: typeof experience[number]) =>
-  [role.title, role.company, role.period, role.description, ...(role.highlights ?? []).map(item => item.text)].join(" ");
+  [role.title, role.period + ".", role.company + " " + role.companyContext, role.description, ...role.highlights.map(item => item.text)].join(" ");
 
 export const alphaMethodology = { href: "https://alphax.ai/asset-location-data.html#process", label: "AlphaX’s published methodology" };
 const publicMethod = "AlphaX’s public methodology starts with the corporate group, combines sector registries with web research, adds location and asset information, checks coverage and verifies coordinates. The company describes both statistical deduplication and spatial plausibility checks.";
@@ -129,17 +129,17 @@ const methods: Note = {
 };
 const toolkit: Note = {
   id: "skills",
-  match: /\b(tech|stack|skills?|python|languages?|tools?|evaluation|aws|pytorch|machine learning)\b/i,
+  match: /\b(tech|stack|skills?|python|sql|rust|typescript|swift|languages?|tools?|evaluation|aws|pytorch|machine learning|data engineer(?:ing)?|pipelines?|databases?|catalogue|data lakes?|infrastructure)\b/i,
   reference: { href: "/experience/#skills", label: "Technical toolkit" },
-  summary: "Nikolai works across language models, machine learning and computational biology. His tools include Python, PyTorch, SQL and PySpark, and he built the RAG Scholar iOS app in SwiftUI.",
-  details: Object.entries(skills).map(([name, list]) => name + ": " + list.join(", ")).join(". "),
+  summary: "Nikolai designs multi-agent AI systems, trains and evaluates machine-learning and statistical models, and builds data pipelines, applications and cloud services. His work spans company-site discovery at AlphaX, retail decision science at dunnhumby, computational biology and independent software. His languages include " + skills.Languages.join(", ") + ".",
+  details: [Object.entries(skills).map(([area, items]) => area + ": " + items.join(", ")).join(". "), ...skillExamples.map(({ area, work }) => area + ". " + work.map(({ place, text }) => place + ": " + text).join(" "))].join("\n"),
 };
 const about: Note = {
   id: "about",
-  match: /\b(who is (?:he|nikolai)|meet nikolai|about (?:him|nikolai)$|background|his story|about me|outside (?:of )?work|lacrosse|chelsea|films?|movies?|cinema|stained glass|art|solder\w*|electronics|los angeles|sports?|hobb(?:y|ies)|become an? (?:ai )?engineer)\b/i,
+  match: /\b(who is (?:he|nikolai)|meet nikolai|about (?:him|nikolai)$|background|his story|about me|outside (?:of )?work|lacrosse|chelsea|films?|movies?|cinema|stained glass|art|watercolou?rs?|octopus|paintings?|solder\w*|electronics|los angeles|sports?|hobb(?:y|ies)|become an? (?:ai )?engineer)\b/i,
   reference: { href: "/about/", label: "About Nikolai" },
   summary: "Nikolai grew up in Los Angeles in a family that worked in film, studied history and data science at Brown, and now works as an AI engineer in London. He supports Chelsea FC, loves film and storytelling, and played club lacrosse at Brown.",
-  details: personalInfo.bio + " His history coursework included the history of law, colonial America and Stalinism. He repairs and solders electronics, did AP Studio Art and made a three-dimensional plague doctor’s mask from stained glass. His lacrosse team won the D2 regionals and finished fifth at nationals.",
+  details: personalInfo.bio + " His history coursework included the history of law, colonial America and Stalinism. He repairs and solders electronics and made a three-dimensional plague doctor’s mask from stained glass. His watercolour Baby Octopus depicts a dish he liked to cook when visiting his grandmother in Australia. His lacrosse team won the D2 regionals and finished fifth at nationals.",
 };
 const career: Note = {
   id: "career",

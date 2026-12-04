@@ -17,7 +17,9 @@ const selection = (ids: string[]) => ({ type: "array", items: { type: "string", 
 const tools: Tool[] = [
   { type: "function", name: "lookup_portfolio", strict: true, description: "Read verified public career, CV, research, project or personal entries. Select up to three distinct IDs, in order of relevance.", parameters: schema({ ids: selection(catalogue) }) },
   { type: "function", name: "read_current_section", strict: true, description: "Read the item the visitor is looking at, including its figure caption, selected screen or location and its units.", parameters: schema({}) },
-  { type: "function", name: "show_figure", strict: true, description: "Attach the requested image now. timeflies-6 is the model architecture diagram; timeflies-1 shows genes and performance; rag-answer is the cited iPhone answer; rag-home is the class screen; senid-cell is microscopy. Read the caption to explain it.", parameters: schema({ id: { type: "string", enum: pipMedia.map(image => image.id) } }) },
+  { type: "function", name: "show_figure", strict: true,
+    description: "Attach a matching published image now. Choose null when the requested work is missing. Available images: " + pipMedia.map(item => item.id + " = " + item.label).join(". "),
+    parameters: schema({ id: { type: ["string", "null"], enum: [...pipMedia.map(image => image.id), null] } }) },
   { type: "function", name: "guide_visit", strict: true, description: "Start a visitor-requested trip to one to three portfolio destinations. Choose the stops and their order. Only use when the visitor asks to go somewhere or requests a tour.", parameters: schema({ ids: selection(destinations.map(note => note.id)) }) },
 ];
 
@@ -30,7 +32,7 @@ export async function runPipTurn(turn: Turn, generate: Generate): Promise<PipRep
   const input = JSON.stringify({ page: turn.page, visibleSection: view?.label, conversation: turn.history, latestQuestion: turn.question });
   const reply: PipReply = { text: "", references: [], sourceIds: [], stops: [] };
   const greeting = /^(?:[a-z]|hi+|hey+|hello|hiya|howdy|yo|good (?:morning|evening)|thanks?|thank you)(?:[, ]+pip)?[!.?\s]*$/i.test(turn.question.trim());
-  const wantsImage = /\b(?:show|see|display|open|pull up|bring up)\b/i.test(turn.question) && /\b(?:diagram|figure|image|photo|screenshot|picture|plot|chart|painting|microscopy)\b/i.test(turn.question);
+  const wantsImage = /\b(?:show|see|display|open|pull up|bring up)\b/i.test(turn.question) && /\b(?:diagrams?|figures?|images?|photos?|screenshots?|pictures?|plots?|charts?|paintings?|watercolou?rs?|drawing|artwork|microscopy)\b/i.test(turn.question);
   const wantsVisit = /\b(?:show me around|(?:take|give) me (?:to|a tour)|tour (?:the|this)|guide me|go to|open the .+ page)\b/i.test(turn.question);
   const decision = greeting
     ? await generate({ instructions: "Greet this visitor to a professional portfolio in a few everyday words. A single stray letter can be a tentative hello. Use normal sentence case. Skip personal questions, introductions and wordplay.", input: turn.question, max_output_tokens: 100 })
@@ -68,7 +70,10 @@ export async function runPipTurn(turn: Turn, generate: Generate): Promise<PipRep
       image ??= mediaById(turn.scope);
     } else if (call.name === "show_figure" && !reply.mediaId) {
       const item = mediaById(args.id);
-      if (!item) continue;
+      if (!item) {
+        evidence.push({ displayed: null, reason: "No matching image is published in the portfolio." });
+        continue;
+      }
       source(item.topic); cite({ href: item.href, label: item.label });
       reply.mediaId = item.id;
       image = item;

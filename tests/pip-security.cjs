@@ -11,6 +11,24 @@ execFileSync(process.execPath, [require.resolve("typescript/bin/tsc"), "worker/s
   "--target", "es2022", "--module", "commonjs", "--resolveJsonModule", "--esModuleInterop", "--skipLibCheck"]);
 const { default: worker, PipUsage } = require(join(compiled, "worker/src/index.js"));
 const { limits } = require(join(compiled, "worker/src/limits.js"));
+const { runPipTurn } = require(join(compiled, "src/lib/pipAgent.js"));
+
+test("an artwork request can return a published image or report that it is unavailable", async () => {
+  for (const id of ["art", null]) {
+    const steps = [];
+    const question = id ? "Show me the watercolour" : "Show me the stained-glass mask photo";
+    const reply = await runPipTurn({ question, page: "/about/", history: [] }, async step => {
+      steps.push(step);
+      if (steps.length === 1) return { text: "", calls: [{ name: "show_figure", arguments: JSON.stringify({ id }) }] };
+      return { text: id ? "Here is the watercolour." : "There is no photo of the mask here.", calls: [] };
+    });
+    assert.equal(steps[0].tool_choice.name, "show_figure");
+    assert.equal(steps[1].imageId, id ?? undefined);
+    assert.equal(reply.mediaId, id ?? undefined);
+    assert.equal(reply.references.length, id ? 1 : 0);
+    assert(steps[1].input.includes(id ? "Australia" : "No matching image"));
+  }
+});
 
 function ledger() {
   const records = new Map();

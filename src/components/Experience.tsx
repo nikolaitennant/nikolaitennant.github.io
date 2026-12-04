@@ -35,6 +35,7 @@ function Role({ id }: { id: string }) {
   const role = experience.find(item => item.id === id);
   if (!role) return <Education level={id === "brown-masters" ? "masters" : "bachelors"} />;
   return <>
+    <p className="employer-context"><a href={role.companyUrl}>{role.company}<ArrowUpRight size={13} aria-hidden="true" /></a> {role.companyContext}</p>
     <p>{role.description}</p>
     {role.story ? role.story.map(paragraph => <p key={paragraph}>{paragraph}</p>) :
       <ul className="timeline-facts">{role.highlights.map(item => <li key={item.label}>{item.text}</li>)}</ul>}
@@ -176,9 +177,8 @@ export default function Experience() {
               <Image src={"/experience/" + place.art + ".webp"} width={590} height={365} alt="" sizes="(max-width:650px) 80px, (max-width:959px) 145px, 235px" />
               <figcaption>{place.caption}</figcaption>
             </figure>}
-            <h2 className="station-heading"><button type="button" className="map-stop" onClick={() => choose(index)} aria-expanded={active} aria-controls={stop.id} aria-label={stop.label + ", " + stop.title}
-              aria-describedby={active ? stop.id + "-date" : stop.id + "-date " + stop.id + "-summary"}>
-              <span className="map-date" id={stop.id + "-date"}>{stop.period}</span>
+            <h2 className="station-heading"><button type="button" className="map-stop" onClick={() => choose(index)} aria-expanded={active} aria-controls={stop.id}>
+              <span className="map-date">{stop.period}</span>
               <span className="map-pin">
                 {stop.id === "brown-history"
                   ? <span className="brown-wordmark map-crest" aria-hidden="true">
@@ -187,7 +187,7 @@ export default function Experience() {
                     </span>
                   : <Icon size={18} aria-hidden="true" />}
               </span>
-              <span className="map-label"><span>{stop.label}</span><strong>{stop.title}</strong>{!active && <span className="map-summary" id={stop.id + "-summary"}>{stop.summary}</span>}</span>
+              <span className="map-label"><span>{stop.label}</span><strong>{stop.title}</strong>{!active && <span className="map-summary">{stop.summary}</span>}</span>
               <ChevronDown className="map-chevron" size={16} aria-hidden="true" />
             </button></h2>
             <section tabIndex={-1} id={stop.id} data-pip-view={stop.id} className="timeline-content map-detail" hidden={!active} aria-label={stop.label + " · " + stop.title}>

@@ -26,9 +26,9 @@ export default function About() {
         <p>I’m a Chelsea fan. I even built a <Link href="/projects/#premier-league">Premier League forecasting model</Link>, so you can see exactly how much faith to put in my football predictions. I love film and a good story, too. Ask me what I’ve been watching.</p>
         <p>At home I take electronics apart, solder them and try to get them working again. I make art, too. One of my favourite pieces to build was a three-dimensional plague doctor’s mask in stained glass.</p>
         <figure id="art" data-pip-view="art" className="about-art">
-          <Image src="/art/orange-cityscape.webp" width={576} height={620} alt="My painting of a street in orange light and deep blue shadows" sizes="(max-width: 700px) 36vw, 12rem" />
-          <Image src="/art/charcoal-still-life.webp" width={760} height={591} alt="My charcoal drawing of shells, a vessel and other objects in a still life" sizes="(max-width: 700px) 50vw, 17rem" />
-          <figcaption>Two pieces from my AP Studio Art portfolio.</figcaption>
+          <Image src="/art/baby-octopus.webp" width={756} height={972} alt="My watercolour of red octopuses, lemon and capers" sizes="(max-width: 700px) 36vw, 12rem" />
+          <Image src="/art/charcoal-still-life.webp" width={760} height={591} alt="My charcoal still life with a takeaway carton and a reflection" sizes="(max-width: 700px) 50vw, 17rem" />
+          <figcaption>Baby Octopus, watercolour, and a charcoal still life.</figcaption>
         </figure>
         <p>At Brown I played club lacrosse. We won the D2 regionals and finished fifth at nationals. If you’d like a different way to explore my work, the little paper bird on this site can take you around. <Link href="/guide/">Meet Pip</Link>.</p>
       </div>

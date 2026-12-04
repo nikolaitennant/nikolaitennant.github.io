@@ -4,10 +4,19 @@ import { airbnb, cityStudy, earendil, flowStudio, premierLeague, ragScholar } fr
 import Orchestration from "./Orchestration";
 import RagScholarFigure from "./RagScholarFigure";
 
+const projectIndex = [
+  ["rag-scholar", ragScholar.title], ["premier-league", "Football forecasts"],
+  ["airbnb", "Airbnb pricing"], ["city-study", "City homicide rates"],
+  ["earendil", earendil.title], ["flow-studio", flowStudio.title],
+];
+
 export default function Projects() {
   return (
     <section id="projects" aria-labelledby="projects-heading" className="projects-page mx-auto max-w-6xl px-5 sm:px-8">
       <h1 id="projects-heading">Projects</h1>
+      <nav aria-label="Jump to a project" className="project-index">
+        {projectIndex.map(([id, title]) => <a key={id} href={"#" + id}>{title}</a>)}
+      </nav>
 
       <article data-pip-view="rag-scholar" id="rag-scholar" aria-labelledby="scholar-heading" className="scholar-project">
         <div className="scholar-intro">

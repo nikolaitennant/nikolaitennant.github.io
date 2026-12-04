@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Download, Maximize2 } from "lucide-react";
-import { publication, senidResearch } from "@/data/portfolio";
+import { citation, publication, senidResearch } from "@/data/portfolio";
+import CopyCitation from "./CopyCitation";
 
 const figures = {
   results: {
@@ -97,7 +98,8 @@ export default function Publications() {
       </section>
       <footer className="paper-citation">
         <h2>Citation and figure credits</h2>
-        <p>{publication.authors.replace(" (*Equal contribution)", "")}. <i>Scientific Reports</i> 16, 17434 (2026). <a href="https://doi.org/10.1038/s41598-026-48613-0">doi.org/10.1038/s41598-026-48613-0</a>. *Equal contribution.</p>
+        <p>{publication.authors} (2026). {publication.title}. <i>Scientific Reports, 16</i>, Article 17434. <a href={publication.doi}>{publication.doi}</a></p>
+        <CopyCitation citation={citation} />
         <p>Figures 1 and 6 reproduced in full from Tennant, Pavuluri et al. © The Author(s) 2026. <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">Creative Commons Attribution–NonCommercial–NoDerivatives 4.0</a>.</p>
       </footer>
     </article>

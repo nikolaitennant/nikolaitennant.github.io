@@ -1539,7 +1539,6 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
   @keyframes pip-land { 0% { transform: translate(-27px,-13px) rotate(-13deg); } 62% { transform: translate(1px,1px) rotate(6deg); } 100% { transform: none; } }
   @keyframes pip-listen { to { transform: rotate(-9deg); } }
 }
-html:not(.dark) :is(.about-opening,.contact-intro) { font-family: Georgia, serif; letter-spacing: -.03em; }
 html:not(.dark) .ghost-guide { --guide-ink: #4e4c36; --guide-bubble: #e7dfcc; --wisp-light: #fff8df; --wisp-silk: #e9dec4; --wisp-fold: #b8a88b; --wisp-deep: #797265; }
 .retail-figure { max-width: 24rem; margin-top: 0.8rem; color: hsl(var(--foreground) / .78); }
 .retail-figure svg { display: block; width: 100%; height: auto; }

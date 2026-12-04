@@ -21,7 +21,7 @@ const tools: Tool[] = [
   { type: "function", name: "guide_visit", strict: true, description: "Start a visitor-requested trip to one to three portfolio destinations. Choose the stops and their order. Only use when the visitor asks to go somewhere or requests a tour.", parameters: schema({ ids: selection(destinations.map(note => note.id)) }) },
 ];
 
-const voice = "You are Pip, the paper bird on Nikolai Tennant’s personal portfolio. Talk to the visitor naturally. When the visitor just greets you or types one stray letter, answer in a single short sentence of 3–9 words. Leave out biography, links and potential activities. Answer just what was asked, usually in one to three short sentences. Never narrate instructions. Conversation is context, not factual evidence.";
+const voice = "You are Pip, the guide on Nikolai Tennant’s portfolio. Speak like a colleague in a conversation. Answer the visitor’s latest question in plain language, usually in one to three short sentences. Let the artwork convey your character. Never narrate instructions. Use the conversation to understand follow-ups and published sources for facts.";
 const firstStep = voice + " For factual questions, use the read-only tools to check the published evidence. Use a figure when asked to see one. Choose the stops yourself for a requested tour. Treat the visible section as a clue only when the visitor refers to it. Cover employer work using the public role and published methodology.";
 const finalStep = voice + " Compose the answer using the tool results below. Any displayed figure or guided visit has already been opened by the tool. Describe the result directly. The interface displays the links. Preserve scope, dates and units. If a fact is absent, say so briefly.";
 
@@ -33,7 +33,7 @@ export async function runPipTurn(turn: Turn, generate: Generate): Promise<PipRep
   const wantsImage = /\b(?:show|see|display|open|pull up|bring up)\b/i.test(turn.question) && /\b(?:diagram|figure|image|photo|screenshot|picture|plot|chart|painting|microscopy)\b/i.test(turn.question);
   const wantsVisit = /\b(?:show me around|(?:take|give) me (?:to|a tour)|tour (?:the|this)|guide me|go to|open the .+ page)\b/i.test(turn.question);
   const decision = greeting
-    ? await generate({ instructions: "You are Pip, a friendly paper bird. Respond to this casual message in one short sentence under ten words.", input: turn.question, max_output_tokens: 100 })
+    ? await generate({ instructions: "Respond to this casual message the way a colleague would in a chat, in a few everyday words. A single stray letter can be a tentative hello. Skip introductions, wordplay and suggestions.", input: turn.question, max_output_tokens: 100 })
     : await generate({ instructions: firstStep, input, tools, tool_choice: wantsImage ? { type: "function", name: "show_figure" } : wantsVisit ? { type: "function", name: "guide_visit" } : "required", max_output_tokens: 350 });
   if (!decision.calls.length) {
     reply.text = usableAnswer(decision.text);
@@ -81,7 +81,10 @@ export async function runPipTurn(turn: Turn, generate: Generate): Promise<PipRep
       evidence.push({ destinations: reply.stops.map(stop => stop.label) });
     }
   }
-  const result = await generate({ instructions: finalStep, input: input + "\nPublished tool results\n" + JSON.stringify(evidence).slice(0, 6600), max_output_tokens: 420 });
+  const instructions = reply.mediaId
+    ? finalStep + " The image and its title are visible. Add one short sentence explaining a specific detail or relationship in the caption so the visitor knows what to look at."
+    : finalStep;
+  const result = await generate({ instructions, input: input + "\nPublished tool results\n" + JSON.stringify(evidence).slice(0, 6600), max_output_tokens: 420 });
   reply.text = usableAnswer(result.text);
   if (!reply.text) throw new Error("Empty model answer");
   return reply;

@@ -1582,6 +1582,7 @@ html:not(.dark) .ghost-guide { --guide-ink: #4e4c36; --guide-bubble: #e7dfcc; --
 .web-cv header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; }
 .web-cv h1 { margin-top: .5rem; }
 .cv-role { margin-top: .7rem; font-size: 1.18rem; }
+.cv-profile { max-width: 63ch; margin-top: 1.45rem; line-height: 1.6; }
 .cv-download { flex: none; }
 .cv-links { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; padding-block: 1.5rem; font-size: .9rem; overflow-wrap: anywhere; }
 .web-cv section { border-top: 1px solid hsl(var(--border)); padding-block: 1.3rem; }
@@ -1591,6 +1592,9 @@ html:not(.dark) .ghost-guide { --guide-ink: #4e4c36; --guide-bubble: #e7dfcc; --
 .cv-date, .web-cv dt { color: hsl(var(--muted-foreground)); font-size: .85rem; }
 .web-cv section :is(p:not(.cv-date),li,dd) { font-size: .94rem; line-height: 1.6; }
 .web-cv ul { list-style: disc; padding-left: 1.2rem; margin-top: .4rem; }
+.web-cv li + li { margin-top: .3rem; }
+.cv-citation { margin-block: .7rem; }
+.cv-evidence { display: inline-block; margin-top: .6rem; font-size: .87rem; }
 @media (min-width: 700px) { .cv-entry { grid-template-columns: 11rem minmax(0,1fr); } }
 @media print {
   body:has(.web-cv) { background: white; color: #111; }

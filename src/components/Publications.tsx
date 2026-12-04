@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Download, Maximize2 } from "lucide-react";
-import { citation, publication, senidResearch } from "@/data/portfolio";
+import { citation, personalInfo, publication, senidResearch } from "@/data/portfolio";
 import CopyCitation from "./CopyCitation";
 
 const figures = {
@@ -68,7 +68,7 @@ export default function Publications() {
         <p className="paper-journal"><a href="https://www.nature.com/srep/"><i>Scientific Reports</i> · Nature Portfolio</a><time dateTime="2026-04-14">14 April 2026</time></p>
         <h1>TimeFlies</h1>
         <p className="paper-title">{publication.title}</p>
-        <p className="paper-byline"><strong>Nikolai Tennant</strong> and <strong>Ananya Pavuluri</strong> contributed equally as co-first authors.</p>
+        <p className="paper-byline"><a href={personalInfo.scholar} aria-label="Nikolai Tennant on Google Scholar"><strong>Nikolai Tennant</strong></a> and <strong>Ananya Pavuluri</strong> contributed equally as co-first authors.</p>
         <div className="paper-links">
           <a className="hero-primary" href={publication.link}>Read the paper <ArrowUpRight size={16} aria-hidden="true" /></a>
           <a href={publication.link + ".pdf"}>Manuscript PDF <Download size={14} aria-hidden="true" /></a>

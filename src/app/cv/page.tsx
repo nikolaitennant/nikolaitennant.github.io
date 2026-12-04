@@ -1,35 +1,96 @@
-import { pageMetadata } from "@/lib/pageMetadata";
 import Link from "next/link";
 import { Download } from "lucide-react";
-import { education, experience, personalInfo, publication, skills } from "@/data/portfolio";
+import { cvEducation, cvExperience, cvLinks, cvProfile, cvProjects, cvResearch, cvSkills } from "@/data/cv";
+import { personalInfo } from "@/data/portfolio";
+import { pageMetadata } from "@/lib/pageMetadata";
 
 export const metadata = pageMetadata(
   "/cv/",
   "CV · Nikolai Tennant | AI Engineer",
-  "Nikolai Tennant’s AI engineering experience, research publication and education, with a downloadable one-page CV.",
+  "Nikolai Tennant’s work at AlphaX and dunnhumby, his co-first-author paper in Scientific Reports, education and software. Read his CV or download the PDF.",
   "Nikolai Tennant’s CV",
 );
+
+function Bullets({ items }: { items: string[] }) {
+  return <ul>{items.map(item => <li key={item}>{item}</li>)}</ul>;
+}
 
 export default function CVPage() {
   return (
     <article data-pip-view="cv" className="web-cv mx-auto max-w-5xl px-5 sm:px-8">
       <header>
-        <div><p className="work-credit">Curriculum vitae</p><h1>Nikolai Tennant</h1><p className="cv-role">AI Engineer · London, UK</p></div>
-        <a className="hero-primary cv-download" href="/resume.pdf" download="Nikolai-Tennant-CV.pdf"><Download size={16} aria-hidden="true" /> Download CV (PDF)</a>
+        <div>
+          <p className="work-credit">Curriculum vitae</p>
+          <h1>{personalInfo.name}</h1>
+          <p className="cv-role">{personalInfo.title} · {personalInfo.location}</p>
+        </div>
+        <a className="hero-primary cv-download" href="/resume.pdf" download="Nikolai-Tennant-CV.pdf">
+          <Download size={16} aria-hidden="true" /> Download CV (PDF)
+        </a>
       </header>
-      <p className="cv-links"><a href={`mailto:${personalInfo.email}`}>{personalInfo.email}</a><a href={personalInfo.linkedin}>LinkedIn</a><a href={personalInfo.github}>GitHub</a></p>
-      <section><h2>Experience</h2>
-        {experience.map(role => <div className="cv-entry" key={role.id} data-pip-view={role.id}>
-          <p className="cv-date">{role.period}</p>
-          <div><h3>{role.title} · {role.company}</h3><p>{role.description}</p>
-            <ul>{role.highlights.slice(0, 2).map(item => <li key={item.label}>{item.text}</li>)}</ul>
+      <p className="cv-profile">{cvProfile}</p>
+      <p className="cv-links">
+        <a href={`mailto:${personalInfo.email}`}>{personalInfo.email}</a>
+        {cvLinks.filter(link => link.label !== "Portfolio").map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
+      </p>
+
+      <section aria-labelledby="cv-experience">
+        <h2 id="cv-experience">Professional experience</h2>
+        {cvExperience.map(role => (
+          <div className="cv-entry" key={role.id} data-pip-view={role.id}>
+            <p className="cv-date">{role.period}</p>
+            <div>
+              <h3>{role.title} · {role.company}</h3>
+              <Bullets items={role.bullets} />
+            </div>
           </div>
-        </div>)}
+        ))}
       </section>
-      <section data-pip-view="timeflies"><h2>Publication</h2><div className="cv-entry"><p className="cv-date">2026</p><div><h3>{publication.title}</h3><p>Co-first author with Ananya Pavuluri. <i>Scientific Reports</i>, volume 16, article 17434.</p><Link href="/research/">Read the research and manuscript</Link></div></div></section>
-      <section data-pip-view="education"><h2>Education</h2>{education.map((degree, i) => <div key={degree.degree} className="cv-entry"><p className="cv-date">{degree.period}</p><div><h3>{degree.degree}</h3><p>{degree.school} · Awarded {degree.awarded}</p>{i === 0 && <p>{degree.academicRecord}</p>}</div></div>)}</section>
-      <section><h2>Selected projects</h2><p>I built <Link href="/projects/#rag-scholar">RAG Scholar</Link> for students to reduce AI hallucinations. Its Python service retrieves evidence from uploaded documents, and the SwiftUI app lets the reader check the passage behind a claim. <Link href="/research/#senid">SenID</Link> is our unpublished study of cellular senescence using microscopy and computer vision.</p></section>
-      <section data-pip-view="skills"><h2>Technical skills</h2><dl>{Object.entries(skills).map(([area, tools]) => <div className="cv-entry" key={area}><dt>{area}</dt><dd>{tools.join(" · ")}</dd></div>)}</dl></section>
+
+      <section aria-labelledby="cv-research" data-pip-view="timeflies">
+        <h2 id="cv-research">Research and publication</h2>
+        <div className="cv-entry">
+          <p className="cv-date">{cvResearch.dates}</p>
+          <div>
+            <h3>{cvResearch.role} · {cvResearch.lab}</h3>
+            <p>{cvResearch.affiliation}</p>
+            <p className="cv-citation">{cvResearch.authors} <a href={cvResearch.doi}>{cvResearch.title}</a>. {cvResearch.reference}</p>
+            <Bullets items={cvResearch.bullets} />
+            <Link className="cv-evidence" href="/research/">Figures and ongoing research</Link>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="cv-education" data-pip-view="education">
+        <h2 id="cv-education">Education</h2>
+        {cvEducation.map(degree => (
+          <div className="cv-entry" key={degree.title}>
+            <p className="cv-date">{degree.date}</p>
+            <div><h3>{degree.title} · Brown University</h3><p>{degree.detail}</p></div>
+          </div>
+        ))}
+      </section>
+
+      <section aria-labelledby="cv-projects">
+        <h2 id="cv-projects">Selected projects</h2>
+        {cvProjects.map(project => (
+          <div className="cv-entry" key={project.id} data-pip-view={project.id}>
+            <p className="cv-date">{project.credit}</p>
+            <div>
+              <h3>{project.title} · {project.description}</h3>
+              <Bullets items={project.bullets} />
+              <a href={project.href} className="cv-evidence">{project.linkLabel}</a>
+            </div>
+          </div>
+        ))}
+      </section>
+
+      <section aria-labelledby="cv-skills" data-pip-view="skills">
+        <h2 id="cv-skills">Technical skills</h2>
+        <dl>{cvSkills.map(group => (
+          <div className="cv-entry" key={group.label}><dt>{group.label}</dt><dd>{group.items.join(", ")}</dd></div>
+        ))}</dl>
+      </section>
     </article>
   );
 }

@@ -6,6 +6,7 @@ export const personalInfo = {
   email: "nikolaitennant@gmail.com",
   linkedin: "https://www.linkedin.com/in/nikolai-tennant/",
   github: "https://github.com/nikolaitennant",
+  scholar: "https://scholar.google.com/citations?user=ZuRMLPEAAAAJ",
   bio: "Nikolai is an AI engineer in London. He studied history and data science at Brown, built machine-learning and business reporting systems at dunnhumby, and now builds AI at AlphaX (NatureAlpha). He continues the ageing research he began at Brown with the Singh Lab and builds independent software projects.",
   citizenship: "Dual US/UK citizen",
 };

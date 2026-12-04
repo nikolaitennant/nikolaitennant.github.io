@@ -1332,7 +1332,7 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
 .research-followup > div p { max-width: 64ch; line-height: 1.65; color: hsl(var(--muted-foreground)); }
 .research-followup > div p + p { margin-top: 0.8rem; }
 .research-followup .work-link, #senid-follow-up .work-link { margin-top: 0.8rem; }
-.about-art { display: grid; grid-template-columns: .72fr 1fr; align-items: end; gap: .65rem 1.1rem; margin: 1.35rem 0; max-width: 33rem; }
+.about-art { display: grid; grid-template-columns: .72fr 1fr; align-items: end; gap: .65rem 1.1rem; margin: 1.35rem 0; max-width: 33rem; scroll-margin-top: 7rem; }
 .about-art img { display: block; width: 100%; height: auto; }
 .about-art figcaption { grid-column: 1 / -1; font-size: .8rem; color: hsl(var(--muted-foreground)); }
 @media (min-width: 700px) { .research-followup { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); } }
@@ -1799,7 +1799,9 @@ html:not(.dark) .ghost-guide { --guide-ink: #4e4c36; --guide-bubble: #e7dfcc; --
  .skills-intro { margin-bottom:1.15rem; }
 }
 @media(max-width:550px) {
- .skill-examples li { grid-template-columns:4.9rem 1fr; gap:.55rem; padding:.34rem 0; font-size:.86rem; }
+ .skill-examples li { grid-template-columns:5.35rem minmax(0,1fr); gap:.6rem; padding:.34rem 0; font-size:.86rem; }
+ .skill-examples li a { text-decoration:underline; text-decoration-color:hsl(var(--muted-foreground) / .55); text-underline-offset:.2em; }
+ .skill-examples li a svg { display:none; }
 }
 @media (scripting:none) {
  .road-instruction, .strip-bird, .map-chevron { display:none; }

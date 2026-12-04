@@ -7,11 +7,19 @@ import { education, experience } from "@/data/portfolio";
 import Education from "./Education";
 import GhostArtwork from "./ghost/GhostArtwork";
 
+const roleIcons: Record<string, typeof Microscope> = {
+  "singh-lab": Microscope,
+  "dunnhumby-associate": Smartphone,
+  dunnhumby: LineChart,
+  naturealpha: Waypoints,
+};
 const stops = [
-  { id: "brown-history", label: "Brown", title: "BA in History", period: education[1].period.replace(" - ", " – "), icon: BookOpen },
-  { id: "brown-masters", label: "Brown", title: "MSc in Data Science", period: education[0].period.replace(" - ", " – "), icon: GraduationCap },
-  ...[...experience].reverse().map((role, index) => ({ id: role.id, label: role.company, title: role.title, period: role.period,
-    icon: [Microscope, Smartphone, LineChart, Waypoints][index] })),
+  { id: "brown-history", label: "Brown", title: "BA in History", period: education[1].period.replace(" - ", " – "), icon: BookOpen, summary: "Legal history, colonial America and a first foothold in data science." },
+  { id: "brown-masters", label: "Brown", title: "MSc in Data Science", period: education[0].period.replace(" - ", " – "), icon: GraduationCap, summary: "Statistical learning and the price of an Airbnb stay in Los Angeles." },
+  ...[...experience].reverse().map(role => ({
+    id: role.id, label: role.company, title: role.title, period: role.period, summary: role.mapSummary,
+    icon: roleIcons[role.id] ?? Waypoints,
+  })),
 ];
 const current = stops.length - 1;
 
@@ -19,20 +27,22 @@ function Role({ id }: { id: string }) {
   const role = experience.find(item => item.id === id);
   if (!role) return <Education level={id === "brown-masters" ? "masters" : "bachelors"} />;
   return <>
-    <p className="timeline-place">{role.companyUrl ? <a href={role.companyUrl}>{role.company} <ArrowUpRight size={13} aria-hidden="true" /></a> : role.company}</p>
-    <h2>{role.title}</h2><p>{role.description}</p>
+    <p>{role.description}</p>
     {role.story ? role.story.map(paragraph => <p key={paragraph}>{paragraph}</p>) :
       <ul className="timeline-facts">{role.highlights.map(item => <li key={item.label}>{item.text}</li>)}</ul>}
-    {role.product && <a href={role.product.href} className="work-link">{role.product.name} <ArrowUpRight size={14} aria-hidden="true" /></a>}
-    {id === "singh-lab" && <Link className="work-link" href="/research/">TimeFlies in <i>Scientific Reports</i><ArrowRight size={14} aria-hidden="true" /></Link>}
+    {role.product && <div className="station-links">
+      <a href={role.product.href} className="work-link">{role.product.name} <ArrowUpRight size={14} aria-hidden="true" /></a>
+      <Link className="work-link" href="/#asset-globe">Explore my public-data globe <ArrowRight size={14} aria-hidden="true" /></Link>
+    </div>}
+    {id === "singh-lab" && <Link className="work-link" href="/research/#model-heading">See the published TimeFlies model <ArrowRight size={14} aria-hidden="true" /></Link>}
   </>;
 }
 
 export default function Experience() {
-  const [selected, setSelected] = useState<number | null>(0);
+  const [selected, setSelected] = useState<number | null>(null);
   const strip = useRef<HTMLDivElement>(null);
   const bird = useRef<HTMLSpanElement>(null);
-  const previous = useRef(0);
+  const previous = useRef(current);
   const jump = useRef<string | null>(null);
   const alignButton = useRef<number | null>(null);
   function readStop(id: string) {
@@ -47,7 +57,10 @@ export default function Experience() {
       const hash = location.hash.slice(1);
       const id = hash === "education" ? "brown-history" : hash;
       const index = stops.findIndex(stop => stop.id === id);
-      if (index < 0) return;
+      if (index < 0) {
+        if (!hash) setSelected(null);
+        return;
+      }
       setSelected(index);
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => readStop(id));
@@ -75,9 +88,7 @@ export default function Experience() {
         track.setAttribute("d", d);
         positions.push(track.getTotalLength());
       }
-      if (selected === null) { token!.hidden = true; return; }
-      token!.hidden = false;
-      const target = positions[selected], start = positions[previous.current] ?? target;
+      const target = positions[selected ?? current], start = positions[previous.current] ?? target;
       const place = (length: number) => {
         const point = track.getPointAtLength(length);
         token!.style.transform = "translate(" + point.x + "px," + point.y + "px)";
@@ -88,7 +99,7 @@ export default function Experience() {
       frame = requestAnimationFrame(tick);
     }
     draw(true);
-    if (selected !== null) previous.current = selected;
+    previous.current = selected ?? current;
     // ResizeObserver reports initial geometry too. Redraw only for an actual size change.
     let size = root.offsetWidth + ":" + root.offsetHeight;
     const observer = new ResizeObserver(() => {
@@ -115,25 +126,39 @@ export default function Experience() {
   }
   return <section data-pip-view="career" className="career-path mx-auto max-w-6xl px-5 sm:px-8" id="experience" aria-labelledby="path-heading">
     <header className="path-intro">
-      <svg aria-hidden="true" viewBox="0 0 750 110" preserveAspectRatio="none"><path d="M-30 51C113-18 205 101 367 54S616 8 797 69V87C609 32 507 89 376 93S105 22-30 81Z"/><path d="M-33 89C112 29 229 126 389 91S632 38 790 83V106C632 69 539 119 398 128S110 71-33 117Z"/></svg>
-      <h1 id="path-heading">Experience</h1><p>From a history degree at Brown to building production AI in London.</p>
+      <h1 id="path-heading">Experience</h1>
+      <p>I studied history at Brown. Since then I’ve built an ageing clock with biologists, helped retailers decide which phones to stock and built AI that finds where companies operate.</p>
       <a className="work-link" href="#naturealpha" onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); choose(current, true); }}>My current role at AlphaX <ArrowDown size={15} aria-hidden="true" /></a>
+      <svg className="path-tide" aria-hidden="true" viewBox="0 0 360 96" preserveAspectRatio="none">
+        <path d="M-8 32C60 4 108 9 160 41S288 82 369 27V43C295 99 223 88 157 58S55 18-8 52Z"/>
+        <path d="M-8 54C74 8 115 33 171 61S297 90 369 44V66C302 99 233 109 163 80S60 42-8 75Z"/>
+        <path d="M-8 26C58-1 110 10 162 39S287 77 369 24" fill="none"/>
+      </svg>
     </header>
-    <p className="road-instruction">Choose a stop to explore my work and education.</p>
-    <div className="career-strip" ref={strip}>
+    <div className="route-column">
+      <p className="road-instruction" id="road-instruction">Open a stop along the road.</p>
+      <div className="career-strip" ref={strip}>
       <svg className="strip-road" aria-hidden="true">
         <defs><path id="career-road-path" className="map-track"/></defs>
         <use href="#career-road-path" className="map-edge"/><use href="#career-road-path" className="map-paving"/><use href="#career-road-path" className="map-centre"/>
       </svg>
       <span ref={bird} className="strip-bird journey-piece" aria-hidden="true"><svg viewBox="0 0 160 132"><GhostArtwork /></svg></span>
-      <ol className="map-stations" aria-label="Career stops">
+      <ol className="map-stations" aria-label="Career stops" aria-describedby="road-instruction">
         {stops.map((stop, index) => {
           const active = selected === index, Icon = stop.icon;
           return <li key={stop.id} className="map-station" data-active={active}>
-            <h2 className="station-heading"><button type="button" className="map-stop" onClick={() => choose(index)} aria-expanded={active} aria-controls={stop.id} aria-label={stop.label + ", " + stop.title}>
-              <span className="map-date">{stop.period}</span>
-              <span className="map-pin"><Icon size={18} aria-hidden="true" /></span>
-              <span className="map-label"><span>{stop.label}</span><strong>{stop.title}</strong></span>
+            <h2 className="station-heading"><button type="button" className="map-stop" onClick={() => choose(index)} aria-expanded={active} aria-controls={stop.id} aria-label={stop.label + ", " + stop.title}
+              aria-describedby={active ? stop.id + "-date" : stop.id + "-date " + stop.id + "-summary"}>
+              <span className="map-date" id={stop.id + "-date"}>{stop.period}</span>
+              <span className="map-pin">
+                {stop.id === "brown-history"
+                  ? <span className="brown-wordmark map-crest" aria-hidden="true">
+                      <svg className="brown-logo-light" viewBox="0 0 166 287"><use href="/brown-university.svg#logo" width="580" height="287" /></svg>
+                      <svg className="brown-logo-dark" viewBox="0 0 166 288"><use href="/brown-university.svg#logo_white" width="576" height="288" /></svg>
+                    </span>
+                  : <Icon size={18} aria-hidden="true" />}
+              </span>
+              <span className="map-label"><span>{stop.label}</span><strong>{stop.title}</strong>{!active && <span className="map-summary" id={stop.id + "-summary"}>{stop.summary}</span>}</span>
               <ChevronDown className="map-chevron" size={16} aria-hidden="true" />
             </button></h2>
             <section tabIndex={-1} id={stop.id} data-pip-view={stop.id} className="timeline-content map-detail" hidden={!active} aria-label={stop.label + " · " + stop.title}>
@@ -142,6 +167,7 @@ export default function Experience() {
           </li>;
         })}
       </ol>
+      </div>
     </div>
   </section>;
 }

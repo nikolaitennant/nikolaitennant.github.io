@@ -17,11 +17,12 @@ export const experience = [
     company: "AlphaX (NatureAlpha)",
     companyUrl: "https://alphax.ai/about.html",
     period: "Jan 2026 – Present",
+    mapSummary: "Finding where companies operate, down to the individual site.",
     description:
-      "I build the multi-agent system that takes a company name and finds its operating sites around the world. Those sites are the starting point for measuring nature and climate risk in AlphaX.",
+      "I build and run the multi-agent system that takes a company name, traces its subsidiaries and finds their operating sites around the world. Investors use those locations in AlphaX to assess nature and climate risk site by site.",
     story: [
-      "Take a mining group. Its annual report might name a subsidiary, a registry might list the local operator, and both might refer to the same mine. I build the software that orchestrates that research and the statistical models that help decide when records describe the same place.",
-      "Finding a name is only part of the job. I work on geospatial validation and coverage so we can tell whether a coordinate belongs to the mine and whether we’ve missed other operations. I also build the mapping and delivery software that turns that research into asset data people can use in AlphaX.",
+      "Take a mining group. A mine can appear under the group name in one source and the local operator’s name in another. I develop the statistical models that help decide when those records describe the same site, and the geospatial checks that test whether its coordinates make sense.",
+      "I also build the orchestration that sends research agents back to investigate gaps in coverage, and the mapping and delivery software that gets the results into people’s hands. Across the platform, AlphaX reports 3.2 million asset locations linked to securities.",
     ],
     product: { name: "Read AlphaX’s published methodology", href: "https://alphax.ai/asset-location-data.html#process" },
     highlights: [
@@ -35,6 +36,7 @@ export const experience = [
     title: "Research Engineer",
     company: "dunnhumby",
     period: "Mar 2025 – Jan 2026",
+    mapSummary: "Explaining retail performance with language models.",
     description:
       "After my promotion in Customer Decision Sciences, I designed and maintained a language-model system for automated business reporting and analysis.",
     highlights: [
@@ -49,6 +51,7 @@ export const experience = [
     title: "Associate Research Engineer",
     company: "dunnhumby",
     period: "Sep 2023 – Mar 2025",
+    mapSummary: "Customer profiling and Tesco Mobile’s handset range.",
     description:
       "I worked on customer decision science in retail, from choosing a handset assortment to understanding customer groups.",
     highlights: [
@@ -63,11 +66,12 @@ export const experience = [
     title: "Research Assistant",
     company: "Singh Lab, Brown University",
     period: "May 2023 – Present",
+    mapSummary: "TimeFlies, a single-cell ageing clock published in Scientific Reports.",
     description:
-      "Developed deep-learning and computational genomics pipelines for ageing research as part of IISAGE, an NSF-funded collaboration across 11 laboratories.",
+      "At Brown’s Singh Lab, Ananya Pavuluri and I co-led TimeFlies. We asked whether the gene expression in a single nucleus could tell us how old the fruit fly was. I developed the computational method, neural network and software.",
     highlights: [
-      { label: "TimeFlies", text: "Co-first author of a Scientific Reports paper on predicting a fruit fly’s age from gene expression." },
-      { label: "My contribution", text: "Developed the computational methods, model and software, and worked on explaining the model’s predictions." },
+      { label: "TimeFlies", text: "Our model identified the donor’s age group with 94.6% accuracy on held-out fly nuclei. We published the work as co-first authors in Scientific Reports." },
+      { label: "Interpreting the model", text: "Ananya and I used SHAP to identify which genes contributed to an age prediction. Our collaborators then tested one of the biological leads in living flies." },
       { label: "Ongoing research", text: "Testing whether TimeFlies assigns cells from Alzheimer’s-model flies an older or younger age than the fly’s known age." },
     ],
     technologies: ["Python", "Deep Learning", "CNN", "Genomics", "Single-cell Analysis"],

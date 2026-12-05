@@ -9,14 +9,14 @@ export default function About() {
         <div>
           <h1>About me</h1>
           <p className="about-opening">I’m Nikolai, an AI engineer in London.</p>
-          <p className="about-lede">I grew up in Los Angeles in a family that worked in film. I studied history at Brown University before I ever wrote software for a living.</p>
+          <p className="about-lede">I grew up in Los Angeles in a family that made films. I went to Brown for history and stayed for data science.</p>
         </div>
         <Image src="/nikolai-tennant-garden.webp?v=2" alt="Nikolai Tennant in a garden" width={240} height={240} sizes="(max-width: 699px) 70px, 165px" priority className="about-portrait" />
       </header>
       <AboutTabs background={<>
         <div className="about-story">
-          <p>At Brown I studied the history of law, colonial America and Stalinism. Reading conflicting accounts taught me to ask who made a claim and what evidence would change my mind. I still ask those questions when a model surprises me.</p>
-          <p>As a Data Science Fellow, I helped design an environmental studies module on machine learning and data ethics. I also led a team in Brown’s Data Science Club and stayed for an MSc in Data Science, graduating with a 4.0.</p>
+          <p>My history courses covered law, colonial America and Stalinism. Reading conflicting accounts taught me to ask who made a claim and what evidence would change my mind. I still ask those questions when a model surprises me.</p>
+          <p>As a Data Science Fellow, I helped design an environmental studies module on machine learning and data ethics. I also led a team in Brown’s Data Science Club. I graduated with a 4.0 in the MSc in Data Science.</p>
         </div>
         <div className="about-story">
           <p>After my coursework I spent the summer in Brown’s Singh Lab building TimeFlies. Ananya Pavuluri and I went on to publish <Link href="/research/#timeflies">our study of ageing in fruit flies</Link> as co-first authors. I kept doing research part-time when I joined <Link href="/experience/#dunnhumby-associate">dunnhumby</Link>, where I modelled which phones Tesco Mobile should stock and taught Python and PySpark to new colleagues.</p>

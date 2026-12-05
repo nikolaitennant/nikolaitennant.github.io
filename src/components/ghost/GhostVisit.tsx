@@ -63,15 +63,19 @@ export default function GhostVisit() {
   }, [stop, here, endVisit]);
 
   useEffect(() => {
-    const sync = () => setChatOpen(!guidePage && window.location.hash === "#pip");
+    const sync = () => {
+      const requested = !guidePage && window.location.hash === "#pip";
+      if (requested) setDismissed(false);
+      setChatOpen(requested);
+    };
+    setDismissed(false);
     sync();
-    if (guidePage) setDismissed(false);
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
   }, [pathname, guidePage]);
 
   if (!visit || !stop || !here) {
-    if (visit || (guidePage && !(pathname === "/" && pastHero)) || dismissed) return null;
+    if ((guidePage && !(pathname === "/" && pastHero)) || dismissed) return null;
     return (
       <aside ref={companion} className="pip-companion" aria-label="Pip companion" data-open={chatOpen} data-no-swipe
         onKeyDown={event => {

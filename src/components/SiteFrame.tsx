@@ -17,8 +17,46 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
   const index = chapters.findIndex(({ href }) => href === pathname);
   const showChapters = index >= 0;
   const main = useRef<HTMLElement>(null);
+  const pipPosition = useRef<HTMLDivElement>(null);
   const touchStart = useRef<{ id: number; x: number; y: number } | undefined>(undefined);
   const swipeDirection = useRef(0);
+
+  useEffect(() => {
+    const dock = pipPosition.current;
+    const footer = dock?.nextElementSibling;
+    if (!dock || !footer) return;
+    const phone = window.matchMedia("(max-width: 767px)");
+    const viewport = window.visualViewport;
+    let frame = 0;
+    function position() {
+      frame = 0;
+      if (!phone.matches || !dock || !footer) return;
+      const bottom = dock.getBoundingClientRect().bottom;
+      const top = viewport?.offsetTop ?? 0;
+      const visibleBottom = Math.min(bottom, top + (viewport?.height ?? innerHeight), footer.getBoundingClientRect().top);
+      dock.style.setProperty("--pip-bottom-inset", Math.max(0, bottom - visibleBottom) + "px");
+      dock.style.setProperty("--pip-available-height", Math.max(0, visibleBottom - top) + "px");
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(position);
+    }
+    const size = new ResizeObserver(schedule);
+    size.observe(footer);
+    if (main.current) size.observe(main.current);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    viewport?.addEventListener("resize", schedule);
+    viewport?.addEventListener("scroll", schedule);
+    position();
+    return () => {
+      size.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      viewport?.removeEventListener("resize", schedule);
+      viewport?.removeEventListener("scroll", schedule);
+    };
+  }, []);
 
   useEffect(() => {
     const direction = swipeDirection.current;
@@ -79,7 +117,7 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
         >
           {children}
         </main>
-        <div className="companion-position"><GhostVisit /></div>
+        <div ref={pipPosition} className="companion-position"><GhostVisit /></div>
         <Footer closing={pathname === "/contact/"} />
       </GhostConversationProvider>
     </MotionConfig>

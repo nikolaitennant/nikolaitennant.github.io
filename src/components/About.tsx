@@ -9,7 +9,7 @@ export default function About() {
         <div>
           <h1>About me</h1>
           <p className="about-opening">I’m Nikolai, an AI engineer in London.</p>
-          <p className="about-lede">I grew up in Los Angeles in a family that worked in film. I studied history at Brown before I ever wrote software for a living.</p>
+          <p className="about-lede">I grew up in Los Angeles in a family that worked in film. I studied history at Brown University before I ever wrote software for a living.</p>
         </div>
         <Image src="/nikolai-tennant.jpg" alt="Nikolai Tennant" width={240} height={240} sizes="(max-width: 699px) 70px, 165px" priority className="about-portrait" />
       </header>

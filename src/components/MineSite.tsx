@@ -4,6 +4,7 @@ import { createElement, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowUpRight, Minus, Plus, RotateCcw, X } from "lucide-react";
 import type { MineSite as Site } from "@/data/mineSites";
 import GhostGuide from "./ghost/GhostGuide";
+import GhostArtwork from "./ghost/GhostArtwork";
 
 type TerrainViewer = HTMLElement & {
   zoom: (steps: number) => void;
@@ -120,7 +121,7 @@ export default function MineSite({ site, onClose }: { site: Site; onClose: () =>
         </div>
       </div>
       <details className="mine-ask" onToggle={event => setAsking(event.currentTarget.open)}>
-        <summary>Ask Pip about this mine</summary>
+        <summary><svg className="visit-character" viewBox="0 0 160 132" aria-hidden="true"><GhostArtwork /></svg> Ask Pip about this mine</summary>
         {asking && <GhostGuide mine={site.id} />}
       </details>
       <div className="mine-foot">

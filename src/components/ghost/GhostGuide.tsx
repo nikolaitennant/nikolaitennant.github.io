@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
 import { useGhostAI } from "@/hooks/useGhostAI";
 import { pipView } from "@/data/pipViews";
@@ -17,7 +17,9 @@ const prompts = [
 export default function GhostGuide({ dock = false, mine }: { dock?: boolean; mine?: string }) {
   const heading = useId();
   const scene = useId();
-  const { messages, setMessages, thinking, setThinking, error, setError, pending, startVisit } = useGhostConversation();
+  const { messages: thread, setMessages, thinking, setThinking, error, setError, pending, startVisit } = useGhostConversation();
+  const messages = useMemo(() => mine ? thread.filter(message => message.viewId === mine) : thread, [mine, thread]);
+  const currentTurn = !mine || thread.at(-1)?.viewId === mine;
   const { requestReply } = useGhostAI();
   const [draft, setDraft] = useState("");
   const [minimised, setMinimised] = useState(false);
@@ -29,7 +31,7 @@ export default function GhostGuide({ dock = false, mine }: { dock?: boolean; min
   const log = useRef<HTMLDivElement>(null);
   const followLog = useRef(true);
   const hasThread = messages.length > 0;
-  const open = hasThread && (dock || !minimised);
+  const open = hasThread && (dock || Boolean(mine) || !minimised);
   const latestUser = messages.reduce((last, message, index) => message.role === "user" ? index : last, 0);
   const visibleMessages = showEarlier ? messages : messages.slice(latestUser);
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
@@ -71,8 +73,17 @@ export default function GhostGuide({ dock = false, mine }: { dock?: boolean; min
     const pane = log.current;
     if (!pane || !followLog.current) return;
     const last = pane.lastElementChild;
-    if (last) pane.scrollTop += last.getBoundingClientRect().top - pane.getBoundingClientRect().top - 5;
-  }, [messages, thinking, open]);
+    if (!last) return;
+    if (mine) {
+      const dialog = pane.closest("dialog");
+      if (dialog && last.matches('[data-role="ai"]')) {
+        const offset = last.getBoundingClientRect().top - dialog.getBoundingClientRect().top;
+        if (offset > dialog.clientHeight * .5) dialog.scrollTop += offset - 24;
+      }
+    } else {
+      pane.scrollTop += last.getBoundingClientRect().top - pane.getBoundingClientRect().top - 5;
+    }
+  }, [messages, thinking, open, mine]);
 
   async function send(question: string, retry = false) {
     const text = question.trim();
@@ -93,7 +104,7 @@ export default function GhostGuide({ dock = false, mine }: { dock?: boolean; min
     try {
       const reply = await requestReply(text, retry ? messages.slice(0, -1) : messages, scope, request.signal);
       if (pending.current !== request) return;
-      setMessages(previous => [...previous, { role: "ai", text: reply.text, references: reply.references, sourceIds: reply.sourceIds, mediaId: reply.mediaId }]);
+      setMessages(previous => [...previous, { role: "ai", text: reply.text, viewId: scope, references: reply.references, sourceIds: reply.sourceIds, mediaId: reply.mediaId }]);
       setReaction("reply");
       if (mounted.current && reply.stops.length) startVisit(reply.stops);
     } catch (reason) {
@@ -109,7 +120,7 @@ export default function GhostGuide({ dock = false, mine }: { dock?: boolean; min
   }
 
   return (
-    <section id={mine || dock ? undefined : "pip"} className="ghost-guide" data-chat={open} data-display={dock ? "dock" : mine ? "mine" : "scene"} data-embedded={mine ? true : undefined} data-no-swipe aria-label={dock ? "Conversation" : undefined} aria-labelledby={dock ? undefined : heading}>
+    <section id={mine || dock ? undefined : "pip"} className="ghost-guide" data-chat={open} data-display={dock ? "dock" : mine ? "mine" : "scene"} data-embedded={mine ? true : undefined} data-no-swipe aria-label={mine ? "Conversation about " + subject?.label : dock ? "Conversation" : undefined} aria-labelledby={dock || mine ? undefined : heading}>
       {!mine && !dock && <span id="ghost-guide" aria-hidden="true" className="block h-0" />}
       {open && !mine && !dock && <header className="pip-scene-header">
         <GhostFlight compact onGreet={() => setReaction("hello")} /><h2 id={heading}>Ask Pip</h2>
@@ -145,8 +156,8 @@ export default function GhostGuide({ dock = false, mine }: { dock?: boolean; min
               </div>
               );
             })}
-            {error && <div className="pip-error" role="status">{error} {lastQuestion && <button onClick={() => void send(lastQuestion.text, true)}>Try again</button>}</div>}
-            {thinking && <p className="ghost-guide-wait" role="status"><span className="pip-dots" aria-hidden="true"><i /><i /><i /></span> Thinking…</p>}
+            {currentTurn && error && <div className="pip-error" role="status">{error} {lastQuestion && <button onClick={() => void send(lastQuestion.text, true)}>Try again</button>}</div>}
+            {currentTurn && thinking && <p className="ghost-guide-wait" role="status"><span className="pip-dots" aria-hidden="true"><i /><i /><i /></span> Thinking…</p>}
           </div>
         ) : !mine && (
           <p className="ghost-flight-hint" aria-hidden="true">
@@ -156,7 +167,7 @@ export default function GhostGuide({ dock = false, mine }: { dock?: boolean; min
       </div>
 
       <div className="ghost-guide-controls">
-        {!dock && (!open || mine) && <div className="ghost-guide-heading">
+        {!dock && !mine && !open && <div className="ghost-guide-heading">
           <h2 id={heading}>Ask Pip</h2>
           {!hasThread && !mine && !dock && <button type="button" onClick={() => void send("Show me around")}>Show me around <ArrowRight size={13} aria-hidden="true" /></button>}
           {hasThread && (
@@ -165,11 +176,17 @@ export default function GhostGuide({ dock = false, mine }: { dock?: boolean; min
             </button>
           )}
         </div>}
-        {!dock && subject && <p className="pip-subject">{subject.label}</p>}
-        <form className="ghost-guide-form" onSubmit={event => { event.preventDefault(); void send(draft); }}>
+        {mine && !currentTurn && thinking && <p className="ghost-guide-wait" role="status">Finishing your previous question…</p>}
+        <form className="ghost-guide-form" onSubmit={event => {
+          event.preventDefault();
+          if (mine && draft.trim() && !pending.current && window.matchMedia("(pointer: coarse)").matches) {
+            event.currentTarget.querySelector("input")?.blur();
+          }
+          void send(draft);
+        }}>
           <input
-            aria-label="Ask Pip about Nikolai’s work"
-            placeholder={dock ? "Ask a question…" : "What would you like to know?"}
+            aria-label={mine ? "Ask Pip about " + subject?.label : "Ask Pip about Nikolai’s work"}
+            placeholder={mine ? "Ask about " + subject?.label + "…" : dock ? "Ask a question…" : "What would you like to know?"}
             enterKeyHint="send"
             autoComplete="off"
             maxLength={500}

@@ -1620,12 +1620,16 @@ html:not(.dark) .ghost-guide { --guide-ink: #4e4c36; --guide-bubble: #e7dfcc; --
 
 .pip-subject { margin: 0 0 .55rem; color: hsl(var(--muted-foreground)); font-size: .78rem; line-height: 1.35; }
 .mine-ask { border-top: 1px solid hsl(var(--border)); padding-block: .5rem; }
-.mine-ask > summary { width: fit-content; cursor: pointer; padding-block: .5rem; font-weight: 600; font-size: .88rem; }
+.mine-ask > summary { display: flex; width: fit-content; align-items: center; gap: .45rem; cursor: pointer; min-height: 44px; font-weight: 600; font-size: .88rem; }
+.mine-ask > summary::-webkit-details-marker { display: none; }
+.mine-ask > summary::after { content: ""; width: .4rem; height: .4rem; margin-left: .15rem; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); }
+.mine-ask[open] > summary::after { transform: rotate(225deg); }
+.mine-ask .visit-character { width: 2rem; }
 .mine-ask .ghost-guide { width: 100%; max-width: 34rem; margin: .4rem 0 .7rem; }
-.mine-ask .ghost-guide-stage[data-thread="true"] { height: clamp(7rem, 24vh, 13rem); }
+.mine-ask .ghost-guide-stage[data-thread="true"] { display: block; height: auto; padding: 0; }
 .mine-ask .ghost-guide-stage[hidden] { display: none; }
-.mine-ask .ghost-guide-log { inset: 0; width: 100%; }
-.mine-ask .ghost-guide-controls { margin-top: .35rem; }
+.mine-ask .ghost-guide-log { width: 100%; height: auto; overflow: visible; padding: 0; }
+.mine-ask .ghost-guide-controls { width: 100%; margin: .35rem 0 0; }
 @media (prefers-reduced-motion: no-preference) {
   .pip-perch[data-motion="arrival"]:not([data-approach="edge"]) svg { animation: pip-turn-in var(--flight-duration, 1350ms) linear both; }
   .pip-perch[data-motion] .pip-wing { animation: pip-wingbeat 270ms ease-in-out 3; }
@@ -1710,6 +1714,12 @@ html:not(.dark) .ghost-guide { --guide-ink: #4e4c36; --guide-bubble: #e7dfcc; --
 .pip-companion .ghost-guide-form { background: transparent; border: 0; border-bottom: 1px solid var(--pip-edge); border-radius: 0; padding-inline: .1rem; }
 .pip-companion .ghost-guide-form:focus-within { box-shadow: 0 1px var(--pip-accent); }
 .pip-companion .ghost-guide-prompts:empty { display: none; }
+@media (max-width: 767px) {
+  .companion-position { position: fixed; inset: 0; height: auto; overflow: clip; }
+  .companion-position > aside { bottom: calc(var(--pip-bottom-inset, 0px) + max(.7rem, env(safe-area-inset-bottom))); }
+  .pip-chat-panel { max-height: calc(var(--pip-available-height, 100dvh) - 1.5rem); overflow-y: auto; overscroll-behavior: contain; }
+  .pip-companion .ghost-guide-log { max-height: clamp(4rem, calc(var(--pip-available-height, 100dvh) - 11rem), 40dvh); }
+}
 .pip-error { padding: .4rem .15rem; font-size: .8rem; color: hsl(var(--muted-foreground)); }
 .pip-error button { text-decoration: underline; color: var(--guide-ink); }
 /* The route passes through the measured centre of every stop, including when a degree expands. */

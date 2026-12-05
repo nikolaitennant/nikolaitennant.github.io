@@ -16,8 +16,8 @@ const roleIcons: Record<string, typeof Microscope> = {
   naturealpha: Waypoints,
 };
 const stops = [
-  { id: "brown-history", icon: null, label: "Brown", title: "BA in History", period: education[1].period.replace(" - ", " – "), summary: "Legal history, colonial America and a first foothold in data science." },
-  { id: "brown-masters", icon: null, label: "Brown", title: "MSc in Data Science", period: education[0].period.replace(" - ", " – "), summary: "SenID recognised signs of cellular ageing across species." },
+  { id: "brown-history", icon: null, label: "Brown University", title: "BA in History", period: education[1].period.replace(" - ", " – "), summary: "Legal history, colonial America and a first foothold in data science." },
+  { id: "brown-masters", icon: null, label: "Brown University", title: "MSc in Data Science", period: education[0].period.replace(" - ", " – "), summary: "SenID recognised signs of cellular ageing across species." },
   ...[...experience].reverse().map(role => ({
     id: role.id, label: role.company, title: role.title, period: role.period, summary: role.mapSummary,
     icon: roleIcons[role.id] ?? Waypoints,
@@ -156,7 +156,7 @@ export default function Experience() {
   return <section data-pip-view="career" className="career-path mx-auto max-w-6xl px-5 sm:px-8" id="experience" aria-labelledby="path-heading">
     <header className="path-intro">
       <div className="path-title"><p>Providence <span aria-hidden="true">⟶</span> London</p><h1 id="path-heading">Experience</h1></div>
-      <div className="path-preface"><p>I studied history at Brown. Since then I’ve built an ageing clock with biologists, helped retailers decide which phones to stock and built AI that finds where companies operate.</p>
+      <div className="path-preface"><p>I studied history at Brown University. Since then I’ve built an ageing clock with biologists, helped retailers decide which phones to stock and built AI that finds where companies operate.</p>
         <a className="work-link" href="#naturealpha" onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); choose(current, true); }}>My current role at AlphaX <ArrowDown size={15} aria-hidden="true" /></a>
       </div>
       <svg className="path-tide" aria-hidden="true" viewBox="0 0 360 96" preserveAspectRatio="none">

@@ -5,7 +5,8 @@ export function visiblePipView() {
   if (modal) return modal.dataset.pipView;
   const height = window.innerHeight;
   const readingLine = height * 0.41;
-  const sections = Array.from(document.querySelectorAll<HTMLElement>("main " + selector)).map(element => ({
+  const sections = Array.from(document.querySelectorAll<HTMLElement>("main " + selector)).filter(element =>
+    !element.closest("[inert], [hidden], [aria-hidden=true]")).map(element => ({
     element, rect: element.getBoundingClientRect(),
   })).filter(({ rect }) => rect.width > 0 && rect.height > 0 && rect.top < height && rect.bottom > 0);
   if (!sections.length) return;

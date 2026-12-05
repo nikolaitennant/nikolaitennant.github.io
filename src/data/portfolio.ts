@@ -78,7 +78,7 @@ export const experience = [
     period: "2023 – 2025",
     mapSummary: "Developed TimeFlies’ neural network. Co-first author in Scientific Reports.",
     description:
-      "I joined Singh Lab in summer 2023 after finishing my MSc coursework. When I started full-time at dunnhumby that September, I continued my postgraduate research part-time. I developed the computational method, neural network and software behind TimeFlies. My appointment ended in 2025. I still collaborate with the lab and maintain the software.",
+      "During my postgraduate year at Brown, I developed the computational method, neural network and software behind TimeFlies. I joined Singh Lab in summer 2023 and continued the research part-time when I started full-time at dunnhumby that September. I still collaborate with the lab and maintain TimeFlies.",
     highlights: [
       { label: "TimeFlies", text: "From gene expression in a single nucleus, our model identified the donor fly’s age group with 94.6% test accuracy. Ananya Pavuluri and I published the work as co-first authors in Scientific Reports in 2026." },
       { label: "Interpreting the model", text: "Ananya and I used SHAP to identify which genes contributed to an age prediction. Our collaborators then tested one of the biological leads in living flies." },

@@ -111,7 +111,7 @@ const ghost: Note = {
   match: /\b(pip|ghost|paper bird|origami|this (?:chatbot|assistant|chat)|cursor)\b/i,
   reference: { href: "/guide/", label: "How Pip works" },
   summary: "Pip is the folded-paper bird guiding visitors around this portfolio. Pip follows the pointer, flaps and hops when clicked. Ask about the current manuscript figure, mine or career stop and Pip uses that section’s facts. For broader questions a language model selects sources, answers and links to the work.",
-  details: "Pip uses a language model for every chat reply. Its tools can read public portfolio and CV entries, look up the current section, inspect an original public image alongside its caption and choose stops for a tour. Between questions the paper bird sometimes makes a flight and lands on a branch. The animation runs in the browser. The conversation follows you between chapters, and returning Home starts fresh unless you select Back to chat during a tour.",
+  details: "Pip uses a language model for every chat reply. Its tools can read public portfolio and CV entries, look up the current section, inspect an original public image alongside its caption and choose stops for a tour. The paper bird looks around, stretches its wings and makes short flights. It can glide past, visit a page edge or land on a sprig, a forked twig or a willow branch. The movement runs in the browser. The conversation follows you between chapters, and returning Home starts fresh unless you select Back to chat during a tour.",
 };
 const background: Note = {
   id: "education",

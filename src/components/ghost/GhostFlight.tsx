@@ -1,16 +1,18 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useSpring, useTransform, useVelocity } from "framer-motion";
 
 import GhostArtwork from "./GhostArtwork";
 import PaperBranch from "./PaperBranch";
+import { between, nextBranch, nextHomeFlight, type BranchShape } from "./flightChoices";
 
 const glide = { stiffness: 135, damping: 19, mass: 0.85, restDelta: 0.15 };
 
 export default function GhostFlight({ compact, onGreet }: { compact: boolean; onGreet: () => void }) {
   const field = useRef<HTMLButtonElement>(null);
   const figure = useRef<HTMLSpanElement>(null);
+  const [branch, setBranch] = useState<BranchShape>("sprig");
   const x = useSpring(0, glide);
   const y = useSpring(0, glide);
   const speed = useVelocity(x);
@@ -22,6 +24,7 @@ export default function GhostFlight({ compact, onGreet }: { compact: boolean; on
     if (!field.current || !figure.current) return;
     const surface = field.current;
     const body = figure.current;
+    body.style.setProperty("--pip-idle-cycle", between(6.7, 8.6) + "s");
     const world = surface.closest<HTMLElement>("[data-ghost-world]") ?? surface;
     const eyes = body.querySelector(".guide-ghost-eyes");
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -29,14 +32,64 @@ export default function GhostFlight({ compact, onGreet }: { compact: boolean; on
     let blinkTimer: number | undefined;
     let wingTimer: number | undefined;
     let idleTimer: number | undefined;
-    let landTimer: number | undefined;
-    let returnTimer: number | undefined;
-    let lastAttention = performance.now();
+    let maneuvers: number[] = [];
+    let lastAttention = -Infinity;
 
-    function leaveBranch() {
-      clearTimeout(landTimer);
-      clearTimeout(returnTimer);
+    function cancelFlight() {
+      maneuvers.forEach(clearTimeout);
+      maneuvers = [];
       delete surface.dataset.perched;
+      delete surface.dataset.flight;
+    }
+
+    function roam(bounds: DOMRect, first: boolean) {
+      cancelFlight();
+      const kind = nextHomeFlight(first ? "branch" : undefined);
+      surface.dataset.flight = kind;
+      const width = Math.max(0, (bounds.width - body.offsetWidth) / 2 - 8);
+      const height = Math.max(0, (bounds.height - body.offsetHeight) / 2 - 6);
+      const span = width * between(.56, .93) * (Math.random() < .5 ? -1 : 1);
+      const rise = height * between(.55, .91);
+      const pace = between(.93, 1.21);
+      // Spring targets let Pip bank through a turn and respond to the pointer mid-flight.
+      function waypoint(at: number, horizontal: number, vertical: number, beat = false) {
+        maneuvers.push(window.setTimeout(() => {
+          const target = span * horizontal;
+          if (Math.abs(target - x.get()) > 4) body.dataset.facing = target > x.get() ? "right" : "left";
+          x.set(target); y.set(rise * vertical);
+          if (beat) fly();
+        }, at * pace));
+      }
+      let finish = 3200;
+      if (kind === "branch") {
+        setBranch(nextBranch());
+        const level = between(.12, .8);
+        const foot = body.offsetWidth * (span > 0 ? .08 : -.08);
+        surface.style.setProperty("--landing-x", (span + foot - body.offsetWidth * .13) + "px");
+        surface.style.setProperty("--landing-y", (rise * level + body.offsetWidth * .21) + "px");
+        waypoint(0, -.28, -.55, true);
+        waypoint(600, .55, -.85);
+        waypoint(1130, 1, level, true);
+        maneuvers.push(window.setTimeout(() => { surface.dataset.perched = "landing"; }, 1060 * pace));
+        finish = 4700;
+      } else if (kind === "circle") {
+        waypoint(0, .35, -.76, true); waypoint(530, .93, -.32);
+        waypoint(1100, .64, .65); waypoint(1700, -.32, .45);
+        waypoint(2300, -.57, -.47, true);
+      } else if (kind === "hover") {
+        waypoint(0, .55, -.75, true); waypoint(640, .65, -.48);
+        waypoint(1200, .56, -.8, true); waypoint(1920, .43, -.34);
+        finish = 2650;
+      } else {
+        waypoint(0, -.32, -.72, true); waypoint(640, .24, -.93);
+        waypoint(1230, .96, .18); waypoint(2010, .42, .48);
+        finish = 2650;
+      }
+      maneuvers.push(window.setTimeout(() => {
+        cancelFlight();
+        if (Math.abs(x.get()) > 4) body.dataset.facing = x.get() > 0 ? "left" : "right";
+        fly(); x.set(0); y.set(0);
+      }, finish * pace));
     }
 
     function scheduleGlide(first = false) {
@@ -44,24 +97,12 @@ export default function GhostFlight({ compact, onGreet }: { compact: boolean; on
       if (compact || preference.matches || document.hidden) return;
       idleTimer = window.setTimeout(() => {
         const bounds = surface.getBoundingClientRect();
-        if (bounds.bottom > 0 && bounds.top < innerHeight && performance.now() - lastAttention > 6000
+        if (bounds.bottom > 0 && bounds.top < innerHeight && performance.now() - lastAttention > 3200
           && !world.querySelector("input:focus, textarea:focus") && !document.querySelector("dialog[open]")) {
-          const range = Math.max(0, (bounds.width - body.offsetWidth) / 2 - 8);
-          const perchX = (Math.random() > .5 ? 1 : -1) * range * (.48 + Math.random() * .45);
-          const perchY = Math.max(0, (bounds.height - body.offsetHeight) / 2) * .5;
-          surface.style.setProperty("--landing-x", (perchX - body.offsetWidth * .14) + "px");
-          surface.style.setProperty("--landing-y", (perchY + body.offsetWidth * .21) + "px");
-          surface.dataset.perched = "approaching";
-          body.dataset.facing = perchX < 0 ? "right" : "left";
-          x.set(-perchX * .37); y.set(-Math.max(9,perchY)); fly();
-          landTimer = window.setTimeout(() => {
-            body.dataset.facing = perchX < 0 ? "left" : "right";
-            x.set(perchX); y.set(perchY); fly(); surface.dataset.perched = "landing";
-          }, 730);
-          returnTimer = window.setTimeout(() => { leaveBranch(); fly(); x.set(0); y.set(0); }, 4600 + Math.random() * 2100);
+          roam(bounds, first);
         }
         scheduleGlide();
-      }, first ? 8500 + Math.random() * 4000 : 19000 + Math.random() * 17000);
+      }, first ? between(2800, 4100) : between(11500, 23000));
     }
 
     function fly() {
@@ -72,7 +113,7 @@ export default function GhostFlight({ compact, onGreet }: { compact: boolean; on
     }
 
     function settle(immediate = false) {
-      leaveBranch();
+      cancelFlight();
       window.clearTimeout(blinkTimer);
       window.clearTimeout(wingTimer);
       delete body.dataset.flying;
@@ -86,7 +127,7 @@ export default function GhostFlight({ compact, onGreet }: { compact: boolean; on
     function approach(clientX: number, clientY: number) {
       if (preference.matches) return;
       lastAttention = performance.now();
-      leaveBranch();
+      cancelFlight();
       const bounds = surface.getBoundingClientRect();
       const dx = clientX - (bounds.left + bounds.width / 2);
       const dy = clientY - (bounds.top + bounds.height / 2);
@@ -161,7 +202,7 @@ export default function GhostFlight({ compact, onGreet }: { compact: boolean; on
 
   return (
     <button ref={field} type="button" className="ghost-flight" aria-label="Call Pip over" onClick={onGreet}>
-      {!compact && <PaperBranch className="ghost-landing-twig" />}
+      {!compact && <PaperBranch className="ghost-landing-twig" shape={branch} />}
       <motion.span aria-hidden="true" className="ghost-flight-shadow" style={{ x, scale: shadowScale }} />
       <motion.span ref={figure} aria-hidden="true" className="ghost-flight-body" style={{ x, y, rotate: lean }}>
         <span className="ghost-flight-float">

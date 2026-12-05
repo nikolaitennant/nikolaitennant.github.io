@@ -1,32 +1,52 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import GhostArtwork from "./GhostArtwork";
 import PaperBranch from "./PaperBranch";
+import { between, nextBranch, nextChapterFlight, type BranchShape } from "./flightChoices";
 
 const approaches = ["sweep", "bank", "edge"] as const;
 let lastApproach: (typeof approaches)[number] | undefined;
 let lastRestOnLeft = false;
-const between = (low: number, high: number) => low + Math.random() * (high - low);
 const pose = (x: number, y: number, angle = 0) => `translate(${x}px, ${y}px) rotate(${angle}deg)`;
+
+function alongCurve(path: string, start: number, end: number): Keyframe[] {
+  const curve = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  curve.setAttribute("d", path);
+  const length = curve.getTotalLength();
+  return Array.from({ length: 37 }, (_, index) => {
+    const t = index / 36;
+    const distance = (1 - Math.cos(Math.PI * t)) * .5 * length;
+    const p = curve.getPointAtLength(distance);
+    const before = curve.getPointAtLength(Math.max(0, distance - 2));
+    const after = curve.getPointAtLength(Math.min(length, distance + 2));
+    const dx = after.x - before.x, dy = after.y - before.y;
+    const roll = 14 * Math.tanh(dy / 2.5) * (dx > 0 ? 1 : -1);
+    const facing = dx > 0 ? -1 : 1;
+    return { offset: start + t * (end - start), transform: pose(p.x, p.y, roll) + " scaleX(" + facing + ")" };
+  });
+}
 
 export default function PipPerch({ arrive = true }: { arrive?: boolean }) {
   const anchor = useRef<HTMLSpanElement>(null);
   const bird = useRef<HTMLSpanElement>(null);
+  const [branch, setBranch] = useState<BranchShape>("sprig");
 
   useEffect(() => {
     const nest = anchor.current!, el = bird.current!;
+    el.style.setProperty("--pip-idle-cycle", between(6.2, 8.8) + "s");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const button = el.closest("button");
     let animation: Animation | undefined;
     let idle: number, landing: number, leaving: number, scrollPause: number;
-    let lastMove = 0, lastScroll = window.scrollY, previousWasPeek = false;
+    let lastMove = 0, lastScroll = window.scrollY;
 
     function clearFlight() {
       clearTimeout(landing); clearTimeout(leaving);
       animation?.cancel();
       delete el.dataset.motion;
       delete nest.dataset.rest;
+      delete nest.dataset.destination;
     }
     function available() {
       const r = nest.getBoundingClientRect();
@@ -69,30 +89,59 @@ export default function PipPerch({ arrive = true }: { arrive?: boolean }) {
         { transform:pose(1, 2, -3), offset:.92 }, { transform:"none", opacity:1 },
       ], between(1200, 1650));
     }
-    function visitBranch() {
+    function explore(first: boolean) {
       clearFlight();
       const box = nest.getBoundingClientRect();
-      const left = innerWidth >= 780 && !lastRestOnLeft && Math.random() < .65;
+      const kind = nextChapterFlight(first ? "branch" : undefined);
+      if (kind === "peek") { arriveOrPeek(false); return; }
+      const left = Math.random() < (lastRestOnLeft ? .2 : .82);
       lastRestOnLeft = left;
-      const toX = (left ? 22 : innerWidth - box.width - 20) - box.left;
-      const top = Math.max(100, Math.min(innerHeight * .45, innerHeight - 150));
-      const toY = between(top, Math.max(top, innerHeight * .68)) - box.top;
-      const reach = Math.min(innerWidth * between(.18, .42), 365);
-      const duration = between(7200, 10000);
+      const margin = Math.min(56, innerWidth * between(.035, .09));
+      let toX = (left ? margin : innerWidth - box.width - margin) - box.left;
+      let toY = innerHeight * between(.29, .72) - box.top;
+      const reach = Math.min(innerWidth * between(.22, .48), 430);
+      const lift = Math.min(innerHeight * between(.08, .18), 120);
+      // All control points stay inside the viewport, including on narrow screens.
+      function point(x: number, y: number) {
+        const px = Math.max(6 - box.left, Math.min(innerWidth - box.right - 6, x));
+        const py = Math.max(72 - box.top, Math.min(innerHeight - box.bottom - 6, y));
+        return px.toFixed(1) + " " + py.toFixed(1);
+      }
+      if (kind === "ledge") {
+        const ledges = Array.from(document.querySelectorAll<HTMLElement>("main figure img, main .cv-entry, main .skill-examples > section, main .map-station + .map-station, main .work-index, main hr"))
+          .map(item => item.getBoundingClientRect())
+          .filter(r => r.width >= box.width + 24 && r.top > 90 + box.height && r.top < innerHeight * .84 && r.right > 70 && r.left < innerWidth - 70);
+        const ledge = ledges[Math.floor(Math.random() * ledges.length)];
+        if (ledge) {
+          toX = Math.max(8, Math.min(innerWidth - box.width - 8, ledge.left + ledge.width * between(.15, .82) - box.width / 2)) - box.left;
+          toY = ledge.top - box.height * .8 - box.top;
+        } else { flyPast("sweep"); return; }
+      }
+      function flyPast(route: "circle" | "sweep") {
+        const high = innerHeight * between(.27, .48) - box.top;
+        const far = (innerWidth - box.width) * between(.12, .43) - box.left;
+        const near = (innerWidth - box.width) * between(.55, .88) - box.left;
+        const path = route === "circle"
+          ? "M0 0 C" + point(-reach * .12, -lift) + " " + point(far, high + lift) + " " + point(far, high) + " S" + point(near, high - lift) + " " + point(near, high + lift * .2) + " S" + point(far, high + lift * 1.2) + " 0 0"
+          : "M0 0 C" + point(-reach * .6, lift * .1) + " " + point(near, high - lift) + " " + point(far, high) + " S" + point(-reach * .7, -lift * .3) + " 0 0";
+        const frames = alongCurve(path, 0, 1);
+        frames[0].transform = frames[frames.length - 1].transform = "none";
+        play(route, frames, between(3200, 4600));
+      }
+      if (kind === "sweep" || kind === "circle") { flyPast(kind); return; }
+      if (kind === "branch") setBranch(nextBranch());
+      nest.dataset.destination = kind;
+      const duration = between(5700, 8000);
       nest.style.setProperty("--rest-x", toX + "px");
       nest.style.setProperty("--rest-y", toY + "px");
       nest.dataset.rest = "approaching";
-      play("roam", [
-        { transform:"none" },
-        { transform:pose(-reach * .36, -55, -13), offset:.08, easing:"ease-out" },
-        { transform:pose(Math.min(toX * .55, -reach), toY * .67 - 30, 1), offset:.2, easing:"ease-in-out" },
-        { transform:pose(toX + (left ? 20 : -28), toY - 17, 10), offset:.32, easing:"ease-out" },
-        { transform:pose(toX, toY), offset:.38 },
-        { transform:pose(toX, toY), offset:.72, easing:"ease-in" },
-        { transform:pose(toX + (left ? 40 : -38), toY - 24, -13), offset:.79 },
-        { transform:pose(toX * .38 - reach * .22, toY * .48, 6), offset:.9, easing:"ease-out" },
-        { transform:"none" },
-      ], duration);
+      const destination = point(toX, toY);
+      const inbound = alongCurve("M0 0 C" + point(-reach, -lift) + " " + point(toX + (left ? reach * .3 : -reach), toY - lift) + " " + destination, 0, .38);
+      const outbound = alongCurve("M" + destination + " C" + point(toX + (left ? reach * .5 : -reach), toY - lift) + " " + point(-reach * .22, toY * .36) + " 0 0", .72, 1);
+      inbound[0].transform = outbound[outbound.length - 1].transform = "none";
+      const resting = pose(toX, toY) + (left ? " scaleX(-1)" : "");
+      inbound[inbound.length - 1].transform = outbound[0].transform = resting;
+      play(kind, [...inbound, ...outbound], duration);
       landing = window.setTimeout(() => { nest.dataset.rest = "landed"; }, duration * .38);
       leaving = window.setTimeout(() => { nest.dataset.rest = "leaving"; }, duration * .72);
     }
@@ -101,8 +150,7 @@ export default function PipPerch({ arrive = true }: { arrive?: boolean }) {
       if (!button || reduced.matches || document.hidden) return;
       idle = window.setTimeout(() => {
         if (available() && !button.matches(":hover, :focus-visible") && performance.now() - lastMove > 7000) {
-          if (previousWasPeek || Math.random() < .7) { visitBranch(); previousWasPeek = false; }
-          else { arriveOrPeek(false); previousWasPeek = true; }
+          explore(first);
         }
         schedule();
       }, first ? between(8500, 12900) : between(21000, 42000));
@@ -114,11 +162,12 @@ export default function PipPerch({ arrive = true }: { arrive?: boolean }) {
       el.style.setProperty("--look-y", Math.tanh((event.clientY - r.top - r.height / 2) / 85) * 2.2 + "px");
     }
     function scrolled() {
+      if (nest.dataset.destination === "ledge") clearFlight();
       clearTimeout(scrollPause);
       scrollPause = window.setTimeout(() => {
         if (!button || el.dataset.motion || Math.abs(scrollY - lastScroll) < innerHeight * .7 || performance.now() - lastMove < 24000) return;
         lastScroll = scrollY;
-        if (available() && !button.matches(":hover, :focus-visible")) { arriveOrPeek(false); previousWasPeek = true; }
+        if (available() && !button.matches(":hover, :focus-visible")) explore(false);
       }, 900);
     }
     function reset() { clearFlight(); clearTimeout(scrollPause); schedule(true); }
@@ -140,8 +189,7 @@ export default function PipPerch({ arrive = true }: { arrive?: boolean }) {
   }, [arrive]);
 
   return <span ref={anchor} aria-hidden="true" className="pip-flight-space">
-    <PaperBranch className="pip-twig pip-home-twig" />
-    <span className="pip-landing-site"><PaperBranch className="pip-twig" /></span>
+    <span className="pip-landing-site"><PaperBranch className="pip-twig" shape={branch} /></span>
     <span className="pip-perch" ref={bird}><svg className="visit-character" viewBox="0 0 160 132"><GhostArtwork /></svg></span>
   </span>;
 }

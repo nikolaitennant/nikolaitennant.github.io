@@ -58,6 +58,7 @@ function Role({ id }: { id: string }) {
 
 export default function Experience() {
   const [openStops, setOpenStops] = useState<number[]>([]);
+  const [enhanced, setEnhanced] = useState(false);
   const selected = openStops.at(-1) ?? null;
   const strip = useRef<HTMLDivElement>(null);
   const bird = useRef<HTMLSpanElement>(null);
@@ -71,6 +72,7 @@ export default function Experience() {
     stop?.scrollIntoView({ block: "start", behavior: "instant" });
   }
   useEffect(() => {
+    setEnhanced(true);
     let frame = 0;
     function fromLocation() {
       const hash = location.hash.slice(1);
@@ -95,35 +97,37 @@ export default function Experience() {
     const markers = Array.from(root.querySelectorAll<HTMLElement>(".map-pin"));
     const track = root.querySelector<SVGPathElement>(".map-track")!;
     let frame = 0;
-    function draw(animate: boolean) {
-      cancelAnimationFrame(frame);
+    const origin = previous.current, destination = selected ?? current;
+    let positions: number[] = [];
+    function measure() {
       const bounds = root!.getBoundingClientRect();
       const points = markers.map(marker => { const r = marker.getBoundingClientRect(); return { x: r.left + r.width / 2 - bounds.left, y: r.top + r.height / 2 - bounds.top }; });
       let d = "M" + points[0].x + " " + points[0].y;
-      const positions = [0];
+      positions = [0];
       for (let i = 1; i < points.length; i++) {
         const a = points[i - 1], b = points[i], mid = (a.y + b.y) / 2;
         d += " C" + a.x + " " + mid + " " + b.x + " " + mid + " " + b.x + " " + b.y;
         track.setAttribute("d", d);
         positions.push(track.getTotalLength());
       }
-      const target = positions[selected ?? current], start = positions[previous.current] ?? target;
-      const place = (length: number) => {
-        const point = track.getPointAtLength(length);
-        token!.style.transform = "translate(" + point.x + "px," + point.y + "px)";
-      };
-      if (!animate || start === target || matchMedia("(prefers-reduced-motion: reduce)").matches) { place(target); return; }
-      const begin = performance.now(), duration = Math.min(900, 330 + Math.abs(target - start) * .6);
-      function tick(now: number) { const t = Math.min(1, (now - begin) / duration); place(start + (target - start) * t * t * (3 - 2 * t)); if (t < 1) frame = requestAnimationFrame(tick); }
-      frame = requestAnimationFrame(tick);
     }
-    draw(true);
-    previous.current = selected ?? current;
-    // ResizeObserver reports initial geometry too. Redraw only for an actual size change.
-    let size = root.offsetWidth + ":" + root.offsetHeight;
+    measure();
+    const begin = performance.now();
+    const duration = origin === destination || matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? 0 : Math.min(900, 330 + Math.abs(positions[destination] - positions[origin]) * .6);
+    function place(now: number) {
+      const t = duration ? Math.min(1, (now - begin) / duration) : 1;
+      const distance = positions[origin] + (positions[destination] - positions[origin]) * t * t * (3 - 2 * t);
+      const point = track.getPointAtLength(distance);
+      token!.style.transform = "translate(" + point.x + "px," + point.y + "px)";
+      return t;
+    }
+    function tick(now: number) { if (place(now) < 1) frame = requestAnimationFrame(tick); }
+    tick(begin);
+    previous.current = destination;
     const observer = new ResizeObserver(() => {
-      const next = root.offsetWidth + ":" + root.offsetHeight;
-      if (next !== size) { size = next; draw(false); }
+      measure();
+      place(performance.now());
     });
     observer.observe(root);
     if (jump.current) { readStop(jump.current); jump.current = null; }
@@ -195,8 +199,11 @@ export default function Experience() {
               <span className="map-label"><span>{stop.label}</span><strong>{stop.title}</strong>{!active && <span className="map-summary">{stop.summary}</span>}</span>
               <ChevronDown className="map-chevron" size={16} aria-hidden="true" />
             </button></h2>
-            <section tabIndex={-1} id={stop.id} data-pip-view={stop.id} className="timeline-content map-detail" hidden={!active} aria-label={stop.label + " · " + stop.title}>
-              {index === 0 && <span id="education" />}<Role id={stop.id} />
+            <section id={stop.id} data-pip-view={stop.id} className="station-reveal" data-open={active}
+              inert={enhanced && !active} aria-hidden={enhanced ? !active : undefined} aria-label={stop.label + " · " + stop.title}>
+              <div className="station-clip"><div className="timeline-content map-detail">
+                {index === 0 && <span id="education" />}<Role id={stop.id} />
+              </div></div>
             </section>
           </li>;
         })}

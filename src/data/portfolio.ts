@@ -18,6 +18,7 @@ export const brownFellowship = {
   creditedName: "Nikolai Stambler",
   facultyProfile: "https://vivo.brown.edu/display/kbergen",
   facultyCv: "https://vivo.brown.edu/source-documents/docs/k/kbergen_cv.pdf#page=7",
+  course: "https://www.kariannebergen.com/teaching/brown-university/eeps-1340",
 };
 
 const dunnhumby = {

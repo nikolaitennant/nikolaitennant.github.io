@@ -141,6 +141,10 @@ export default function GhostGuide({ dock = false, mine, homeBird = false }: { d
       </button>}
       <div id={scene} className="ghost-guide-stage" data-thread={open} data-history={showEarlier} data-mood={thinking ? "thinking" : reaction === "idle" && draft.trim() ? "listening" : reaction} hidden={Boolean((dock || mine) && !open)}>
         {!mine && !dock && !open && <GhostFlight compact={false} flip={homeBird} chirps={homeBird && chirps} onGreet={() => { if (!thinking) setReaction("hello"); }} />}
+        {homeBird && !open && <button type="button" className="pip-sound-switch" aria-label="Pip’s chirp" aria-pressed={chirps} onClick={toggleChirps}>
+          {chirps ? <Volume2 size={15} aria-hidden="true" /> : <VolumeX size={15} aria-hidden="true" />}
+          <span>Chirps</span>
+        </button>}
         {open ? (
           <div
             ref={log}
@@ -179,9 +183,6 @@ export default function GhostGuide({ dock = false, mine, homeBird = false }: { d
       <div className="ghost-guide-controls">
         {!dock && !mine && !open && <div className="ghost-guide-heading">
           <h2 id={heading}>Ask Pip</h2>
-          {homeBird && <button type="button" className="pip-sound-switch" aria-label="Pip’s chirp" title={chirps ? "Mute Pip’s chirp" : "Hear a chirp when you tap Pip"} aria-pressed={chirps} onClick={toggleChirps}>
-            {chirps ? <Volume2 size={16} aria-hidden="true" /> : <VolumeX size={16} aria-hidden="true" />}
-          </button>}
           {!hasThread && !mine && !dock && <button type="button" onClick={() => void send("Show me around")}>Show me around <ArrowRight size={13} aria-hidden="true" /></button>}
           {hasThread && (
             <button type="button" aria-expanded={open} aria-controls={scene} onClick={() => setMinimised(!minimised)}>

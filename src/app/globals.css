@@ -1015,8 +1015,20 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
   cursor: pointer;
 }
 
-.ghost-guide-heading .pip-sound-switch { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-right: auto; margin-left: .4rem; color: hsl(var(--muted-foreground)); }
-.ghost-guide-heading .pip-sound-switch[aria-pressed="true"] { color: var(--guide-ink); }
+.pip-sound-switch {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: max(0px, calc((100% - 25rem) / 2));
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 2.75rem;
+  padding-inline: .4rem;
+  color: hsl(var(--muted-foreground));
+  font-size: .75rem;
+}
+.pip-sound-switch:is(:hover, :focus-visible, [aria-pressed="true"]) { color: var(--guide-ink); }
 
 .ghost-flight-float {
   display: block;
@@ -1495,7 +1507,15 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
   .page-arrow:hover .page-arrow-hint { opacity: 1; }
 }
 @media (min-width: 1000px) and (max-width: 1240px) {
-  .chapter-swipe-surface { margin-inline: 2.75rem; }
+  .chapter-swipe-surface {
+    --arrow-gutter: 2.75rem;
+    margin-inline: var(--arrow-gutter);
+  }
+  /* Let the waves reach behind the arrows while keeping the text and Pip clear. */
+  .chapter-swipe-surface > .hero-home {
+    margin-inline: calc(0px - var(--arrow-gutter));
+    padding-inline: var(--arrow-gutter);
+  }
 }
 @media (max-width: 370px) {
   .site-header-actions { gap: 0.15rem; }

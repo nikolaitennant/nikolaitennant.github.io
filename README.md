@@ -1,0 +1,22 @@
+# Nikolai Tennant’s portfolio
+
+[nikolaitennant.com](https://nikolaitennant.com/) is my personal site. It brings together my work as an AI engineer at AlphaX, my earlier work in retail data science, and my research into ageing at Brown University.
+
+Pip, the paper bird you can talk to, uses the section you’re reading to answer questions. Try asking for the TimeFlies model diagram on the [research page](https://nikolaitennant.com/research/), or asking what milling capacity means inside the [mine explorer](https://nikolaitennant.com/#asset-globe).
+
+## Inside the repository
+
+- [Pip’s interface](src/components/ghost/) and [the model worker](worker/src/) handle conversations, source links and figure requests.
+- [The globe](src/components/FootprintGlobe.tsx) connects power-plant data to maps and three interactive mine views.
+- [The research and project material](src/data/) supplies the pages, reports and references that Pip can use.
+
+## Run locally
+
+The site uses Next.js and TypeScript. With Node.js 24 installed, run the following from the repository root.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open [localhost:3000](http://localhost:3000). Run `npm test` for the automated checks, `npm run typecheck` for TypeScript, and `npm run build` to create the static site in `out/`. GitHub Pages serves the site on the custom domain.

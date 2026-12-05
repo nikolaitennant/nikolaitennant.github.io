@@ -53,7 +53,8 @@ const WavyCanvas: React.FC = () => {
         ctx.lineWidth = 60;
         const colors = dark ? darkColors : lightColors;
         ctx.strokeStyle = colors[i];
-        for (let x = 0; x < w; x += 5) {
+        // Keep the blurred stroke ends outside the visible canvas.
+        for (let x = -60; x <= w + 60; x += 5) {
           const y = noise(x / 900, 0.3 * i, nt) * 120;
           ctx.lineTo(x, y + h * 0.5);
         }

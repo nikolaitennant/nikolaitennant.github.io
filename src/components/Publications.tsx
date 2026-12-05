@@ -128,7 +128,7 @@ export default function Publications() {
           <h2 id="senid-heading">SenID</h2>
           <p className="work-description">{senidResearch.motivation}</p>
           <p className="work-description">I built SenID with Anthony Agudelo and Matt Murakami during my MSc. Anthony cultured the cells and imaged their nuclei under a fluorescence microscope. Using individual nuclei segmented with Cellpose, I compared a custom convolutional network with a fine-tuned ResNet50 and tested how well each model transferred between species. Our team placed second at a hackathon with more than 225 participants.</p>
-          <div className="paper-links"><a href={senidResearch.report}>Project report <ArrowUpRight size={14} aria-hidden="true" /></a><a href={senidResearch.github}>SenID code and data <ArrowUpRight size={14} aria-hidden="true" /></a></div>
+          <div className="paper-links"><Link href={senidResearch.report}>Project report <ArrowRight size={14} aria-hidden="true" /></Link><a href={senidResearch.github}>SenID code and data <ArrowUpRight size={14} aria-hidden="true" /></a></div>
         </div>
         <div className="senid-samples">
           {["Cycling", "Senescent"].map(label => (

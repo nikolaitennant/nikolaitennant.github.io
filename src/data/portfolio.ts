@@ -71,7 +71,7 @@ export const experience = [
   },
   {
     id: "singh-lab",
-    title: "Research Assistant",
+    title: "Postgraduate Research Assistant",
     company: "Singh Lab",
     companyUrl: "https://rsinghlab.org/",
     companyContext: "develops machine-learning methods to combine biological datasets and interpret a model’s predictions.",
@@ -145,7 +145,7 @@ export const premierLeague = {
   description: "I combined player performance and bookmaker odds to forecast the outcome of Premier League matches. I compared models on data from 457 games across the 2021/22 and 2022/23 seasons.",
   result: "Draws were the hardest call. In this LightGBM evaluation, the model picked 55 of 61 home wins and only 2 of 30 draws.",
   github: "https://github.com/nikolaitennant/Premier-League-Result-Projections",
-  report: "https://github.com/nikolaitennant/Premier-League-Result-Projections/blob/main/report/final%20report.pdf",
+  report: "/reports/premier-league/",
 };
 
 export const flowStudio = {
@@ -165,7 +165,7 @@ export const senidResearch = {
   followUp: "After we built SenID, Anthony Agudelo continued investigating how to recognise a senescent cell. At Brown, he and Nicola Neretti studied hundreds of molecular markers in human cells. Anthony built a classifier using those measurements, taking the question we first explored through nuclear shape into spatial omics.",
   followUpUrl: "https://aging.brown.edu/news/2026-10-15/students-identifying-senescent-cells",
   github: "https://github.com/nikolaitennant/SenID",
-  report: "https://github.com/nikolaitennant/SenID/blob/main/Report/SenID%20-%20Write%20up.pdf",
+  report: "/reports/senid/",
 };
 
 export const airbnb = {
@@ -173,6 +173,7 @@ export const airbnb = {
   description: "For a team project at Brown, we studied 2022 listings across Los Angeles County. I worked on amenity data, principal component analysis, forward selection, and the linear and lasso regression models.",
   result: "Lasso missed the nightly price by about $50 on average. Predicting the same mean price for every listing missed by $88. Ordinary linear regression finished within a few cents of lasso.",
   poster: "/projects/airbnb/poster.pdf",
+  report: "/reports/airbnb/",
   github: "https://github.com/xinrui-wang1/AirbnbPrice",
 };
 
@@ -180,7 +181,7 @@ export const cityStudy = {
   title: "Homicide rates in US cities",
   description: "Our team compared homicide rates per 100,000 residents in 1975, 1995 and 2014. We kept cities with a full year of reporting and used k-means and Tableau maps to explore which cities changed groups over time.",
   github: "https://github.com/nikolaitennant/homiciderates",
-  report: "https://github.com/nikolaitennant/homiciderates/blob/main/report/Report.pdf",
+  report: "/reports/city-homicide-rates/",
 };
 
 export const publication = {

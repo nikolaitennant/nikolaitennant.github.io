@@ -1011,6 +1011,9 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
   pointer-events: none;
 }
 
+.ghost-guide-heading .pip-sound-switch { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-right: auto; margin-left: .4rem; color: hsl(var(--muted-foreground)); }
+.ghost-guide-heading .pip-sound-switch[aria-pressed="true"] { color: var(--guide-ink); }
+
 .ghost-flight-float {
   display: block;
   transform-origin: 46% 58%;

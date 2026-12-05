@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { airbnb, cityStudy, earendil, flowStudio, premierLeague, ragScholar } from "@/data/portfolio";
 import Orchestration from "./Orchestration";
 import RagScholarFigure from "./RagScholarFigure";
@@ -43,7 +44,7 @@ export default function Projects() {
           <p className="work-description">{premierLeague.description}</p>
           <p className="work-description">{premierLeague.result}</p>
           <div className="paper-links">
-            <a href={premierLeague.report}>Read my report <ArrowUpRight size={14} aria-hidden="true" /></a>
+            <Link href={premierLeague.report}>Read my report <ArrowRight size={14} aria-hidden="true" /></Link>
             <a href={premierLeague.github}>Forecasting code <ArrowUpRight size={14} aria-hidden="true" /></a>
           </div>
         </div>
@@ -57,16 +58,16 @@ export default function Projects() {
       <article data-pip-view="airbnb" id="airbnb" aria-labelledby="airbnb-heading" className="football-project">
         <div><p className="work-credit">Statistical learning · Brown University, 2023</p><h2 id="airbnb-heading">{airbnb.title}</h2>
           <p className="work-description">{airbnb.description}</p><p className="work-description">{airbnb.result}</p>
-          <div className="paper-links"><a href={airbnb.poster}>View our poster (PDF) <ArrowUpRight size={14} aria-hidden="true" /></a><a href={airbnb.github}>Analysis in R <ArrowUpRight size={14} aria-hidden="true" /></a></div>
+          <div className="paper-links"><Link href={airbnb.report}>Read the study <ArrowRight size={14} aria-hidden="true" /></Link><a href={airbnb.github}>Analysis in R <ArrowUpRight size={14} aria-hidden="true" /></a></div>
         </div>
-        <figure><a href={airbnb.poster}><Image src="/projects/airbnb/regression.webp" width={988} height={557} alt="Predicted versus observed nightly prices for linear and lasso regression, from the team poster" sizes="(max-width: 767px) 85vw, 24rem" /></a><figcaption>Both models tended to underestimate the most expensive listings.</figcaption></figure>
+        <figure><Link href={airbnb.report}><Image src="/projects/airbnb/regression.webp" width={988} height={557} alt="Predicted versus observed nightly prices for linear and lasso regression, from the team poster" sizes="(max-width: 767px) 85vw, 24rem" /></Link><figcaption>Both models tended to underestimate the most expensive listings.</figcaption></figure>
       </article>
       <article data-pip-view="city-study" id="city-study" aria-labelledby="city-heading" className="city-project">
         <div><p className="work-credit">Collaborative data analysis</p><h2 id="city-heading">{cityStudy.title}</h2></div>
         <div>
           <p className="work-description">{cityStudy.description}</p>
           <div className="paper-links">
-            <a href={cityStudy.report}>Report and maps <ArrowUpRight size={14} aria-hidden="true" /></a>
+            <Link href={cityStudy.report}>Report and maps <ArrowRight size={14} aria-hidden="true" /></Link>
             <a href={cityStudy.github}>Data and notebook <ArrowUpRight size={14} aria-hidden="true" /></a>
           </div>
         </div>

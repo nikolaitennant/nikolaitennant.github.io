@@ -357,7 +357,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <GhostGuide />
+        <GhostGuide homeBird />
       </div>
     </section>
   );

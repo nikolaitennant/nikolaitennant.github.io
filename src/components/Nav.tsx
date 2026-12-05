@@ -9,6 +9,7 @@ import { useGhostConversation } from "./ghost/GhostConversation";
 
 export default function Nav({ index, onStep }: { index: number; onStep: (direction: number) => void }) {
   const pathname = usePathname();
+  const reportChapter = pathname.startsWith("/reports/") ? (pathname === "/reports/senid/" ? "/research/" : "/projects/") : undefined;
   const { reset } = useGhostConversation();
   const [dark, setDark] = useState(true);
   const directions = index < 0 ? [] : [
@@ -36,7 +37,7 @@ export default function Nav({ index, onStep }: { index: number; onStep: (directi
 
         <ul className="site-pages">
           {chapters.filter(chapter => chapter.href !== "/contact/").map(({ label, href }) => {
-            const current = pathname === href ? "page" : href !== "/" && pathname.startsWith(href) ? "location" : undefined;
+            const current = pathname === href ? "page" : href === reportChapter || (href !== "/" && pathname.startsWith(href)) ? "location" : undefined;
 
             return (
               <li key={href}>

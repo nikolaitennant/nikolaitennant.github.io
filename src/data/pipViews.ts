@@ -2,6 +2,7 @@ import { portfolioNotes, type PortfolioLink } from "./ghostNotes";
 import { mineSites } from "./mineSites";
 import { pipMedia } from "./pipMedia";
 import { education, experience, publication, senidResearch } from "./portfolio";
+import { projectReports } from "./reports";
 
 type View = { noteId: string; label: string; fact?: string; link?: PortfolioLink; question?: string };
 
@@ -29,6 +30,14 @@ detail("globe-capacity", "asset-globe", "Installed plant capacity", "Brighter do
 for (const role of experience) {
   const note = role.id === "naturealpha" ? "alphax" : role.id === "singh-lab" ? "timeflies" : "dunnhumby";
   detail(role.id, note, role.title + " at " + role.company, role.period + ". " + role.company + " " + role.companyContext + " " + role.description, "/experience/#" + role.id);
+}
+for (const report of projectReports) {
+  const facts = [report.authors, report.intro];
+  for (const section of report.sections) {
+    facts.push(...section.paragraphs);
+    if (section.table) facts.push(section.table.caption, ...section.table.rows.map(row => row.join(" · ")));
+  }
+  detail("report-" + report.slug, report.view, report.title, facts.join(" "), report.href);
 }
 education.forEach((degree, i) => {
   const id = i === 0 ? "brown-masters" : "brown-history";

@@ -9,9 +9,11 @@ import { between, nextBranch, nextHomeFlight, type BranchShape } from "./flightC
 
 const glide = { stiffness: 135, damping: 19, mass: 0.85, restDelta: 0.15 };
 
-export default function GhostFlight({ compact, onGreet }: { compact: boolean; onGreet: () => void }) {
+export default function GhostFlight({ compact, flip = false, chirps = false, onGreet }: { compact: boolean; flip?: boolean; chirps?: boolean; onGreet: () => void }) {
   const field = useRef<HTMLButtonElement>(null);
   const figure = useRef<HTMLSpanElement>(null);
+  const audio = useRef<AudioContext | null>(null);
+  const lastChirp = useRef(-Infinity);
   const [branch, setBranch] = useState<BranchShape>("sprig");
   const x = useSpring(0, glide);
   const y = useSpring(0, glide);
@@ -19,6 +21,37 @@ export default function GhostFlight({ compact, onGreet }: { compact: boolean; on
   const lean = useTransform(speed, [-600, 0, 600], [-17, 0, 17]);
   const drag = useTransform(speed, [-600, 0, 600], [13, 0, -13]);
   const shadowScale = useTransform(y, [-60, 0, 60], [0.72, 1, 1.2]);
+
+  useEffect(() => () => {
+    if (audio.current) void audio.current.close().catch(() => {});
+    audio.current = null;
+  }, []);
+
+  async function greet() {
+    onGreet();
+    if (!chirps || performance.now() - lastChirp.current < 700 || typeof AudioContext === "undefined") return;
+    lastChirp.current = performance.now();
+    try {
+      const context = audio.current ??= new AudioContext();
+      if (context.state !== "running") await context.resume();
+      if (context !== audio.current || context.state !== "running") return;
+      const start = context.currentTime;
+      for (const [delay, from, to] of [[0, 1900, 2850], [.105, 2550, 2100]]) {
+        const at = start + delay;
+        const voice = context.createOscillator();
+        const volume = context.createGain();
+        voice.frequency.setValueAtTime(from, at);
+        voice.frequency.exponentialRampToValueAtTime(to, at + .075);
+        volume.gain.setValueAtTime(.0001, at);
+        volume.gain.exponentialRampToValueAtTime(.035, at + .012);
+        volume.gain.exponentialRampToValueAtTime(.0001, at + .085);
+        voice.connect(volume).connect(context.destination);
+        voice.onended = () => { voice.disconnect(); volume.disconnect(); };
+        voice.start(at);
+        voice.stop(at + .09);
+      }
+    } catch { /* Audio can be unavailable in an embedded browser. */ }
+  }
 
   useEffect(() => {
     if (!field.current || !figure.current) return;
@@ -151,10 +184,25 @@ export default function GhostFlight({ compact, onGreet }: { compact: boolean; on
     }
     function beckon(event: MouseEvent) {
       if (preference.matches) return;
+      const cloth = body.querySelector(".ghost-flight-float");
+      if (cloth?.getAnimations().some(animation => animation.id === "pip-flip" && animation.playState === "running")) return;
       if (event.detail > 0) approach(event.clientX, event.clientY);
+      else { cancelFlight(); lastAttention = performance.now(); }
       fly();
       const turn = x.get() > 0 ? -1 : 1;
-      const cloth = body.querySelector(".ghost-flight-float");
+      if (flip) {
+        const roomAbove = body.getBoundingClientRect().top - surface.getBoundingClientRect().top;
+        const lift = Math.min(22, Math.max(0, roomAbove - 6));
+        const tumble = cloth?.animate([
+          { rotate: "0deg", translate: "0 0" },
+          { rotate: `${turn * -12}deg`, translate: "0 2px", offset: .14 },
+          { rotate: `${turn * 165}deg`, translate: `0 -${lift}px`, offset: .49 },
+          { rotate: `${turn * 352}deg`, translate: "0 -2px", offset: .86 },
+          { rotate: `${turn * 360}deg`, translate: "0 0" },
+        ], { duration: 780, easing: "cubic-bezier(.32,0,.3,1)" });
+        if (tumble) tumble.id = "pip-flip";
+        return;
+      }
       cloth?.getAnimations().filter(animation => animation.id === "pip-hop").forEach(animation => animation.cancel());
       const hop = cloth?.animate([
         { translate: "0 0", rotate: "0deg" },
@@ -198,10 +246,10 @@ export default function GhostFlight({ compact, onGreet }: { compact: boolean; on
       resize.disconnect();
       settle(true);
     };
-  }, [compact, x, y]);
+  }, [compact, flip, x, y]);
 
   return (
-    <button ref={field} type="button" className="ghost-flight" aria-label="Call Pip over" onClick={onGreet}>
+    <button ref={field} type="button" className="ghost-flight" aria-label="Call Pip over" onClick={greet}>
       {!compact && <PaperBranch className="ghost-landing-twig" shape={branch} />}
       <motion.span aria-hidden="true" className="ghost-flight-shadow" style={{ x, scale: shadowScale }} />
       <motion.span ref={figure} aria-hidden="true" className="ghost-flight-body" style={{ x, y, rotate: lean }}>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronUp, Volume2, VolumeX } from "lucide-react";
 import { useGhostAI } from "@/hooks/useGhostAI";
 import { pipView } from "@/data/pipViews";
 import { mediaById } from "@/data/pipMedia";
@@ -14,7 +14,7 @@ const prompts = [
   { label: "What does Nikolai build?", question: "What does Nikolai build at AlphaX?" },
   { label: "What did TimeFlies find?", question: "What did TimeFlies find, and what was Nikolai’s contribution?" },
 ];
-export default function GhostGuide({ dock = false, mine }: { dock?: boolean; mine?: string }) {
+export default function GhostGuide({ dock = false, mine, homeBird = false }: { dock?: boolean; mine?: string; homeBird?: boolean }) {
   const heading = useId();
   const scene = useId();
   const { messages: thread, setMessages, thinking, setThinking, error, setError, pending, startVisit } = useGhostConversation();
@@ -25,6 +25,16 @@ export default function GhostGuide({ dock = false, mine }: { dock?: boolean; min
   const [minimised, setMinimised] = useState(false);
   const [showEarlier, setShowEarlier] = useState(false);
   const [preview, setPreview] = useState("");
+  const [chirps, setChirps] = useState(false);
+  useEffect(() => {
+    if (homeBird) {
+      try { setChirps(localStorage.getItem("pip-chirps") === "on"); } catch {}
+    }
+  }, [homeBird]);
+  function toggleChirps() {
+    setChirps(!chirps);
+    try { localStorage.setItem("pip-chirps", chirps ? "off" : "on"); } catch {}
+  }
   const [section, setSection] = useState<string>();
   const mounted = useRef(false);
   const [reaction, setReaction] = useState<"idle" | "hello" | "reply" | "startled">("idle");
@@ -130,7 +140,7 @@ export default function GhostGuide({ dock = false, mine }: { dock?: boolean; min
         {showEarlier ? "Hide earlier messages" : "Earlier messages (" + latestUser + ")"}
       </button>}
       <div id={scene} className="ghost-guide-stage" data-thread={open} data-history={showEarlier} data-mood={thinking ? "thinking" : reaction === "idle" && draft.trim() ? "listening" : reaction} hidden={Boolean((dock || mine) && !open)}>
-        {!mine && !dock && !open && <GhostFlight compact={false} onGreet={() => { if (!thinking) setReaction("hello"); }} />}
+        {!mine && !dock && !open && <GhostFlight compact={false} flip={homeBird} chirps={homeBird && chirps} onGreet={() => { if (!thinking) setReaction("hello"); }} />}
         {open ? (
           <div
             ref={log}
@@ -169,6 +179,9 @@ export default function GhostGuide({ dock = false, mine }: { dock?: boolean; min
       <div className="ghost-guide-controls">
         {!dock && !mine && !open && <div className="ghost-guide-heading">
           <h2 id={heading}>Ask Pip</h2>
+          {homeBird && <button type="button" className="pip-sound-switch" aria-label="Pip’s chirp" title={chirps ? "Mute Pip’s chirp" : "Hear a chirp when you tap Pip"} aria-pressed={chirps} onClick={toggleChirps}>
+            {chirps ? <Volume2 size={16} aria-hidden="true" /> : <VolumeX size={16} aria-hidden="true" />}
+          </button>}
           {!hasThread && !mine && !dock && <button type="button" onClick={() => void send("Show me around")}>Show me around <ArrowRight size={13} aria-hidden="true" /></button>}
           {hasThread && (
             <button type="button" aria-expanded={open} aria-controls={scene} onClick={() => setMinimised(!minimised)}>

@@ -83,7 +83,7 @@ const pricing: Note = {
   id: "airbnb",
   match: /\b(airbnb|rental pric\w*|lasso|nightly pric\w*)\b/i,
   reference: { href: "/projects/#airbnb", label: "Los Angeles Airbnb pricing study" },
-  summary: "During Brown’s graduate Statistical Learning course, Nikolai prepared amenity features and compared regression models for Airbnb prices in Los Angeles. Lasso’s mean absolute error was about $50 per night, compared with $88 for the mean-price baseline. Ordinary linear regression came within cents of lasso.",
+  summary: "In April and May 2023, during Brown’s graduate Statistical Learning course, Nikolai prepared amenity features and compared regression models for Airbnb prices in Los Angeles. The listings date from 2022. Lasso’s mean absolute error was about $50 per night, compared with $88 for the mean-price baseline. Ordinary linear regression came within cents of lasso.",
   details: [airbnb.description, airbnb.result].join(" "),
 };
 const atlas: Note = {

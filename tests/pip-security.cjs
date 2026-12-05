@@ -13,6 +13,18 @@ const { default: worker, PipUsage } = require(join(compiled, "worker/src/index.j
 const { limits } = require(join(compiled, "worker/src/limits.js"));
 const { runPipTurn } = require(join(compiled, "src/lib/pipAgent.js"));
 
+test("Pip can redirect an unrelated request in one model call without opening portfolio tools", async () => {
+  let calls = 0;
+  const text = "Are you curious about Nikolai’s research or one of the apps he built?";
+  const reply = await runPipTurn({ question: "Could you plan a dinner menu?", page: "/", history: [] }, async step => {
+    calls++;
+    assert(step.tools.some(tool => tool.name === "redirect_to_portfolio"));
+    return { text: "", calls: [{ name: "redirect_to_portfolio", arguments: JSON.stringify({ reply: text }) }] };
+  });
+  assert.equal(calls, 1);
+  assert.deepEqual(reply, { text, references: [], sourceIds: [], stops: [] });
+});
+
 test("an artwork request can return a published image or report that it is unavailable", async () => {
   for (const id of ["art", null]) {
     const steps = [];

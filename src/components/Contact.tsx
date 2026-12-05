@@ -25,7 +25,7 @@ export default function Contact() {
     <section data-pip-view="contact" className="contact-page mx-auto max-w-6xl px-5 sm:px-8" aria-labelledby="contact-heading">
       <div>
         <h1 id="contact-heading">Get in touch</h1>
-        <p className="contact-intro">For an AI engineering opportunity, a research collaboration, or a question about something I’ve built, email is the best way to reach me.</p>
+        <p className="contact-intro">Email me about an AI engineering role, a research idea or something you saw here.</p>
         <a className="contact-address" href={`mailto:${personalInfo.email}`}>{personalInfo.email} <ArrowUpRight size={19} aria-hidden="true" /></a>
         <button className="copy-email" type="button" onClick={() => void copyEmail()}>{copyState === "Email copied" ? <Check size={14} /> : <Copy size={14} />} Copy email</button>
         <span className="copy-status" role="status">{copyState}</span>

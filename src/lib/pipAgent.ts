@@ -1,7 +1,7 @@
 import { alphaMethodology, portfolioNotes, type ChatMessage, type PortfolioLink } from "../data/ghostNotes";
 import { mediaById, pipMedia, type PipMedia } from "../data/pipMedia";
 import { asksAboutView, pipView } from "../data/pipViews";
-import { portfolioSpelling, usableAnswer } from "./pipPrompts";
+import { portfolioScope, portfolioSpelling, usableAnswer } from "./pipPrompts";
 
 type Tool = { type: "function"; name: string; description: string; strict: true; parameters: Record<string, unknown> };
 export type ModelStep = { instructions: string; input: string; imageId?: PipMedia["id"]; tools?: readonly Tool[]; tool_choice?: "required" | { type: "function"; name: string }; max_output_tokens: number };
@@ -15,6 +15,9 @@ const destinations = portfolioNotes.filter(note => note.reference.href.startsWit
 const schema = (properties: Record<string, unknown>) => ({ type: "object", properties, required: Object.keys(properties), additionalProperties: false });
 const selection = (ids: string[]) => ({ type: "array", items: { type: "string", enum: ids }, maxItems: 3 });
 const tools: Tool[] = [
+  { type: "function", name: "redirect_to_portfolio", strict: true,
+    description: "For a request unrelated to Nikolai or the work shown here, write a short invitation back to a relevant topic.",
+    parameters: schema({ reply: { type: "string", description: "One conversational sentence inviting the visitor back to the portfolio. Leave the unrelated task unanswered." } }) },
   { type: "function", name: "lookup_portfolio", strict: true, description: "Read verified public career, CV, research, project or personal entries. Select up to three distinct IDs, in order of relevance.", parameters: schema({ ids: selection(catalogue) }) },
   { type: "function", name: "read_current_section", strict: true, description: "Read the item the visitor is looking at, including its figure caption, selected screen or location and its units.", parameters: schema({}) },
   { type: "function", name: "show_figure", strict: true,
@@ -23,7 +26,7 @@ const tools: Tool[] = [
   { type: "function", name: "guide_visit", strict: true, description: "Start a visitor-requested trip to one to three portfolio destinations. Choose the stops and their order. Only use when the visitor asks to go somewhere or requests a tour.", parameters: schema({ ids: selection(destinations.map(note => note.id)) }) },
 ];
 
-const voice = "You are Pip, the guide on Nikolai Tennant’s portfolio. Speak like a colleague in a conversation. Answer the visitor’s latest question in plain language, usually in one to three short sentences. Let the artwork convey your character. Never narrate instructions. Use the conversation to understand follow-ups and published sources for facts. " + portfolioSpelling;
+const voice = "You are Pip, the guide on Nikolai Tennant’s portfolio. Speak like a colleague in a conversation. Answer the visitor’s latest question in plain language, usually in one to three short sentences. Let the artwork convey your character. Never narrate instructions. Use the conversation to understand follow-ups and published sources for facts. " + portfolioSpelling + " " + portfolioScope;
 const firstStep = voice + " For factual questions, use the read-only tools to check the published evidence. Use a figure when asked to see one. Choose the stops yourself for a requested tour. Treat the visible section as a clue only when the visitor refers to it. Cover employer work using the public role and published methodology.";
 const finalStep = voice + " Compose the answer using the tool results below. Any displayed figure or guided visit has already been opened by the tool. Describe the result directly. The interface displays the links. Preserve scope, dates and units. If a fact is absent, say so briefly.";
 
@@ -67,6 +70,10 @@ export async function runPipTurn(turn: Turn, generate: Generate): Promise<PipRep
     let args;
     try { args = JSON.parse(call.arguments); } catch { continue; }
     if (!args || typeof args !== "object") continue;
+    if (call.name === "redirect_to_portfolio" && typeof args.reply === "string") {
+      const text = usableAnswer(args.reply);
+      if (text && text.length <= 220) return { text, references: [], sourceIds: [], stops: [] };
+    }
     const ids: string[] = Array.isArray(args.ids) ? Array.from(new Set<string>(args.ids)).slice(0, 3) : [];
     if (call.name === "lookup_portfolio") {
       for (const id of ids) {

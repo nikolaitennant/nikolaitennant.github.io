@@ -16,6 +16,7 @@ export const personalInfo = {
 
 export const brownFellowship = {
   creditedName: "Nikolai Stambler",
+  facultyProfile: "https://vivo.brown.edu/display/kbergen",
   facultyCv: "https://vivo.brown.edu/source-documents/docs/k/kbergen_cv.pdf#page=7",
 };
 
@@ -177,7 +178,7 @@ export const senidResearch = {
 
 export const airbnb = {
   title: "Predicting Airbnb prices in Los Angeles",
-  course: "Statistical Learning · Brown MSc in Data Science, 2023",
+  course: "Brown MSc in Data Science · Statistical Learning · April–May 2023",
   description: "In Brown’s graduate Statistical Learning course, our team tested how well a listing’s location, property type and amenities predicted its nightly price. I turned amenity descriptions into model inputs and compared linear regression with lasso on 2022 listings across Los Angeles County.",
   result: "Predicting the same average price for every listing gave an error of about $88 per night. Lasso brought that down to $50. Ordinary linear regression came within cents of lasso, and both underestimated the most expensive listings.",
   poster: "/projects/airbnb/poster.pdf",

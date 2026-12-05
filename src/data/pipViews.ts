@@ -47,7 +47,7 @@ education.forEach((degree, i) => {
   const id = i === 0 ? "brown-masters" : "brown-history";
   const facts = [degree.period + ".", "Degree awarded in " + degree.awarded + ".", degree.academicRecord + ".", "Coursework included " + degree.coursework.join(", ") + "."];
   if (i === 0) facts.push("During his MSc at Brown, Nikolai developed the image classifiers for SenID.", senidResearch.credits);
-  else facts.push("His History concentration focused on the Russian Revolution and the emergence of the Soviet Union.");
+  else facts.push("His History concentration focused on the Russian Revolution and the emergence of the Soviet Union.", "As a Brown Data Science Fellow in 2021, Nikolai developed a computing and sustainability module with Dr Karianne Bergen for Machine Learning for the Earth and Environment. He selected readings and wrote activities on the ethics of using machine learning in scientific research.");
   detail(id, "education", degree.degree + " at Brown", facts.join(" "), "/experience/#" + id);
 });
 for (const site of mineSites) {

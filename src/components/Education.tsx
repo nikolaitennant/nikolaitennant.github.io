@@ -12,7 +12,10 @@ export default function Education({ level }: { level: "bachelors" | "masters" })
       {masters ? <>
         <p>During my MSc at Brown, I developed the image classifiers behind SenID with Anthony Agudelo and Matt Murakami. Anthony grew and imaged the cells. I tested whether a model could learn the signs of senescence in mouse nuclei and recognise them in human cells.</p>
         <p>Our mouse-trained model distinguished senescent from cycling human cells with a ROC AUC of 0.848. Our team placed second at Brown’s deep learning hackathon, which drew more than 225 participants.</p>
-      </> : <p>I focused on the Russian Revolution and the emergence of the Soviet Union. Alongside history, I led a team in Brown’s Data Science Club. As a Data Science Fellow, I worked with Dr Karianne Bergen to bring machine learning and data ethics into an environmental studies course.</p>}
+      </> : <>
+        <p>I focused on the Russian Revolution and the emergence of the Soviet Union. Alongside history, I led a team in Brown’s Data Science Club.</p>
+        <p>As a Data Science Fellow in 2021, I developed a module on computing and sustainability with Dr Karianne Bergen for her course <a className="underline underline-offset-4" href="https://www.kariannebergen.com/teaching/brown-university/eeps-1340">Machine Learning for the Earth and Environment</a>. I chose readings and wrote activities that asked students to weigh the ethical implications of using machine learning in scientific research.</p>
+      </>}
       {masters && <Link className="degree-project degree-microscopy" href="/research/#senid" data-pip-view="senid">
         <Image src="/research/senid/senescent.jpg" width={200} height={200} sizes="60px" alt="A human cell nucleus from our SenID microscopy dataset" />
         <span>SenID research and microscopy <ArrowRight size={14} aria-hidden="true" /></span>

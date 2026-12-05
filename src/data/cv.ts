@@ -78,7 +78,7 @@ export const cvProjects = [
 
 export const cvEducation = [
   { title: "Master of Science in Data Science", date: education[0].awarded, detail: education[0].academicRecord, coursework: education[0].coursework.slice(0, 3) },
-  { title: "Bachelor of Arts in History", date: education[1].awarded, detail: "Focused on the Russian Revolution and the emergence of the Soviet Union. Earned Brown’s Undergraduate Certificate in Data Fluency, served as a Data Science Fellow and led a Data Science Club team." },
+  { title: "Bachelor of Arts in History", date: education[1].awarded, detail: "Focused on the Russian Revolution and the early Soviet Union. Earned Brown’s Undergraduate Certificate in Data Fluency, developed a computing and sustainability module with Dr Karianne Bergen as a Data Science Fellow, and led a Data Science Club team." },
 ];
 
 export const cvSkills = [

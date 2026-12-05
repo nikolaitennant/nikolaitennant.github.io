@@ -219,20 +219,22 @@ export const programmingLanguages = ["Python", "SQL", "R", "Rust", "TypeScript",
 
 export const skillAreas = [
   { area: "AI systems", tools: ["LangGraph", "LangChain", "FAISS"], work: [
-    { place: "AlphaX", href: "/experience/#naturealpha", text: "Orchestrate agents that use research tools to find company operating sites and investigate gaps in coverage." },
-    { place: "dunnhumby", href: "/experience/#dunnhumby", text: "Built a language-model system that explains retail performance in writing." },
+    { place: "AlphaX", href: "/experience/#naturealpha", text: "I build the multi-agent orchestration system that traces company groups, uses research tools to locate their sites and sends agents back to investigate gaps in coverage." },
+    { place: "RAG Scholar", href: "/projects/#rag-scholar", text: "The retrieval-augmented generation (RAG) service I built links an answer to its source passage and page." },
+    { place: "dunnhumby", href: "/experience/#dunnhumby", text: "Built a natural language generation system that explains retail performance in writing." },
   ] },
   { area: "Modelling and evaluation", tools: ["scikit-learn", "PyTorch", "TensorFlow", "SHAP"], work: [
-    { place: "AlphaX", href: "/experience/#naturealpha", text: "Develop statistical models for entity matching and test whether coordinates fit the physical site." },
-    { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "Used an autoencoder to help choose Tesco Mobile’s handset range from a dataset of five million customers." },
-    { place: "SenID", href: "/research/#senid-results", text: "Tested how well a classifier trained on images of mouse nuclei could distinguish senescent cells in humans." },
+    { place: "AlphaX", href: "/experience/#naturealpha", text: "I develop statistical models for entity resolution and use geospatial validation to check whether coordinates fit the site they describe." },
+    { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "Used autoencoders and data from five million customers to model which phones Tesco Mobile should stock." },
+    { place: "SenID", href: "/research/#senid-results", text: "Tested how well a computer vision model trained on images of mouse nuclei recognised senescence in human cells." },
   ] },
   { area: "Data engineering", detail: "I configure databases and build pipelines for data lake ingestion and catalogue loading.", tools: ["PySpark", "BigQuery", "Databricks"], work: [
-    { place: "Singh Lab", href: "/research/#contribution", text: "Built research software that turns single-nucleus gene expression into inputs for an age classifier." },
-    { place: "dunnhumby", href: "/experience/#dunnhumby", text: "Taught new colleagues to work with data in Python and PySpark." },
+    { place: "Singh Lab", href: "/research/#contribution", text: "The TimeFlies pipeline prepares gene-expression data and compares classifiers on held-out nuclei. Ananya Pavuluri and I used SHAP to trace predictions back to individual genes." },
+    { place: "dunnhumby", href: "/experience/#dunnhumby", text: "Taught new colleagues to process retail data in Python and PySpark." },
   ] },
   { area: "Software and infrastructure", tools: ["FastAPI", "React", "HTML", "CSS", "SwiftUI", "Docker", "AWS", "Google Cloud", "Git", "CI/CD"], work: [
-    { place: "AlphaX", href: "/experience/#naturealpha", text: "Build the mapping and delivery software for site-level asset data." },
-    { place: "RAG Scholar", href: "/projects/#rag-scholar", text: "Built web and iOS apps around a retrieval service that takes readers from an answer to the passage it cites." },
+    { place: "AlphaX", href: "/experience/#naturealpha", text: "I build the mapping and data-delivery software for company operating sites." },
+    { place: "RAG Scholar", href: "/projects/#rag-scholar", text: "Built a React web app and a native iPhone and iPad client in SwiftUI. Both call the same Python API." },
+    { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "Refactored research code, added automated tests and removed dependencies on external APIs." },
   ] },
 ];

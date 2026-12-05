@@ -1,6 +1,6 @@
 import { education, experience, personalInfo, programmingLanguages, publication, ragScholar, senidResearch } from "./portfolio";
 
-export const cvProfile = "I design and run AlphaX’s multi-agent system for finding where companies operate. Before joining AlphaX, I built retail models at dunnhumby while continuing my postgraduate research at Brown. In the lab, I developed the neural network behind TimeFlies. Ananya Pavuluri and I published the study as co-first authors in Scientific Reports.";
+export const cvProfile = "I design and run AlphaX’s multi-agent system for finding where companies operate and help build the infrastructure it runs on. Earlier, I modelled retail decisions at dunnhumby while developing the neural network behind TimeFlies at Brown. Ananya Pavuluri and I share first authorship of the paper in Scientific Reports.";
 
 export const cvLinks = [
   { label: "Portfolio", address: "nikolaitennant.com", href: "https://nikolaitennant.com" },
@@ -12,9 +12,10 @@ export const cvLinks = [
 
 const responsibilities: Record<string, string[]> = {
   naturealpha: [
-    "Design and run the multi-agent system behind AlphaX’s asset-location data. It traces a company’s subsidiaries, discovers the sites they operate, gathers evidence for each location and sends agents to investigate gaps in coverage.",
-    "Develop statistical entity-matching models to reconcile company and facility records across sources. Build geospatial checks to assess whether coordinates fit the site and its operating context.",
-    "Build the mapping and data-delivery software analysts use to study nature and climate risk at individual sites. AlphaX reports 3.2 million asset locations linked to securities across its platform.",
+    "Design and run the multi-agent workflow that traces company groups, discovers operating sites and extracts evidence from sources. When validation reveals gaps in coverage, the workflow directs agents back to investigate.",
+    "Develop statistical models to match company and facility records across sources. Design geospatial checks to verify site coordinates.",
+    "Help build cloud services that run investigations in parallel and databases that track each job and preserve the evidence behind each site record.",
+    "Build the mapping and delivery tools analysts use to assess risk at individual sites. Across its platform, AlphaX reports 3.2 million asset locations linked to securities.",
   ],
   dunnhumby: [
     "Promoted from Associate Research Engineer in March 2025. Designed and maintained a large language model (LLM) reporting system that explained retail performance to business users.",

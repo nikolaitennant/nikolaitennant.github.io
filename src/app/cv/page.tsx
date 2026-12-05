@@ -42,6 +42,7 @@ export default function CVPage() {
             <div>
               <h3>{role.title} · {role.company}</h3>
               <Bullets items={role.bullets} />
+              {role.product && <a className="cv-evidence" href={role.product.href}>{role.product.name}</a>}
             </div>
           </div>
         ))}

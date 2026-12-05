@@ -11,8 +11,10 @@ type Note = {
   details: string;
 };
 
-const roleFacts = (role: typeof experience[number]) =>
-  [role.title, role.period + ".", role.company + " " + role.companyContext, role.description, ...role.highlights.map(item => item.text)].join(" ");
+const roleFacts = (role: typeof experience[number]) => {
+  const details = "highlights" in role && role.highlights ? role.highlights.map(item => item.text) : role.story ?? [];
+  return [role.title, role.period + ".", role.company + " " + role.companyContext, role.description, ...details].join(" ");
+};
 
 export const alphaMethodology = { href: "https://alphax.ai/asset-location-data.html#process", label: "AlphaX’s published methodology" };
 const publicMethod = "AlphaX’s public methodology starts with the corporate group, combines sector registries with web research, adds location and asset information, checks coverage and verifies coordinates. The company describes both statistical deduplication and spatial plausibility checks.";
@@ -20,7 +22,7 @@ const currentRole: Note = {
   id: "alphax",
   match: /\b(alpha\s?x|nature\s?alpha|geospatial|asset(?:s| intelligence)?|current role|facilit(?:y|ies)|entity (?:resolution|matching)|statistical matching)\b/i,
   reference: { href: "/experience/#naturealpha", label: "My role at AlphaX (NatureAlpha)" },
-  summary: "Nikolai is an AI engineer at AlphaX (NatureAlpha). He builds the multi-agent system that takes a company name and finds its operating sites worldwide. His work spans agent orchestration, statistical modelling for matching records, geospatial validation and delivery of asset-location data in AlphaX. Investors use the platform to understand how nature and climate risks affect the places where companies operate.",
+  summary: "At AlphaX (NatureAlpha), Nikolai designs and runs the multi-agent system that traces companies to their operating sites. It coordinates extraction, statistical matching and geospatial validation, then directs agents to investigate gaps in coverage. He helps build the cloud services and databases that support parallel investigations and builds the mapping and delivery tools analysts use.",
   details: roleFacts(experience[0]) + " " + publicMethod,
 };
 const pastRoles: Note = {

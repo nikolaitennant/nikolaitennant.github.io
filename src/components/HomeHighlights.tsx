@@ -26,7 +26,7 @@ export default function HomeHighlights() {
           <div className="work-lead-copy">
             <h3>Where does a company actually operate?</h3>
             <p className="work-description">
-              A mining group can be headquartered in London and depend on water half a world away. My system connects each mine to its operator and parent company so investors can see where that risk sits.
+              A mining group can be headquartered in London and depend on water half a world away. I build the software that finds its mines, checks their locations and links them to their operators, so an investor can see which sites face water stress.
             </p>
             <Link className="work-link" href="/experience/#naturealpha">My role at AlphaX <ArrowRight size={16} aria-hidden="true" /></Link>
             <p className="asset-data-note">Explore open power-plant and mine data on this globe, or visit <a href="https://alphax.ai/#platform">AlphaX’s own map</a>.</p>

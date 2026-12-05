@@ -10,7 +10,7 @@ export const personalInfo = {
   orcid: "https://orcid.org/0009-0006-0563-2105",
   openAlex: "https://openalex.org/A5114821001",
   semanticScholar: "https://www.semanticscholar.org/author/Nikolai-Tennant/2332751490",
-  bio: "Nikolai is an AI engineer in London. He builds AlphaX’s multi-agent system for finding company operating sites. At dunnhumby he modelled retail decisions, and at Brown he developed the neural network behind TimeFlies. He still maintains the research software with the Singh Lab. His independent work includes RAG Scholar for iPhone and iPad.",
+  bio: "Nikolai is an AI engineer in London. At AlphaX he designs the multi-agent system that maps where companies operate and helps build the infrastructure it runs on. At dunnhumby he modelled retail decisions, and at Brown he developed the neural network behind TimeFlies. He still maintains the research software with the Singh Lab. His independent work includes RAG Scholar for iPhone and iPad.",
   citizenship: "Dual US/UK citizen",
 };
 
@@ -33,20 +33,16 @@ export const experience = [
     title: "AI Engineer",
     company: "AlphaX (NatureAlpha)",
     companyUrl: "https://alphax.ai/about.html",
-    companyContext: "provides investors with geospatial data on nature, climate and geopolitical risk.",
+    companyContext: "provides investors with geospatial data on nature, climate and geopolitical risk. The company reports 3.2 million asset locations linked to securities across its platform.",
     period: "Jan 2026 – Present",
     mapSummary: "Finding where companies operate, down to the individual site.",
     description:
-      "I build and run the multi-agent system behind AlphaX’s asset-location data. Starting with a company name, it traces the corporate group, discovers what each business operates and establishes where those sites are.",
+      "I design and run the multi-agent system that maps where a company operates. Starting with its name, the agents trace its subsidiaries, discover the sites they operate and extract the evidence linking each site to the business.",
     story: [
-      "Take a mining group. A mine can appear under the group name in one source and the local operator’s name in another. I develop the statistical models that help decide when those records describe the same site, and the geospatial checks that test whether its coordinates make sense.",
-      "I also build the orchestration that sends research agents back to investigate gaps in coverage, and the mapping and delivery software that gets the results into people’s hands. Across the platform, AlphaX reports 3.2 million asset locations linked to securities.",
+      "A mine can appear under its parent company’s name in one source and its local operator’s name in another. I develop the statistical models that match those records and the geospatial checks that verify the mine’s location. When a coverage check finds part of the business missing, the same workflow sends agents back to look for those sites.",
+      "I help build the cloud services that run company investigations in parallel and the databases that track their progress and store the evidence for each site. Those records feed the mapping and delivery software I build for analysts, who can explore a company’s sites on a map or use the data in their own models.",
     ],
     product: { name: "Read AlphaX’s published methodology", href: "https://alphax.ai/asset-location-data.html#process" },
-    highlights: [
-      { label: "Discovery and matching", text: "Build multi-agent orchestration for company research and statistical models to match records across sources." },
-      { label: "Validation and delivery", text: "Develop geospatial validation, coverage evaluation and production software to deliver operating-site data in AlphaX." },
-    ],
     technologies: ["Python", "Multi-agent orchestration", "Statistical modelling", "Geospatial validation"],
   },
   {
@@ -228,7 +224,7 @@ export const programmingLanguages = ["Python", "SQL", "R", "Rust", "TypeScript",
 
 export const skillAreas = [
   { area: "Multi-agent orchestration and retrieval", tools: ["Model Context Protocol (MCP)", "LangGraph", "LangChain", "FAISS"], work: [
-    { place: "AlphaX", href: "/experience/#naturealpha", text: "I design how agents divide a company investigation, call research tools and pass evidence from discovery through validation. When a company’s operations are missing from the results, the system sends agents back to investigate." },
+    { place: "AlphaX", href: "/experience/#naturealpha", text: "I design how agents share a company investigation, call tools to extract evidence and use validation results to decide what to investigate next." },
     { place: "RAG Scholar", href: "/projects/#rag-scholar", text: "The retrieval-augmented generation (RAG) service I built links an answer to its source passage and page." },
     { place: "Pip", href: "/#pip", text: "The bird on this site uses model tool calls to look up evidence, choose a research figure and guide a visitor through the relevant pages." },
     { place: "dunnhumby", href: "/experience/#dunnhumby", text: "Built a natural language generation system that explains retail performance in writing." },
@@ -239,11 +235,12 @@ export const skillAreas = [
     { place: "SenID", href: "/research/#senid-results", text: "Tested how well a computer vision model trained on images of mouse nuclei recognised senescence in human cells." },
   ] },
   { area: "Data engineering", detail: "I configure databases and build pipelines for data lake ingestion and catalogue loading.", tools: ["PySpark", "BigQuery", "Databricks"], work: [
+    { place: "AlphaX", href: "/experience/#naturealpha", text: "I help build the databases that keep each site record linked to its operator and to the evidence collected during an investigation." },
     { place: "Singh Lab", href: "/research/#contribution", text: "The TimeFlies pipeline prepares gene-expression data and compares classifiers on held-out nuclei. Ananya Pavuluri and I used SHAP to trace predictions back to individual genes." },
     { place: "dunnhumby", href: "/experience/#dunnhumby", text: "Taught new colleagues to process retail data in Python and PySpark." },
   ] },
   { area: "Software and infrastructure", tools: ["FastAPI", "React", "HTML", "CSS", "SwiftUI", "Docker", "AWS", "Google Cloud", "Git", "CI/CD"], work: [
-    { place: "AlphaX", href: "/experience/#naturealpha", text: "I build the mapping and data-delivery software for company operating sites." },
+    { place: "AlphaX", href: "/experience/#naturealpha", text: "I help build the cloud services that queue and run company investigations in parallel. I build the mapping and delivery tools analysts use to work with the results." },
     { place: "RAG Scholar", href: "/projects/#rag-scholar", text: "Built a React web app and a native iPhone and iPad client in SwiftUI. Both call the same Python API." },
     { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "Refactored research code, added automated tests and removed dependencies on external APIs." },
   ] },

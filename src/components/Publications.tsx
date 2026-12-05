@@ -82,7 +82,7 @@ export default function Publications() {
         <p className="paper-journal"><a href="https://www.nature.com/srep/"><i>Scientific Reports</i> · Nature Portfolio</a><time dateTime="2026-04-14">14 April 2026</time></p>
         <h2 id="timeflies-title">TimeFlies</h2>
         <p className="paper-title">{publication.title}</p>
-        <p className="paper-byline"><a href={personalInfo.scholar} aria-label="Nikolai Tennant on Google Scholar"><strong>Nikolai Tennant</strong></a> and <strong>Ananya Pavuluri</strong> contributed equally as co-first authors.</p>
+        <p className="paper-byline"><a href={personalInfo.orcid} rel="me" aria-label="Nikolai Tennant’s ORCID record"><strong>Nikolai Tennant</strong></a> and <strong>Ananya Pavuluri</strong> contributed equally as co-first authors.</p>
         <div className="paper-links">
           <a className="hero-primary" href={publication.link}>Read the paper <ArrowUpRight size={16} aria-hidden="true" /></a>
           <a href={publication.link + ".pdf"}>Manuscript PDF <Download size={14} aria-hidden="true" /></a>
@@ -119,6 +119,7 @@ export default function Publications() {
         <h3>Citation and figure credits</h3>
         <p>{publication.authors} (2026). {publication.title}. <i>Scientific Reports, 16</i>, Article 17434. <a href={publication.doi}>{publication.doi}</a></p>
         <CopyCitation citation={citation} />
+        <p>An earlier version appeared on <a href={publication.preprint}>bioRxiv in 2024</a>.</p>
         <p>Figures 1 and 6 reproduced in full from Tennant, Pavuluri et al. © The Author(s) 2026. <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">Creative Commons Attribution–NonCommercial–NoDerivatives 4.0</a>.</p>
       </footer>
     </article>

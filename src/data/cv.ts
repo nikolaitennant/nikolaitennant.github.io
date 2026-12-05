@@ -7,6 +7,7 @@ export const cvLinks = [
   { label: "GitHub", address: "github.com/nikolaitennant", href: personalInfo.github },
   { label: "LinkedIn", address: "linkedin.com/in/nikolai-tennant", href: personalInfo.linkedin },
   { label: "Google Scholar", address: personalInfo.scholar.replace("https://", ""), href: personalInfo.scholar },
+  { label: "ORCID", address: personalInfo.orcid.replace("https://", ""), href: personalInfo.orcid },
 ];
 
 const responsibilities: Record<string, string[]> = {

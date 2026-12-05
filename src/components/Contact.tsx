@@ -10,6 +10,7 @@ export default function Contact() {
     { name: "LinkedIn", detail: "Connect professionally", href: personalInfo.linkedin },
     { name: "GitHub", detail: "Explore my code", href: personalInfo.github },
     { name: "Google Scholar", detail: "Research publications", href: personalInfo.scholar },
+    { name: "ORCID", detail: "Researcher record", href: personalInfo.orcid },
     { name: "Download my CV", detail: "PDF", href: "/resume.pdf" },
   ];
   async function copyEmail() {

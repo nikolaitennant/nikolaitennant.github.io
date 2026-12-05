@@ -7,6 +7,7 @@ export const personalInfo = {
   linkedin: "https://www.linkedin.com/in/nikolai-tennant/",
   github: "https://github.com/nikolaitennant",
   scholar: "https://scholar.google.com/citations?user=ZuRMLPEAAAAJ",
+  orcid: "https://orcid.org/0009-0006-0563-2105",
   bio: "Nikolai is an AI engineer in London. He builds AlphaX’s multi-agent system for finding company operating sites. At dunnhumby he modelled retail decisions, and at Brown he developed the neural network behind TimeFlies. He still maintains the research software with the Singh Lab. His independent work includes RAG Scholar for iPhone and iPad.",
   citizenship: "Dual US/UK citizen",
 };
@@ -189,6 +190,7 @@ export const publication = {
   title: "An snRNA-seq aging clock for the fruit fly head sheds light on sex-biased aging",
   authors: "Tennant, N., Pavuluri, A., Singh, G., Cortez, K., O’Connor-Giles, K., Larschan, E., & Singh, R.",
   doi: "https://doi.org/10.1038/s41598-026-48613-0",
+  preprint: "https://doi.org/10.1101/2024.11.25.625273",
   journal: "Scientific Reports",
   status: "Published · 2026",
   contribution: "I developed the computational methods, model and software for TimeFlies. Ananya Pavuluri and I worked together on explaining and visualising its predictions.",

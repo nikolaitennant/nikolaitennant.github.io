@@ -159,7 +159,7 @@ const contact: Note = {
   id: "contact",
   match: /\b(contact|reach|email|hire|linkedin|cv|resume|résumé)\b/i,
   reference: { href: "/contact/", label: "Contact Nikolai" },
-  summary: "You can email Nikolai at " + personalInfo.email + ". His CV, GitHub, LinkedIn and Google Scholar profile are on the Contact page.",
+  summary: "You can email Nikolai at " + personalInfo.email + ". His CV, GitHub, LinkedIn, Google Scholar and ORCID record are on the Contact page.",
   details: personalInfo.linkedin,
 };
 
@@ -170,7 +170,14 @@ const scholarProfile: Note = {
   summary: "Nikolai Tennant’s public Google Scholar profile lists his TimeFlies research, including the co-first-author article in Scientific Reports.",
   details: publication.title + ". " + publication.doi,
 };
-const namedNotes = [currentRole, pastRoles, research, alzheimers, benchmark, scholarProfile, rag, senid, experiments, cities, pricing, simulation, flow, atlas, ghost];
+const orcid: Note = {
+  id: "orcid",
+  match: /\borcid\b|\bresearcher (?:id|identifier)\b/i,
+  reference: { href: personalInfo.orcid, label: "Nikolai’s ORCID record" },
+  summary: "Nikolai Tennant’s ORCID iD is " + personalInfo.orcid.split("/").pop() + ".",
+  details: "Nikolai and Ananya Pavuluri are co-first authors of the TimeFlies study. The 2024 bioRxiv preprint and 2026 Scientific Reports article are versions of the same study. " + publication.preprint + " " + publication.doi,
+};
+const namedNotes = [currentRole, pastRoles, research, alzheimers, benchmark, scholarProfile, orcid, rag, senid, experiments, cities, pricing, simulation, flow, atlas, ghost];
 export const portfolioNotes = [...namedNotes, about, background, methods, toolkit, career, cv, contact];
 
 const commonWords = new Set("the and with how who what which where when why his him her you your for can could would should tell take please show find from about that this work project projects portfolio nikolai tennant".split(" "));

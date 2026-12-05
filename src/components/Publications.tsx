@@ -102,7 +102,8 @@ export default function Publications() {
           </section>
           <section aria-labelledby="contribution">
             <h3 id="contribution">My contribution</h3>
-            <p>I developed the computational methodology, model and software, and I continue to maintain TimeFlies. Ananya and I also worked together on explaining and visualising the model’s predictions.</p>
+            <p>In <a href="https://rsinghlab.org/121-2/">Ritambhara Singh’s lab</a> at Brown, I developed the computational method, neural network and software for TimeFlies. Ananya and I worked together to explain and visualise the model’s predictions. I still maintain the software.</p>
+            <p>The study was part of <a href="https://www.iisage.org/publications/">IISAGE</a>, a collaboration investigating why ageing differs between the sexes.</p>
             <a className="work-link" href={publication.link + "#author-information"}>Full author contributions <ArrowUpRight size={14} aria-hidden="true" /></a>
           </section>
         </div>

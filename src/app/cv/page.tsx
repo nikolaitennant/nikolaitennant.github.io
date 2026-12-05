@@ -56,7 +56,10 @@ export default function CVPage() {
             <p>{cvResearch.affiliation}</p>
             <p className="cv-citation">{cvResearch.authors} <a href={cvResearch.doi}>{cvResearch.title}</a>. {cvResearch.reference}</p>
             <Bullets items={cvResearch.bullets} />
-            <Link className="cv-evidence" href="/research/">Figures and ongoing research</Link>
+            <div className="flex flex-wrap gap-x-5">
+              <a className="cv-evidence" href={cvResearch.repository}>TimeFlies source code</a>
+              <Link className="cv-evidence" href="/research/">Figures and ongoing research</Link>
+            </div>
           </div>
         </div>
       </section>

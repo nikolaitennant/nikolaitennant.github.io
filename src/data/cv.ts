@@ -42,6 +42,7 @@ export const cvResearch = {
   title: publication.title,
   reference: "Scientific Reports 16, 17434 (2026). Co-first author with Ananya Pavuluri.",
   doi: publication.doi,
+  repository: publication.repository,
   bullets: [
     "Developed the computational method, convolutional neural network and software for TimeFlies. It classified four donor-age groups from single-nucleus gene expression with 94.6% test accuracy (F1 0.945) in the fruit fly head.",
     "Used SHAP with Pavuluri to identify genes that influenced age predictions. Gunjan Singh and Pavuluri showed that reducing the regulator CLAMP in adult neurons shortened fly lifespan.",

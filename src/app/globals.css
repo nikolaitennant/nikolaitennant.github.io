@@ -1753,7 +1753,8 @@ html:not(.dark) .ghost-guide { --guide-ink: #4e4c36; --guide-bubble: #e7dfcc; --
   .pip-companion .ghost-guide-log { max-height: clamp(4rem, calc(var(--pip-available-height, 100dvh) - 11rem), 40dvh); }
 }
 .pip-error { padding: .4rem .15rem; font-size: .8rem; color: hsl(var(--muted-foreground)); }
-.pip-error button { text-decoration: underline; color: var(--guide-ink); }
+.pip-error-links { display: flex; flex-wrap: wrap; gap: .15rem 1rem; margin-top: .2rem; }
+.pip-error-links a, .pip-error-links button { display: inline-flex; align-items: center; min-height: 1.75rem; color: var(--guide-ink); text-decoration: underline; text-underline-offset: .2em; }
 /* The route passes through the measured centre of every stop, including when a degree expands. */
 .route-column { min-width: 0; }
 .route-index { display:flex; align-items:center; flex-wrap:wrap; gap:.2rem clamp(1rem,3vw,3.3rem); border-block:1px solid hsl(var(--border)); margin-bottom:1.4rem; }

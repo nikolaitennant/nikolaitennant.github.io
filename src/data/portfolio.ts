@@ -196,6 +196,7 @@ export const publication = {
   authors: "Tennant, N., Pavuluri, A., Singh, G., Cortez, K., O’Connor-Giles, K., Larschan, E., & Singh, R.",
   doi: "https://doi.org/10.1038/s41598-026-48613-0",
   preprint: "https://doi.org/10.1101/2024.11.25.625273",
+  repository: "https://github.com/rsinghlab/TimeFlies",
   journal: "Scientific Reports",
   status: "Published · 2026",
   contribution: "I developed the computational methods, model and software for TimeFlies. Ananya Pavuluri and I worked together on explaining and visualising its predictions.",

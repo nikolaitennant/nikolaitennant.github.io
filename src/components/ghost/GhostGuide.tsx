@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { ArrowRight, ChevronDown, ChevronUp, Volume2, VolumeX } from "lucide-react";
 import { useGhostAI } from "@/hooks/useGhostAI";
 import { pipView } from "@/data/pipViews";
@@ -119,7 +120,7 @@ export default function GhostGuide({ dock = false, mine, homeBird = false }: { d
       if (mounted.current && reply.stops.length) startVisit(reply.stops);
     } catch (reason) {
       if (pending.current === request) setError(reason instanceof Error && reason.message === "limit"
-        ? "Pip has reached the shared usage limit. Please try later."
+        ? "Pip has reached a chat limit. Please try later."
         : "The model couldn’t answer just now.");
     } finally {
       if (pending.current === request) {
@@ -170,7 +171,16 @@ export default function GhostGuide({ dock = false, mine, homeBird = false }: { d
               </div>
               );
             })}
-            {currentTurn && error && <div className="pip-error" role="status">{error} {lastQuestion && <button onClick={() => void send(lastQuestion.text, true)}>Try again</button>}</div>}
+            {currentTurn && error && (
+              <div className="pip-error">
+                <p role="status">{error}</p>
+                <div className="pip-error-links">
+                  <Link href="/research/">Research and figures</Link>
+                  <a href="/resume.pdf" download="Nikolai-Tennant-CV.pdf">Download CV</a>
+                  {lastQuestion && <button type="button" onClick={() => void send(lastQuestion.text, true)}>Try again</button>}
+                </div>
+              </div>
+            )}
             {currentTurn && thinking && <p className="ghost-guide-wait" role="status"><span className="pip-dots" aria-hidden="true"><i /><i /><i /></span> Thinking…</p>}
           </div>
         ) : !mine && (

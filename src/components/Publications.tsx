@@ -86,7 +86,7 @@ export default function Publications() {
         <div className="paper-links">
           <a className="hero-primary" href={publication.link}>Read the paper <ArrowUpRight size={16} aria-hidden="true" /></a>
           <a href={publication.link + ".pdf"}>Manuscript PDF <Download size={14} aria-hidden="true" /></a>
-          <a href="https://github.com/rsinghlab/TimeFlies">Model code <ArrowUpRight size={14} aria-hidden="true" /></a>
+          <a href={publication.repository}>Model code <ArrowUpRight size={14} aria-hidden="true" /></a>
         </div>
       </header>
       <div className="paper-reading">

@@ -32,10 +32,10 @@ const pastRoles: Note = {
 };
 const research: Note = {
   id: "timeflies",
-  match: /\b(time\s?flies|scientific reports|fruit fl(?:y|ies)|ageing|aging|singh lab|iisage|snrna-seq)\b/i,
+  match: /\b(time\s?flies|scientific reports|fruit fl(?:y|ies)|ageing|aging|singh lab|iisage|snrna-seq|roX[12]|CLAMP|Gunjan Singh|Ananya Pavuluri)\b/i,
   reference: { href: "/research/", label: "TimeFlies research and paper" },
   summary: "TimeFlies predicts the age group of a fruit fly from gene expression in a single nucleus. Nikolai and Ananya Pavuluri are co-first authors of the paper in Scientific Reports, a Nature Portfolio journal. The held-out accuracy was 94.6%.",
-  details: [roleFacts(experience.find(role => role.id === "singh-lab")!), publication.title, publication.status, publication.contribution, "The study classified four donor ages with an F1 score of 0.945. Two long noncoding RNAs, roX1 and roX2, helped distinguish ages across cell types. Both regulate X-chromosome dosage compensation. When collaborators disrupted that pathway, survival fell in flies of both sexes."].join(" "),
+  details: [roleFacts(experience.find(role => role.id === "singh-lab")!), publication.title, publication.status, publication.contribution, publication.software, "The study classified four donor ages with an F1 score of 0.945. Two long noncoding RNAs, roX1 and roX2, helped distinguish ages across cell types. Both help regulate X-chromosome dosage compensation. Gunjan Singh and Ananya Pavuluri performed the survival experiment. Adult flies with reduced neuronal CLAMP, a protein regulating both RNAs, had shorter lifespans than controls. Kaitlyn Cortez, Ananya Pavuluri and Gunjan Singh analysed the experimental results."].join(" "),
 };
 const alzheimers: Note = {
   id: "alzheimers",

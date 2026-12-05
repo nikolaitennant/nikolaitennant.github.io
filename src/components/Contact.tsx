@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { personalInfo } from "@/data/portfolio";
@@ -27,9 +26,7 @@ export default function Contact() {
         <span className="copy-status" role="status">{copyState}</span>
       </div>
       <div className="contact-directory">
-        <div className="contact-signature">
-          <Image src="/nikolai-tennant.jpg" alt="" width={64} height={64} /><p><strong>Nikolai Tennant</strong><span>AI engineer · London, UK</span></p>
-        </div>
+        <p className="contact-signature"><strong>Nikolai Tennant</strong><span>AI engineer · London, UK</span></p>
         {links.map(link => <a key={link.href} href={link.href} download={link.href === "/resume.pdf" || undefined}><strong>{link.name}</strong><span>{link.detail}</span><ArrowUpRight size={16} aria-hidden="true" /></a>)}
       </div>
     </section>

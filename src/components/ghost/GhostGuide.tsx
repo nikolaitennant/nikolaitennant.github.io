@@ -42,7 +42,7 @@ export default function GhostGuide({ dock = false, mine }: { dock?: boolean; min
     };
     const main = document.querySelector("main");
     const observer = new MutationObserver(update);
-    if (main) observer.observe(main, { attributes: true, attributeFilter: ["data-pip-view", "data-pip-selected"], subtree: true });
+    if (main) observer.observe(main, { attributes: true, attributeFilter: ["data-pip-view", "data-pip-selected", "hidden"], subtree: true });
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);

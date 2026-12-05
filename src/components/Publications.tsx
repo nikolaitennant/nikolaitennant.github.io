@@ -40,7 +40,7 @@ export function ResearchHighlight() {
         <div>
           <p className="work-credit">Singh Lab, Brown University</p>
           <h2 id="home-research-title">Can one cell tell us the age of a fly?</h2>
-          <p className="work-description">I co-developed TimeFlies to predict a fly’s age group from gene activity in a single cell. Two RNAs that regulate the X chromosome stood out across cell types. When our collaborators disrupted that pathway, the flies lived shorter lives. The model had picked up a signal that mattered for the whole animal.</p>
+          <p className="work-description">Two RNAs regulated by a protein called CLAMP stood out in TimeFlies’ age predictions. My co-authors Gunjan Singh and Ananya Pavuluri reduced CLAMP in adult fly neurons. Those flies lived shorter lives than the control flies.</p>
           <Link href="/research/" className="work-link">TimeFlies in Scientific Reports <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
         <figure data-pip-view="timeflies-6">
@@ -63,62 +63,64 @@ export function ResearchHighlight() {
 export default function Publications() {
   return (
     <>
-    <article data-pip-view="timeflies" id="publications" className="paper-page mx-auto max-w-6xl px-5 sm:px-8">
-      <header className="paper-header">
+    <header className="research-mast mx-auto max-w-6xl px-5 sm:px-8">
+      <h1>Research</h1>
+      <nav aria-label="Research contents">
+        {[
+          ["timeflies", "TimeFlies", "Paper and software"],
+          ["senid", "SenID", "MSc research"],
+          ["alzheimers", "Alzheimer’s in flies", "Ongoing research"],
+          ["benchmark", "Clock benchmark", "Invitation"],
+        ].map(([id, label, status]) =>
+          <a href={"#" + id} key={id}><strong>{label} <ArrowDown size={13} aria-hidden="true" /></strong><span>{status}</span></a>
+        )}
+      </nav>
+    </header>
+    <article data-pip-view="timeflies" id="publications" aria-labelledby="timeflies-title" className="paper-page mx-auto max-w-6xl px-5 sm:px-8">
+      <header id="timeflies" className="paper-header">
         <p className="paper-journal"><a href="https://www.nature.com/srep/"><i>Scientific Reports</i> · Nature Portfolio</a><time dateTime="2026-04-14">14 April 2026</time></p>
-        <h1>TimeFlies</h1>
+        <h2 id="timeflies-title">TimeFlies</h2>
         <p className="paper-title">{publication.title}</p>
         <p className="paper-byline"><a href={personalInfo.scholar} aria-label="Nikolai Tennant on Google Scholar"><strong>Nikolai Tennant</strong></a> and <strong>Ananya Pavuluri</strong> contributed equally as co-first authors.</p>
         <div className="paper-links">
           <a className="hero-primary" href={publication.link}>Read the paper <ArrowUpRight size={16} aria-hidden="true" /></a>
           <a href={publication.link + ".pdf"}>Manuscript PDF <Download size={14} aria-hidden="true" /></a>
           <a href="https://github.com/rsinghlab/TimeFlies">Model code <ArrowUpRight size={14} aria-hidden="true" /></a>
-          <a href="#alzheimers">Ongoing Alzheimer’s research <ArrowDown size={14} aria-hidden="true" /></a>
-          <a href="#senid">Related work · SenID <ArrowDown size={14} aria-hidden="true" /></a>
         </div>
       </header>
       <div className="paper-reading">
         <div className="paper-copy">
           <section aria-labelledby="abstract">
-            <h2 id="abstract">Abstract in brief</h2>
-            <p>Can the activity of genes in one cell reveal the age of a fly? We trained TimeFlies on single-nucleus gene expression from fruit fly heads. It classified four donor ages with 94.6% accuracy on held-out data.</p>
-            <p>Two long noncoding RNAs, <i>roX1</i> and <i>roX2</i>, stood out across cell types. Both help balance gene activity on the X chromosome. Disrupting that pathway shortened lifespan in both sexes, with a larger effect in males.</p>
+            <h3 id="abstract">Abstract in brief</h3>
+            <p>We trained TimeFlies on gene expression from individual nuclei in fruit fly heads. On held-out data, it identified which of four age groups a fly belonged to with 94.6% accuracy.</p>
+            <p>Two long noncoding RNAs, <i>roX1</i> and <i>roX2</i>, helped distinguish ages across cell types. Both help balance gene activity on the X chromosome. Gunjan Singh and Ananya Pavuluri tested what happened when adult fly neurons made less CLAMP, a protein that regulates both RNAs. Lifespan fell in both sexes compared with controls, with a larger effect in males.</p>
             <a className="work-link" href={publication.link + "#Abs1"}>Read the published abstract <ArrowUpRight size={14} aria-hidden="true" /></a>
           </section>
           <section aria-labelledby="contribution">
-            <h2 id="contribution">My contribution</h2>
+            <h3 id="contribution">My contribution</h3>
             <p>I developed the computational methodology, model and software, and I continue to maintain TimeFlies. Ananya and I also worked together on explaining and visualising the model’s predictions.</p>
+            <a className="work-link" href={publication.link + "#author-information"}>Full author contributions <ArrowUpRight size={14} aria-hidden="true" /></a>
           </section>
         </div>
         <ManuscriptFigure figure={figures.results} />
       </div>
       <section className="paper-method" aria-labelledby="model-heading">
-        <h2 id="model-heading">Inside the model</h2>
+        <h3 id="model-heading">Inside the model</h3>
         <p>A cell’s expression profile is the input. A one-dimensional convolutional network predicts the donor’s age group. The comparison below reports test F1 across five model families.</p>
         <ManuscriptFigure figure={figures.model} />
       </section>
+      <section className="paper-software" data-pip-view="timeflies-software" aria-labelledby="timeflies-software">
+        <h3 id="timeflies-software">The Python package</h3>
+        <p>{publication.software}</p>
+        <a className="work-link" href={publication.softwareGuide}>Package documentation <ArrowUpRight size={14} aria-hidden="true" /></a>
+      </section>
       <footer className="paper-citation">
-        <h2>Citation and figure credits</h2>
+        <h3>Citation and figure credits</h3>
         <p>{publication.authors} (2026). {publication.title}. <i>Scientific Reports, 16</i>, Article 17434. <a href={publication.doi}>{publication.doi}</a></p>
         <CopyCitation citation={citation} />
         <p>Figures 1 and 6 reproduced in full from Tennant, Pavuluri et al. © The Author(s) 2026. <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">Creative Commons Attribution–NonCommercial–NoDerivatives 4.0</a>.</p>
       </footer>
     </article>
-    <section data-pip-view="alzheimers" id="alzheimers" className="research-followup mx-auto max-w-6xl px-5 sm:px-8" aria-labelledby="alzheimers-heading">
-      <header>
-        <p className="work-credit">Ongoing work · Singh Lab</p>
-        <h2 id="alzheimers-heading">Do cells in Alzheimer’s-model flies look their age?</h2>
-      </header>
-      <div>
-        <p>{publication.alzheimersFinding}</p>
-        <p>{publication.alzheimersQuestion}</p>
-        <a href={publication.link + "/figures/4"} className="work-link">See the published comparison in Figure 4 <ArrowUpRight size={14} aria-hidden="true" /></a>
-      </div>
-    </section>
-    <section data-pip-view="clock-benchmark" id="benchmark" className="research-followup mx-auto max-w-6xl px-5 sm:px-8" aria-labelledby="benchmark-heading">
-      <header><p className="work-credit">Benchmark invitation</p><h2 id="benchmark-heading">How do you compare clocks that tell time differently?</h2></header>
-      <div><p>{publication.benchmark}</p></div>
-    </section>
     <section data-pip-view="senid" id="senid" className="senid-section" aria-labelledby="senid-heading">
       <div className="mx-auto grid max-w-6xl gap-7 px-5 sm:px-8 md:grid-cols-2 md:items-center md:gap-14">
         <div>
@@ -168,6 +170,21 @@ export default function Publications() {
           <a className="work-link" href={senidResearch.followUpUrl}>Anthony’s research at Brown <ArrowUpRight size={14} aria-hidden="true" /></a>
         </div>
       </div>
+    </section>
+    <section data-pip-view="alzheimers" id="alzheimers" className="research-followup mx-auto max-w-6xl px-5 sm:px-8" aria-labelledby="alzheimers-heading">
+      <header>
+        <p className="work-credit">Ongoing work · Singh Lab</p>
+        <h2 id="alzheimers-heading">Do cells in Alzheimer’s-model flies look their age?</h2>
+      </header>
+      <div>
+        <p>{publication.alzheimersFinding}</p>
+        <p>{publication.alzheimersQuestion}</p>
+        <a href={publication.link + "/figures/4"} className="work-link">See the published comparison in Figure 4 <ArrowUpRight size={14} aria-hidden="true" /></a>
+      </div>
+    </section>
+    <section data-pip-view="clock-benchmark" id="benchmark" className="research-followup mx-auto max-w-6xl px-5 sm:px-8" aria-labelledby="benchmark-heading">
+      <header><p className="work-credit">Benchmark invitation</p><h2 id="benchmark-heading">How do you compare clocks that tell time differently?</h2></header>
+      <div><p>{publication.benchmark}</p></div>
     </section>
     </>
   );

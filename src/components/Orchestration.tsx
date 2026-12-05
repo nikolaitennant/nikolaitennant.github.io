@@ -8,7 +8,6 @@ export default function Orchestration() {
   return (
     <details className="role-workflow">
       <summary>How RAG Scholar uses sources</summary>
-      <p>What evidence supports the model’s answer?</p>
       <dl>{steps.map(([label, description]) => <div key={label}><dt>{label}</dt><dd>{description}</dd></div>)}</dl>
     </details>
   );

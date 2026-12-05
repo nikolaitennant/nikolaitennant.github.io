@@ -11,12 +11,12 @@ export default function GuidePageContent() {
         </Link>
         <h1 className="font-heading text-5xl font-bold tracking-tight">Pip</h1>
         <p className="text-base leading-relaxed text-muted-foreground">
-          I built a little paper bird you can ask about my work. Try asking what a figure in my paper shows, or what the capacity on a mine means. Pip knows which section you have open and carries the conversation with you as you move.
+          I built Pip so you can ask questions as you explore. Open a figure in my paper or a mine on the globe, and ask the little paper bird what you’re looking at.
         </p>
         <details className="role-workflow">
           <summary>How Pip answers</summary>
-          <p>Pip can look up a project in my CV, read the section you’re on or take you on a tour. Ask to see the TimeFlies diagram and the model can look at the published image with you. The source is linked beneath its answer.</p>
-          <p>Your conversation follows you between chapters. Home starts a fresh conversation. “Back to chat” at the end of a tour returns to the thread you started.</p>
+          <p>Pip uses a language model to read the section you have open, look up work in my portfolio and CV, show a published figure or plan a tour. You can open the sources beneath an answer.</p>
+          <p>Your chat follows you between chapters. Home starts a fresh thread. At the end of a tour, “Back to chat” reopens the conversation you started.</p>
         </details>
       </div>
       <GhostGuide />

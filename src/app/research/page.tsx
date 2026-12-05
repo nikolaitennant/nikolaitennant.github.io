@@ -4,7 +4,7 @@ import Publications from "@/components/Publications";
 export const metadata = pageMetadata(
   "/research/",
   "Research · TimeFlies and SenID | Nikolai Tennant",
-  "Nikolai Tennant’s co-first-author TimeFlies paper in Scientific Reports, ongoing work on age prediction in Alzheimer’s-model flies, and SenID research with Anthony Agudelo and Matt Murakami.",
+  "Read Nikolai Tennant’s TimeFlies paper in Scientific Reports, explore the SenID MSc study, and follow ongoing work on Alzheimer’s-model flies and a proposed ageing-clock benchmark.",
   "TimeFlies and SenID, research by Nikolai Tennant",
   manuscriptImage,
 );

@@ -43,7 +43,7 @@ export const cvResearch = {
   doi: publication.doi,
   bullets: [
     "Developed the computational method, convolutional neural network and software for TimeFlies. It classified four donor-age groups from single-nucleus gene expression with 94.6% test accuracy (F1 0.945) in the fruit fly head.",
-    "Used SHAP with Pavuluri to identify genes that influenced age predictions. Collaborators found that disrupting the implicated X-chromosome dosage compensation pathway shortened fly lifespan.",
+    "Used SHAP with Pavuluri to identify genes that influenced age predictions. Gunjan Singh and Pavuluri showed that reducing the regulator CLAMP in adult neurons shortened fly lifespan.",
   ],
 };
 

@@ -52,6 +52,8 @@ detail("rag-home", "rag-scholar", "RAG Scholar · Class home", "The iPhone class
 detail("senid-results", "senid", "SenID · Cross-species results", "The ResNet50 ROC AUC was 0.947 from human to human, and 0.848 from mouse to human. Training on both species and testing on mouse gave 0.960 in a later stratified split. Those evaluations used different splits.", "/research/#senid-results");
 detail("senid-follow-up", "senid", "Anthony’s follow-up at Brown", senidResearch.followUp, senidResearch.followUpUrl);
 detail("art", "about", "Nikolai’s artwork", "There are two works here, Baby Octopus in watercolour and a charcoal still life. Nikolai painted a dish he liked to cook on visits to his grandmother in Australia.", "/about/#art");
+detail("timeflies-software", "timeflies", "The TimeFlies Python package", publication.software, "/research/#timeflies-software");
+detail("outside-work", "about", "Outside work", "Nikolai grew up in Los Angeles in a family that worked in film. He follows Chelsea FC, played club lacrosse at Brown, builds computers, repairs electronics, draws and paints. He also made a three-dimensional plague doctor’s mask in stained glass.", "/about/#outside-work");
 detail("cv", "cv", "Nikolai’s CV", "The web CV covers his engineering roles, TimeFlies paper and research contributions, Brown degrees, SenID and RAG Scholar. The page links to his Google Scholar profile and downloadable PDF.", "/cv/");
 for (const image of pipMedia) {
   if (!views.has(image.id)) detail(image.id, image.topic, image.label, image.caption, image.href);

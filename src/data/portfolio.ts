@@ -81,7 +81,7 @@ export const experience = [
       "During my postgraduate year at Brown, I developed the computational method, neural network and software behind TimeFlies. I joined Singh Lab in summer 2023 and continued the research part-time when I started full-time at dunnhumby that September. I still collaborate with the lab and maintain TimeFlies.",
     highlights: [
       { label: "TimeFlies", text: "From gene expression in a single nucleus, our model identified the donor fly’s age group with 94.6% test accuracy. Ananya Pavuluri and I published the work as co-first authors in Scientific Reports in 2026." },
-      { label: "Interpreting the model", text: "Ananya and I used SHAP to identify which genes contributed to an age prediction. Our collaborators then tested one of the biological leads in living flies." },
+      { label: "Interpreting the model", text: "Ananya and I used SHAP to identify which genes contributed to an age prediction. She and Gunjan Singh then tested one of those leads in living flies." },
       { label: "Ongoing research", text: "Testing whether TimeFlies assigns cells from Alzheimer’s-model flies an older or younger age than the fly’s known age." },
     ],
     technologies: ["Python", "Deep Learning", "CNN", "Genomics", "Single-cell Analysis"],
@@ -190,6 +190,8 @@ export const publication = {
   journal: "Scientific Reports",
   status: "Published · 2026",
   contribution: "I developed the computational methods, model and software for TimeFlies. Ananya Pavuluri and I worked together on explaining and visualising its predictions.",
+  software: "TimeFlies is an installable Python package for classifying single-cell data. Researchers can choose a label from their own dataset, compare models on the same held-out cells and use SHAP to see which genes influenced a prediction. The same workflow runs from Python or the command line.",
+  softwareGuide: "https://rsinghlab.github.io/TimeFlies/",
   alzheimersFinding: "In the published study, several genes that helped TimeFlies recognise ageing also showed altered activity in neurons from fly models of Alzheimer’s disease compared with flies of the same age.",
   alzheimersQuestion: "We’re now testing whether the clock assigns those cells to an older or younger age group than we’d expect from the fly’s actual age. A consistent gap could show us which cell types change most in ways that resemble ageing.",
   benchmark: "A team at the University of Washington has invited us to include TimeFlies in a proposed comparison of transcriptomic ageing clocks. Our clock predicts four age groups. Many others give an age in days or years. With few independent fly datasets available, we’re discussing how to make that comparison fair.",

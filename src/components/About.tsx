@@ -11,7 +11,7 @@ export default function About() {
           <p className="about-opening">I’m Nikolai, an AI engineer in London.</p>
           <p className="about-lede">I grew up in Los Angeles in a family that worked in film. I studied history at Brown University before I ever wrote software for a living.</p>
         </div>
-        <Image src="/nikolai-tennant-garden.webp" alt="Nikolai Tennant in a garden" width={240} height={240} sizes="(max-width: 699px) 70px, 165px" priority className="about-portrait" />
+        <Image src="/nikolai-tennant-garden.webp?v=2" alt="Nikolai Tennant in a garden" width={240} height={240} sizes="(max-width: 699px) 70px, 165px" priority className="about-portrait" />
       </header>
       <AboutTabs background={<>
         <div className="about-story">

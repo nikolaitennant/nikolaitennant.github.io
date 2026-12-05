@@ -65,7 +65,10 @@ export default function Publications() {
   return (
     <>
     <header className="research-mast mx-auto max-w-6xl px-5 sm:px-8">
-      <h1>Research</h1>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-2">
+        <h1>Research</h1>
+        <Link href="/contact/#research-profiles" className="work-link">Research profiles <ArrowRight size={14} aria-hidden="true" /></Link>
+      </div>
       <nav aria-label="Research contents">
         {[
           ["timeflies", "TimeFlies", "Paper and software"],

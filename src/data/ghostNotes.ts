@@ -157,10 +157,10 @@ const cv: Note = {
 };
 const contact: Note = {
   id: "contact",
-  match: /\b(contact|reach|email|hire|linkedin|cv|resume|résumé)\b/i,
+  match: /\b(contact|reach|email|hire|linkedin|cv|resume|résumé|openalex|semantic scholar)\b/i,
   reference: { href: "/contact/", label: "Contact Nikolai" },
-  summary: "You can email Nikolai at " + personalInfo.email + ". His CV, GitHub, LinkedIn, Google Scholar and ORCID record are on the Contact page.",
-  details: personalInfo.linkedin,
+  summary: "You can email Nikolai at " + personalInfo.email + ". His Contact page links to his CV, GitHub, LinkedIn and research profiles.",
+  details: `ORCID: ${personalInfo.orcid}. Google Scholar: ${personalInfo.scholar}. OpenAlex: ${personalInfo.openAlex}. Semantic Scholar: ${personalInfo.semanticScholar}. LinkedIn: ${personalInfo.linkedin}.`,
 };
 
 const scholarProfile: Note = {

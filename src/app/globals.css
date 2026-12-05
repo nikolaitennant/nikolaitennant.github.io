@@ -1527,6 +1527,7 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
 .copy-email { display: inline-flex; align-items: center; gap: 0.32rem; min-height: 2.5rem; font-size: 0.83rem; }
 .copy-status { margin-left: 0.45rem; color: hsl(var(--muted-foreground)); font-size: 0.8rem; }
 .contact-signature { margin-bottom: 1.15rem; }
+.contact-directory h2 { margin-block: 1.7rem .6rem; font-size: 1.1rem; font-weight: 600; scroll-margin-top: 8rem; }
 .contact-signature span { display: block; color: hsl(var(--muted-foreground)); font-size: 0.84rem; }
 .contact-directory > a { display: flex; align-items: baseline; gap: 0.45rem; min-height: 3rem; padding-block: 0.8rem; border-top: 1px solid hsl(var(--border)); font-size: 0.9rem; }
 .contact-directory > a span { margin-left: auto; color: hsl(var(--muted-foreground)); font-size: 0.8rem; }

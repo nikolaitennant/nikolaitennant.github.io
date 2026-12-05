@@ -21,7 +21,7 @@ export default function AboutPage() {
       alternateName: brownFellowship.creditedName,
       jobTitle: personalInfo.title,
       image: new URL("/nikolai-tennant-garden.webp", siteOrigin).href,
-      sameAs: [personalInfo.orcid, personalInfo.scholar, personalInfo.github, personalInfo.linkedin],
+      sameAs: [personalInfo.orcid, personalInfo.scholar, personalInfo.openAlex, personalInfo.semanticScholar, personalInfo.github, personalInfo.linkedin],
     },
   };
   return <>

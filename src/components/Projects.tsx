@@ -32,7 +32,6 @@ export default function Projects() {
           <div className="paper-links">
             <a href={ragScholar.iosSource}>Read the iOS source <ArrowUpRight size={14} aria-hidden="true" /></a>
             <a href={ragScholar.github}>Retrieval code <ArrowUpRight size={14} aria-hidden="true" /></a>
-            <a href={ragScholar.demo}>Web demo (sign-in) <ArrowUpRight size={14} aria-hidden="true" /></a>
           </div>
         </div>
       </article>

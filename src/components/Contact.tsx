@@ -6,12 +6,16 @@ import { personalInfo } from "@/data/portfolio";
 
 export default function Contact() {
   const [copyState, setCopyState] = useState("");
-  const links = [
+  const professionalLinks = [
     { name: "LinkedIn", detail: "Connect professionally", href: personalInfo.linkedin },
     { name: "GitHub", detail: "Explore my code", href: personalInfo.github },
-    { name: "Google Scholar", detail: "Research publications", href: personalInfo.scholar },
-    { name: "ORCID", detail: "Researcher record", href: personalInfo.orcid },
     { name: "Download my CV", detail: "PDF", href: "/resume.pdf" },
+  ];
+  const researchProfiles = [
+    { name: "ORCID", detail: "Researcher record", href: personalInfo.orcid },
+    { name: "Google Scholar", detail: "Research publications", href: personalInfo.scholar },
+    { name: "OpenAlex", detail: "Indexed works", href: personalInfo.openAlex },
+    { name: "Semantic Scholar", detail: "Papers and citations", href: personalInfo.semanticScholar },
   ];
   async function copyEmail() {
     try { await navigator.clipboard.writeText(personalInfo.email); setCopyState("Email copied"); }
@@ -28,7 +32,9 @@ export default function Contact() {
       </div>
       <div className="contact-directory">
         <p className="contact-signature"><strong>Nikolai Tennant</strong><span>AI engineer · London, UK</span></p>
-        {links.map(link => <a key={link.href} href={link.href} download={link.href === "/resume.pdf" || undefined}><strong>{link.name}</strong><span>{link.detail}</span><ArrowUpRight size={16} aria-hidden="true" /></a>)}
+        {professionalLinks.map(link => <a key={link.href} href={link.href} download={link.href === "/resume.pdf" || undefined}><strong>{link.name}</strong><span>{link.detail}</span><ArrowUpRight size={16} aria-hidden="true" /></a>)}
+        <h2 id="research-profiles" tabIndex={-1}>Research profiles</h2>
+        {researchProfiles.map(link => <a key={link.href} href={link.href} rel="me"><strong>{link.name}</strong><span>{link.detail}</span><ArrowUpRight size={16} aria-hidden="true" /></a>)}
       </div>
     </section>
   );

@@ -8,6 +8,8 @@ export const personalInfo = {
   github: "https://github.com/nikolaitennant",
   scholar: "https://scholar.google.com/citations?user=ZuRMLPEAAAAJ",
   orcid: "https://orcid.org/0009-0006-0563-2105",
+  openAlex: "https://openalex.org/A5114821001",
+  semanticScholar: "https://www.semanticscholar.org/author/Nikolai-Tennant/2332751490",
   bio: "Nikolai is an AI engineer in London. He builds AlphaX’s multi-agent system for finding company operating sites. At dunnhumby he modelled retail decisions, and at Brown he developed the neural network behind TimeFlies. He still maintains the research software with the Singh Lab. His independent work includes RAG Scholar for iPhone and iPad.",
   citizenship: "Dual US/UK citizen",
 };
@@ -139,11 +141,10 @@ export const education = [
 
 export const ragScholar = {
   title: "RAG Scholar",
-  description: "I built RAG Scholar to reduce hallucinations in AI answers. Designed for students, it uses retrieval-augmented generation (RAG) to find relevant passages in the documents they upload. A citation opens the passage and page, so the reader can check whether the evidence supports the answer.",
-  longDescription: "I wrote the retrieval service in Python and FastAPI and built the iPhone and iPad app in SwiftUI. In document mode the model is instructed to cite factual claims and say when the documents lack an answer. People can organise sources by subject. The native app has no public App Store release. The source code is public and the separate web demo requires sign-in.",
+  description: "I built RAG Scholar for students who wanted to know where an AI answer came from. It retrieves passages from their documents and asks the model to cite them. In the iPhone example, you can open the citation and read the paragraph behind the answer.",
+  longDescription: "I wrote the retrieval service in Python and FastAPI. The SwiftUI prototype for iPhone and iPad and the React web client share that service. Students can organise documents by subject. In document mode the model is asked to cite its claims and say when the sources leave a question open. The portfolio shows the native prototype and links to the public source code.",
   iosSource: "https://github.com/nikolaitennant/rag_scholar/tree/feature/sidebar-navigation/ios-native/RAGScholar",
   github: "https://github.com/nikolaitennant/rag_scholar",
-  demo: "https://ragscholarai.web.app",
 };
 
 export const premierLeague = {

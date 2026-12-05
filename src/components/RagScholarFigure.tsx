@@ -42,7 +42,7 @@ export default function RagScholarFigure() {
       </div>
       <div className="scholar-screen-wrap">
         <a className="scholar-screen" href={imageUrl} aria-label={`Open the full-size ${screen.label.toLowerCase()} screenshot`}>
-          <Image src={imageUrl} width={804} height={1748} sizes="(max-width: 699px) 68vw, 16rem" alt={closed ? "The iPhone answer about cognitive biases with its page 45 citation collapsed." : screen.alt} />
+          <Image src={imageUrl} width={804} height={1748} sizes="(max-width: 340px) 88vw, 18rem" alt={closed ? "The iPhone answer about cognitive biases with its page 45 citation collapsed." : screen.alt} />
         </a>
         {isAnswer && <button
           type="button"

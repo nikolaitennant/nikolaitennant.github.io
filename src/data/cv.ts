@@ -1,6 +1,6 @@
 import { education, experience, personalInfo, publication, ragScholar, senidResearch, skills } from "./portfolio";
 
-export const cvProfile = "I design and run AlphaX’s multi-agent system for discovering company sites worldwide. Before AlphaX, I worked full-time in retail decision science at dunnhumby while continuing my postgraduate research at Brown. That’s where I developed the neural network behind TimeFlies, our published study of ageing in fruit flies.";
+export const cvProfile = "I design and run AlphaX’s multi-agent system for finding where companies operate. Before joining AlphaX, I built retail models at dunnhumby while continuing my postgraduate research at Brown. In the lab, I developed the neural network behind TimeFlies. Ananya Pavuluri and I published the study as co-first authors in Scientific Reports.";
 
 export const cvLinks = [
   { label: "Portfolio", address: "nikolaitennant.com", href: "https://nikolaitennant.com" },
@@ -22,7 +22,7 @@ const responsibilities: Record<string, string[]> = {
   ],
   "dunnhumby-associate": [
     "Delivered customer profiling projects that generated over £829,000 in measured business value.",
-    "Used autoencoders on a dataset of five million customers to optimise Tesco Mobile’s handset assortment.",
+    "Modelled which handsets Tesco Mobile should stock using autoencoders and data from five million customers.",
     "Refactored research code, added automated tests and removed external API dependencies.",
   ],
 };
@@ -77,7 +77,7 @@ export const cvProjects = [
 
 export const cvEducation = [
   { title: "Master of Science in Data Science", date: education[0].awarded, detail: education[0].academicRecord, coursework: education[0].coursework.slice(0, 3) },
-  { title: "Bachelor of Arts in History", date: education[1].awarded, detail: "Undergraduate Certificate in Data Fluency. Data Science Fellow, Data Science Club team lead and Research Assistant in machine learning for the Earth and environment." },
+  { title: "Bachelor of Arts in History", date: education[1].awarded, detail: "Focused on the Russian Revolution and the emergence of the Soviet Union. Earned Brown’s Undergraduate Certificate in Data Fluency, served as a Data Science Fellow and led a Data Science Club team." },
 ];
 
 export const cvSkills = [

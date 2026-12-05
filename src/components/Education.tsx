@@ -10,9 +10,9 @@ export default function Education({ level }: { level: "bachelors" | "masters" })
     <>
       <p className="timeline-degree employer-context"><a href="https://www.brown.edu/">Brown University <ArrowUpRight size={13} aria-hidden="true" /></a> · {degree.academicRecord}</p>
       {masters ? <>
-        <p>Could a model learn what a senescent cell looks like in a mouse and recognise it in a human? For my MSc, I developed the image classifiers for SenID, a project with Anthony Agudelo and Matt Murakami. Anthony grew and imaged the cells. I tested what the models could learn from the shape of each nucleus.</p>
+        <p>During my MSc at Brown, I developed the image classifiers behind SenID with Anthony Agudelo and Matt Murakami. Anthony grew and imaged the cells. I tested whether a model could learn the signs of senescence in mouse nuclei and recognise them in human cells.</p>
         <p>Our mouse-trained model distinguished senescent from cycling human cells with a ROC AUC of 0.848. Our team placed second at Brown’s deep learning hackathon, which drew more than 225 participants.</p>
-      </> : <p>My history coursework covered law, colonial America and Stalinism. Alongside it, I became a Data Science Fellow, led a team in Brown’s Data Science Club and worked on machine learning for the Earth and environment.</p>}
+      </> : <p>I focused on the Russian Revolution and the emergence of the Soviet Union. Alongside history, I led a team in Brown’s Data Science Club. As a Data Science Fellow, I worked with Dr Karianne Bergen to bring machine learning and data ethics into an environmental studies course.</p>}
       {masters && <Link className="degree-project degree-microscopy" href="/research/#senid" data-pip-view="senid">
         <Image src="/research/senid/senescent.jpg" width={200} height={200} sizes="60px" alt="A human cell nucleus from our SenID microscopy dataset" />
         <span>SenID research and microscopy <ArrowRight size={14} aria-hidden="true" /></span>

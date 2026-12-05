@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Download, Maximize2 } from "lucide-react";
 import { citation, personalInfo, publication, senidResearch } from "@/data/portfolio";
 import CopyCitation from "./CopyCitation";
+import { timefliesImage } from "@/lib/pageMetadata";
 
 const figures = {
   results: {
@@ -40,19 +41,19 @@ export function ResearchHighlight() {
         <div>
           <p className="work-credit">Singh Lab, Brown University</p>
           <h2 id="home-research-title">Can one cell tell us the age of a fly?</h2>
-          <p className="work-description">Two RNAs regulated by a protein called CLAMP stood out in TimeFlies’ age predictions. My co-authors Gunjan Singh and Ananya Pavuluri reduced CLAMP in adult fly neurons. Those flies lived shorter lives than the control flies.</p>
+          <p className="work-description">At Brown I developed TimeFlies’ neural network. Given gene expression from one nucleus, it identified the donor fly’s age group with 94.6% test accuracy. The genes behind those predictions led my co-authors to a protein they could test in living flies.</p>
           <Link href="/research/" className="work-link">TimeFlies in Scientific Reports <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
-        <figure data-pip-view="timeflies-6">
-          <Link href="/research/#model-heading"><Image src="/research/timeflies/figure-6.webp" alt="TimeFlies model comparison and convolutional architecture from the published paper" width={2008} height={902} sizes="(max-width: 700px) 100vw, 50vw" /></Link>
-          <figcaption>Figure 6, Tennant, Pavuluri et al. (2026). <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.</figcaption>
+        <figure data-pip-view="timeflies-ages">
+          <Link href="/research/#model-heading"><Image src={timefliesImage.url} alt={timefliesImage.alt} width={timefliesImage.width} height={timefliesImage.height} sizes="(max-width: 700px) 94vw, 32rem" /></Link>
+          <figcaption>Four donor ages in the Aging Fly Cell Atlas. <Link href="/research/#model-heading">See the model and manuscript figures.</Link></figcaption>
         </figure>
         <Link data-pip-view="senid" href="/research/#senid" className="home-senid">
           <span className="home-nuclei" aria-hidden="true">
             <Image src="/research/senid/cycling.jpg" alt="" width={200} height={200} />
             <Image src="/research/senid/senescent.jpg" alt="" width={200} height={200} />
           </span>
-          <span><strong>Earlier work on ageing</strong><span>SenID used images of cell nuclei to distinguish cycling and senescent cells.</span></span>
+          <span><strong>SenID</strong><span>During my MSc I developed image classifiers to distinguish cycling and senescent cells.</span></span>
           <ArrowRight size={19} aria-hidden="true" />
         </Link>
       </div>
@@ -124,10 +125,10 @@ export default function Publications() {
     <section data-pip-view="senid" id="senid" className="senid-section" aria-labelledby="senid-heading">
       <div className="mx-auto grid max-w-6xl gap-7 px-5 sm:px-8 md:grid-cols-2 md:items-center md:gap-14">
         <div>
-          <p className="work-credit">MSc project at Brown · 2023 · Unpublished</p>
+          <p className="work-credit">Brown University · 2023 · Unpublished research</p>
           <h2 id="senid-heading">SenID</h2>
           <p className="work-description">{senidResearch.motivation}</p>
-          <p className="work-description">I built SenID with Anthony Agudelo and Matt Murakami during my MSc. Anthony cultured the cells and imaged their nuclei under a fluorescence microscope. Using individual nuclei segmented with Cellpose, I compared a custom convolutional network with a fine-tuned ResNet50 and tested how well each model transferred between species. Our team placed second at a hackathon with more than 225 participants.</p>
+          <p className="work-description">During my MSc at Brown, I developed SenID with Anthony Agudelo and Matt Murakami. Anthony cultured the cells and imaged their nuclei under a fluorescence microscope. I built the image classifiers and tested whether they could recognise senescence across species. Our team placed second at Brown’s deep learning hackathon, which drew more than 225 participants.</p>
           <div className="paper-links"><Link href={senidResearch.report}>Project report <ArrowRight size={14} aria-hidden="true" /></Link><a href={senidResearch.github}>SenID code and data <ArrowUpRight size={14} aria-hidden="true" /></a></div>
         </div>
         <div className="senid-samples">

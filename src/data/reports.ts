@@ -37,7 +37,7 @@ export const projectReports: ProjectReport[] = [
   {
     slug: "senid", href: senidResearch.report, view: "senid",
     title: "Recognising senescence from the shape of a nucleus",
-    subject: "SenID · Unpublished MSc project, Brown University, 2023",
+    subject: "SenID · Research during my MSc at Brown, 2023 · Unpublished",
     authors: "Anthony Agudelo, Matt Murakami and Nikolai Tennant",
     intro: "A cell that has stopped dividing can look much like one that is simply resting. We asked whether a fluorescence image of the nucleus carries enough information to recognise senescence, and whether a model trained in one species could recognise it in another.",
     back: "/research/#senid", backLabel: "SenID research", pdf: "/reports/originals/senid.pdf",
@@ -57,15 +57,16 @@ export const projectReports: ProjectReport[] = [
   },
   {
     slug: "airbnb", href: airbnb.report, view: "airbnb",
-    title: "What sets the nightly price of an Airbnb in Los Angeles?",
-    subject: "Statistical learning · Brown University, 2023",
+    title: "How well can a listing predict its nightly price?",
+    subject: airbnb.course,
     authors: "Nikolai Tennant, Xinrui Wang, Logan Heft, Sang Park and Austin Huh",
     intro: "A single average is a poor guide to the price of a room or a whole house in Los Angeles County. We used 2022 listing data to ask how much closer we could get from property type, location and amenities.",
     back: "/projects/#airbnb", backLabel: "Airbnb pricing project", pdf: airbnb.poster,
     pdfLabel: "Original poster (PDF)", code: airbnb.github,
     sections: [
       { title: "Making listings comparable", paragraphs: [
-        "I helped turn free-form amenity data into comparable features, explored principal components, and worked on forward selection, linear regression and lasso. We used multiple imputation for missing values and cross-validation to choose the lasso penalty.",
+        "I converted amenity descriptions into features, explored how many dimensions were needed to describe the listings using principal component analysis, and tested which predictors to retain with forward selection. I compared ordinary linear regression with lasso, which can shrink a predictor’s coefficient to zero.",
+        "Our team used multiple imputation for missing values and cross-validation to choose the lasso penalty. We compared both models with a simple benchmark that assigned the mean nightly price to every listing.",
       ] },
       { title: "Where the estimates missed", paragraphs: [
         "Always predicting the mean nightly price missed by about $88 per listing on average. Lasso cut the mean absolute error to about $50. Ordinary linear regression finished within a few cents of it. The largest visible errors were concentrated among expensive listings.",
@@ -78,7 +79,7 @@ export const projectReports: ProjectReport[] = [
     title: "How did homicide rates change across US cities?",
     subject: "Urban data · Collaborative analysis", authors: "Brown University project team",
     intro: "Our team compared three snapshots of major US cities. In 1995 the highest observed rate was almost 75 homicides per 100,000 residents. By 2014 the sample had its lowest average rate of the three years.",
-    back: "/projects/#city-study", backLabel: "City homicide rates project", pdf: "/reports/originals/city-homicide-rates.pdf",
+    back: "/projects/#previous-work", backLabel: "Previous work", pdf: "/reports/originals/city-homicide-rates.pdf",
     pdfLabel: "Original report (PDF)", code: cityStudy.github,
     sections: [
       { title: "Three years on the map", paragraphs: [

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowDownToLine, ArrowLeft, ArrowUpRight } from "lucide-react";
 import CityReportMaps from "@/components/CityReportMaps";
 import { projectReports } from "@/data/reports";
-import { pageMetadata } from "@/lib/pageMetadata";
+import { pageMetadata, senidImage } from "@/lib/pageMetadata";
 import "./report.css";
 
 export const dynamicParams = false;
@@ -19,15 +19,17 @@ async function getReport({ params }: Props) {
 export async function generateMetadata(props: Props) {
   const report = await getReport(props);
   const figure = report.sections.find(section => section.figure)?.figure;
-  const image = figure ? { url: figure.src, width: figure.width, height: figure.height, type: figure.src.endsWith(".png") ? "image/png" : "image/webp", alt: figure.alt } : undefined;
+  const image = report.view === "senid" ? senidImage : figure && { url: figure.src, width: figure.width, height: figure.height, type: figure.src.endsWith(".png") ? "image/png" : "image/webp", alt: figure.alt };
   return pageMetadata(report.href, report.title + " | Nikolai Tennant", report.intro, report.title, image);
 }
 
 export default async function ReportPage(props: Props) {
   const report = await getReport(props);
+  // Native fragment navigation reveals the report inside the closed Previous work disclosure.
+  const BackLink = report.view === "city-study" ? "a" : Link;
   return (
     <article className="project-report" data-pip-view={"report-" + report.slug}>
-      <Link className="report-back" href={report.back}><ArrowLeft size={16} aria-hidden="true" /> {report.backLabel}</Link>
+      <BackLink className="report-back" href={report.back}><ArrowLeft size={16} aria-hidden="true" /> {report.backLabel}</BackLink>
       <header>
         <p className="work-credit">{report.subject}</p>
         <h1>{report.title}</h1>
@@ -61,7 +63,7 @@ export default async function ReportPage(props: Props) {
               </table>}
             </section>
           ))}
-          <Link className="report-back" href={report.back}><ArrowLeft size={16} aria-hidden="true" /> Back to {report.backLabel}</Link>
+          <BackLink className="report-back" href={report.back}><ArrowLeft size={16} aria-hidden="true" /> Back to {report.backLabel}</BackLink>
         </div>
       </div>
     </article>

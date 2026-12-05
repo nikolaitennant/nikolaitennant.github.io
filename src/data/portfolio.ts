@@ -7,7 +7,7 @@ export const personalInfo = {
   linkedin: "https://www.linkedin.com/in/nikolai-tennant/",
   github: "https://github.com/nikolaitennant",
   scholar: "https://scholar.google.com/citations?user=ZuRMLPEAAAAJ",
-  bio: "Nikolai is an AI engineer in London. He studied history and data science at Brown, built machine-learning and business reporting systems at dunnhumby, and now builds AI at AlphaX (NatureAlpha). He continues the ageing research he began at Brown with the Singh Lab and builds independent software projects.",
+  bio: "Nikolai is an AI engineer in London. He builds AlphaX’s multi-agent system for finding company operating sites. At dunnhumby he modelled retail decisions, and at Brown he developed the neural network behind TimeFlies. He still maintains the research software with the Singh Lab. His independent work includes RAG Scholar for iPhone and iPad.",
   citizenship: "Dual US/UK citizen",
 };
 
@@ -61,9 +61,9 @@ export const experience = [
     period: "Sep 2023 – Mar 2025",
     mapSummary: "Customer profiling and Tesco Mobile’s handset range.",
     description:
-      "I worked on customer decision science in retail, from choosing a handset assortment to understanding customer groups.",
+      "I modelled which phones Tesco Mobile should stock and built customer profiles that retailers used to understand their shoppers.",
     highlights: [
-      { label: "Tesco Mobile", text: "Used autoencoders to optimise handset assortment on a dataset of five million customers." },
+      { label: "Tesco Mobile", text: "Used autoencoders and data from five million customers to identify handsets for Tesco Mobile’s range." },
       { label: "Customer profiling", text: "Generated £829K+ in measured business value through customer profiling projects." },
       { label: "Engineering", text: "Refactored code, introduced tests and removed external API dependencies." },
     ],
@@ -161,7 +161,7 @@ export const earendil = {
 export const senidResearch = {
   motivation: "Senescent cells have stopped dividing, but cells can stop dividing for other reasons. Researchers usually look for several molecular signs together. We asked how much of that distinction a model could recover from one image of the nucleus, and whether what it learned in mice would hold up in humans.",
   credits: "Nikolai developed the image classifiers and evaluated how well they worked across species. Anthony Agudelo carried out the wet-lab work, culturing the cells and imaging their nuclei. Matt Murakami was the third member of the MSc project team.",
-  description: "In this unpublished team project, we used Cellpose to isolate individual nuclei and compared a custom CNN with a fine-tuned ResNet50. With the revised split, training on human and mouse images and testing on mouse images gave a ROC AUC of 0.96. The earlier mouse-to-human evaluation gave 0.848. LIME frequently highlighted the nuclear rim. We placed second at a hackathon with over 225 participants.",
+  description: "During his MSc at Brown, Nikolai developed SenID’s image classifiers. The team used Cellpose to isolate individual nuclei and compared a custom CNN with a fine-tuned ResNet50. In the revised evaluation, training on both species and testing on mouse nuclei gave a ROC AUC of 0.960. The earlier mouse-to-human evaluation gave 0.848. LIME frequently highlighted the nuclear rim. The team placed second at a hackathon with over 225 participants. The study is unpublished.",
   followUp: "After we built SenID, Anthony Agudelo continued investigating how to recognise a senescent cell. At Brown, he and Nicola Neretti studied hundreds of molecular markers in human cells. Anthony built a classifier using those measurements, taking the question we first explored through nuclear shape into spatial omics.",
   followUpUrl: "https://aging.brown.edu/news/2026-10-15/students-identifying-senescent-cells",
   github: "https://github.com/nikolaitennant/SenID",
@@ -169,9 +169,10 @@ export const senidResearch = {
 };
 
 export const airbnb = {
-  title: "What sets the nightly price of an LA Airbnb?",
-  description: "For a team project at Brown, we studied 2022 listings across Los Angeles County. I worked on amenity data, principal component analysis, forward selection, and the linear and lasso regression models.",
-  result: "Lasso missed the nightly price by about $50 on average. Predicting the same mean price for every listing missed by $88. Ordinary linear regression finished within a few cents of lasso.",
+  title: "Predicting Airbnb prices in Los Angeles",
+  course: "Statistical Learning · Brown MSc in Data Science, 2023",
+  description: "In Brown’s graduate Statistical Learning course, our team tested how well a listing’s location, property type and amenities predicted its nightly price. I turned amenity descriptions into model inputs and compared linear regression with lasso on 2022 listings across Los Angeles County.",
+  result: "Predicting the same average price for every listing gave an error of about $88 per night. Lasso brought that down to $50. Ordinary linear regression came within cents of lasso, and both underestimated the most expensive listings.",
   poster: "/projects/airbnb/poster.pdf",
   report: "/reports/airbnb/",
   github: "https://github.com/xinrui-wang1/AirbnbPrice",

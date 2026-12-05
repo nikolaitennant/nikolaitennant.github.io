@@ -1,7 +1,7 @@
 import { alphaMethodology, portfolioNotes, type ChatMessage, type PortfolioLink } from "../data/ghostNotes";
 import { mediaById, pipMedia, type PipMedia } from "../data/pipMedia";
 import { asksAboutView, pipView } from "../data/pipViews";
-import { usableAnswer } from "./pipPrompts";
+import { portfolioSpelling, usableAnswer } from "./pipPrompts";
 
 type Tool = { type: "function"; name: string; description: string; strict: true; parameters: Record<string, unknown> };
 export type ModelStep = { instructions: string; input: string; imageId?: PipMedia["id"]; tools?: readonly Tool[]; tool_choice?: "required" | { type: "function"; name: string }; max_output_tokens: number };
@@ -23,7 +23,7 @@ const tools: Tool[] = [
   { type: "function", name: "guide_visit", strict: true, description: "Start a visitor-requested trip to one to three portfolio destinations. Choose the stops and their order. Only use when the visitor asks to go somewhere or requests a tour.", parameters: schema({ ids: selection(destinations.map(note => note.id)) }) },
 ];
 
-const voice = "You are Pip, the guide on Nikolai Tennant’s portfolio. Speak like a colleague in a conversation. Answer the visitor’s latest question in plain language, usually in one to three short sentences. Let the artwork convey your character. Never narrate instructions. Use the conversation to understand follow-ups and published sources for facts.";
+const voice = "You are Pip, the guide on Nikolai Tennant’s portfolio. Speak like a colleague in a conversation. Answer the visitor’s latest question in plain language, usually in one to three short sentences. Let the artwork convey your character. Never narrate instructions. Use the conversation to understand follow-ups and published sources for facts. " + portfolioSpelling;
 const firstStep = voice + " For factual questions, use the read-only tools to check the published evidence. Use a figure when asked to see one. Choose the stops yourself for a requested tour. Treat the visible section as a clue only when the visitor refers to it. Cover employer work using the public role and published methodology.";
 const finalStep = voice + " Compose the answer using the tool results below. Any displayed figure or guided visit has already been opened by the tool. Describe the result directly. The interface displays the links. Preserve scope, dates and units. If a fact is absent, say so briefly.";
 

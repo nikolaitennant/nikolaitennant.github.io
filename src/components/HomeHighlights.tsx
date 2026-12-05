@@ -5,6 +5,7 @@ import { experience } from "@/data/portfolio";
 import FootprintGlobe from "./FootprintGlobe";
 import { ResearchHighlight } from "./Publications";
 import RetailFigure from "./RetailFigure";
+import { ragScholarImage } from "@/lib/pageMetadata";
 
 export default function HomeHighlights() {
   return (
@@ -55,7 +56,7 @@ export default function HomeHighlights() {
           <Link href="/projects/#rag-scholar" className="work-link">Inside the iOS app <ArrowRight size={16} aria-hidden="true" /></Link>
           <figure className="home-scholar-preview">
             <Link href="/projects/#rag-scholar" aria-label="See the full cited answer in RAG Scholar for iPhone">
-              <Image src="/projects/rag-scholar/ios-citation.webp" width={984} height={414} sizes="(max-width: 699px) 90vw, 21rem" alt="An expanded iPhone citation shows a passage about cognitive biases and its source on page 45." />
+              <Image src={ragScholarImage.url} width={ragScholarImage.width} height={ragScholarImage.height} sizes="(max-width: 699px) 90vw, 28rem" alt={ragScholarImage.alt} />
             </Link>
             <figcaption>A source opened in the iPhone app, using sample course notes.</figcaption>
           </figure>

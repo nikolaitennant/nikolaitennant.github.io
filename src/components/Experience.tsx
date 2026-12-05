@@ -16,7 +16,7 @@ const roleIcons: Record<string, typeof Microscope> = {
   naturealpha: Waypoints,
 };
 const stops = [
-  { id: "brown-history", icon: null, label: "Brown University", title: "BA in History", period: education[1].period.replace(" - ", " – "), summary: "Legal history, colonial America and a first foothold in data science." },
+  { id: "brown-history", icon: null, label: "Brown University", title: "BA in History", period: education[1].period.replace(" - ", " – "), summary: "The Russian Revolution, the early Soviet Union and a certificate in data fluency." },
   { id: "brown-masters", icon: null, label: "Brown University", title: "MSc in Data Science", period: education[0].period.replace(" - ", " – "), summary: "SenID recognised signs of cellular ageing across species." },
   ...[...experience].reverse().map(role => ({
     id: role.id, label: role.company, title: role.title, period: role.period, summary: role.mapSummary,

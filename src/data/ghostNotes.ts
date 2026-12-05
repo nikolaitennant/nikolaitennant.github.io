@@ -75,7 +75,7 @@ const experiments: Note = {
 const cities: Note = {
   id: "city-study",
   match: /\b(homicides?|crime|cities|city study|tableau)\b/i,
-  reference: { href: "/projects/#city-study", label: "Homicide rates in US cities" },
+  reference: { href: cityStudy.report, label: "Homicide rates in US cities" },
   summary: cityStudy.description.replace("Our team", "Nikolai’s team"),
   details: "This was a collaborative historical data analysis using Python and Tableau. The report and notebook are public.",
 };
@@ -83,7 +83,7 @@ const pricing: Note = {
   id: "airbnb",
   match: /\b(airbnb|rental pric\w*|lasso|nightly pric\w*)\b/i,
   reference: { href: "/projects/#airbnb", label: "Los Angeles Airbnb pricing study" },
-  summary: "Nikolai worked on the regression models and amenity data for a Brown team study of Airbnb prices in Los Angeles. Lasso’s mean absolute error was about $50 per night, compared with $88 for a mean-price baseline.",
+  summary: "During Brown’s graduate Statistical Learning course, Nikolai prepared amenity features and compared regression models for Airbnb prices in Los Angeles. Lasso’s mean absolute error was about $50 per night, compared with $88 for the mean-price baseline. Ordinary linear regression came within cents of lasso.",
   details: [airbnb.description, airbnb.result].join(" "),
 };
 const atlas: Note = {
@@ -117,7 +117,7 @@ const background: Note = {
   id: "education",
   match: /\b(education|degrees?|gpa|school|brown|university|studied|graduate|history|msc)\b/i,
   reference: { href: "/experience/#education", label: "Education at Brown" },
-  summary: "Nikolai earned an MSc in Data Science at Brown University (" + education[0].academicRecord + ") after a BA in History and an Undergraduate Certificate in Data Fluency.",
+  summary: "Nikolai earned an MSc in Data Science at Brown University (" + education[0].academicRecord + ") after a BA in History and an Undergraduate Certificate in Data Fluency. His history degree focused on the Russian Revolution and the emergence of the Soviet Union.",
   details: [senid.summary, ...education.map(e => [e.degree, e.school, e.academicRecord, "Awarded " + e.awarded, e.period, ...e.coursework, ...e.achievements].join(", "))].join("\n"),
 };
 const methods: Note = {
@@ -139,7 +139,7 @@ const about: Note = {
   match: /\b(who is (?:he|nikolai)|meet nikolai|about (?:him|nikolai)$|background|his story|about me|outside (?:of )?work|lacrosse|chelsea|films?|movies?|cinema|stained glass|art|watercolou?rs?|octopus|paintings?|solder\w*|electronics|los angeles|sports?|hobb(?:y|ies)|become an? (?:ai )?engineer)\b/i,
   reference: { href: "/about/", label: "About Nikolai" },
   summary: "Nikolai grew up in Los Angeles in a family that worked in film, studied history and data science at Brown, and now works as an AI engineer in London. He supports Chelsea FC, loves film and storytelling, and played club lacrosse at Brown.",
-  details: personalInfo.bio + " His history coursework included the history of law, colonial America and Stalinism. He repairs and solders electronics and made a three-dimensional plague doctor’s mask from stained glass. His watercolour Baby Octopus depicts a dish he liked to cook when visiting his grandmother in Australia. His lacrosse team won the D2 regionals and finished fifth at nationals.",
+  details: personalInfo.bio + " His BA in History focused on the Russian Revolution and the emergence of the Soviet Union. Alongside his degree he earned Brown’s Undergraduate Certificate in Data Fluency. He repairs and solders electronics and made a three-dimensional plague doctor’s mask from stained glass. His watercolour Baby Octopus depicts a dish he liked to cook when visiting his grandmother in Australia. His lacrosse team won the D2 regionals and finished fifth at nationals.",
 };
 const career: Note = {
   id: "career",

@@ -24,6 +24,7 @@ export function registerGlobeCells(cells: GlobeCell[]) {
   for (const cell of cells) plantCells.set(plantViewId(cell), cell);
 }
 detail("globe-density", "asset-globe", "Power plant density", "The dots group power plants geographically. Larger dots represent areas with more plants in the WRI database. Select a dot to see its largest plant.", plantSource);
+detail("timeflies-ages", "timeflies", "TimeFlies donor ages", "The four dots mark the donor ages of 5, 30, 50 and 70 days. Across cell types in the fly head the model classified the age group of held-out nuclei with 94.6% accuracy. Each nucleus belongs to a fly of one of those four ages.", "/research/#timeflies");
 detail("globe-fuel", "asset-globe", "Primary fuel", "Each dot is coloured by the primary fuel of the largest plant in its area. Selecting it shows the plant name, fuel and installed capacity in megawatts.", plantSource);
 detail("globe-capacity", "asset-globe", "Installed plant capacity", "Brighter dots indicate a larger installed capacity for the largest plant in each area. Capacity is expressed in megawatts and differs from electricity generated over a year.", plantSource);
 
@@ -45,7 +46,8 @@ for (const report of projectReports) {
 education.forEach((degree, i) => {
   const id = i === 0 ? "brown-masters" : "brown-history";
   const facts = [degree.period + ".", "Degree awarded in " + degree.awarded + ".", degree.academicRecord + ".", "Coursework included " + degree.coursework.join(", ") + "."];
-  if (i === 0) facts.push("The MSc project shown here is SenID.", senidResearch.credits);
+  if (i === 0) facts.push("During his MSc at Brown, Nikolai developed the image classifiers for SenID.", senidResearch.credits);
+  else facts.push("His History concentration focused on the Russian Revolution and the emergence of the Soviet Union.");
   detail(id, "education", degree.degree + " at Brown", facts.join(" "), "/experience/#" + id);
 });
 for (const site of mineSites) {

@@ -5,13 +5,17 @@ const identityImage = {
   url: "/portfolio-preview.jpg", width: 1200, height: 630, type: "image/jpeg",
   alt: "Nikolai Tennant, AI Engineer, alongside Pip, his folded-paper bird.",
 };
-export const manuscriptImage = {
-  url: "/research/timeflies/figure-6.png", width: 2008, height: 902, type: "image/png",
-  alt: "The TimeFlies manuscript’s comparison of age-prediction models and diagram of the convolutional network.",
+export const timefliesImage = {
+  url: "/research/timeflies/age-groups.jpg", width: 1200, height: 630, type: "image/jpeg",
+  alt: "TimeFlies classified donor ages of 5, 30, 50 and 70 days from a single nucleus with 94.6% test accuracy.",
 };
 export const ragScholarImage = {
-  url: "/projects/rag-scholar/native-preview.jpg", width: 1200, height: 630, type: "image/jpeg",
-  alt: "RAG Scholar for iPhone and iPad, with the class home and a cited answer from the native app.",
+  url: "/projects/rag-scholar/citation-preview.jpg", width: 1200, height: 630, type: "image/jpeg",
+  alt: "A RAG Scholar iPhone answer alongside the passage it cites on page 45 of a psychology document.",
+};
+export const senidImage = {
+  url: "/research/senid/cell-comparison.jpg", width: 1200, height: 630, type: "image/jpeg",
+  alt: "Fluorescence microscopy from SenID, showing a cycling human nucleus beside a senescent one.",
 };
 
 export function pageMetadata(path: string, title: string, description: string, shareTitle: string, image = identityImage): Metadata {
@@ -22,7 +26,7 @@ export function pageMetadata(path: string, title: string, description: string, s
     description,
     alternates: { canonical: url },
     openGraph: {
-      type: "website", siteName: "Nikolai Tennant", title: shareTitle, description, url,
+      type: "website", locale: "en_GB", siteName: "Nikolai Tennant", title: shareTitle, description, url,
       images: [{ ...image, url: imageUrl }],
     },
     twitter: {

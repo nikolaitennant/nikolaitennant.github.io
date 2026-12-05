@@ -29,6 +29,23 @@ export default function GhostFlight({ compact, flip = false, chirps = false, onG
 
   async function greet() {
     onGreet();
+    if (flip && field.current && figure.current && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const cloth = figure.current.querySelector(".ghost-flight-float");
+      const busy = cloth?.getAnimations().some(animation => animation.id === "pip-flip" && animation.playState === "running");
+      if (cloth && !busy) {
+        const turn = x.get() > 0 ? -1 : 1;
+        const roomAbove = figure.current.getBoundingClientRect().top - field.current.getBoundingClientRect().top;
+        const lift = Math.min(22, Math.max(0, roomAbove - 6));
+        const tumble = cloth.animate([
+          { rotate: "0deg", translate: "0 0" },
+          { rotate: `${turn * -12}deg`, translate: "0 2px", offset: .14 },
+          { rotate: `${turn * 165}deg`, translate: `0 -${lift}px`, offset: .49 },
+          { rotate: `${turn * 352}deg`, translate: "0 -2px", offset: .86 },
+          { rotate: `${turn * 360}deg`, translate: "0 0" },
+        ], { duration: 780, easing: "cubic-bezier(.32,0,.3,1)" });
+        tumble.id = "pip-flip";
+      }
+    }
     if (!chirps || performance.now() - lastChirp.current < 700 || typeof AudioContext === "undefined") return;
     lastChirp.current = performance.now();
     try {
@@ -184,25 +201,12 @@ export default function GhostFlight({ compact, flip = false, chirps = false, onG
     }
     function beckon(event: MouseEvent) {
       if (preference.matches) return;
-      const cloth = body.querySelector(".ghost-flight-float");
-      if (cloth?.getAnimations().some(animation => animation.id === "pip-flip" && animation.playState === "running")) return;
       if (event.detail > 0) approach(event.clientX, event.clientY);
       else { cancelFlight(); lastAttention = performance.now(); }
       fly();
+      if (flip) return;
       const turn = x.get() > 0 ? -1 : 1;
-      if (flip) {
-        const roomAbove = body.getBoundingClientRect().top - surface.getBoundingClientRect().top;
-        const lift = Math.min(22, Math.max(0, roomAbove - 6));
-        const tumble = cloth?.animate([
-          { rotate: "0deg", translate: "0 0" },
-          { rotate: `${turn * -12}deg`, translate: "0 2px", offset: .14 },
-          { rotate: `${turn * 165}deg`, translate: `0 -${lift}px`, offset: .49 },
-          { rotate: `${turn * 352}deg`, translate: "0 -2px", offset: .86 },
-          { rotate: `${turn * 360}deg`, translate: "0 0" },
-        ], { duration: 780, easing: "cubic-bezier(.32,0,.3,1)" });
-        if (tumble) tumble.id = "pip-flip";
-        return;
-      }
+      const cloth = body.querySelector(".ghost-flight-float");
       cloth?.getAnimations().filter(animation => animation.id === "pip-hop").forEach(animation => animation.cancel());
       const hop = cloth?.animate([
         { translate: "0 0", rotate: "0deg" },

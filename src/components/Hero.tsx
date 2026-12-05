@@ -328,7 +328,7 @@ export default function Hero() {
       <div className="hero-home-grid relative z-10 mx-auto grid max-w-6xl items-center">
         <div id="about" className="hero-intro">
           <div className="hero-identity">
-            <Image src="/nikolai-tennant.jpg" alt="" width={42} height={42} priority />
+            <Image src="/nikolai-tennant-portrait.webp" alt="" width={42} height={42} priority />
             <p className="hero-location">{personalInfo.title} <span aria-hidden="true">/</span> {personalInfo.location}</p>
           </div>
           <GlitchText text={personalInfo.name.replace(" ", "\n").toUpperCase()} className="hero-name" delay={105} />

@@ -35,7 +35,10 @@ for (const report of projectReports) {
   const facts = [report.authors, report.intro];
   for (const section of report.sections) {
     facts.push(...section.paragraphs);
-    if (section.table) facts.push(section.table.caption, ...section.table.rows.map(row => row.join(" · ")));
+    if (section.table) {
+      const { caption, headings, rows } = section.table;
+      facts.push(caption, ...rows.map(row => row.map((value, i) => headings[i] + ": " + value).join(", ")));
+    }
   }
   detail("report-" + report.slug, report.view, report.title, facts.join(" "), report.href);
 }

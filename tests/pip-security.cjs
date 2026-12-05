@@ -30,6 +30,18 @@ test("an artwork request can return a published image or report that it is unava
   }
 });
 
+test("a general project lookup on an open report includes the report's measured results", async () => {
+  const steps = [];
+  const reply = await runPipTurn({ question: "Which training data performed best on human cells?", page: "/reports/senid/", scope: "report-senid", history: [] }, async step => {
+    steps.push(step);
+    if (steps.length === 1) return { text: "", calls: [{ name: "lookup_portfolio", arguments: JSON.stringify({ ids: ["senid"] }) }] };
+    return { text: "Human training images had the highest ROC AUC.", calls: [] };
+  });
+  assert.match(steps[1].input, /Training images: Human, ROC AUC: 0\.947/);
+  assert.match(steps[1].input, /Training images: Mouse, ROC AUC: 0\.848/);
+  assert(reply.references.some(link => link.href === "/reports/senid/"));
+});
+
 function ledger() {
   const records = new Map();
   let lock = Promise.resolve();

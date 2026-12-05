@@ -1,6 +1,6 @@
 import { alphaMethodology, portfolioNotes, type ChatMessage, type PortfolioLink } from "../data/ghostNotes";
 import { mediaById, pipMedia, type PipMedia } from "../data/pipMedia";
-import { pipView } from "../data/pipViews";
+import { asksAboutView, pipView } from "../data/pipViews";
 import { usableAnswer } from "./pipPrompts";
 
 type Tool = { type: "function"; name: string; description: string; strict: true; parameters: Record<string, unknown> };
@@ -51,6 +51,18 @@ export async function runPipTurn(turn: Turn, generate: Generate): Promise<PipRep
   function source(id: string) {
     if (!reply.sourceIds.includes(id)) reply.sourceIds.push(id);
   }
+  let readSection = false;
+  function includeSection() {
+    if (!view || readSection) return;
+    readSection = true;
+    source(view.noteId); cite(view.link);
+    evidence.push({ section: view.label, facts: view.fact });
+    image ??= mediaById(turn.scope);
+  }
+  // A report carries its own results table. A general lookup on the same
+  // project should still ground the answer in the edition the visitor opened.
+  const inReport = view?.link?.href.startsWith("/reports/");
+  if (inReport && asksAboutView(turn.question)) includeSection();
   for (const call of decision.calls.slice(0, 4)) {
     let args;
     try { args = JSON.parse(call.arguments); } catch { continue; }
@@ -60,14 +72,13 @@ export async function runPipTurn(turn: Turn, generate: Generate): Promise<PipRep
       for (const id of ids) {
         const note = portfolioNotes.find(item => item.id === id);
         if (!note || reply.sourceIds.includes(id)) continue;
+        if (inReport && id === view?.noteId) includeSection();
         source(id); cite(note.reference);
         if (id === "alphax") cite(alphaMethodology);
         evidence.push({ source: note.reference.label, summary: note.summary, details: note.details.slice(0, 1350) });
       }
     } else if (call.name === "read_current_section" && view) {
-      source(view.noteId); cite(view.link);
-      evidence.push({ section: view.label, facts: view.fact });
-      image ??= mediaById(turn.scope);
+      includeSection();
     } else if (call.name === "show_figure" && !reply.mediaId) {
       const item = mediaById(args.id);
       if (!item) {

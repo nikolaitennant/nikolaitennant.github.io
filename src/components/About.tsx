@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { brownFellowship } from "@/data/portfolio";
 import AboutTabs from "./AboutTabs";
 
 export default function About() {
@@ -16,7 +17,7 @@ export default function About() {
       <AboutTabs background={<>
         <div className="about-story">
           <p>My history degree focused on the Russian Revolution and the emergence of the Soviet Union. Reading conflicting accounts taught me to ask who made a claim and what evidence would change my mind. I still ask those questions when a model surprises me.</p>
-          <p>Alongside history, I earned Brown’s Undergraduate Certificate in Data Fluency. As a Data Science Fellow, I designed teaching materials on machine learning and data ethics with Dr Karianne Bergen. I went on to earn my MSc in Data Science with a 4.0.</p>
+          <p>Alongside history, I earned Brown’s Undergraduate Certificate in Data Fluency. As a Data Science Fellow, I developed a computing and sustainability module with Dr Karianne Bergen. Her <a href={brownFellowship.facultyCv}>faculty CV</a> credits that work under my earlier name, {brownFellowship.creditedName}. I stayed at Brown for an MSc in Data Science and graduated with a 4.0.</p>
         </div>
         <div className="about-story">
           <p>After my coursework I spent the summer in Brown’s Singh Lab building TimeFlies. Ananya Pavuluri and I went on to publish <Link href="/research/#timeflies">our study of ageing in fruit flies</Link> as co-first authors. I kept doing research part-time when I joined <Link href="/experience/#dunnhumby-associate">dunnhumby</Link>, where I modelled which phones Tesco Mobile should stock and taught Python and PySpark to new colleagues.</p>

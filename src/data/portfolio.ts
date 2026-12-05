@@ -12,6 +12,11 @@ export const personalInfo = {
   citizenship: "Dual US/UK citizen",
 };
 
+export const brownFellowship = {
+  creditedName: "Nikolai Stambler",
+  facultyCv: "https://vivo.brown.edu/source-documents/docs/k/kbergen_cv.pdf#page=7",
+};
+
 const dunnhumby = {
   company: "dunnhumby",
   companyUrl: "https://www.dunnhumby.com/who-we-are/",

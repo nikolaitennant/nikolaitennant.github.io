@@ -1,4 +1,5 @@
-import { pageMetadata } from "@/lib/pageMetadata";
+import { pageMetadata, siteOrigin } from "@/lib/pageMetadata";
+import { brownFellowship, personalInfo } from "@/data/portfolio";
 import About from "@/components/About";
 
 export const metadata = pageMetadata(
@@ -9,5 +10,22 @@ export const metadata = pageMetadata(
 );
 
 export default function AboutPage() {
-  return <About />;
+  const profile = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: new URL("/about/", siteOrigin).href,
+    mainEntity: {
+      "@type": "Person",
+      "@id": new URL("/about/#nikolai-tennant", siteOrigin).href,
+      name: personalInfo.name,
+      alternateName: brownFellowship.creditedName,
+      jobTitle: personalInfo.title,
+      image: new URL("/nikolai-tennant-garden.webp", siteOrigin).href,
+      sameAs: [personalInfo.orcid, personalInfo.scholar, personalInfo.github, personalInfo.linkedin],
+    },
+  };
+  return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profile).replace(/</g, "\\u003c") }} />
+    <About />
+  </>;
 }

@@ -74,12 +74,12 @@ export const experience = [
     id: "singh-lab",
     title: "Postgraduate Research Assistant",
     company: "Singh Lab",
-    companyUrl: "https://rsinghlab.org/",
+    companyUrl: "https://rsinghlab.org/#lab-members:~:text=Nikolai",
     companyContext: "develops machine-learning methods to combine biological datasets and interpret a model’s predictions.",
     period: "2023 – 2025",
     mapSummary: "Developed TimeFlies’ neural network. Co-first author in Scientific Reports.",
     description:
-      "During my postgraduate year at Brown, I developed the computational method, neural network and software behind TimeFlies. I joined Singh Lab in summer 2023 and continued the research part-time when I started full-time at dunnhumby that September. I still collaborate with the lab and maintain TimeFlies.",
+      "I joined Ritambhara Singh’s lab at Brown in summer 2023 and developed the neural network and research software behind TimeFlies. When I started full-time at dunnhumby that September, I continued the research part-time. My appointment ended in 2025. I worked with the team through publication in April 2026 and still help maintain TimeFlies.",
     highlights: [
       { label: "TimeFlies", text: "From gene expression in a single nucleus, our model identified the donor fly’s age group with 94.6% test accuracy. Ananya Pavuluri and I published the work as co-first authors in Scientific Reports in 2026." },
       { label: "Interpreting the model", text: "Ananya and I used SHAP to identify which genes contributed to an age prediction. She and Gunjan Singh then tested one of those leads in living flies." },
@@ -218,9 +218,10 @@ export const citation = `${publication.authors} (2026). ${publication.title}. ${
 export const programmingLanguages = ["Python", "SQL", "R", "Rust", "TypeScript", "Swift"];
 
 export const skillAreas = [
-  { area: "AI systems", tools: ["LangGraph", "LangChain", "FAISS"], work: [
-    { place: "AlphaX", href: "/experience/#naturealpha", text: "I build the multi-agent orchestration system that traces company groups, uses research tools to locate their sites and sends agents back to investigate gaps in coverage." },
+  { area: "Multi-agent orchestration and retrieval", tools: ["Model Context Protocol (MCP)", "LangGraph", "LangChain", "FAISS"], work: [
+    { place: "AlphaX", href: "/experience/#naturealpha", text: "I design how agents divide a company investigation, call research tools and pass evidence from discovery through validation. When a company’s operations are missing from the results, the system sends agents back to investigate." },
     { place: "RAG Scholar", href: "/projects/#rag-scholar", text: "The retrieval-augmented generation (RAG) service I built links an answer to its source passage and page." },
+    { place: "Pip", href: "/#pip", text: "The bird on this site uses model tool calls to look up evidence, choose a research figure and guide a visitor through the relevant pages." },
     { place: "dunnhumby", href: "/experience/#dunnhumby", text: "Built a natural language generation system that explains retail performance in writing." },
   ] },
   { area: "Modelling and evaluation", tools: ["scikit-learn", "PyTorch", "TensorFlow", "SHAP"], work: [

@@ -37,7 +37,7 @@ export const cvResearch = {
   lab: labAppointment.company,
   role: labAppointment.title,
   dates: labAppointment.period,
-  affiliation: "I joined Brown’s Singh Lab in summer 2023 after finishing my MSc coursework. From September, I continued this research part-time alongside my full-time role at dunnhumby. I still collaborate with the lab and maintain TimeFlies.",
+  affiliation: "I joined Ritambhara Singh’s lab at Brown after my MSc coursework and continued part-time alongside my role at dunnhumby. My appointment ended in 2025. I worked with the team through publication in April 2026 and still help maintain TimeFlies.",
   authors: "Tennant N, Pavuluri A, et al.",
   title: publication.title,
   reference: "Scientific Reports 16, 17434 (2026). Co-first author with Ananya Pavuluri.",

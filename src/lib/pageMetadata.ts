@@ -17,6 +17,17 @@ export const senidImage = {
   url: "/research/senid/cell-comparison.jpg", width: 1200, height: 630, type: "image/jpeg",
   alt: "Fluorescence microscopy from SenID, showing a cycling human nucleus beside a senescent one.",
 };
+export const reportImages: Partial<Record<string, typeof identityImage>> = {
+  senid: senidImage,
+  "premier-league": {
+    url: "/reports/figures/premier-forecasts.jpg", width: 1200, height: 630, type: "image/jpeg",
+    alt: "The Premier League model correctly forecast 91 of 150 matches, including 2 of 30 draws.",
+  },
+  airbnb: {
+    url: "/projects/airbnb/nightly-error.jpg", width: 1200, height: 630, type: "image/jpeg",
+    alt: "Mean absolute nightly price errors in Los Angeles County were $88.28 for the baseline, $50.22 for linear regression and $50.19 for lasso.",
+  },
+};
 
 export function pageMetadata(path: string, title: string, description: string, shareTitle: string, image = identityImage): Metadata {
   const imageUrl = new URL(image.url, siteOrigin).href;

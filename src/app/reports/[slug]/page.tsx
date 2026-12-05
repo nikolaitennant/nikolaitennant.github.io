@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowDownToLine, ArrowLeft, ArrowUpRight } from "lucide-react";
 import CityReportMaps from "@/components/CityReportMaps";
 import { projectReports } from "@/data/reports";
-import { pageMetadata, senidImage } from "@/lib/pageMetadata";
+import { pageMetadata, reportImages } from "@/lib/pageMetadata";
 import "./report.css";
 
 export const dynamicParams = false;
@@ -19,7 +19,7 @@ async function getReport({ params }: Props) {
 export async function generateMetadata(props: Props) {
   const report = await getReport(props);
   const figure = report.sections.find(section => section.figure)?.figure;
-  const image = report.view === "senid" ? senidImage : figure && { url: figure.src, width: figure.width, height: figure.height, type: figure.src.endsWith(".png") ? "image/png" : "image/webp", alt: figure.alt };
+  const image = reportImages[report.slug] ?? (figure && { url: figure.src, width: figure.width, height: figure.height, type: figure.src.endsWith(".png") ? "image/png" : "image/webp", alt: figure.alt });
   return pageMetadata(report.href, report.title + " | Nikolai Tennant", report.intro, report.title, image);
 }
 

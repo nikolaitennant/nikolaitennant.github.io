@@ -44,7 +44,7 @@ export const experience = [
     title: "Research Engineer",
     ...dunnhumby,
     period: "Mar 2025 – Jan 2026",
-    mapSummary: "Explaining retail performance with language models.",
+    mapSummary: "Promoted within Customer Decision Sciences. Built automated retail reporting.",
     description:
       "After my promotion in Customer Decision Sciences, I designed and maintained a language-model system for automated business reporting and analysis.",
     highlights: [
@@ -71,16 +71,16 @@ export const experience = [
   },
   {
     id: "singh-lab",
-    title: "TimeFlies research collaboration",
+    title: "Research Assistant",
     company: "Singh Lab",
     companyUrl: "https://rsinghlab.org/",
     companyContext: "develops machine-learning methods to combine biological datasets and interpret a model’s predictions.",
-    period: "May 2023 – Present",
-    mapSummary: "TimeFlies, a single-cell ageing clock published in Scientific Reports.",
+    period: "2023 – 2025",
+    mapSummary: "Developed TimeFlies’ neural network. Co-first author in Scientific Reports.",
     description:
-      "I joined the lab as a Research Assistant at Brown. Ananya Pavuluri and I co-led TimeFlies, and I developed the computational method and neural network. I still maintain the software.",
+      "I joined Singh Lab in summer 2023 after finishing my MSc coursework. When I started full-time at dunnhumby that September, I continued my postgraduate research part-time. I developed the computational method, neural network and software behind TimeFlies. My appointment ended in 2025. I still collaborate with the lab and maintain the software.",
     highlights: [
-      { label: "TimeFlies", text: "Our model identified the donor’s age group with 94.6% accuracy on held-out fly nuclei. We published the work as co-first authors in Scientific Reports." },
+      { label: "TimeFlies", text: "From gene expression in a single nucleus, our model identified the donor fly’s age group with 94.6% test accuracy. Ananya Pavuluri and I published the work as co-first authors in Scientific Reports in 2026." },
       { label: "Interpreting the model", text: "Ananya and I used SHAP to identify which genes contributed to an age prediction. Our collaborators then tested one of the biological leads in living flies." },
       { label: "Ongoing research", text: "Testing whether TimeFlies assigns cells from Alzheimer’s-model flies an older or younger age than the fly’s known age." },
     ],
@@ -93,19 +93,19 @@ export const education = [
     degree: "MSc Data Science",
     school: "Brown University",
     location: "Providence, RI",
-    academicRecord: "All A grades in graded MSc coursework",
+    academicRecord: "4.0/4.0",
     awarded: "October 2023",
     period: "2022 - 2023",
     achievements: [
-      "Singh Lab Research Assistant",
+      "SenID, a cross-species study of cellular senescence",
       "Sustainable Food Initiative",
       "Brown Club Lacrosse: Won D2 regionals, placed 5th nationals",
     ],
     coursework: [
       "Statistical Learning",
-      "Machine Learning",
       "Deep Learning",
       "Data Engineering",
+      "Machine Learning",
       "Computational Probability & Statistics",
     ],
   },
@@ -160,6 +160,7 @@ export const earendil = {
 
 export const senidResearch = {
   motivation: "Senescent cells have stopped dividing, but cells can stop dividing for other reasons. Researchers usually look for several molecular signs together. We asked how much of that distinction a model could recover from one image of the nucleus, and whether what it learned in mice would hold up in humans.",
+  credits: "Nikolai developed the image classifiers and evaluated how well they worked across species. Anthony Agudelo carried out the wet-lab work, culturing the cells and imaging their nuclei. Matt Murakami was the third member of the MSc project team.",
   description: "In this unpublished team project, we used Cellpose to isolate individual nuclei and compared a custom CNN with a fine-tuned ResNet50. With the revised split, training on human and mouse images and testing on mouse images gave a ROC AUC of 0.96. The earlier mouse-to-human evaluation gave 0.848. LIME frequently highlighted the nuclear rim. We placed second at a hackathon with over 225 participants.",
   followUp: "After we built SenID, Anthony Agudelo continued investigating how to recognise a senescent cell. At Brown, he and Nicola Neretti studied hundreds of molecular markers in human cells. Anthony built a classifier using those measurements, taking the question we first explored through nuclear shape into spatial omics.",
   followUpUrl: "https://aging.brown.edu/news/2026-10-15/students-identifying-senescent-cells",

@@ -1,6 +1,6 @@
-import { airbnb, education, experience, personalInfo, publication, ragScholar, senidResearch, skills } from "./portfolio";
+import { education, experience, personalInfo, publication, ragScholar, senidResearch, skills } from "./portfolio";
 
-export const cvProfile = "I build production AI systems that map where companies operate. At dunnhumby I developed models for retail decisions. I’m a co-first author of the TimeFlies paper in Scientific Reports, where we showed that a single cell’s gene expression can predict a fly’s age group.";
+export const cvProfile = "I design and run AlphaX’s multi-agent system for discovering company sites worldwide. Before AlphaX, I worked full-time in retail decision science at dunnhumby while continuing my postgraduate research at Brown. That’s where I developed the neural network behind TimeFlies, our published study of ageing in fruit flies.";
 
 export const cvLinks = [
   { label: "Portfolio", address: "nikolaitennant.com", href: "https://nikolaitennant.com" },
@@ -16,7 +16,7 @@ const responsibilities: Record<string, string[]> = {
     "Build the mapping and data-delivery software analysts use to study nature and climate risk at individual sites. AlphaX reports 3.2 million asset locations linked to securities across its platform.",
   ],
   dunnhumby: [
-    "Designed and maintained a large language model (LLM) reporting system that turned retail performance data into written explanations for business users.",
+    "Promoted from Associate Research Engineer in March 2025. Designed and maintained a large language model (LLM) reporting system that explained retail performance to business users.",
     "Built modules for cost modelling, impact prediction and dynamic product ranking in Customer Decision Sciences.",
     "Trained new colleagues in Python and PySpark.",
   ],
@@ -31,11 +31,12 @@ export const cvExperience = experience
   .filter(role => role.id in responsibilities)
   .map(role => ({ ...role, bullets: responsibilities[role.id] }));
 
+const labAppointment = experience.find(role => role.id === "singh-lab")!;
 export const cvResearch = {
-  lab: "Singh Lab",
-  role: "TimeFlies research collaboration",
-  dates: experience.find(role => role.id === "singh-lab")!.period,
-  affiliation: "Joined as a Research Assistant at Brown University. Continue to maintain the research software.",
+  lab: labAppointment.company,
+  role: labAppointment.title,
+  dates: labAppointment.period,
+  affiliation: "I joined Brown’s Singh Lab in summer 2023 after finishing my MSc coursework. From September, I continued this research part-time alongside my full-time role at dunnhumby. I still collaborate with the lab and maintain TimeFlies.",
   authors: "Tennant N, Pavuluri A, et al.",
   title: publication.title,
   reference: "Scientific Reports 16, 17434 (2026). Co-first author with Ananya Pavuluri.",
@@ -51,9 +52,9 @@ export const cvProjects = [
     id: "senid",
     title: "SenID",
     description: "Cellular senescence from nuclear microscopy",
-    credit: "Unpublished team research with Anthony Agudelo and Matt Murakami",
+    credit: "MSc research with Anthony Agudelo and Matt Murakami · 2023",
     bullets: [
-      "Carried out wet-lab work to prepare and image roughly 40,000 cycling and 2,000 senescent cells. We segmented individual nuclei with Cellpose and tested whether their shape could distinguish the two groups.",
+      "Developed image classifiers to distinguish senescent from cycling cells by nuclear shape. Anthony cultured and imaged the cells, producing a dataset of roughly 40,000 cycling and 2,000 senescent cells.",
       "Compared a custom convolutional network with ResNet50. Trained on mouse nuclei and tested on human nuclei, ResNet50 achieved a ROC AUC of 0.848. Our team placed second at a hackathon with over 225 participants.",
     ],
     href: senidResearch.github,
@@ -71,22 +72,11 @@ export const cvProjects = [
     href: ragScholar.github,
     linkLabel: "RAG Scholar source code",
     address: "github.com/nikolaitennant/rag_scholar",
-  }, {
-    id: "airbnb",
-    title: "Los Angeles Airbnb pricing",
-    description: "Statistical learning",
-    credit: "Brown University team project",
-    bullets: [
-      "Modelled nightly rates using Los Angeles County listings. Worked on amenity features, principal component analysis, forward selection, and linear and lasso regression. Lasso’s mean absolute error was about $50 per night, compared with $88 for the mean-price baseline.",
-    ],
-    href: "https://nikolaitennant.com" + airbnb.poster,
-    linkLabel: "Read the statistical learning poster",
-    address: "nikolaitennant.com" + airbnb.poster,
   },
 ];
 
 export const cvEducation = [
-  { title: "Master of Science in Data Science", date: education[0].awarded, detail: "Earned an A in every letter-graded master’s course." },
+  { title: "Master of Science in Data Science", date: education[0].awarded, detail: education[0].academicRecord, coursework: education[0].coursework.slice(0, 3) },
   { title: "Bachelor of Arts in History", date: education[1].awarded, detail: "Undergraduate Certificate in Data Fluency. Data Science Fellow, Data Science Club team lead and Research Assistant in machine learning for the Earth and environment." },
 ];
 

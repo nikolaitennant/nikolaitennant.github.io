@@ -333,7 +333,7 @@ export default function Hero() {
           </div>
           <GlitchText text={personalInfo.name.replace(" ", "\n").toUpperCase()} className="hero-name" delay={105} />
           <p className="hero-specialty">{personalInfo.subtitle}</p>
-          <p className="hero-bio">At AlphaX, I build the AI that finds where companies operate. I’ve also worked on which phones Tesco Mobile should stock and what a single cell can tell us about ageing.</p>
+          <p className="hero-bio">I like taking a question all the way from the first experiment to working software. During my postgraduate year at Brown, I built the neural network behind TimeFlies to tell a fly’s age group from a single cell. Today I design and run the AI agents at AlphaX that map where companies operate worldwide.</p>
           <div className="hero-credentials"><Link className="hero-paper" href="/research/">Co-first author in <i>Scientific Reports</i><span> · Nature Portfolio</span> <ArrowRight size={15} aria-hidden="true" /></Link>
             <Link className="hero-degree" href="/experience/#brown-masters">MSc in Data Science, Brown University <ArrowRight size={13} aria-hidden="true" /></Link></div>
 

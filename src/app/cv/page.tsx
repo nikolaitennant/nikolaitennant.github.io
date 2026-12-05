@@ -66,7 +66,11 @@ export default function CVPage() {
         {cvEducation.map(degree => (
           <div className="cv-entry" key={degree.title}>
             <p className="cv-date">{degree.date}</p>
-            <div><h3>{degree.title} · Brown University</h3><p>{degree.detail}</p></div>
+            <div>
+              <h3>{degree.title} · Brown University</h3>
+              <p>{degree.detail}</p>
+              {degree.coursework && <p>Selected coursework · {degree.coursework.join(", ")}</p>}
+            </div>
           </div>
         ))}
       </section>

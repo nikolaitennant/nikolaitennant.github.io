@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, ChevronDown, GraduationCap, LineChart, Microscope, Smartphone, Waypoints } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, LineChart, Microscope, Smartphone, Waypoints } from "lucide-react";
 import { education, experience } from "@/data/portfolio";
 import Education from "./Education";
 import GhostArtwork from "./ghost/GhostArtwork";
@@ -16,8 +16,8 @@ const roleIcons: Record<string, typeof Microscope> = {
   naturealpha: Waypoints,
 };
 const stops = [
-  { id: "brown-history", label: "Brown", title: "BA in History", period: education[1].period.replace(" - ", " – "), icon: BookOpen, summary: "Legal history, colonial America and a first foothold in data science." },
-  { id: "brown-masters", label: "Brown", title: "MSc in Data Science", period: education[0].period.replace(" - ", " – "), icon: GraduationCap, summary: "Statistical learning and the price of an Airbnb stay in Los Angeles." },
+  { id: "brown-history", icon: null, label: "Brown", title: "BA in History", period: education[1].period.replace(" - ", " – "), summary: "Legal history, colonial America and a first foothold in data science." },
+  { id: "brown-masters", icon: null, label: "Brown", title: "MSc in Data Science", period: education[0].period.replace(" - ", " – "), summary: "SenID recognised signs of cellular ageing across species." },
   ...[...experience].reverse().map(role => ({
     id: role.id, label: role.company, title: role.title, period: role.period, summary: role.mapSummary,
     icon: roleIcons[role.id] ?? Waypoints,
@@ -57,12 +57,13 @@ function Role({ id }: { id: string }) {
 }
 
 export default function Experience() {
-  const [selected, setSelected] = useState<number | null>(null);
+  const [openStops, setOpenStops] = useState<number[]>([]);
+  const selected = openStops.at(-1) ?? null;
   const strip = useRef<HTMLDivElement>(null);
   const bird = useRef<HTMLSpanElement>(null);
   const previous = useRef(current);
   const jump = useRef<string | null>(null);
-  const alignButton = useRef<number | null>(null);
+  const clickedTitle = useRef<{ element: HTMLElement; top: number } | null>(null);
   function readStop(id: string) {
     const panel = document.getElementById(id);
     const stop = panel?.closest(".map-station")?.querySelector<HTMLButtonElement>(".map-stop");
@@ -76,10 +77,10 @@ export default function Experience() {
       const id = hash === "education" ? "brown-history" : hash;
       const index = stops.findIndex(stop => stop.id === id);
       if (index < 0) {
-        if (!hash) setSelected(null);
+        if (!hash) setOpenStops(open => open.length ? [] : open);
         return;
       }
-      setSelected(index);
+      setOpenStops(open => open.at(-1) === index ? open : [...open.filter(item => item !== index), index]);
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => readStop(id));
     }
@@ -126,21 +127,27 @@ export default function Experience() {
     });
     observer.observe(root);
     if (jump.current) { readStop(jump.current); jump.current = null; }
-    else if (selected !== null && alignButton.current !== null) {
-      const delta = markers[selected].getBoundingClientRect().top - alignButton.current;
+    else if (clickedTitle.current) {
+      const { element, top } = clickedTitle.current;
+      const delta = element.getBoundingClientRect().top - top;
       if (Math.abs(delta) > 1) window.scrollBy({ top:delta, behavior:"instant" });
     }
-    alignButton.current = null;
+    clickedTitle.current = null;
     return () => { cancelAnimationFrame(frame); observer.disconnect(); };
-  }, [selected]);
+  }, [openStops, selected]);
   function choose(index: number, scroll = false) {
     const id = stops[index].id;
     if (scroll && selected === index) { readStop(id); return; }
-    const close = selected === index && !scroll;
+    const remaining = openStops.filter(item => item !== index);
+    const next = !scroll && remaining.length < openStops.length ? remaining : [...remaining, index];
     if (scroll) jump.current = id;
-    else alignButton.current = strip.current?.querySelectorAll(".map-pin")[index].getBoundingClientRect().top ?? null;
-    window.history.replaceState(window.history.state, "", close ? location.pathname : "#" + id);
-    setSelected(close ? null : index);
+    else {
+      const element = strip.current?.querySelectorAll<HTMLElement>(".map-label strong")[index];
+      if (element) clickedTitle.current = { element, top: element.getBoundingClientRect().top };
+    }
+    const last = next.at(-1);
+    window.history.replaceState(window.history.state, "", last === undefined ? location.pathname : "#" + stops[last].id);
+    setOpenStops(next);
   }
   return <section data-pip-view="career" className="career-path mx-auto max-w-6xl px-5 sm:px-8" id="experience" aria-labelledby="path-heading">
     <header className="path-intro">
@@ -170,7 +177,7 @@ export default function Experience() {
       <span ref={bird} className="strip-bird journey-piece" aria-hidden="true"><svg viewBox="0 0 160 132"><GhostArtwork /></svg></span>
       <ol className="map-stations" aria-label="Career stops" aria-describedby="road-instruction">
         {stops.map((stop, index) => {
-          const active = selected === index, Icon = stop.icon;
+          const active = openStops.includes(index), Icon = stop.icon;
           const place = landmarks.find(item => item.id === stop.id);
           return <li key={stop.id} className="map-station" data-pip-view={stop.id} data-active={active} data-landmark={place?.art}>
             {place && <figure className="route-landmark">
@@ -180,12 +187,10 @@ export default function Experience() {
             <h2 className="station-heading"><button type="button" className="map-stop" onClick={() => choose(index)} aria-expanded={active} aria-controls={stop.id}>
               <span className="map-date">{stop.period}</span>
               <span className="map-pin">
-                {stop.id === "brown-history"
-                  ? <span className="brown-wordmark map-crest" aria-hidden="true">
+                {Icon ? <Icon size={18} aria-hidden="true" /> : <span className="brown-wordmark map-crest" aria-hidden="true">
                       <svg className="brown-logo-light" viewBox="0 0 166 287"><use href="/brown-university.svg#logo" width="580" height="287" /></svg>
                       <svg className="brown-logo-dark" viewBox="0 0 166 288"><use href="/brown-university.svg#logo_white" width="576" height="288" /></svg>
-                    </span>
-                  : <Icon size={18} aria-hidden="true" />}
+                    </span>}
               </span>
               <span className="map-label"><span>{stop.label}</span><strong>{stop.title}</strong>{!active && <span className="map-summary">{stop.summary}</span>}</span>
               <ChevronDown className="map-chevron" size={16} aria-hidden="true" />

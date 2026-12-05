@@ -32,7 +32,9 @@ for (const role of experience) {
 }
 education.forEach((degree, i) => {
   const id = i === 0 ? "brown-masters" : "brown-history";
-  detail(id, "education", degree.degree + " at Brown", [degree.period, "Awarded " + degree.awarded, degree.academicRecord, "Coursework included " + degree.coursework.join(", ")].join(". "), "/experience/#" + id);
+  const facts = [degree.period + ".", "Degree awarded in " + degree.awarded + ".", degree.academicRecord + ".", "Coursework included " + degree.coursework.join(", ") + "."];
+  if (i === 0) facts.push("The MSc project shown here is SenID.", senidResearch.credits);
+  detail(id, "education", degree.degree + " at Brown", facts.join(" "), "/experience/#" + id);
 });
 for (const site of mineSites) {
   detail(site.id, "asset-globe", site.name, [

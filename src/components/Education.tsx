@@ -1,24 +1,21 @@
 import { education } from "@/data/portfolio";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 export default function Education({ level }: { level: "bachelors" | "masters" }) {
   const masters = level === "masters";
   const degree = education[masters ? 0 : 1];
   return (
     <>
-      <a href="https://www.brown.edu/" className="timeline-brown brown-wordmark" aria-label="Brown University">
-          <svg className="brown-logo-light" viewBox="0 0 580 287" aria-hidden="true"><use href="/brown-university.svg#logo" /></svg>
-          <svg className="brown-logo-dark" viewBox="0 0 576 288" aria-hidden="true"><use href="/brown-university.svg#logo_white" /></svg>
-      </a>
-      <p className="timeline-degree">{degree.academicRecord} · Awarded {degree.awarded}</p>
-      <p>{masters
-        ? "I stayed at Brown for statistical learning and data engineering. For our final statistical learning project, my teammates and I modelled nightly Airbnb prices in Los Angeles and studied which listings our predictions missed."
-        : "My history coursework covered law, colonial America and Stalinism. Alongside it, I became a Data Science Fellow, led a team in Brown’s Data Science Club and worked on machine learning for the Earth and environment."}</p>
-      {masters && <Link className="degree-project" href="/projects/#airbnb" data-pip-view="airbnb-results">
-        <Image src="/projects/airbnb/regression.webp" width={988} height={557} sizes="92px" alt="Two plots comparing predicted and observed prices" />
-        <span>Our Los Angeles pricing study <ArrowRight size={14} aria-hidden="true" /></span>
+      <p className="timeline-degree employer-context"><a href="https://www.brown.edu/">Brown University <ArrowUpRight size={13} aria-hidden="true" /></a> · {degree.academicRecord}</p>
+      {masters ? <>
+        <p>Could a model learn what a senescent cell looks like in a mouse and recognise it in a human? For my MSc, I developed the image classifiers for SenID, a project with Anthony Agudelo and Matt Murakami. Anthony grew and imaged the cells. I tested what the models could learn from the shape of each nucleus.</p>
+        <p>Our mouse-trained model distinguished senescent from cycling human cells with a ROC AUC of 0.848. Our team placed second at Brown’s deep learning hackathon, which drew more than 225 participants.</p>
+      </> : <p>My history coursework covered law, colonial America and Stalinism. Alongside it, I became a Data Science Fellow, led a team in Brown’s Data Science Club and worked on machine learning for the Earth and environment.</p>}
+      {masters && <Link className="degree-project degree-microscopy" href="/research/#senid" data-pip-view="senid">
+        <Image src="/research/senid/senescent.jpg" width={200} height={200} sizes="60px" alt="A human cell nucleus from our SenID microscopy dataset" />
+        <span>SenID research and microscopy <ArrowRight size={14} aria-hidden="true" /></span>
       </Link>}
       <details><summary>Selected coursework</summary><p>{degree.coursework.join(" · ")}</p></details>
     </>

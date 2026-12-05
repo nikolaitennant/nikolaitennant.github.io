@@ -35,7 +35,7 @@ const research: Note = {
   match: /\b(time\s?flies|scientific reports|fruit fl(?:y|ies)|ageing|aging|singh lab|iisage|snrna-seq)\b/i,
   reference: { href: "/research/", label: "TimeFlies research and paper" },
   summary: "TimeFlies predicts the age group of a fruit fly from gene expression in a single nucleus. Nikolai and Ananya Pavuluri are co-first authors of the paper in Scientific Reports, a Nature Portfolio journal. The held-out accuracy was 94.6%.",
-  details: [publication.title, publication.status, publication.contribution, "The study classified four donor ages with an F1 score of 0.945. Two long noncoding RNAs, roX1 and roX2, helped distinguish ages across cell types. Both regulate X-chromosome dosage compensation. When collaborators disrupted that pathway, survival fell in flies of both sexes."].join(" "),
+  details: [roleFacts(experience.find(role => role.id === "singh-lab")!), publication.title, publication.status, publication.contribution, "The study classified four donor ages with an F1 score of 0.945. Two long noncoding RNAs, roX1 and roX2, helped distinguish ages across cell types. Both regulate X-chromosome dosage compensation. When collaborators disrupted that pathway, survival fell in flies of both sexes."].join(" "),
 };
 const alzheimers: Note = {
   id: "alzheimers",
@@ -62,8 +62,8 @@ const senid: Note = {
   id: "senid",
   match: /\b(senid|senescen\w*|nuclei|nuclear morphology|hackathon|anthony|agudelo|murakami|neretti|spatial omics)\b/i,
   reference: { href: "/research/#senid", label: "The SenID research project" },
-  summary: "Nikolai built SenID with Anthony Agudelo and Matt Murakami. This unpublished project used microscope images of nuclei to predict whether cells were cycling or senescent. Anthony later studied the same question with spatial omics at Brown.",
-  details: [senidResearch.motivation, "The team cultured human and mouse cells, prepared samples and used fluorescence microscopy to image their nuclei. The cultures yielded roughly 40,000 cycling and 2,000 senescent cells.", senidResearch.description, senidResearch.followUp].join(" "),
+  summary: "SenID was Nikolai’s MSc project at Brown with Anthony Agudelo and Matt Murakami. Anthony did the wet-lab work. Nikolai developed image classifiers to distinguish senescent from cycling cells and tested whether they transferred from mice to humans.",
+  details: [senidResearch.credits, senidResearch.motivation, "Anthony’s cultures yielded roughly 40,000 cycling and 2,000 senescent cells.", senidResearch.description, senidResearch.followUp].join(" "),
 };
 const experiments: Note = {
   id: "football",
@@ -117,8 +117,8 @@ const background: Note = {
   id: "education",
   match: /\b(education|degrees?|gpa|school|brown|university|studied|graduate|history|msc)\b/i,
   reference: { href: "/experience/#education", label: "Education at Brown" },
-  summary: "Nikolai earned an MSc in Data Science at Brown University, receiving As in every letter-graded MSc course, after a BA in History and an Undergraduate Certificate in Data Fluency.",
-  details: education.map(e => [e.degree, e.school, e.academicRecord, "Awarded " + e.awarded, e.period, ...e.coursework, ...e.achievements].join(", ")).join("\n"),
+  summary: "Nikolai earned an MSc in Data Science at Brown University (" + education[0].academicRecord + ") after a BA in History and an Undergraduate Certificate in Data Fluency.",
+  details: [senid.summary, ...education.map(e => [e.degree, e.school, e.academicRecord, "Awarded " + e.awarded, e.period, ...e.coursework, ...e.achievements].join(", "))].join("\n"),
 };
 const methods: Note = {
   id: "orchestration",
@@ -146,13 +146,13 @@ const career: Note = {
   match: /\b(who|about nikolai|job|employer|career|experience|work|role|based|location|london)\b/i,
   reference: { href: "/experience/", label: "Full experience" },
   summary: "Nikolai is a London-based AI engineer. He joined AlphaX (NatureAlpha) in January 2026 after two research engineering roles at dunnhumby.",
-  details: "The career road has six stops. Its four paper illustrations mark Brown’s Van Wickle Gates, a fruit fly in Singh Lab, the dunnhumby handset study and an open-pit mine for AlphaX. Open a stop to see the credentials or original work, including the TimeFlies manuscript figure and a statistical learning poster." + "\n" + experience.map(roleFacts).join("\n"),
+  details: "The career road has six stops. The Brown MSc stop features SenID microscopy. The Singh Lab stop shows the TimeFlies paper from his research assistant work. Its four paper illustrations mark Brown’s Van Wickle Gates, a fruit fly in Singh Lab, the dunnhumby handset study and an open-pit mine for AlphaX." + "\n" + experience.map(roleFacts).join("\n"),
 };
 const cv: Note = {
   id: "cv",
   match: /\b(?:cv|résumé|resume|curriculum vitae|qualifications)\b/i,
   reference: { href: "/cv/", label: "Nikolai’s CV and PDF" },
-  summary: "Nikolai is an AI engineer in London with an MSc in Data Science from Brown, with As in every letter-graded MSc course. His CV covers production AI at AlphaX (NatureAlpha), more than two years at dunnhumby and a co-first-author paper in Scientific Reports.",
+  summary: "Nikolai is an AI engineer in London with an MSc in Data Science from Brown (" + education[0].academicRecord + "). His CV covers production AI at AlphaX (NatureAlpha), more than two years at dunnhumby and a co-first-author paper in Scientific Reports.",
   details: [currentRole.summary, pastRoles.summary, research.summary, background.summary, rag.summary, senid.summary].join(" "),
 };
 const contact: Note = {

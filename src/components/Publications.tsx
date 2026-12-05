@@ -122,10 +122,10 @@ export default function Publications() {
     <section data-pip-view="senid" id="senid" className="senid-section" aria-labelledby="senid-heading">
       <div className="mx-auto grid max-w-6xl gap-7 px-5 sm:px-8 md:grid-cols-2 md:items-center md:gap-14">
         <div>
-          <p className="work-credit">Unpublished research project · 2023</p>
+          <p className="work-credit">MSc project at Brown · 2023 · Unpublished</p>
           <h2 id="senid-heading">SenID</h2>
           <p className="work-description">{senidResearch.motivation}</p>
-          <p className="work-description">Anthony Agudelo, Matt Murakami and I cultured the cells ourselves, prepared the samples and imaged their nuclei under a fluorescence microscope. We then used Cellpose to isolate each nucleus and compared our own convolutional network with a fine-tuned ResNet50. SenID placed second at a hackathon with more than 225 participants.</p>
+          <p className="work-description">I built SenID with Anthony Agudelo and Matt Murakami during my MSc. Anthony cultured the cells and imaged their nuclei under a fluorescence microscope. Using individual nuclei segmented with Cellpose, I compared a custom convolutional network with a fine-tuned ResNet50 and tested how well each model transferred between species. Our team placed second at a hackathon with more than 225 participants.</p>
           <div className="paper-links"><a href={senidResearch.report}>Project report <ArrowUpRight size={14} aria-hidden="true" /></a><a href={senidResearch.github}>SenID code and data <ArrowUpRight size={14} aria-hidden="true" /></a></div>
         </div>
         <div className="senid-samples">
@@ -160,7 +160,7 @@ export default function Publications() {
         </figure>
         <div data-pip-view="senid" className="senid-bottleneck">
           <h3>What limited the experiment</h3>
-          <p>Our cultures yielded roughly 40,000 cycling cells and 2,000 senescent cells. The bottleneck started at the lab bench. To balance the training set, we could use only a fraction of the cycling cells we had imaged.</p>
+          <p>Anthony’s cultures yielded roughly 40,000 cycling cells and 2,000 senescent cells. To give both groups equal weight in training, we could use only a fraction of the cycling-cell images.</p>
         </div>
         <div data-pip-view="senid-follow-up" id="senid-follow-up">
           <h3>Where Anthony took the question next</h3>

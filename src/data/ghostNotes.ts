@@ -1,4 +1,4 @@
-import { airbnb, cityStudy, earendil, education, experience, flowStudio, personalInfo, premierLeague, publication, ragScholar, senidResearch, skillExamples, skills } from "./portfolio";
+import { airbnb, cityStudy, earendil, education, experience, flowStudio, personalInfo, premierLeague, programmingLanguages, publication, ragScholar, senidResearch, skillAreas } from "./portfolio";
 import { mineSites } from "./mineSites";
 
 export type PortfolioLink = { href: string; label: string };
@@ -131,8 +131,8 @@ const toolkit: Note = {
   id: "skills",
   match: /\b(tech|stack|skills?|python|sql|rust|typescript|swift|languages?|tools?|evaluation|aws|pytorch|machine learning|data engineer(?:ing)?|pipelines?|databases?|catalogue|data lakes?|infrastructure)\b/i,
   reference: { href: "/experience/#skills", label: "Technical toolkit" },
-  summary: "Nikolai designs multi-agent AI systems, trains and evaluates machine-learning and statistical models, and builds data pipelines, applications and cloud services. His work spans company-site discovery at AlphaX, retail decision science at dunnhumby, computational biology and independent software. His languages include " + skills.Languages.join(", ") + ".",
-  details: [Object.entries(skills).map(([area, items]) => area + ": " + items.join(", ")).join(". "), ...skillExamples.map(({ area, work }) => area + ". " + work.map(({ place, text }) => place + ": " + text).join(" "))].join("\n"),
+  summary: "Nikolai designs multi-agent AI systems, trains and evaluates machine-learning and statistical models, and builds data pipelines, applications and cloud services. His work spans company-site discovery at AlphaX, retail decision science at dunnhumby, computational biology and independent software. His languages include " + programmingLanguages.join(", ") + ".",
+  details: skillAreas.map(({ area, detail, tools, work }) => [area, detail, tools.join(", "), ...work.map(({ place, text }) => place + ": " + text)].filter(Boolean).join("\n")).join("\n\n"),
 };
 const about: Note = {
   id: "about",

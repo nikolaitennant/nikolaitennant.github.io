@@ -1,4 +1,4 @@
-import { education, experience, personalInfo, publication, ragScholar, senidResearch, skills } from "./portfolio";
+import { education, experience, personalInfo, programmingLanguages, publication, ragScholar, senidResearch } from "./portfolio";
 
 export const cvProfile = "I design and run AlphaX’s multi-agent system for finding where companies operate. Before joining AlphaX, I built retail models at dunnhumby while continuing my postgraduate research at Brown. In the lab, I developed the neural network behind TimeFlies. Ananya Pavuluri and I published the study as co-first authors in Scientific Reports.";
 
@@ -81,7 +81,7 @@ export const cvEducation = [
 ];
 
 export const cvSkills = [
-  { label: "Languages", items: skills.Languages },
+  { label: "Languages", items: programmingLanguages },
   { label: "AI engineering", items: ["Multi-agent orchestration", "Tool calling", "Retrieval-augmented generation (RAG)", "LangGraph", "LangChain", "FAISS"] },
   { label: "Modelling and evaluation", items: ["Statistical modelling", "Entity resolution", "Geospatial validation", "Computer vision", "scikit-learn", "PyTorch", "TensorFlow", "SHAP"] },
   { label: "Data engineering", items: ["Database configuration", "Data lake ingestion", "Catalogue loading", "PySpark", "BigQuery", "Databricks"] },

@@ -213,31 +213,24 @@ export const publication = {
 
 export const citation = `${publication.authors} (2026). ${publication.title}. ${publication.journal}, 16, Article 17434. ${publication.doi}`;
 
-export const skills = {
-  "AI systems": ["Multi-agent orchestration", "Tool calling", "Retrieval-augmented generation", "LangGraph", "LangChain", "FAISS"],
-  "Modelling and validation": ["Statistical modelling", "Entity matching and record linkage", "Geospatial validation", "Computer vision", "Natural language processing", "Model evaluation and interpretation", "scikit-learn", "PyTorch", "TensorFlow", "SHAP"],
-  "Data engineering": ["Database configuration", "Data lake ingestion", "Catalogue loading", "PySpark", "BigQuery", "Databricks"],
-  "Web and mobile": ["React", "HTML", "CSS", "SwiftUI", "API development with FastAPI"],
-  "Infrastructure and delivery": ["Docker", "AWS", "Google Cloud", "Git", "Automated testing", "CI/CD"],
-  "Languages": ["Python", "SQL", "R", "Rust", "TypeScript", "Swift"],
-};
+export const programmingLanguages = ["Python", "SQL", "R", "Rust", "TypeScript", "Swift"];
 
-export const skillExamples = [
-  { area: "AI systems", detail: "Agent orchestration, tool use and retrieval from source documents.", work: [
-    { place: "AlphaX", href: "/experience/#naturealpha", text: "Orchestrate research agents to find operating sites and investigate gaps in coverage." },
+export const skillAreas = [
+  { area: "AI systems", tools: ["LangGraph", "LangChain", "FAISS"], work: [
+    { place: "AlphaX", href: "/experience/#naturealpha", text: "Orchestrate agents that use research tools to find company operating sites and investigate gaps in coverage." },
     { place: "dunnhumby", href: "/experience/#dunnhumby", text: "Built a language-model system that explains retail performance in writing." },
   ] },
-  { area: "Modelling and evaluation", detail: "Statistical learning, computer vision and testing how well a model generalises.", work: [
+  { area: "Modelling and evaluation", tools: ["scikit-learn", "PyTorch", "TensorFlow", "SHAP"], work: [
     { place: "AlphaX", href: "/experience/#naturealpha", text: "Develop statistical models for entity matching and test whether coordinates fit the physical site." },
     { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "Used an autoencoder to help choose Tesco Mobile’s handset range from a dataset of five million customers." },
     { place: "SenID", href: "/research/#senid-results", text: "Tested how well a classifier trained on images of mouse nuclei could distinguish senescent cells in humans." },
   ] },
-  { area: "Data engineering", detail: "Database configuration, ingestion pipelines for data lakes and catalogue loading.", work: [
+  { area: "Data engineering", detail: "I configure databases and build pipelines for data lake ingestion and catalogue loading.", tools: ["PySpark", "BigQuery", "Databricks"], work: [
     { place: "Singh Lab", href: "/research/#contribution", text: "Built research software that turns single-nucleus gene expression into inputs for an age classifier." },
     { place: "dunnhumby", href: "/experience/#dunnhumby", text: "Taught new colleagues to work with data in Python and PySpark." },
   ] },
-  { area: "Software and infrastructure", detail: "APIs, web and mobile applications, cloud deployment and automated testing.", work: [
+  { area: "Software and infrastructure", tools: ["FastAPI", "React", "HTML", "CSS", "SwiftUI", "Docker", "AWS", "Google Cloud", "Git", "CI/CD"], work: [
     { place: "AlphaX", href: "/experience/#naturealpha", text: "Build the mapping and delivery software for site-level asset data." },
-    { place: "RAG Scholar", href: "/projects/#rag-scholar", text: "Built the React web interface and SwiftUI app around a Python retrieval service packaged with Docker." },
+    { place: "RAG Scholar", href: "/projects/#rag-scholar", text: "Built web and iOS apps around a retrieval service that takes readers from an answer to the passage it cites." },
   ] },
 ];

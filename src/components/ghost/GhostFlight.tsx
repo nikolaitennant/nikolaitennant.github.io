@@ -10,8 +10,8 @@ import { between, nextBranch, nextHomeFlight, type BranchShape } from "./flightC
 const glide = { stiffness: 135, damping: 19, mass: 0.85, restDelta: 0.15 };
 
 export default function GhostFlight({ compact, flip = false, chirps = false, onGreet }: { compact: boolean; flip?: boolean; chirps?: boolean; onGreet: () => void }) {
-  const field = useRef<HTMLButtonElement>(null);
-  const figure = useRef<HTMLSpanElement>(null);
+  const field = useRef<HTMLDivElement>(null);
+  const figure = useRef<HTMLButtonElement>(null);
   const audio = useRef<AudioContext | null>(null);
   const lastChirp = useRef(-Infinity);
   const [branch, setBranch] = useState<BranchShape>("sprig");
@@ -201,8 +201,12 @@ export default function GhostFlight({ compact, flip = false, chirps = false, onG
     }
     function beckon(event: MouseEvent) {
       if (preference.matches) return;
-      if (event.detail > 0) approach(event.clientX, event.clientY);
-      else { cancelFlight(); lastAttention = performance.now(); }
+      if (!(event.target instanceof Node) || !body.contains(event.target)) {
+        if (event.detail > 0) approach(event.clientX, event.clientY);
+        return;
+      }
+      cancelFlight();
+      lastAttention = performance.now();
       fly();
       if (flip) return;
       const turn = x.get() > 0 ? -1 : 1;
@@ -221,7 +225,9 @@ export default function GhostFlight({ compact, flip = false, chirps = false, onG
       const bounds = event.target.getBoundingClientRect();
       approach(bounds.left + bounds.width / 2, bounds.top + bounds.height / 2);
     }
-    const returnHome = () => settle();
+    const returnHome = (event: PointerEvent) => {
+      if (event.pointerType !== "touch") settle();
+    };
     const reset = () => { settle(true); scheduleGlide(true); };
     let width = surface.clientWidth;
     let height = surface.clientHeight;
@@ -253,16 +259,16 @@ export default function GhostFlight({ compact, flip = false, chirps = false, onG
   }, [compact, flip, x, y]);
 
   return (
-    <button ref={field} type="button" className="ghost-flight" aria-label="Call Pip over" onClick={greet}>
+    <div ref={field} className="ghost-flight">
       {!compact && <PaperBranch className="ghost-landing-twig" shape={branch} />}
       <motion.span aria-hidden="true" className="ghost-flight-shadow" style={{ x, scale: shadowScale }} />
-      <motion.span ref={figure} aria-hidden="true" className="ghost-flight-body" style={{ x, y, rotate: lean }}>
+      <motion.button ref={figure} type="button" aria-label="Call Pip over" className="ghost-flight-body" style={{ x, y, rotate: lean }} onClick={greet}>
         <span className="ghost-flight-float">
           <svg className="guide-ghost" viewBox="0 0 160 132" aria-hidden="true">
             <GhostArtwork drag={drag} />
           </svg>
         </span>
-      </motion.span>
-    </button>
+      </motion.button>
+    </div>
   );
 }

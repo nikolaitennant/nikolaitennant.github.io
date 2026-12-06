@@ -37,9 +37,9 @@ export const experience = [
     period: "Jan 2026 – Present",
     mapSummary: "Multi-agent orchestration and the infrastructure behind AlphaX’s asset-location data.",
     description:
-      "I build the orchestration software that coordinates AlphaX’s AI research agents, run it in production and help build the infrastructure it depends on. The system produces asset-location data for hedge funds and other institutional investors. Starting with a company name, the agents trace its subsidiaries, find their operating sites and extract the evidence linking each site to an operator and a location.",
+      "I design and run the multi-agent system that produces AlphaX’s asset-location data for hedge funds and other institutional investors. I write the orchestration code that decides how agents divide a company investigation, which tools they use to search and scrape public sources, and what evidence they need to link an operating site to a company.",
     story: [
-      "A mine can appear under its parent company’s name in one source and its local operator’s name in another. I develop the statistical models that match those records and the geospatial checks that verify the mine’s location. When a coverage check finds part of the business missing, the same workflow sends agents back to look for those sites.",
+      "A fund might hold shares in a mining group while a registry lists a mine under its local operator’s name. I develop probabilistic matching methods that weigh the evidence linking that operator to the group. I also design geospatial checks for the mine’s reported location. If the sites we find leave part of the group’s operations unaccounted for, my orchestration sends agents back to investigate.",
       "I help build the cloud services that run company investigations in parallel and the databases that track their progress and store the evidence for each site. I write the mapping and delivery software that prepares verified site records for publication. A fund can join those records to its holdings to see which companies depend on mines in water-stressed regions.",
     ],
     product: { name: "Read AlphaX’s published methodology", href: "https://alphax.ai/asset-location-data.html#process" },
@@ -224,13 +224,13 @@ export const programmingLanguages = ["Python", "SQL", "R", "Rust", "TypeScript",
 
 export const skillAreas = [
   { area: "Multi-agent orchestration and retrieval", tools: ["Model Context Protocol (MCP)", "LangGraph", "LangChain", "FAISS"], work: [
-    { place: "AlphaX", href: "/experience/#naturealpha", text: "I design how agents share a company investigation, call tools to extract evidence and use validation results to decide what to investigate next." },
+    { place: "AlphaX", href: "/experience/#naturealpha", text: "I build tools for web discovery and extraction, and write the logic that decides when agents use them or revisit an incomplete investigation." },
     { place: "RAG Scholar", href: "/projects/#rag-scholar", text: "The retrieval-augmented generation (RAG) service I built links an answer to its source passage and page." },
     { place: "Pip", href: "/#pip", text: "The bird on this site uses model tool calls to look up evidence, choose a research figure and guide a visitor through the relevant pages." },
     { place: "dunnhumby", href: "/experience/#dunnhumby", text: "Built a natural language generation system that explains retail performance in writing." },
   ] },
   { area: "Modelling and evaluation", tools: ["scikit-learn", "PyTorch", "TensorFlow", "SHAP"], work: [
-    { place: "AlphaX", href: "/experience/#naturealpha", text: "I develop statistical models for entity resolution and use geospatial validation to check whether coordinates fit the site they describe." },
+    { place: "AlphaX", href: "/experience/#naturealpha", text: "I use probabilistic record matching to link operators to corporate groups, and geospatial checks to assess whether coordinates fit the site they describe." },
     { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "Used autoencoders and data from five million customers to model which phones Tesco Mobile should stock." },
     { place: "SenID", href: "/research/#senid-results", text: "Tested how well a computer vision model trained on images of mouse nuclei recognised senescence in human cells." },
   ] },

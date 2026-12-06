@@ -1,6 +1,6 @@
 import { education, experience, personalInfo, programmingLanguages, publication, ragScholar, senidResearch } from "./portfolio";
 
-export const cvProfile = "I design and run the software that coordinates AI research agents at AlphaX and help build the cloud and database infrastructure it relies on. We use it to produce asset-location data for hedge funds and other institutional investors. Earlier, I modelled retail decisions at dunnhumby while developing the neural network behind TimeFlies at Brown. Ananya Pavuluri and I share first authorship of the paper in Scientific Reports.";
+export const cvProfile = "At AlphaX, I design and run multi-agent systems that produce asset-location data for hedge funds and other institutional investors. I write the logic that guides each investigation and help build the cloud and database infrastructure it relies on. Earlier, I modelled retail decisions at dunnhumby while developing the neural network behind TimeFlies at Brown. Ananya Pavuluri and I share first authorship of the paper in Scientific Reports.";
 
 export const cvLinks = [
   { label: "Portfolio", address: "nikolaitennant.com", href: "https://nikolaitennant.com" },
@@ -12,8 +12,8 @@ export const cvLinks = [
 
 const responsibilities: Record<string, string[]> = {
   naturealpha: [
-    "Design and run the multi-agent workflow that traces company groups, discovers operating sites and extracts evidence for each site’s location and operator. When validation reveals gaps in coverage, the agents investigate the missing sites.",
-    "Develop statistical models to match company and facility records across sources. Design geospatial checks to verify site coordinates.",
+    "Write the orchestration code that assigns agents to investigate subsidiaries, directs web search, scraping and evidence extraction, and sends agents back when a coverage check identifies missing sites.",
+    "Develop probabilistic matching methods to assess whether an operator found in one source belongs to the corporate group under investigation. Design geospatial checks to verify site coordinates.",
     "Help build cloud services that run investigations in parallel and databases that track each job and preserve the evidence behind each site record.",
     "Build the mapping and delivery software that prepares verified site records for publication. Funds can link those records to their portfolio holdings. Across its platform, AlphaX reports 3.2 million asset locations linked to securities.",
   ],

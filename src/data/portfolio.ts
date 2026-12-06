@@ -37,7 +37,7 @@ export const experience = [
     period: "Jan 2026 – Present",
     mapSummary: "Multi-agent orchestration and the infrastructure behind AlphaX’s asset-location data.",
     description:
-      "My current focus at AlphaX is its asset-location data. I design and run the multi-agent system that produces it for hedge funds and other institutional investors. I write the orchestration code that decides how agents divide a company investigation, which tools they use to search and scrape public sources, and what evidence they need to link an operating site to a company.",
+      "My current focus at AlphaX is its asset-location data. I design and run the multi-agent system that produces it for large financial institutions. I write the orchestration code that decides how agents divide a company investigation, which tools they use to search and scrape public sources, and what evidence they need to link an operating site to a company.",
     story: [
       "A fund might hold shares in a mining group while a registry lists a mine under its local operator’s name. I develop probabilistic matching methods that weigh the evidence linking that operator to the group. I also design geospatial checks for the mine’s reported location. If the sites we find leave part of the group’s operations unaccounted for, my orchestration sends agents back to investigate.",
       "I help build the cloud services that run company investigations in parallel and the databases that track their progress and store the evidence for each site. I write the mapping and delivery software that prepares verified site records for publication. A fund can join those records to its holdings to see which companies depend on mines in water-stressed regions.",

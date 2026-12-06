@@ -1,6 +1,6 @@
 import { education, experience, personalInfo, programmingLanguages, publication, ragScholar, senidResearch } from "./portfolio";
 
-export const cvProfile = "At AlphaX, I design and run multi-agent systems that produce asset-location data for hedge funds and other institutional investors. I write the logic that guides each investigation and help build the cloud and database infrastructure it relies on. Earlier, I modelled retail decisions at dunnhumby while developing the neural network behind TimeFlies at Brown. Ananya Pavuluri and I share first authorship of the paper in Scientific Reports.";
+export const cvProfile = "I’m an AI engineer with a research background. At AlphaX, my focus is asset-location data for hedge funds and other institutional investors. I design the multi-agent system that produces it and help build the cloud services and databases it relies on. At dunnhumby, I modelled which phones Tesco Mobile should stock. At Brown, I developed the neural network behind TimeFlies and published the study in Scientific Reports as co-first author with Ananya Pavuluri.";
 
 export const cvLinks = [
   { label: "Portfolio", address: "nikolaitennant.com", href: "https://nikolaitennant.com" },

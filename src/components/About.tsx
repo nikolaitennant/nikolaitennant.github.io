@@ -21,7 +21,7 @@ export default function About() {
         </div>
         <div className="about-story">
           <p>After my coursework I spent the summer in Brown’s Singh Lab building TimeFlies. Ananya Pavuluri and I went on to publish <Link href="/research/#timeflies">our study of ageing in fruit flies</Link> as co-first authors. I kept doing research part-time when I joined <Link href="/experience/#dunnhumby-associate">dunnhumby</Link>, where I modelled which phones Tesco Mobile should stock and taught Python and PySpark to new colleagues.</p>
-          <p data-pip-view="alphax">Today I build multi-agent systems at <Link href="/experience/#naturealpha">AlphaX (NatureAlpha)</Link>. The agents trace companies to the sites they operate. A fund looking at flood risk needs to know whether a factory stands on a floodplain and which company in its portfolio depends on it.</p>
+          <p data-pip-view="alphax">Today I build multi-agent systems at <Link href="/experience/#naturealpha">AlphaX (NatureAlpha)</Link>. My focus is the asset-location data that links companies to the sites they operate. A fund looking at flood risk needs to know whether a factory stands on a floodplain and which company in its portfolio depends on it.</p>
         </div>
       </>} outside={<>
         <div className="about-story" data-pip-view="outside-work">

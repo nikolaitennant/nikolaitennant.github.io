@@ -69,12 +69,12 @@ export const cvProjects = [
     description: "Source-grounded answers for students",
     credit: "Independent software project",
     bullets: [
-      "Built a Python and FastAPI retrieval service to reduce hallucinations in answers about uploaded documents. A citation opens the passage and page behind a claim so the reader can check it.",
-      "Wrote a React web client and a native SwiftUI prototype for iPhone and iPad, with document libraries organised by class and a shared retrieval backend.",
+      "Built React and SwiftUI apps that share private class libraries and conversation history through Firebase.",
+      "Gave an OpenAI agent tools to search readings and open pages. The service checks each cited explanation against quotations from the original.",
     ],
-    href: ragScholar.github,
-    linkLabel: "RAG Scholar source code",
-    address: "github.com/nikolaitennant/rag_scholar",
+    href: ragScholar.reader,
+    linkLabel: "Open the study workspace",
+    address: "ragscholar.nikolaitennant.com",
   },
 ];
 

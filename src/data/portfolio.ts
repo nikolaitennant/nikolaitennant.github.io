@@ -10,7 +10,7 @@ export const personalInfo = {
   orcid: "https://orcid.org/0009-0006-0563-2105",
   openAlex: "https://openalex.org/A5114821001",
   semanticScholar: "https://www.semanticscholar.org/author/Nikolai-Tennant/2332751490",
-  bio: "Nikolai is an AI engineer in London. At AlphaX he designs the multi-agent system that maps where companies operate and helps build the infrastructure it runs on. At dunnhumby he modelled retail decisions, and at Brown he developed the neural network behind TimeFlies. He still maintains the research software with the Singh Lab. His independent work includes RAG Scholar for iPhone and iPad.",
+  bio: "Nikolai is an AI engineer in London. At AlphaX he designs the multi-agent system that maps where companies operate and helps build the infrastructure it runs on. At dunnhumby he modelled retail decisions, and at Brown he developed the neural network behind TimeFlies. He still maintains the research software with the Singh Lab. His independent work includes RAG Scholar, a study app for web, iPhone and iPad.",
   citizenship: "Dual US/UK citizen",
 };
 
@@ -139,10 +139,10 @@ export const education = [
 
 export const ragScholar = {
   title: "RAG Scholar",
-  description: "I built RAG Scholar for students who wanted to know where an AI answer came from. It retrieves passages from their documents and asks the model to cite them. In the iPhone example, you can open the citation and read the paragraph behind the answer.",
-  longDescription: "I built the research workspace in Python, React and SwiftUI. It retrieves passages across a collection and links each answer to the original. In the public reader, you can open your own PDF, ask a question and jump to the page the answer came from. Its model runs on your device. Signing in lets you save documents in a private library.",
-  reader: "https://ragscholar.nikolaitennant.com/reader",
-  iosSource: "https://github.com/nikolaitennant/rag_scholar/tree/fix/connected-library/ios-native/RAGScholar",
+  description: "I built RAG Scholar for the moment a student asks, “Where in the reading does it say that?” You can ask about a whole class, compare two papers and open the passage behind an answer.",
+  longDescription: "I wrote the React and SwiftUI clients so a student can start a class on the web and pick up the same conversation on an iPhone. Firebase keeps each account’s readings and chat history together. The OpenAI agent can search that class and open pages before answering.",
+  reader: "https://ragscholar.nikolaitennant.com/",
+  iosSource: "https://github.com/nikolaitennant/rag_scholar/tree/main/ios-native/RAGScholar",
   github: "https://github.com/nikolaitennant/rag_scholar",
 };
 
@@ -242,7 +242,7 @@ export const skillAreas = [
   ] },
   { area: "Software and infrastructure", tools: ["FastAPI", "React", "HTML", "CSS", "SwiftUI", "Docker", "AWS", "Google Cloud", "Git", "CI/CD"], work: [
     { place: "AlphaX", href: "/experience/#naturealpha", text: "I help build the cloud services that queue and run company investigations in parallel. My mapping and delivery code prepares the resulting site records for AlphaX’s data releases." },
-    { place: "RAG Scholar", href: "/projects/#rag-scholar", text: "Built a React web app and a native iPhone and iPad client in SwiftUI. Both call the same Python API." },
+    { place: "RAG Scholar", href: "/projects/#rag-scholar", text: "Built the React web and SwiftUI clients around a shared Firebase account and a server-side OpenAI service." },
     { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "Refactored research code, added automated tests and removed dependencies on external APIs." },
   ] },
 ];

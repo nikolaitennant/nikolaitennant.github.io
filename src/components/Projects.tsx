@@ -27,10 +27,10 @@ export default function Projects() {
         </div>
         <RagScholarFigure />
         <div className="scholar-method">
-          <p className="work-description">I wrote the retrieval service in Python and FastAPI and built the iPhone and iPad app in SwiftUI.</p>
+          <p className="work-description">{ragScholar.longDescription}</p>
           <Orchestration />
           <div className="paper-links">
-            <a href={ragScholar.reader}>Try it with a document <ArrowUpRight size={14} aria-hidden="true" /></a>
+            <a href={ragScholar.reader}>Open the study workspace <ArrowUpRight size={14} aria-hidden="true" /></a>
             <a href={ragScholar.iosSource}>Read the iOS source <ArrowUpRight size={14} aria-hidden="true" /></a>
             <a href={ragScholar.github}>Retrieval code <ArrowUpRight size={14} aria-hidden="true" /></a>
           </div>

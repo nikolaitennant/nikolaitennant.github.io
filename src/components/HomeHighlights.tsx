@@ -48,12 +48,12 @@ export default function HomeHighlights() {
           <RetailFigure />
         </article>
         <article data-pip-view="rag-scholar" id="projects">
-          <p className="work-credit">Independent project <span>·</span> iPhone and iPad</p>
+          <p className="work-credit">Independent project <span>·</span> Web and iOS</p>
           <h3>RAG Scholar</h3>
           <p className="work-description">
-            I built this app for students to tackle hallucinations in AI answers. It retrieves passages from their documents and lets them check a claim against the page it came from.
+            Students can ask a question across their course readings, then open the original page to see how well the answer holds up. The same classes and conversations carry between the web and iPhone.
           </p>
-          <Link href="/projects/#rag-scholar" className="work-link">Inside the iOS app <ArrowRight size={16} aria-hidden="true" /></Link>
+          <Link href="/projects/#rag-scholar" className="work-link">Inside RAG Scholar <ArrowRight size={16} aria-hidden="true" /></Link>
           <figure className="home-scholar-preview">
             <Link href="/projects/#rag-scholar" aria-label="See the full cited answer in RAG Scholar for iPhone">
               <Image src={ragScholarImage.url} width={ragScholarImage.width} height={ragScholarImage.height} sizes="(max-width: 699px) 90vw, 28rem" alt={ragScholarImage.alt} />

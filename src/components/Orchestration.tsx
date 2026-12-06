@@ -1,7 +1,7 @@
 const steps = [
-  ["Retrieve", "Search the uploaded documents for passages relevant to the question, keeping track of where each passage came from."],
-  ["Answer", "Give the model the retrieved passages. The document-mode prompt asks it to cite each factual claim and acknowledge gaps in the material."],
-  ["Check", "Open the citation to compare the model’s claim with the passage on the original page."],
+  ["Retrieve", "The agent can search the readings assigned to a class, open a specific page or read around a quotation."],
+  ["Answer", "It drafts an explanation using the passages it found and attaches quotations to the claims they support."],
+  ["Check", "The service matches each quotation to the source text. A second model call checks whether the evidence answers the question. Readers can open the page and judge for themselves."],
 ];
 
 export default function Orchestration() {

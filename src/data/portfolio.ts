@@ -140,8 +140,9 @@ export const education = [
 export const ragScholar = {
   title: "RAG Scholar",
   description: "I built RAG Scholar for students who wanted to know where an AI answer came from. It retrieves passages from their documents and asks the model to cite them. In the iPhone example, you can open the citation and read the paragraph behind the answer.",
-  longDescription: "I wrote the retrieval service in Python and FastAPI. The SwiftUI prototype for iPhone and iPad and the React web client share that service. Students can organise documents by subject. In document mode the model is asked to cite its claims and say when the sources leave a question open. The portfolio shows the native prototype and links to the public source code.",
-  iosSource: "https://github.com/nikolaitennant/rag_scholar/tree/feature/sidebar-navigation/ios-native/RAGScholar",
+  longDescription: "I built the research workspace in Python, React and SwiftUI. It retrieves passages across a collection and links each answer to the original. In the public reader, you can open your own PDF, ask a question and jump to the page the answer came from. Its model runs on your device. Signing in lets you save documents in a private library.",
+  reader: "https://ragscholar.nikolaitennant.com/reader",
+  iosSource: "https://github.com/nikolaitennant/rag_scholar/tree/fix/connected-library/ios-native/RAGScholar",
   github: "https://github.com/nikolaitennant/rag_scholar",
 };
 

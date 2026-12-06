@@ -21,7 +21,7 @@ export default function Projects() {
 
       <article data-pip-view="rag-scholar" id="rag-scholar" aria-labelledby="scholar-heading" className="scholar-project">
         <div className="scholar-intro">
-          <p className="work-credit">Independent iOS app · 2025</p>
+          <p className="work-credit">Independent project · Web, iPhone and iPad</p>
           <h2 id="scholar-heading">{ragScholar.title}</h2>
           <p className="work-description">{ragScholar.description}</p>
         </div>
@@ -30,6 +30,7 @@ export default function Projects() {
           <p className="work-description">I wrote the retrieval service in Python and FastAPI and built the iPhone and iPad app in SwiftUI.</p>
           <Orchestration />
           <div className="paper-links">
+            <a href={ragScholar.reader}>Try it with a document <ArrowUpRight size={14} aria-hidden="true" /></a>
             <a href={ragScholar.iosSource}>Read the iOS source <ArrowUpRight size={14} aria-hidden="true" /></a>
             <a href={ragScholar.github}>Retrieval code <ArrowUpRight size={14} aria-hidden="true" /></a>
           </div>

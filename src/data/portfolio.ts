@@ -33,14 +33,14 @@ export const experience = [
     title: "AI Engineer",
     company: "AlphaX (NatureAlpha)",
     companyUrl: "https://alphax.ai/about.html",
-    companyContext: "provides investors with geospatial data on nature, climate and geopolitical risk. The company reports 3.2 million asset locations linked to securities across its platform.",
+    companyContext: "publishes site-level data on nature, climate and geopolitical risk. The company reports 3.2 million asset locations linked to securities across its platform.",
     period: "Jan 2026 – Present",
-    mapSummary: "Finding where companies operate, down to the individual site.",
+    mapSummary: "Multi-agent orchestration and the infrastructure behind AlphaX’s asset-location data.",
     description:
-      "I design and run the multi-agent system that maps where a company operates. Starting with its name, the agents trace its subsidiaries, discover the sites they operate and extract the evidence linking each site to the business.",
+      "I build the orchestration software that coordinates AlphaX’s AI research agents, run it in production and help build the infrastructure it depends on. The system produces asset-location data for hedge funds and other institutional investors. Starting with a company name, the agents trace its subsidiaries, find their operating sites and extract the evidence linking each site to an operator and a location.",
     story: [
       "A mine can appear under its parent company’s name in one source and its local operator’s name in another. I develop the statistical models that match those records and the geospatial checks that verify the mine’s location. When a coverage check finds part of the business missing, the same workflow sends agents back to look for those sites.",
-      "I help build the cloud services that run company investigations in parallel and the databases that track their progress and store the evidence for each site. Those records feed the mapping and delivery software I build for analysts, who can explore a company’s sites on a map or use the data in their own models.",
+      "I help build the cloud services that run company investigations in parallel and the databases that track their progress and store the evidence for each site. I write the mapping and delivery software that prepares verified site records for publication. A fund can join those records to its holdings to see which companies depend on mines in water-stressed regions.",
     ],
     product: { name: "Read AlphaX’s published methodology", href: "https://alphax.ai/asset-location-data.html#process" },
     technologies: ["Python", "Multi-agent orchestration", "Statistical modelling", "Geospatial validation"],
@@ -240,7 +240,7 @@ export const skillAreas = [
     { place: "dunnhumby", href: "/experience/#dunnhumby", text: "Taught new colleagues to process retail data in Python and PySpark." },
   ] },
   { area: "Software and infrastructure", tools: ["FastAPI", "React", "HTML", "CSS", "SwiftUI", "Docker", "AWS", "Google Cloud", "Git", "CI/CD"], work: [
-    { place: "AlphaX", href: "/experience/#naturealpha", text: "I help build the cloud services that queue and run company investigations in parallel. I build the mapping and delivery tools analysts use to work with the results." },
+    { place: "AlphaX", href: "/experience/#naturealpha", text: "I help build the cloud services that queue and run company investigations in parallel. My mapping and delivery code prepares the resulting site records for AlphaX’s data releases." },
     { place: "RAG Scholar", href: "/projects/#rag-scholar", text: "Built a React web app and a native iPhone and iPad client in SwiftUI. Both call the same Python API." },
     { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "Refactored research code, added automated tests and removed dependencies on external APIs." },
   ] },

@@ -20,9 +20,9 @@ export const alphaMethodology = { href: "https://alphax.ai/asset-location-data.h
 const publicMethod = "AlphaX’s public methodology starts with the corporate group, combines sector registries with web research, adds location and asset information, checks coverage and verifies coordinates. The company describes both statistical deduplication and spatial plausibility checks.";
 const currentRole: Note = {
   id: "alphax",
-  match: /\b(alpha\s?x|nature\s?alpha|geospatial|asset(?:s| intelligence)?|current role|facilit(?:y|ies)|entity (?:resolution|matching)|statistical matching)\b/i,
+  match: /\b(alpha\s?x|nature\s?alpha|ald|geospatial|asset(?:s| intelligence)?|hedge funds?|institutional investors?|current role|facilit(?:y|ies)|entity (?:resolution|matching)|statistical matching)\b/i,
   reference: { href: "/experience/#naturealpha", label: "My role at AlphaX (NatureAlpha)" },
-  summary: "At AlphaX (NatureAlpha), Nikolai designs and runs the multi-agent system that traces companies to their operating sites. It coordinates extraction, statistical matching and geospatial validation, then directs agents to investigate gaps in coverage. He helps build the cloud services and databases that support parallel investigations and builds the mapping and delivery tools analysts use.",
+  summary: "Nikolai designs and runs the software that orchestrates AlphaX’s AI research agents and helps build the cloud services and databases that let them run many company investigations in parallel. At AlphaX the application is asset-location data (ALD) for hedge funds and other institutional investors. The agents discover operating sites, extract evidence and revisit gaps found during validation. He develops the statistical matching and geospatial checks and writes the software that prepares verified site records for delivery. Funds can link the data to portfolio holdings through the sites’ operators and listed parent companies.",
   details: roleFacts(experience[0]) + " " + publicMethod,
 };
 const pastRoles: Note = {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import ScholarPhone from "./ScholarPhone";
 import Image from "next/image";
 import { Maximize2 } from "lucide-react";
 
@@ -32,22 +33,25 @@ export default function RagScholarFigure() {
   const passage = useId();
   const [picked, setPicked] = useState<number | null>(null);
   const [sourceOpen, setSourceOpen] = useState(true);
-  const selected = picked ?? 0;
-  const screen = screens[selected];
-  const isAnswer = screen.view === "rag-answer";
+  const selected = picked ?? -1;
+  const demo = selected === -1;
+  const screen = screens[demo ? 0 : selected];
+  const isAnswer = !demo && screen.view === "rag-answer";
   const isDesktop = screen.view === "rag-desktop";
   const closed = isAnswer && !sourceOpen;
   const imageUrl = "/projects/rag-scholar/" + (closed ? "ios-answer-closed.webp" : screen.file);
 
   return (
-    <figure className={"scholar-figure" + (isDesktop ? " scholar-desktop-figure" : "")} data-pip-view={closed ? "rag-source-closed" : screen.view} data-pip-selected={picked !== null || undefined}>
+    <figure className={"scholar-figure" + (isDesktop ? " scholar-desktop-figure" : "")} data-pip-view={demo ? "rag-phone-demo" : closed ? "rag-source-closed" : screen.view} data-pip-selected={picked !== null || undefined}>
       <div role="group" aria-label="Choose an app screen" className="scholar-screen-choices">
+        <button type="button" aria-pressed={demo} onClick={() => setPicked(-1)}>iPhone demo</button>
         {screens.map((item, index) => (
           <button key={item.file} type="button" aria-pressed={selected === index} onClick={() => setPicked(index)}>
             {item.label}
           </button>
         ))}
       </div>
+      {demo ? <><ScholarPhone /><figcaption>Try a question from the museum survey, then tap a citation to check the original page. Swift powers navigation and reading search in this browser demo.</figcaption></> : <>
       <div className="scholar-screen-wrap">
         <a className="scholar-screen" href={imageUrl} aria-label={`Open the full-size ${screen.label.toLowerCase()} screenshot`}>
           <Image src={imageUrl} width={isDesktop ? 1848 : 804} height={isDesktop ? 1116 : 1748} sizes={isDesktop ? "(max-width: 700px) 92vw, (max-width: 1152px) 52vw, 610px" : "(max-width: 340px) 88vw, 18rem"} alt={closed ? "The iPhone answer about cognitive biases with its page 45 citation collapsed." : screen.alt} />
@@ -65,7 +69,7 @@ export default function RagScholarFigure() {
       <figcaption>
         <span aria-live="polite">{closed ? "Select the source row to open the passage behind this sample answer." : screen.caption}</span>
         <a href={imageUrl} aria-label={`View ${screen.label.toLowerCase()} at full size`}><Maximize2 size={13} aria-hidden="true" /> Full size</a>
-      </figcaption>
+      </figcaption></>}
     </figure>
   );
 }

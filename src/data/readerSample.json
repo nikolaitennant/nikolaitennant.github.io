@@ -1,0 +1,151 @@
+{
+  "course": "Museum evaluation seminar",
+  "readings": [
+    {
+      "id": "plan",
+      "title": "Gallery pilot planning brief",
+      "pages": [
+        "The gallery evaluation concerns visitors invited to complete an exit form.",
+        "The team forecast that 80% of invitees would complete the exit form. The forecast was a target before recruitment."
+      ]
+    },
+    {
+      "id": "register",
+      "title": "Door register",
+      "pages": [
+        "Staff counted 240 museum entries on the survey Saturday. Re-entry was counted separately.",
+        "Volunteers invited 120 different visitors to complete the exit form. Each visitor received one invitation."
+      ]
+    },
+    {
+      "id": "brief",
+      "title": "Preliminary bulletin",
+      "pages": [
+        "The preliminary bulletin counted 90 returned forms. Duplicate entries had not yet been checked."
+      ]
+    },
+    {
+      "id": "audit",
+      "title": "Reconciliation sheet",
+      "pages": [
+        "The audit removed six duplicates from the 90 returned forms. It retained 84 distinct completed forms.",
+        "The investigators defined response rate as distinct completed forms divided by distinct invitations."
+      ]
+    },
+    {
+      "id": "notes",
+      "title": "Interpretation notes",
+      "pages": [
+        "A completed form contains a rating and a free-text response. Staff did not ask whether a visitor would return."
+      ]
+    },
+    {
+      "id": "other",
+      "title": "Workshop register",
+      "pages": [
+        "Ninety of 100 children registered for a separate art workshop attended. These totals belong to the workshop."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "label": "Survey response rate",
+      "question": "What was the audited visitor response rate and why use that denominator?",
+      "answer": "The audited visitor response rate was 70%: 84 distinct completed forms divided by 120 distinct invitations. [CITE:1] [CITE:2] [CITE:3]\n\nThe denominator is 120 because the rate measures how many invited visitors completed the form. Each invited visitor received one invitation. The 240 museum entries were a count of visits, not invitees, and counted re-entries separately. [CITE:4] [CITE:5] [CITE:6]",
+      "citations": [
+        {
+          "id": "1",
+          "doc": "audit",
+          "page": 1,
+          "quote": "It retained 84 distinct completed forms."
+        },
+        {
+          "id": "2",
+          "doc": "register",
+          "page": 2,
+          "quote": "Volunteers invited 120 different visitors to complete the exit form."
+        },
+        {
+          "id": "3",
+          "doc": "audit",
+          "page": 2,
+          "quote": "The investigators defined response rate as distinct completed forms divided by distinct invitations."
+        },
+        {
+          "id": "4",
+          "doc": "audit",
+          "page": 2,
+          "quote": "distinct completed forms divided by distinct invitations"
+        },
+        {
+          "id": "5",
+          "doc": "register",
+          "page": 2,
+          "quote": "Each visitor received one invitation."
+        },
+        {
+          "id": "6",
+          "doc": "register",
+          "page": 1,
+          "quote": "Staff counted 240 museum entries on the survey Saturday. Re-entry was counted separately."
+        }
+      ]
+    },
+    {
+      "label": "Forecast versus result",
+      "question": "How did the survey result compare with the target? Give the difference in percentage points.",
+      "answer": "The survey response rate was 70% (84 distinct completed forms ÷ 120 distinct invitations), which was 10 percentage points below the 80% target. [CITE:1] [CITE:2] [CITE:3] [CITE:4]",
+      "citations": [
+        {
+          "id": "1",
+          "doc": "audit",
+          "page": 2,
+          "quote": "The investigators defined response rate as distinct completed forms divided by distinct invitations."
+        },
+        {
+          "id": "2",
+          "doc": "audit",
+          "page": 1,
+          "quote": "It retained 84 distinct completed forms."
+        },
+        {
+          "id": "3",
+          "doc": "register",
+          "page": 2,
+          "quote": "Volunteers invited 120 different visitors to complete the exit form. Each visitor received one invitation."
+        },
+        {
+          "id": "4",
+          "doc": "plan",
+          "page": 2,
+          "quote": "The team forecast that 80% of invitees would complete the exit form. The forecast was a target before recruitment."
+        }
+      ]
+    },
+    {
+      "label": "Why the count changed",
+      "question": "The bulletin and audit disagree. Give both form counts and reconcile them.",
+      "answer": "The preliminary bulletin counted 90 returned forms before checking for duplicates. The audit removed 6 duplicates, leaving 84 distinct completed forms (90 − 6 = 84). The bulletin reported the raw count; the audit reported the count after removing duplicates. [CITE:1] [CITE:2]",
+      "citations": [
+        {
+          "id": "1",
+          "doc": "brief",
+          "page": 1,
+          "quote": "The preliminary bulletin counted 90 returned forms. Duplicate entries had not yet been checked."
+        },
+        {
+          "id": "2",
+          "doc": "audit",
+          "page": 1,
+          "quote": "The audit removed six duplicates from the 90 returned forms. It retained 84 distinct completed forms."
+        }
+      ]
+    },
+    {
+      "label": "Return visits",
+      "question": "How many of the visitors who returned a form came back to the museum the next month?",
+      "answer": "I couldn’t find enough evidence in these readings to answer that.",
+      "citations": []
+    }
+  ]
+}

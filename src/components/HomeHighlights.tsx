@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { experience } from "@/data/portfolio";
+import { experience, ragScholar } from "@/data/portfolio";
 import FootprintGlobe from "./FootprintGlobe";
 import { ResearchHighlight } from "./Publications";
 import RetailFigure from "./RetailFigure";
@@ -53,9 +53,12 @@ export default function HomeHighlights() {
           <p className="work-description">
             Upload your class documents and ask a question in your own words. RAG Scholar answers from the material you’ve added and shows you the page it used. Your classes and conversations carry between the web and iPhone.
           </p>
-          <Link href="/projects/#rag-scholar" className="work-link">Inside RAG Scholar <ArrowRight size={16} aria-hidden="true" /></Link>
+          <div className="scholar-actions">
+            <a href={ragScholar.reader} className="hero-primary">Open RAG Scholar <ArrowUpRight size={16} aria-hidden="true" /></a>
+            <Link href="/projects/#rag-scholar" className="work-link">Try the iPhone demo <ArrowRight size={16} aria-hidden="true" /></Link>
+          </div>
           <figure className="home-scholar-preview">
-            <Link href="/projects/#rag-scholar" aria-label="See the full cited answer in RAG Scholar for iPhone">
+            <Link href="/projects/#rag-scholar" aria-label="Explore the RAG Scholar iPhone demo">
               <Image src={ragScholarImage.url} width={ragScholarImage.width} height={ragScholarImage.height} sizes="(max-width: 699px) 90vw, 28rem" alt={ragScholarImage.alt} />
             </Link>
             <figcaption>A source opened in the iPhone app, using sample course notes.</figcaption>

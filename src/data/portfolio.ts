@@ -141,9 +141,11 @@ export const ragScholar = {
   title: "RAG Scholar",
   description: "I built RAG Scholar for the moment a student asks, “Where in the reading does it say that?” You can ask about a whole class, compare two papers and open the passage behind an answer.",
   longDescription: "I wrote the React and SwiftUI clients so a student can start a class on the web and pick up the same conversation on an iPhone. Firebase keeps each account’s readings and chat history together. The OpenAI agent can search that class and open pages before answering.",
+  evaluationSummary: "I tested the tutor on four MIT OpenCourseWare readings. Of the 12 questions I held back, it answered ten correctly and identified the two the readings couldn’t answer.",
+  evaluation: "https://github.com/nikolaitennant/rag_scholar/blob/main/READER_EVALUATION.md#two-mit-courses-with-simulated-students-7-december-2026",
   reader: "https://ragscholar.nikolaitennant.com/",
   iosSource: "https://github.com/nikolaitennant/rag_scholar/tree/main/ios-native/RAGScholar",
-  github: "https://github.com/nikolaitennant/rag_scholar",
+  github: "https://github.com/nikolaitennant/rag_scholar/tree/main/services/study-answers",
 };
 
 export const premierLeague = {

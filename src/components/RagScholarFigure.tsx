@@ -19,6 +19,13 @@ const screens = [
     alt: "The RAG Scholar iPhone home screen for Introduction to Psychology, with recent conversations about cognitive biases and memory.",
     caption: "Recent conversations in the app’s sample psychology course.",
   },
+  {
+    view: "rag-desktop",
+    label: "Desktop workspace",
+    file: "desktop-workspace.webp",
+    alt: "The desktop Probability and statistics workspace with two saved MIT readings and a recent conversation about a free-throw example.",
+    caption: "A test student’s probability class. The question, saved chat and original lecture PDFs are accessible from the same screen.",
+  },
 ];
 
 export default function RagScholarFigure() {
@@ -28,12 +35,13 @@ export default function RagScholarFigure() {
   const selected = picked ?? 0;
   const screen = screens[selected];
   const isAnswer = screen.view === "rag-answer";
+  const isDesktop = screen.view === "rag-desktop";
   const closed = isAnswer && !sourceOpen;
   const imageUrl = "/projects/rag-scholar/" + (closed ? "ios-answer-closed.webp" : screen.file);
 
   return (
-    <figure className="scholar-figure" data-pip-view={closed ? "rag-source-closed" : screen.view} data-pip-selected={picked !== null || undefined}>
-      <div role="group" aria-label="Choose an iPhone screen" className="scholar-screen-choices">
+    <figure className={"scholar-figure" + (isDesktop ? " scholar-desktop-figure" : "")} data-pip-view={closed ? "rag-source-closed" : screen.view} data-pip-selected={picked !== null || undefined}>
+      <div role="group" aria-label="Choose an app screen" className="scholar-screen-choices">
         {screens.map((item, index) => (
           <button key={item.file} type="button" aria-pressed={selected === index} onClick={() => setPicked(index)}>
             {item.label}
@@ -42,7 +50,7 @@ export default function RagScholarFigure() {
       </div>
       <div className="scholar-screen-wrap">
         <a className="scholar-screen" href={imageUrl} aria-label={`Open the full-size ${screen.label.toLowerCase()} screenshot`}>
-          <Image src={imageUrl} width={804} height={1748} sizes="(max-width: 340px) 88vw, 18rem" alt={closed ? "The iPhone answer about cognitive biases with its page 45 citation collapsed." : screen.alt} />
+          <Image src={imageUrl} width={isDesktop ? 1400 : 804} height={isDesktop ? 900 : 1748} sizes={isDesktop ? "(max-width: 700px) 92vw, 40vw" : "(max-width: 340px) 88vw, 18rem"} alt={closed ? "The iPhone answer about cognitive biases with its page 45 citation collapsed." : screen.alt} />
         </a>
         {isAnswer && <button
           type="button"

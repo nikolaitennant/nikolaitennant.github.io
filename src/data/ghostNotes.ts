@@ -58,7 +58,7 @@ const rag: Note = {
   match: /\b(rag\s?scholar|hallucinat\w*|document grounding|study app|course material|swiftui|ios|ipad|iphone app|app store|firestore)\b/i,
   reference: { href: "/projects/#rag-scholar", label: "Inside RAG Scholar" },
   summary: "Nikolai built RAG Scholar for students on the web, iPhone and iPad. Its OpenAI agent can search a private class library and open pages. The service compares quotations with the source text and checks whether they support the answer.",
-  details: [ragScholar.description, ragScholar.longDescription, "The iPhone screenshots use the app’s sample course data. The question about cognitive biases cites page 45 of Cognitive Psychology Chapter 3."].join(" "),
+  details: [ragScholar.description, ragScholar.longDescription, ragScholar.evaluationSummary, "The desktop screenshot shows the simulated probability class used in the pilot. The iPhone screenshots use the app’s sample psychology course."].join(" "),
 };
 const senid: Note = {
   id: "senid",

@@ -1543,11 +1543,14 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
 .scholar-intro { grid-area: intro; }
 .scholar-method { grid-area: method; }
 .scholar-method > .work-description { margin-top: 0; }
+.scholar-evaluation a { text-decoration: underline; text-underline-offset: .2em; color: hsl(var(--foreground)); }
 .scholar-figure { grid-area: screens; width: min(100%, 24rem); margin-inline: auto; text-align: center; }
-.scholar-screen-choices { display: inline-flex; gap: 1.25rem; margin-bottom: 0.85rem; }
+.scholar-screen-choices { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 0 1.1rem; margin-bottom: 0.85rem; }
 .scholar-screen-choices button { min-height: 2.75rem; border-bottom: 2px solid transparent; color: hsl(var(--muted-foreground)); font-size: 0.86rem; }
 .scholar-screen-choices button[aria-pressed="true"] { border-color: currentColor; color: hsl(var(--foreground)); font-weight: 600; }
 .scholar-screen-wrap { position: relative; width: min(100%, 18rem); margin-inline: auto; }
+.scholar-desktop-figure, .scholar-desktop-figure .scholar-screen-wrap { width: 100%; }
+.scholar-desktop-figure .scholar-screen { border-radius: .45rem; }
 .scholar-screen { display: block; border: 1px solid hsl(var(--foreground) / 0.18); border-radius: 1.05rem; overflow: hidden; }
 .scholar-screen img { height: auto; width: 100%; }
 .scholar-source-toggle { position: absolute; left: 4.2%; top: 63.5%; width: 74.5%; height: 11.2%; min-height: 2.75rem; border-radius: 0.45rem; cursor: pointer; }

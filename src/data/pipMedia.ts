@@ -1,4 +1,6 @@
 export const pipMedia = [
+  { id: "rag-desktop", topic: "rag-scholar", label: "RAG Scholar · Desktop workspace", src: "/projects/rag-scholar/desktop-workspace.webp", href: "/projects/#rag-scholar",
+    caption: "A simulated student’s probability class on the web. The chat and the two original MIT readings can be reopened from the class home." },
   { id: "timeflies-6", topic: "timeflies", label: "TimeFlies · Figure 6", src: "/research/timeflies/figure-6.png", href: "/research/#model-heading",
     caption: "Panel A compares test F1 scores for five model families. The CNN has the highest bar. Panel B shows one nucleus’s expression across 15,992 genes entering a one-dimensional convolutional network and a softmax layer assigning one of four donor ages." },
   { id: "timeflies-1", topic: "timeflies", label: "TimeFlies · Figure 1", src: "/research/timeflies/figure-1.png", href: "/research/#publications",

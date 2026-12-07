@@ -29,6 +29,7 @@ export default function Projects() {
         <div className="scholar-method">
           <p className="work-description">{ragScholar.longDescription}</p>
           <Orchestration />
+          <p className="work-description scholar-evaluation">{ragScholar.evaluationSummary} <a href={ragScholar.evaluation}>Read the evaluation</a>.</p>
           <div className="paper-links">
             <a href={ragScholar.reader}>Open the study workspace <ArrowUpRight size={14} aria-hidden="true" /></a>
             <a href={ragScholar.iosSource}>Read the iOS source <ArrowUpRight size={14} aria-hidden="true" /></a>

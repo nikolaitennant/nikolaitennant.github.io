@@ -139,7 +139,7 @@ export const education = [
 
 export const ragScholar = {
   title: "RAG Scholar",
-  description: "I built RAG Scholar for the moment a student asks, “Where in the reading does it say that?” You can ask about a whole class, compare two papers and open the passage behind an answer.",
+  description: "I built RAG Scholar so students can upload their class documents and ask questions about what they’re studying. It finds the relevant passages in their notes, handouts and assigned readings, then links each cited answer to its original page.",
   longDescription: "On the web, a cited PDF page stays open beside the chat while you ask a follow-up. I wrote the React web app and the native SwiftUI app for iPhone and iPad around a shared Firebase library. A question I start on my laptop is still there when I open my phone.",
   evaluationSummary: "I tested the tutor on four MIT OpenCourseWare readings. Of the 12 questions I held back, it answered ten correctly and identified the two the readings couldn’t answer.",
   evaluation: "https://github.com/nikolaitennant/rag_scholar/blob/main/READER_EVALUATION.md",

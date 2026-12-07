@@ -51,7 +51,7 @@ export default function HomeHighlights() {
           <p className="work-credit">Independent project <span>·</span> Web and iOS</p>
           <h3>RAG Scholar</h3>
           <p className="work-description">
-            Students can ask a question across their course readings, then open the original page to see how well the answer holds up. The same classes and conversations carry between the web and iPhone.
+            Upload your class documents and ask a question in your own words. RAG Scholar answers from the material you’ve added and shows you the page it used. Your classes and conversations carry between the web and iPhone.
           </p>
           <Link href="/projects/#rag-scholar" className="work-link">Inside RAG Scholar <ArrowRight size={16} aria-hidden="true" /></Link>
           <figure className="home-scholar-preview">

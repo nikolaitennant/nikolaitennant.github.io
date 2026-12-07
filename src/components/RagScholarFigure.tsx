@@ -23,8 +23,8 @@ const screens = [
     view: "rag-desktop",
     label: "Desktop reader",
     file: "desktop-citation.webp",
-    alt: "A museum survey reported 90 forms. Beside the chat, the open audit sheet shows six duplicates and 84 distinct forms, with the cited passage highlighted.",
-    caption: "Why did the count fall from 90 to 84? In this sample class, the answer and the audit sheet are open side by side.",
+    alt: "A student asks for the survey response rate. The chat explains that 84 of 120 invited visitors responded. The cited audit sheet is open on the right.",
+    caption: "A question from a sample class. The student asks for the survey response rate and opens the audit sheet behind the answer.",
   },
 ];
 

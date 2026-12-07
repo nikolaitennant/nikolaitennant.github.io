@@ -66,11 +66,11 @@ export const cvProjects = [
   }, {
     id: "rag-scholar",
     title: "RAG Scholar",
-    description: "Source-grounded answers for students",
+    description: "Retrieval-augmented generation for students",
     credit: "Independent software project",
     bullets: [
-      "Built React and SwiftUI apps that share private class libraries and conversation history through Firebase.",
-      "Gave an OpenAI agent tools to search readings and open pages. The service checks each cited explanation against quotations from the original.",
+      "Built a RAG study app in React and SwiftUI with keyword and vector search across private class libraries in Firebase.",
+      "Tested it on 12 held-out questions using MIT OpenCourseWare readings. It gave 10 correct answers with supporting pages and flagged the two questions the readings couldn’t answer.",
     ],
     href: ragScholar.reader,
     linkLabel: "Open the study workspace",

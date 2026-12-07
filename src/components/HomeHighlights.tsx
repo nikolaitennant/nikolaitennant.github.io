@@ -55,10 +55,10 @@ export default function HomeHighlights() {
           </p>
           <div className="scholar-actions">
             <a href={ragScholar.reader} className="hero-primary">Open RAG Scholar <ArrowUpRight size={16} aria-hidden="true" /></a>
-            <Link href="/projects/#rag-scholar" className="work-link">Try the iPhone demo <ArrowRight size={16} aria-hidden="true" /></Link>
+            <Link href="/projects/#rag-scholar-demo" className="work-link">Try the iPhone demo <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
           <figure className="home-scholar-preview">
-            <Link href="/projects/#rag-scholar" aria-label="Explore the RAG Scholar iPhone demo">
+            <Link href="/projects/#rag-scholar-demo" aria-label="Explore the RAG Scholar iPhone demo">
               <Image src={ragScholarImage.url} width={ragScholarImage.width} height={ragScholarImage.height} sizes="(max-width: 699px) 90vw, 28rem" alt={ragScholarImage.alt} />
             </Link>
             <figcaption>A source opened in the iPhone app, using sample course notes.</figcaption>

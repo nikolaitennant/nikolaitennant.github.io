@@ -42,7 +42,7 @@ export default function RagScholarFigure() {
   const imageUrl = "/projects/rag-scholar/" + (closed ? "ios-answer-closed.webp" : screen.file);
 
   return (
-    <figure className={"scholar-figure" + (isDesktop ? " scholar-desktop-figure" : "")} data-pip-view={demo ? "rag-phone-demo" : closed ? "rag-source-closed" : screen.view} data-pip-selected={picked !== null || undefined}>
+    <figure id="rag-scholar-demo" className={"scholar-figure" + (isDesktop ? " scholar-desktop-figure" : "")} data-pip-view={demo ? "rag-phone-demo" : closed ? "rag-source-closed" : screen.view} data-pip-selected={picked !== null || undefined}>
       <div role="group" aria-label="Choose an app screen" className="scholar-screen-choices">
         <button type="button" aria-pressed={demo} onClick={() => setPicked(-1)}>iPhone demo</button>
         {screens.map((item, index) => (

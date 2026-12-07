@@ -1,3 +1,4 @@
+#rag-scholar-demo { scroll-margin-top: 6rem; }
 .scholar-device { color-scheme: dark; color: #f5f4f7; background: #19191c; width: min(100%, 20rem); margin: 0 auto; border: 5px solid #343438; border-radius: 2.65rem; overflow: hidden; box-shadow: 0 .35rem 1rem #0002; text-align: left; font: 400 .86rem/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif; }
 .device-status, .device-status span, .device-nav, .device-nav > *, .device-pagination { display: flex; align-items: center; }
 .device-status { position: relative; height: 2.15rem; padding: .2rem 1.4rem 0; justify-content: space-between; font-size: .71rem; font-weight: 650; }

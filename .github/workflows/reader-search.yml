@@ -1,0 +1,25 @@
+name: Build Swift reader search
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'swift/reader/**'
+      - '.github/workflows/reader-search.yml'
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: sh swift/reader/build.sh
+      - name: Check the WebAssembly export
+        run: |
+          node -e "const m=new WebAssembly.Module(require('fs').readFileSync('public/projects/rag-scholar/page-search.wasm')); const i=new WebAssembly.Instance(m); if(typeof i.exports.rank_page !== 'function') process.exit(1)"
+      - name: Package browser module
+        uses: actions/upload-artifact@v4
+        with:
+          name: swift-reader-search
+          path: public/projects/rag-scholar/page-search.wasm

@@ -3,6 +3,7 @@ import { mineSites } from "./mineSites";
 import { pipMedia } from "./pipMedia";
 import { education, experience, publication, senidResearch } from "./portfolio";
 import { projectReports } from "./reports";
+import { demoClasses, demoImage, demoScreenInfo, demoScreens, demoViewId, type DemoClass } from "./ragScholarDemo";
 
 type View = { noteId: string; label: string; fact?: string; link?: PortfolioLink; question?: string };
 
@@ -61,10 +62,14 @@ for (const site of mineSites) {
 detail("timeflies-1", "timeflies", "Figure 1 · Age and gene importance", "Figure 1 shows accuracy and F1 across cell types, ranks influential genes, and shows gene-set enrichment and the top genes for each cell type. It connects donor-age prediction with the genes that carry that signal.", publication.link + "/figures/1", "What do the genes in this figure tell us?");
 detail("timeflies-6", "timeflies", "Figure 6 · The TimeFlies model", "Figure 6 compares held-out F1 for five model families and diagrams the one-dimensional convolutional network. A single nucleus’s gene expression is the input and the output is one of four donor age groups.", publication.link + "/figures/6", "How does this model read one cell?");
 detail("rag-desktop", "rag-scholar", "RAG Scholar · Desktop reader", "A student in a sample museum class asks for the survey response rate. The recorded answer uses the uploaded door register and audit sheet to explain why 84 completed forms from 120 invitations gives 70%. A follow-up asks about duplicate forms. The cited quotation from page 1 of the audit sheet is highlighted beside the conversation.", "/projects/rag-scholar/desktop-citation.webp", "How did the tutor get 70% from the class documents?");
-detail("rag-answer", "rag-scholar", "RAG Scholar · Cited answer", "The iPhone example shows an answer about cognitive biases. The source row is open and shows an excerpt from page 45 of Cognitive Psychology Chapter 3.pdf. The 92% is the passage’s retrieval relevance score. Selecting the source row closes it, and selecting it again reopens the excerpt. Full size opens a larger version of the screen. Only the excerpt is available here.", "/projects/rag-scholar/ios-answer.webp", "How do I check this answer?");
-detail("rag-source-closed", "rag-scholar", "RAG Scholar · Source closed", "The iPhone example shows the answer about cognitive biases with the source row closed. Select the row labelled Cognitive Psychology Chapter below the answer to reveal the excerpt from page 45. Its 92% score measures the relevance of the retrieved passage.", "/projects/rag-scholar/ios-answer.webp", "Where is the evidence for this answer?");
 detail("rag-phone-demo", "rag-scholar", "RAG Scholar · iPhone demo", "Browse six fictional museum readings and four recorded questions. Open a numbered citation to read the highlighted source on its original page. The browser demo uses Swift for local passage search.", "/projects/#rag-scholar", "How can I check an answer against the reading?");
-detail("rag-home", "rag-scholar", "RAG Scholar · Class home", "The iPhone class selector is set to Introduction to Psychology. The sample workspace shows learning progress and recent conversations called Understanding Cognitive Biases and Memory and Learning. The class groups documents and chats by subject.", "/projects/rag-scholar/ios-home.webp", "What’s on this iPhone screen?");
+for (const course of Object.keys(demoClasses) as DemoClass[]) {
+  for (const screen of demoScreens) {
+    const info = demoScreenInfo(course, screen);
+    detail(demoViewId(course, screen), "rag-scholar", "RAG Scholar · " + info.title, info.fact, demoImage(course, screen),
+      screen === "excerpt" ? "How can I check this passage?" : "What can I do on this screen?");
+  }
+}
 detail("senid-results", "senid", "SenID · Cross-species results", "The ResNet50 ROC AUC was 0.947 from human to human, and 0.848 from mouse to human. Training on both species and testing on mouse gave 0.960 in a later stratified split. Those evaluations used different splits.", "/research/#senid-results");
 detail("senid-follow-up", "senid", "Anthony’s follow-up at Brown", senidResearch.followUp, senidResearch.followUpUrl);
 detail("art", "about", "Nikolai’s artwork", "There are two works here, Baby Octopus in watercolour and a charcoal still life. Nikolai painted a dish he liked to cook on visits to his grandmother in Australia.", "/about/#art");

@@ -1550,16 +1550,38 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
 .scholar-screen-choices { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 0 1.1rem; margin-bottom: 0.85rem; }
 .scholar-screen-choices button { min-height: 2.75rem; border-bottom: 2px solid transparent; color: hsl(var(--muted-foreground)); font-size: 0.86rem; }
 .scholar-screen-choices button[aria-pressed="true"] { border-color: currentColor; color: hsl(var(--foreground)); font-weight: 600; }
-.scholar-screen-wrap { position: relative; width: min(100%, 18rem); margin-inline: auto; }
+.scholar-screen-wrap { position: relative; width: min(100%, 21rem); margin-inline: auto; }
 .scholar-desktop-figure, .scholar-desktop-figure .scholar-screen-wrap { width: 100%; }
 .scholar-desktop-figure .scholar-screen { border-radius: .45rem; }
 .scholar-screen { display: block; border: 1px solid hsl(var(--foreground) / 0.18); border-radius: 1.05rem; overflow: hidden; }
-.scholar-screen img { height: auto; width: 100%; }
-.scholar-source-toggle { position: absolute; left: 4.2%; top: 63.5%; width: 74.5%; height: 11.2%; min-height: 2.75rem; border-radius: 0.45rem; cursor: pointer; }
-.scholar-source-toggle[aria-expanded="false"] { height: 6.7%; }
-.scholar-source-toggle:is(:hover,:focus-visible) { outline: 2px solid #c4b6ff; outline-offset: 2px; }
-.scholar-figure figcaption { display: grid; justify-items: center; gap: 0.15rem; line-height: 1.45; }
-.scholar-figure figcaption a { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 2.75rem; text-decoration: underline; text-underline-offset: 0.18em; }
+.scholar-screen img { display: block; height: auto; width: 100%; }
+.scholar-interactive { touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; }
+.scholar-hotspot { position: absolute; display: block; padding: 0; border: 0; border-radius: .5rem; background: transparent; cursor: pointer; }
+.scholar-hotspot:focus-visible { outline: 3px solid #27728c; outline-offset: -2px; }
+@media (hover: hover) {
+  .scholar-hotspot:hover { box-shadow: inset 0 0 0 2px rgb(43 105 124 / .53); }
+}
+.scholar-caption { display: grid; justify-items: center; gap: .15rem; margin-top: .8rem; line-height: 1.45; }
+.scholar-caption strong { display: block; margin-bottom: .15rem; color: hsl(var(--foreground)); }
+.scholar-demo-actions { display: flex; flex-wrap: wrap; gap: 0 1rem; justify-content: center; }
+.scholar-demo-action, .scholar-full-size { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; min-height: 2.75rem; }
+.scholar-demo-action { color: hsl(var(--foreground)); }
+.scholar-full-size { font-size: .8rem; text-decoration: underline; text-underline-offset: .18em; }
+.scholar-screen-choices .scholar-expand { display: grid; place-items: center; min-width: 2.75rem; }
+.scholar-inline-placeholder { width: min(100%, 21rem); aspect-ratio: 1206/2622; margin: 0 auto 7rem; }
+.scholar-player { position: fixed; margin: auto; max-height: 100dvh; width: min(100%, 31rem); max-width: 100vw; overflow-y: auto; overscroll-behavior: contain; border: 1px solid hsl(var(--border)); border-radius: .8rem; padding: .3rem 1rem .6rem; background: hsl(var(--background)); color: hsl(var(--foreground)); text-align: center; }
+.scholar-player::backdrop { background: rgb(0 0 0 / .76); }
+.scholar-player-heading { display: flex; align-items: center; justify-content: space-between; min-height: 2.75rem; font-size: .9rem; }
+.scholar-player-heading span { font-weight: 600; }
+.scholar-player-heading button { min-height: 2.75rem; min-width: 2.75rem; }
+.scholar-player .scholar-interactive { width: min(100%, 24rem, max(14rem, calc((100dvh - 13rem) * .46))); }
+.scholar-player .scholar-caption { font-size: .85rem; }
+@media (max-width: 699px) {
+  .scholar-figure { scroll-margin-block-start: 6rem; }
+  .scholar-screen-choices { column-gap: .5rem; }
+  .scholar-figure > .scholar-interactive, .scholar-inline-placeholder { width: min(100%, 21rem, max(15rem, calc((100svh - 14rem) * .46))); }
+  .scholar-player { padding: max(.3rem, env(safe-area-inset-top)) .75rem max(.6rem, env(safe-area-inset-bottom)); }
+}
 .football-project { display: grid; gap: 1.5rem clamp(2rem, 6vw, 6rem); align-items: center; margin-top: clamp(2.1rem, 5vw, 4rem); border-top: 1px solid hsl(var(--border)); padding-top: clamp(1.6rem, 4vw, 3rem); scroll-margin-top: 7rem; }
 .football-project figure { width: min(100%, 21rem); }
 .city-project { display: grid; gap: 1rem 3rem; min-width: 0; margin-top: 2.6rem; padding-top: 1.6rem; border-top: 1px solid hsl(var(--border)); scroll-margin-top: 7rem; }

@@ -61,7 +61,7 @@ export default function HomeHighlights() {
             <Link href="/projects/#rag-scholar-demo" aria-label="Explore the RAG Scholar iPhone demo">
               <Image src={ragScholarImage.url} width={ragScholarImage.width} height={ragScholarImage.height} sizes="(max-width: 699px) 90vw, 28rem" alt={ragScholarImage.alt} />
             </Link>
-            <figcaption>A source opened in the iPhone app, using sample course notes.</figcaption>
+            <figcaption>Explore a film editing class and open the passage behind an answer.</figcaption>
           </figure>
         </article>
       </div>

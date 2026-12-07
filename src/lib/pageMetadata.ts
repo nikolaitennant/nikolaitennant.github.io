@@ -10,8 +10,8 @@ export const timefliesImage = {
   alt: "TimeFlies classified donor ages of 5, 30, 50 and 70 days from a single nucleus with 94.6% test accuracy.",
 };
 export const ragScholarImage = {
-  url: "/projects/rag-scholar/citation-preview.jpg", width: 1200, height: 630, type: "image/jpeg",
-  alt: "A RAG Scholar iPhone answer alongside the passage it cites on page 45 of a psychology document.",
+  url: "/projects/rag-scholar/film-class-preview.jpg", width: 1200, height: 630, type: "image/jpeg",
+  alt: "The Film Editing class on RAG Scholar for iPhone, alongside a cited passage about the sound of a station bell.",
 };
 export const senidImage = {
   url: "/research/senid/cell-comparison.jpg", width: 1200, height: 630, type: "image/jpeg",

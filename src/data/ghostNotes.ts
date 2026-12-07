@@ -58,7 +58,7 @@ const rag: Note = {
   match: /\b(rag\s?scholar|hallucinat\w*|document grounding|study app|course material|swiftui|ios|ipad|iphone app|app store|testflight|firestore)\b/i,
   reference: { href: "/projects/#rag-scholar", label: "Inside RAG Scholar" },
   summary: "Nikolai designed and built RAG Scholar, a retrieval-augmented generation app for students on web, iPhone and iPad. He combined keyword search with passage embeddings to retrieve evidence from a class’s uploaded documents. OpenAI supplies the models. His software checks quotations against the original pages and uses a separate model call to evaluate whether the evidence supports each paragraph.",
-  details: [ragScholar.description, ragScholar.longDescription, ragScholar.evaluationSummary, "The web workspace is public. The native iPhone and iPad app is in a private TestFlight beta. The desktop example uses a fictional museum survey, and the iPhone screenshots use the app’s sample psychology course."].join(" "),
+  details: [ragScholar.description, ragScholar.longDescription, ragScholar.evaluationSummary, "The web workspace is public. The native iPhone and iPad app is in a private TestFlight beta. The desktop example uses a fictional museum survey. In the recorded iPhone demo, visitors can switch between Film Editing and Applied Statistics, revisit a conversation and open the original class handouts."].join(" "),
 };
 const senid: Note = {
   id: "senid",

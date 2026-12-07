@@ -1,0 +1,29 @@
+name: Build Swift reader demo
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'swift/reader/**'
+      - '.github/workflows/reader-search.yml'
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install the WebAssembly linker
+        run: |
+          if ! command -v wasm-ld >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq lld
+          fi
+      - run: sh swift/reader/build.sh
+      - run: node --test tests/reader-demo.cjs
+      - name: Package browser module
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: swift-reader-search
+          path: public/projects/rag-scholar/page-search.wasm

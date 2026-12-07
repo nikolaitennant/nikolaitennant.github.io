@@ -1540,6 +1540,8 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
 .projects-page h2 { margin-top: 0.45rem; font-size: clamp(1.7rem, 3.1vw, 2.7rem); font-weight: 630; line-height: 1.08; letter-spacing: -0.05em; }
 .projects-page figcaption { margin-top: 0.55rem; font-size: 0.79rem; color: hsl(var(--muted-foreground)); }
 .scholar-project { display: grid; grid-template-areas: "intro" "screens" "method"; gap: 1.25rem clamp(2rem, 6vw, 6rem); border-top: 1px solid hsl(var(--border)); padding-top: clamp(1.5rem, 3vw, 2.5rem); scroll-margin-top: 7rem; }
+.scholar-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.1rem; margin: 1.15rem 0 .4rem; }
+.scholar-actions .work-link { margin: 0; }
 .scholar-intro { grid-area: intro; }
 .scholar-method { grid-area: method; }
 .scholar-method > .work-description { margin-top: 0; }

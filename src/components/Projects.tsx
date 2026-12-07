@@ -24,14 +24,17 @@ export default function Projects() {
           <p className="work-credit">Live web app · Private iOS beta on TestFlight</p>
           <h2 id="scholar-heading">{ragScholar.title}</h2>
           <p className="work-description">{ragScholar.description}</p>
+          <div className="scholar-actions">
+            <a className="hero-primary" href={ragScholar.reader}>Open RAG Scholar <ArrowUpRight size={16} aria-hidden="true" /></a>
+            <Link className="work-link" href={ragScholar.evaluation}>Read the evaluation <ArrowRight size={16} aria-hidden="true" /></Link>
+          </div>
         </div>
         <RagScholarFigure />
         <div className="scholar-method">
           <p className="work-description">{ragScholar.longDescription}</p>
           <Orchestration />
-          <p className="work-description scholar-evaluation">{ragScholar.evaluationSummary} <a href={ragScholar.evaluation}>Read the evaluation</a>.</p>
+          <p className="work-description scholar-evaluation">{ragScholar.evaluationSummary}</p>
           <div className="paper-links">
-            <a href={ragScholar.reader}>Open the study workspace <ArrowUpRight size={14} aria-hidden="true" /></a>
             <a href={ragScholar.iosSource}>Read the iOS source <ArrowUpRight size={14} aria-hidden="true" /></a>
             <a href={ragScholar.github}>Retrieval code <ArrowUpRight size={14} aria-hidden="true" /></a>
           </div>

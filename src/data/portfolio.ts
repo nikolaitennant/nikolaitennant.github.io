@@ -142,7 +142,7 @@ export const ragScholar = {
   description: "I built RAG Scholar, a retrieval-augmented generation (RAG) app for students. Upload the lecture notes, handouts and readings for a class, ask a question in your own words, and open the page behind the answer.",
   longDescription: "A student can remember an idea and forget the words their lecturer used. I combined keyword search with embeddings so the app can find the passage either way. It checks each quotation against the original and tests whether the evidence supports the explanation. I built the web app in React and the iPhone and iPad app in SwiftUI. They share private class libraries and conversations through Firebase.",
   evaluationSummary: "I tested the tutor on four MIT OpenCourseWare readings. Of the 12 questions I held back, it answered ten correctly and identified the two the readings couldn’t answer.",
-  evaluation: "https://github.com/nikolaitennant/rag_scholar/blob/main/READER_EVALUATION.md",
+  evaluation: "/reports/rag-scholar/",
   reader: "https://ragscholar.nikolaitennant.com/",
   iosSource: "https://github.com/nikolaitennant/rag_scholar/tree/main/ios-native/RAGScholar",
   github: "https://github.com/nikolaitennant/rag_scholar/tree/main/services/study-answers",

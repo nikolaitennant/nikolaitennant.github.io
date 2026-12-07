@@ -19,7 +19,7 @@ jobs:
         run: |
           node -e "const m=new WebAssembly.Module(require('fs').readFileSync('public/projects/rag-scholar/page-search.wasm')); const i=new WebAssembly.Instance(m); if(typeof i.exports.rank_page !== 'function') process.exit(1)"
       - name: Package browser module
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: swift-reader-search
           path: public/projects/rag-scholar/page-search.wasm

@@ -1574,6 +1574,9 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
   .scholar-intro { padding-top: 2.75rem; }
   .city-project { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
 }
+@media (min-width: 900px) {
+  .scholar-project:has(.scholar-desktop-figure) { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+}
 
 .pip-wing, .pip-far-wing { transform-box: view-box; transform-origin: 57px 71px; }
 .pip-far-wing { transform-origin: 65px 66px; }

@@ -21,7 +21,7 @@ export default function Projects() {
 
       <article data-pip-view="rag-scholar" id="rag-scholar" aria-labelledby="scholar-heading" className="scholar-project">
         <div className="scholar-intro">
-          <p className="work-credit">Independent project · Web, iPhone and iPad</p>
+          <p className="work-credit">Live web app · Private iOS beta on TestFlight</p>
           <h2 id="scholar-heading">{ragScholar.title}</h2>
           <p className="work-description">{ragScholar.description}</p>
         </div>

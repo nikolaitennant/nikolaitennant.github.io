@@ -21,10 +21,10 @@ const screens = [
   },
   {
     view: "rag-desktop",
-    label: "Desktop workspace",
-    file: "desktop-workspace.webp",
-    alt: "The desktop Probability and statistics workspace with two saved MIT readings and a recent conversation about a free-throw example.",
-    caption: "A test student’s probability class. The question, saved chat and original lecture PDFs are accessible from the same screen.",
+    label: "Desktop reader",
+    file: "desktop-citation.webp",
+    alt: "A museum survey reported 90 forms. Beside the chat, the open audit sheet shows six duplicates and 84 distinct forms, with the cited passage highlighted.",
+    caption: "Why did the count fall from 90 to 84? In this sample class, the answer and the audit sheet are open side by side.",
   },
 ];
 
@@ -50,7 +50,7 @@ export default function RagScholarFigure() {
       </div>
       <div className="scholar-screen-wrap">
         <a className="scholar-screen" href={imageUrl} aria-label={`Open the full-size ${screen.label.toLowerCase()} screenshot`}>
-          <Image src={imageUrl} width={isDesktop ? 1400 : 804} height={isDesktop ? 900 : 1748} sizes={isDesktop ? "(max-width: 700px) 92vw, 40vw" : "(max-width: 340px) 88vw, 18rem"} alt={closed ? "The iPhone answer about cognitive biases with its page 45 citation collapsed." : screen.alt} />
+          <Image src={imageUrl} width={isDesktop ? 1848 : 804} height={isDesktop ? 1116 : 1748} sizes={isDesktop ? "(max-width: 700px) 92vw, (max-width: 1152px) 52vw, 610px" : "(max-width: 340px) 88vw, 18rem"} alt={closed ? "The iPhone answer about cognitive biases with its page 45 citation collapsed." : screen.alt} />
         </a>
         {isAnswer && <button
           type="button"

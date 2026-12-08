@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import ScholarPhone from "./ScholarPhone";
 import { ArrowRight, ExternalLink, Maximize2 } from "lucide-react";
 import { useReducer, useRef, useState, useSyncExternalStore, type PointerEvent } from "react";
 import { ragScholar } from "@/data/portfolio";
@@ -102,9 +101,8 @@ const darkAppearance = () => document.documentElement.classList.contains("dark")
 export default function RagScholarFigure() {
   const dark = useSyncExternalStore(watchAppearance, darkAppearance, () => true);
   const [state, dispatch] = useReducer(move, initial);
-  const [preview, setPreview] = useState<"iphone" | "desktop" | "museum">("iphone");
+  const [preview, setPreview] = useState<"iphone" | "desktop">("iphone");
   const desktop = preview === "desktop";
-  const museum = preview === "museum";
   const [interacted, setInteracted] = useState(false);
   const surface = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -203,15 +201,14 @@ export default function RagScholarFigure() {
   );
   return (
     <figure id="rag-scholar-demo" className={"scholar-figure" + (desktop ? " scholar-desktop-figure" : "")}
-      data-pip-view={desktop ? "rag-desktop" : museum ? "rag-phone-demo" : demoViewId(course, screen)} data-pip-selected={interacted || undefined}>
+      data-pip-view={desktop ? "rag-desktop" : demoViewId(course, screen)} data-pip-selected={interacted || undefined}>
       <div role="group" aria-label="RAG Scholar previews" className="scholar-screen-choices">
         <button type="button" aria-pressed={preview === "iphone"} onClick={() => { setPreview("iphone"); setInteracted(true); }}>iPhone demo</button>
         <button type="button" aria-pressed={desktop} onClick={() => { setPreview("desktop"); setInteracted(true); }}>Desktop reader</button>
-        <button type="button" aria-pressed={museum} onClick={() => { setPreview("museum"); setInteracted(true); }}>Search readings</button>
         {preview === "iphone" && <button ref={expandButton} type="button" className="scholar-expand" aria-label="Expand iPhone demo" title="Expand iPhone demo"
           onClick={() => { setExpanded(true); dialog.current?.showModal(); }}><Maximize2 size={16} aria-hidden="true" /></button>}
       </div>
-      {museum ? <ScholarPhone /> : desktop ? <div className="scholar-screen-wrap"><a className="scholar-screen" href={shot} aria-label="Open the full-size desktop reader screenshot">
+      {desktop ? <div className="scholar-screen-wrap"><a className="scholar-screen" href={shot} aria-label="Open the full-size desktop reader screenshot">
         <Image src={shot} width={1848} height={1116} sizes="(max-width: 700px) 92vw, 600px" alt="The desktop reader explains the museum survey response rate. The cited audit sheet is open beside the conversation." />
       </a></div> : expanded ? <div className="scholar-inline-placeholder" aria-hidden="true" /> : phone}
       <dialog ref={dialog} className="scholar-player" data-no-swipe aria-label="Expanded iPhone demo"
@@ -219,9 +216,7 @@ export default function RagScholarFigure() {
         <div className="scholar-player-heading"><span>RAG Scholar</span><button type="button" onClick={() => dialog.current?.close()}>Done</button></div>
         {expanded && <>{phone}<div className="scholar-caption">{caption}</div></>}
       </dialog>
-      {!expanded && <figcaption className="scholar-caption">{museum
-        ? "Search six readings from a museum survey, or choose a recorded answer and follow its citations."
-        : caption}</figcaption>}
+      {!expanded && <figcaption className="scholar-caption">{caption}</figcaption>}
     </figure>
   );
 }

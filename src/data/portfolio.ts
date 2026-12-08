@@ -39,9 +39,9 @@ export const experience = [
     description:
       "My current focus at AlphaX is its asset-location data. I design and run the multi-agent system that produces it for large financial institutions. I write the orchestration code that decides how agents divide a company investigation, which tools they use to search and scrape public sources, and what evidence they need to link an operating site to a company.",
     story: [
-      "A fund might hold shares in a mining group while a registry lists a mine under its local operator’s name. I develop probabilistic matching methods that weigh the evidence linking that operator to the group. If the sites we find leave part of the group’s operations unaccounted for, my orchestration sends agents back to investigate.",
-      "Finding the sites is half the work. I also built the validation stage, where a second set of agents reviews every extracted file before an analyst sees it, checking the logic of each record as well as its location. We have run 600 companies through it in a weekend, where validating that many by hand took three weeks.",
-      "I built the review and delivery platform with our platform engineer. It runs company investigations in parallel, tracks their progress and stores the evidence for each site, and analysts use it to approve files before release. A fund can join those records to its holdings to see which companies depend on mines in water-stressed regions.",
+      "My current focus at AlphaX is its asset-location data. I designed and built the multi-agent system that extracts and validates it for large financial institutions. I write the orchestration code that decides how agents divide a company investigation, which tools they use, and what evidence they need to link an operating site to a company.",
+      "The agents work with tools I wrote for each stage. They profile the company and its subsidiaries, research its websites and filings, and match what they find against registries and map databases. A fund might hold shares in a mining group while a registry lists a mine under its local operator’s name, so the matching is probabilistic and weighs the evidence linking that operator to the group. Other tools classify each asset, place it on the map, remove duplicates, and send agents back when part of the group’s operations is unaccounted for.",
+      "A second set of agents then validates every file before an analyst sees it, checking each record’s logic as well as its location against satellite imagery and map data. I also built, with our platform engineer, the review and delivery platform and cloud services that run many companies in parallel, compare versions of the system against benchmarks and release new ones. We have run 600 companies in a weekend, where validating that many by hand took three weeks. A fund can join the delivered records to its holdings to see which companies depend on mines in water-stressed regions.",
     ],
     product: { name: "Read AlphaX’s published methodology", href: "https://alphax.ai/asset-location-data.html#process" },
     technologies: ["Python", "Multi-agent orchestration", "Statistical modelling", "Geospatial validation"],
@@ -239,12 +239,12 @@ export const skillAreas = [
     { place: "SenID", href: "/research/#senid-results", text: "Tested how well a computer vision model trained on images of mouse nuclei recognised senescence in human cells." },
   ] },
   { area: "Data engineering", detail: "I configure databases and build pipelines for data lake ingestion and catalogue loading.", tools: ["PySpark", "BigQuery", "Databricks"], work: [
-    { place: "AlphaX", href: "/experience/#naturealpha", text: "I help build the databases that keep each site record linked to its operator and to the evidence collected during an investigation." },
+    { place: "AlphaX", href: "/experience/#naturealpha", text: "I built the databases that keep each site record linked to its operator and to the evidence collected during an investigation." },
     { place: "Singh Lab", href: "/research/#contribution", text: "The TimeFlies pipeline prepares gene-expression data and compares classifiers on held-out nuclei. Ananya Pavuluri and I used SHAP to trace predictions back to individual genes." },
     { place: "dunnhumby", href: "/experience/#dunnhumby", text: "Taught new colleagues to process retail data in Python and PySpark." },
   ] },
   { area: "Software and infrastructure", tools: ["FastAPI", "React", "HTML", "CSS", "SwiftUI", "Docker", "AWS", "Google Cloud", "Git", "CI/CD"], work: [
-    { place: "AlphaX", href: "/experience/#naturealpha", text: "I help build the cloud services that queue and run company investigations in parallel. My mapping and delivery code prepares the resulting site records for AlphaX’s data releases." },
+    { place: "AlphaX", href: "/experience/#naturealpha", text: "I built, with our platform engineer, the review and delivery platform and the cloud services that queue and run company investigations in parallel." },
     { place: "RAG Scholar", href: "/projects/#rag-scholar", text: "Built the React web and SwiftUI clients around a shared Firebase account and a server-side OpenAI service." },
     { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "Refactored research code, added automated tests and removed dependencies on external APIs." },
   ] },

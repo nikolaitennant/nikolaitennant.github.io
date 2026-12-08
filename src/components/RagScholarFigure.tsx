@@ -3,7 +3,7 @@
 import Image from "next/image";
 import ScholarPhone from "./ScholarPhone";
 import { ArrowRight, ExternalLink, Maximize2 } from "lucide-react";
-import { useReducer, useRef, useState, type PointerEvent } from "react";
+import { useReducer, useRef, useState, useSyncExternalStore, type PointerEvent } from "react";
 import { ragScholar } from "@/data/portfolio";
 import { demoClasses, demoImage, demoScreenInfo, demoViewId, imageRoot, type DemoClass, type DemoScreen } from "@/data/ragScholarDemo";
 import touchMap from "@/data/ragScholarTouches.json";
@@ -86,7 +86,15 @@ const shortcuts: Record<DemoScreen, Action[]> = {
   progress: ["themes", "close"], themes: ["previewTheme", "close"], observatory: ["close"],
 };
 
+function watchAppearance(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => observer.disconnect();
+}
+const darkAppearance = () => document.documentElement.classList.contains("dark");
+
 export default function RagScholarFigure() {
+  const dark = useSyncExternalStore(watchAppearance, darkAppearance, () => true);
   const [state, dispatch] = useReducer(move, initial);
   const [preview, setPreview] = useState<"iphone" | "desktop" | "museum">("iphone");
   const desktop = preview === "desktop";
@@ -102,8 +110,8 @@ export default function RagScholarFigure() {
   const c = demoClasses[course];
   const info = demoScreenInfo(course, screen);
   const homeWithNewChat = screen === "home" && state.last[course] === "new";
-  const iphoneShot = homeWithNewChat ? imageRoot + "iphone/" + course + "-homeNew.webp" : demoImage(course, screen);
-  const shot = desktop ? imageRoot + "desktop-citation.webp" : iphoneShot + "?v=15";
+  const iphoneShot = demoImage(course, homeWithNewChat ? "homeNew" : screen, dark ? "dark" : "light");
+  const shot = desktop ? imageRoot + "desktop-citation.webp" : iphoneShot + "?v=16";
   const regions = touchRegions[course + "-" + screen] ?? {};
   const labels: Record<Action, string> = {
     classes: "Switch class", manage: "Manage classes", home: "Back to Home", rootHome: "Home", tabHome: "Home", resume: "Open class chat", chat: c.chat,

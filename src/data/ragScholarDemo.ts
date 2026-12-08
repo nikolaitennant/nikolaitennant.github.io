@@ -22,7 +22,8 @@ export const demoScreens = ["home", "drawer", "chatDrawer", "libraryDrawer", "se
 export type DemoScreen = typeof demoScreens[number];
 export const imageRoot = "/projects/rag-scholar/";
 
-export function demoImage(course: DemoClass, screen: DemoScreen) {
+export function demoImage(course: DemoClass, screen: DemoScreen | "homeNew", appearance: "light" | "dark" = "light") {
+  if (appearance === "dark") return imageRoot + "iphone/dark/" + course + "-" + screen + ".webp";
   if (course === "film") {
     if (screen === "home") return imageRoot + "ios-home.webp";
     if (screen === "excerpt") return imageRoot + "ios-answer.webp";
@@ -57,7 +58,7 @@ export function demoScreenInfo(course: DemoClass, screen: DemoScreen) {
     case "new": return { title: c.name + " · New chat", fact: "The question field opens beneath a link to the two readings in the class library. In this demo the sample question is “" + c.question + "”" };
     case "documents": return { title: c.name + " · Library", fact: "The Library holds “" + c.main + "” and “" + c.other + "”. Open either handout, switch classes here, or tap Home to return to your work." };
     case "progress": return { title: "Learning progress", fact: "Home opens a record of the student’s earned points and study achievements. The Themes tab shows what those points can unlock." };
-    case "themes": return { title: "Themes", fact: "The gallery previews the same class illustration in each theme’s colours. Study points and unlocked themes belong to the student across their classes." };
-    case "observatory": return { title: "Observatory · Theme preview", fact: "The native theme sheet previews Observatory’s artwork and colours. The student can decide whether to spend their earned points to use it." };
+    case "themes": return { title: "Themes", fact: "Each preview keeps the class subject in view. Look to the edge of the illustration to see the theme’s setting. Study points and unlocked themes belong to the student across their classes." };
+    case "observatory": return { title: "Observatory · Theme preview", fact: "The preview places the class beside the Observatory’s night sky. The student can decide whether to spend their earned points to use it." };
   }
 }

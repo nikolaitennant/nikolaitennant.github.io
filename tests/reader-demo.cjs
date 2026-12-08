@@ -80,3 +80,11 @@ test("the recorded iPhone library and class switcher are reachable from each cou
     }
   }
 });
+
+test("every iPhone walkthrough screen has its native dark appearance", () => {
+  const screens = [...Object.keys(phoneTargets), "film-homeNew", "stats-homeNew"];
+  for (const name of screens) {
+    const bytes = readFileSync(require.resolve("../public/projects/rag-scholar/iphone/dark/" + name + ".webp"));
+    assert.equal(bytes.toString("ascii", 8, 12), "WEBP", name);
+  }
+});

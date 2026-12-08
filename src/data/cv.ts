@@ -23,7 +23,7 @@ const responsibilities: Record<string, string[]> = {
   ],
   "dunnhumby-associate": [
     "Delivered customer profiling projects that generated over £829,000 in measured business value.",
-    "Modelled which handsets Tesco Mobile should stock using autoencoders and data from five million customers.",
+    "Modelled Tesco Mobile’s handset range, with autoencoder embeddings of five million customers as a core input.",
     "Refactored research code, added automated tests and removed external API dependencies.",
   ],
 };

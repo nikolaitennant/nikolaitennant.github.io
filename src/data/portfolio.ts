@@ -68,7 +68,7 @@ export const experience = [
     description:
       "I modelled which phones Tesco Mobile should stock and built customer profiles that retailers used to understand their shoppers.",
     highlights: [
-      { label: "Tesco Mobile", text: "Used autoencoders and data from five million customers to identify handsets for Tesco Mobile’s range." },
+      { label: "Tesco Mobile", text: "Modelled which handsets Tesco Mobile should stock, using autoencoder embeddings of five million customers as a core input to the assortment logic." },
       { label: "Customer profiling", text: "Generated £829K+ in measured business value through customer profiling projects." },
       { label: "Engineering", text: "Refactored code, introduced tests and removed external API dependencies." },
     ],
@@ -233,7 +233,7 @@ export const skillAreas = [
   ] },
   { area: "Modelling and evaluation", tools: ["scikit-learn", "PyTorch", "TensorFlow", "SHAP"], work: [
     { place: "AlphaX", href: "/experience/#naturealpha", text: "Probabilistic entity resolution links operators to corporate groups. Validation checks each record’s logic and location, among other methods and tools." },
-    { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "Used autoencoders and data from five million customers to model which phones Tesco Mobile should stock." },
+    { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "Modelled which handsets Tesco Mobile should stock, using autoencoder embeddings of five million customers as a core input to the assortment logic." },
     { place: "SenID", href: "/research/#senid-results", text: "Tested how well a computer vision model trained on images of mouse nuclei recognised senescence in human cells." },
   ] },
   { area: "Data engineering", detail: "I configure databases and build pipelines for data lake ingestion and catalogue loading.", tools: ["PySpark", "BigQuery", "Databricks", "DuckDB", "PostgreSQL"], work: [

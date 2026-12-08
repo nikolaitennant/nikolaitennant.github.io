@@ -76,7 +76,8 @@ const arrival = 6; // how far the view closes in on a mine when there are no sat
 const smooth = (x: number) => ((x = clamp(x, 0, 1)), x * x * (3 - 2 * x));
 const smoother = (x: number) => ((x = clamp(x, 0, 1)), x * x * x * (x * (x * 6 - 15) + 10));
 const pinsShow = (zoom: number) => 1 - smooth((zoom - 3) / 5); // the 3D pins give way as the view closes in
-type Stop = { site: Site; arrived: boolean };
+// Where the tour is: heading for a mine, showing it, or (neither) pulling away from the one it last showed.
+type Stop = { site: Site; arrived: boolean; approaching: boolean };
 
 // Zooming in magnifies the globe inside its circle, like a lens, rather than growing the circle past the edges of
 // its square. Zooming out below 1 shrinks the circle with the globe.
@@ -300,11 +301,11 @@ export default function FootprintGlobe() {
         if (side !== node.clientWidth) made.resize((side = node.clientWidth), Math.min(window.devicePixelRatio || 1, 2));
         made.render(s.mine);
       }
-      const approaching = s.arrived || s.mine.index === s.target;
-      const next = approaching ? s.target + (s.arrived ? "!" : "") : "";
+      const approaching = !s.arrived && s.ground === s.target;
+      const next = s.ground + (s.arrived ? "!" : approaching ? ">" : "<");
       if (next !== label) {
         label = next;
-        setStop(approaching ? { site: mineSites[s.target], arrived: s.arrived } : undefined);
+        setStop({ site: mineSites[s.ground], arrived: s.arrived, approaching });
       }
     };
     time.frame = requestAnimationFrame(tick);
@@ -616,6 +617,25 @@ export default function FootprintGlobe() {
         >
           <canvas ref={canvas} aria-hidden="true" />
           <canvas ref={mineCanvas} className="globe-mine" aria-hidden="true" />
+          {/* What the mine is, set around its block while the tour shows it. The full view has the rest. */}
+          {stop && (
+            <div className="globe-facts" data-on={stop.arrived || undefined} aria-hidden="true">
+              <p>
+                <strong>{stop.site.name}</strong>
+                <span>
+                  {stop.site.commodity} · {stop.site.region}
+                </span>
+              </p>
+              <p>
+                <strong>
+                  {stop.site.capacity} {stop.site.unit}
+                </strong>
+                <span>
+                  {stop.site.measure} · {stop.site.reporting}
+                </span>
+              </p>
+            </div>
+          )}
           {markers.map(({ site: mine, point }) => {
             const pos = project(view)(point);
             return (
@@ -668,10 +688,10 @@ export default function FootprintGlobe() {
         )}
       </div>
       <div className="globe-legend" aria-live={touring ? "off" : "polite"}>
-        {stop
-          ? stop.arrived
-            ? stop.site.name + " · " + stop.site.capacity + " " + stop.site.unit
-            : "Approaching " + stop.site.name
+        {stop?.arrived
+          ? stop.site.operator
+          : stop?.approaching
+            ? "Approaching " + stop.site.name
           : destination
           ? "Approaching " + destination
           : cell

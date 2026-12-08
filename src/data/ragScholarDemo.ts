@@ -18,7 +18,7 @@ export const demoClasses = {
 } as const;
 
 export type DemoClass = keyof typeof demoClasses;
-export const demoScreens = ["home", "drawer", "classList", "chat", "excerpt", "page", "new", "documents", "progress", "themes"] as const;
+export const demoScreens = ["home", "drawer", "classList", "chat", "excerpt", "page", "new", "documents", "readingList", "progress", "themes", "observatory"] as const;
 export type DemoScreen = typeof demoScreens[number];
 export const imageRoot = "/projects/rag-scholar/";
 
@@ -51,7 +51,9 @@ export function demoScreenInfo(course: DemoClass, screen: DemoScreen) {
     case "page": return { title: "Original PDF · page 2", fact: "The original “" + c.main + "” handout is open at the cited passage on page 2. The full two-page PDF is available to read." };
     case "new": return { title: c.name + " · New chat", fact: "The new conversation shows both class readings. The sample question is “" + c.question + "”" };
     case "documents": return { title: c.name + " · Documents", fact: "This class contains “" + c.main + "” and “" + c.other + "”. Both original handouts are available to open." };
+    case "readingList": return { title: c.name + " · Class readings", fact: "The document sheet opens over the conversation. It lists “" + c.main + "” and “" + c.other + "”. Done returns to the same chat." };
     case "progress": return { title: "Learning progress", fact: "Home opens a record of the student’s earned points and study achievements. The Themes tab shows what those points can unlock." };
     case "themes": return { title: "Themes", fact: "The themes gallery shows illustrated choices for the student’s workspace. Study points and unlocked themes belong to the student across their classes." };
+    case "observatory": return { title: "Observatory · Theme preview", fact: "The native theme sheet previews Observatory’s artwork and colours. The student can decide whether to spend their earned points to use it." };
   }
 }

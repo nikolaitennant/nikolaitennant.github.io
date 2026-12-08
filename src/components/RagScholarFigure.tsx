@@ -10,7 +10,7 @@ import touchMap from "@/data/ragScholarTouches.json";
 
 type Action = "classes" | "classesTab" | "home" | "tabHome" | "resume" | "chat" | "new" | "documents" | "close"
   | "film" | "stats" | "expand" | "collapse" | "page" | "question" | "mainFile" | "otherFile" | "create" | "upload"
-  | "progress" | "themes" | "askOwn";
+  | "progress" | "themes" | "previewTheme" | "openThemes" | "askOwn";
 type Place = { course: DemoClass; screen: DemoScreen };
 type DemoState = Place & { trail: Place[]; last: Record<DemoClass, "chat" | "new"> };
 const initial: DemoState = { course: "film", screen: "home", trail: [], last: { film: "chat", stats: "chat" } };
@@ -32,7 +32,13 @@ function move(state: DemoState, action: Action): DemoState {
     case "classes": return { ...state, screen: "drawer", trail: [...state.trail, here] };
     case "classesTab": return { ...state, screen: "classList", trail: [] };
     case "progress": case "themes": return { ...state, screen: action, trail: [{ course: state.course, screen: "home" }] };
-    case "documents": return { ...state, screen: "documents", trail: [...state.trail, here] };
+    case "previewTheme": return { ...state, screen: "observatory", trail: [...state.trail, here] };
+    case "documents": {
+      if (state.screen === "chat" || state.screen === "excerpt" || state.screen === "new") {
+        return { ...state, screen: "readingList", trail: [...state.trail, here] };
+      }
+      return { ...state, screen: "documents", trail: [] };
+    }
     case "expand": return { ...state, screen: "excerpt" };
     case "collapse": return { ...state, screen: "chat" };
     case "page": return { ...state, screen: "page", trail: [...state.trail, here] };
@@ -54,14 +60,17 @@ const hints: Record<DemoScreen, string> = {
   page: "Read the highlighted passage or open the complete handout.",
   new: "Try the sample question, or open one of the class readings.",
   documents: "Choose a handout to read the original PDF.",
+  readingList: "Open a reading, or tap Done to return to the conversation.",
   progress: "See the achievements this student has earned.",
   themes: "Study points unlock new illustrations for Home.",
+  observatory: "Preview the artwork and colours before spending study points.",
 };
 const shortcuts: Record<DemoScreen, Action[]> = {
   home: ["classes", "chat"], drawer: ["film", "stats"], classList: ["film", "stats"],
   chat: ["expand", "home"], excerpt: ["page", "collapse"], page: ["mainFile", "close"],
   new: ["question", "documents"], documents: ["mainFile", "otherFile"],
-  progress: ["themes", "close"], themes: ["progress", "close"],
+  readingList: ["mainFile", "close"],
+  progress: ["themes", "close"], themes: ["previewTheme", "close"], observatory: ["close"],
 };
 
 export default function RagScholarFigure() {
@@ -83,11 +92,12 @@ export default function RagScholarFigure() {
   const regions = touchRegions[course + "-" + screen] ?? {};
   const labels: Record<Action, string> = {
     classes: "Switch class", classesTab: "Classes", home: "Back to Home", tabHome: "Home", resume: "Resume chat", chat: c.chat,
-    new: "Start a new chat", documents: "Class documents", close: screen === "page" ? "Back to the citation" : "Close",
+    new: "Start a new chat", documents: "Class documents", close: screen === "page" ? "Back to the citation" : screen === "readingList" ? "Return to chat" : "Close",
     film: demoClasses.film.name, stats: demoClasses.stats.name, expand: "Show citation", collapse: "Close citation",
     page: "Open cited page", question: "Try the sample question", mainFile: c.main + " (PDF)", otherFile: c.other + " (PDF)",
     create: "Create a class in the live app", upload: "Upload your files in the live app",
-    progress: "Learning progress", themes: "View themes", askOwn: "Ask your own question in RAG Scholar",
+    progress: "Learning progress", themes: "View themes", previewTheme: "Preview Observatory",
+    openThemes: "Choose a theme in the live app", askOwn: "Ask your own question in RAG Scholar",
   };
   function act(action: Action) {
     setInteracted(true);
@@ -117,7 +127,7 @@ export default function RagScholarFigure() {
     const style = box ? { left: box[0] * 100 + "%", top: box[1] * 100 + "%", width: box[2] * 100 + "%", height: box[3] * 100 + "%" } : undefined;
     const shared = { className: box ? "scholar-hotspot" : "scholar-demo-action", style, "aria-label": label, title: label };
     const pdf = action === "mainFile" || action === "otherFile";
-    if (pdf || action === "create" || action === "upload" || action === "askOwn") {
+    if (pdf || action === "create" || action === "upload" || action === "askOwn" || action === "openThemes") {
       const file = action === "otherFile" ? c.otherFile : c.mainFile;
       const href = pdf ? imageRoot + "readings/" + file + ".pdf" + (screen === "page" ? "#page=2" : "") : ragScholar.reader;
       return <a key={action} {...shared} href={href} target="_blank" rel="noreferrer">{!box && <>{label} <ExternalLink size={13} aria-hidden="true" /></>}</a>;

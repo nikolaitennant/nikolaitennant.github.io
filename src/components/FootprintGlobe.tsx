@@ -9,9 +9,11 @@ import {
   type KeyboardEvent,
   type PointerEvent,
 } from "react";
-import { ArrowUpRight, Minus, Plus, RotateCcw } from "lucide-react";
+import { ArrowUpRight, Minus, Pause, Play, Plus, RotateCcw } from "lucide-react";
 import { mineSites, type MineSite as Site } from "@/data/mineSites";
 import { plantViewId, registerGlobeCells, type GlobeCell as Cell } from "@/data/pipViews";
+import { blockShows, makeTour } from "@/lib/globeTour";
+import type { MineBlocks } from "@/lib/mineBlocks";
 import MineSite from "./MineSite";
 
 const initialView = { longitude: -62, latitude: 18, zoom: 1 };
@@ -55,8 +57,31 @@ function project(view: View) {
   };
 }
 const markers = mineSites.map((site) => ({ site, point: coordinates(site.longitude, site.latitude) }));
+// Satellite views of the land around each mine, widest first, and how many kilometres across each is. On the way
+// in to a mine they lie under the dots, each coming in as the view gets close enough for it.
+const views = [
+  ["country", 2400],
+  ["region", 340],
+  ["local", 48],
+  ["site", 14],
+] as const;
+type Ground = { at: Point; layers: { image: HTMLImageElement; km: number }[] };
+const earth = 6371; // km
+// A block lying flat spans this share of the stage (its camera has a 24° lens and sits 5.1 block widths away).
+const flat = 0.468;
+// The zoom at which a mine's ground is drawn as large as its block, where the block takes over from the globe.
+const deepest = mineSites.map((site) => (flat * earth) / (0.455 * parseFloat(site.width)));
+const tour = makeTour(mineSites, deepest);
+const arrival = 6; // how far the view closes in on a mine when there are no satellite views or block to show
+const smooth = (x: number) => ((x = clamp(x, 0, 1)), x * x * (3 - 2 * x));
+const smoother = (x: number) => ((x = clamp(x, 0, 1)), x * x * x * (x * (x * 6 - 15) + 10));
+const pinsShow = (zoom: number) => 1 - smooth((zoom - 3) / 5); // the 3D pins give way as the view closes in
+type Stop = { site: Site; arrived: boolean };
 
-function paint(canvas: HTMLCanvasElement, points: Point[], view: View, layer: Layer) {
+// Zooming in magnifies the globe inside its circle, like a lens, rather than growing the circle past the edges of
+// its square. Zooming out below 1 shrinks the circle with the globe.
+const lens = (zoom: number) => 0.455 * Math.min(1, zoom);
+function paint(canvas: HTMLCanvasElement, points: Point[], view: View, layer: Layer, ground?: Ground) {
   const ctx = canvas.getContext("2d");
   const width = canvas.clientWidth;
   if (!ctx || !width) return;
@@ -68,7 +93,8 @@ function paint(canvas: HTMLCanvasElement, points: Point[], view: View, layer: La
   ctx.save();
   const dark = document.documentElement.classList.contains("dark");
   const mid = width / 2,
-    radius = width * 0.455 * view.zoom;
+    radius = width * lens(view.zoom),
+    dot = radius * Math.pow(clamp(view.zoom, 1, 8), 0.45); // dots grow more slowly than the globe
   const water = ctx.createRadialGradient(mid - radius * 0.36, mid - radius * 0.43, 0, mid, mid, radius);
   water.addColorStop(0, dark ? "#254858" : "#e5e3ce");
   water.addColorStop(1, dark ? "#102b32" : "#bfc5b1");
@@ -80,13 +106,31 @@ function paint(canvas: HTMLCanvasElement, points: Point[], view: View, layer: La
   ctx.stroke();
   ctx.clip();
   const position = project(view);
-  for (const point of points) {
+  let dots = 1;
+  if (ground) {
+    // Each view is drawn at its true size on the globe, so it grows out of the mine as the view closes in. It
+    // fades in once it is large enough to read, and only once the globe has turned to face the mine.
+    const at = position(ground.at),
+      facing = smooth((at.depth - 0.965) / 0.03);
+    dots = 1 - smooth((view.zoom - 8) / 24); // the dots thin out as the land itself comes into view
+    ctx.imageSmoothingQuality = "high";
+    ground.layers.forEach(({ image, km }, i) => {
+      const side = (km / earth) * radius * view.zoom,
+        cover = side / (2 * radius);
+      // a view far larger than the circle is hidden by the next one in
+      if (!facing || cover < 0.3 || (cover > 12 && i < ground.layers.length - 1)) return;
+      ctx.globalAlpha = facing * smooth((cover - 0.3) / 0.5);
+      ctx.drawImage(image, at.x * width - side / 2, at.y * width - side / 2, side, side);
+    });
+  }
+  for (const point of dots ? points : []) {
     const { x, y, depth } = position(point);
     if (depth <= 0 || x < -0.05 || y < -0.05 || x > 1.05 || y > 1.05) continue;
     const c = point.cell;
     const level = c ? Math.min(4, Math.floor(Math.log2(1 + c[2]) / 1.8)) : 0;
-    const size = (c ? 0.011 + 0.0037 * level : 0.008) * radius;
-    ctx.globalAlpha = 0.28 + depth * 0.72;
+    const size = (c ? 0.011 + 0.0037 * level : 0.008) * dot;
+    if (Math.hypot(x * width - mid, y * width - mid) > radius + size) continue;
+    ctx.globalAlpha = (0.28 + depth * 0.72) * dots;
     ctx.fillStyle = !c
       ? dark
         ? "#80999c"
@@ -103,7 +147,13 @@ function paint(canvas: HTMLCanvasElement, points: Point[], view: View, layer: La
 
 export default function FootprintGlobe() {
   const surface = useRef<HTMLDivElement>(null),
-    canvas = useRef<HTMLCanvasElement>(null);
+    canvas = useRef<HTMLCanvasElement>(null),
+    mineCanvas = useRef<HTMLCanvasElement>(null);
+  const blocks = useRef<MineBlocks | undefined>(undefined);
+  const grounds = useRef<Ground[]>([]),
+    ground = useRef<Ground | undefined>(undefined),
+    hurry = useRef(false);
+  const clock = useRef({ on: false, elapsed: 0, last: 0, frame: 0 });
   const frame = useRef(0),
     travelling = useRef(false),
     beforeFlight = useRef(initialView);
@@ -117,6 +167,9 @@ export default function FootprintGlobe() {
   const [cell, setCell] = useState<Cell>();
   const [site, setSite] = useState<Site>();
   const [destination, setDestination] = useState("");
+  const [canTour, setCanTour] = useState(false);
+  const [touring, setTouring] = useState(false);
+  const [stop, setStop] = useState<Stop>();
   const hint = useId();
 
   const update = useCallback((v: View) => {
@@ -158,7 +211,7 @@ export default function FootprintGlobe() {
   useEffect(() => {
     const el = canvas.current;
     if (!el) return;
-    const draw = () => paint(el, points, current.current, layer);
+    const draw = () => paint(el, points, current.current, layer, ground.current);
     draw();
     const resize = new ResizeObserver(draw),
       theme = new MutationObserver(draw);
@@ -170,39 +223,193 @@ export default function FootprintGlobe() {
     };
   }, [points, layer]);
   useEffect(() => {
-    if (canvas.current) paint(canvas.current, points, view, layer);
+    if (canvas.current) paint(canvas.current, points, view, layer, ground.current);
   }, [view, points, layer]);
+
+  // The tour needs the three mines as 3D blocks and the satellite views around them. They load once the globe has
+  // its data, and not at all for a visitor who asked for less motion or less data.
+  const loaded = points.length > 0;
+  useEffect(() => {
+    const el = mineCanvas.current;
+    const saving = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (!loaded || !el || saving || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let active = true;
+    const pictures = Promise.all(
+      mineSites.map(async (mine) => ({
+        at: coordinates(mine.longitude, mine.latitude),
+        layers: await Promise.all(
+          views.map(async ([name, km]) => {
+            const image = new Image();
+            image.src = "/models/" + mine.id + "-" + name + ".webp";
+            await image.decode();
+            return { image, km };
+          }),
+        ),
+      })),
+    );
+    Promise.all([pictures, import("@/lib/mineBlocks")])
+      .then(async ([seen, m]) => {
+        const made = await m.createMineBlocks(el, mineSites.map((mine) => "/models/" + mine.id + ".glb"));
+        if (!active) return made.dispose();
+        grounds.current = seen;
+        blocks.current = made;
+        setCanTour(true);
+        setTouring(true);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+      blocks.current?.dispose();
+      blocks.current = undefined;
+    };
+  }, [loaded]);
+
+  // While the tour plays, each frame is a function of how long it has played: the globe's view, how visible the
+  // globe is, and the mine block over it. It waits while the globe is off screen or the tab is hidden.
+  useEffect(() => {
+    const node = surface.current,
+      globe = canvas.current,
+      block = mineCanvas.current,
+      made = blocks.current,
+      time = clock.current;
+    if (!touring || !node || !globe || !block || !made) return;
+    time.on = true;
+    time.last = 0;
+    let visible = true,
+      side = 0,
+      label = "";
+    const watch = new IntersectionObserver(([entry]) => (visible = entry.isIntersecting), { threshold: 0.2 });
+    watch.observe(node);
+    const tick = (now: number) => {
+      if (!time.on) return;
+      time.frame = requestAnimationFrame(tick);
+      if (!visible || document.hidden) {
+        time.last = 0;
+        return;
+      }
+      if (time.last) time.elapsed += Math.min(0.1, (now - time.last) / 1000);
+      time.last = now;
+      const s = tour(time.elapsed);
+      ground.current = grounds.current[s.ground];
+      update(s.view);
+      globe.style.opacity = String(s.globe);
+      // the pins give way as the land comes into view
+      node.style.setProperty("--tour-globe", String(s.globe * pinsShow(s.view.zoom)));
+      block.style.opacity = String(s.mine.alpha);
+      if (s.mine.alpha > 0) {
+        if (side !== node.clientWidth) made.resize((side = node.clientWidth), Math.min(window.devicePixelRatio || 1, 2));
+        made.render(s.mine);
+      }
+      const approaching = s.arrived || s.mine.index === s.target;
+      const next = approaching ? s.target + (s.arrived ? "!" : "") : "";
+      if (next !== label) {
+        label = next;
+        setStop(approaching ? { site: mineSites[s.target], arrived: s.arrived } : undefined);
+      }
+    };
+    time.frame = requestAnimationFrame(tick);
+    return () => {
+      time.on = false;
+      cancelAnimationFrame(time.frame);
+      watch.disconnect();
+      globe.style.opacity = "";
+      block.style.opacity = "";
+      node.style.removeProperty("--tour-globe");
+    };
+  }, [touring, update]);
+
+  // Hands the globe back to the visitor from wherever the tour has reached. With `settle`, a zoomed-in view eases
+  // back out; otherwise it is whole at once. Returns the mine on screen, if the tour was showing one.
+  const stopTour = useCallback(
+    (settle = false) => {
+      const time = clock.current;
+      if (!time.on) return undefined;
+      const s = tour(time.elapsed);
+      time.on = false;
+      cancelAnimationFrame(time.frame);
+      setTouring(false);
+      setStop(undefined);
+      const at = { longitude: ((s.view.longitude + 540) % 360) - 180, latitude: clamp(s.view.latitude, -85, 85) };
+      const from = s.view.zoom;
+      if (!settle || s.arrived || from < 1.02) {
+        ground.current = undefined;
+        update({ ...at, zoom: 1 });
+        return s.arrived ? mineSites[s.target] : undefined;
+      }
+      // Pull back out to the whole globe, through the satellite views if the tour was among them.
+      update({ ...at, zoom: from });
+      const start = performance.now(),
+        length = 320 + 110 * Math.log(from);
+      const ease = (now: number) => {
+        const t = Math.min(1, (now - start) / length);
+        if (travelling.current || clock.current.on) return;
+        if (t === 1) ground.current = undefined;
+        update({ ...current.current, zoom: Math.exp(Math.log(from) * (1 - t * t * (3 - 2 * t))) });
+        if (t < 1) frame.current = requestAnimationFrame(ease);
+      };
+      frame.current = requestAnimationFrame(ease);
+      return undefined;
+    },
+    [update],
+  );
 
   const flyTo = useCallback(
     (mine: Site, origin?: HTMLElement | null) => {
+      stopTour();
       if (travelling.current) return;
       travelling.current = true;
       focusReturn.current = origin ?? surface.current;
       beforeFlight.current = current.current;
       setDestination(mine.name);
       setCell(undefined);
+      // The flight is one move. The globe turns to the mine while the view starts to close in; the satellite views
+      // of the land around the mine come in under the dots, each wider one giving way to the next, until the
+      // mine's own ground is as large as its block. The block fades in over that ground and tips up into 3D, and
+      // only then does the full view open over it. A press on the way skips to the end.
       const from = current.current;
       const delta = ((mine.longitude - from.longitude + 540) % 360) - 180;
-      const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 720;
+      const climb = mine.latitude - from.latitude;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const node = surface.current,
+        globe = canvas.current,
+        block = mineCanvas.current,
+        index = mineSites.indexOf(mine),
+        seen = grounds.current[index],
+        made = node && globe && block && seen && !reduced ? blocks.current : undefined;
+      const deep = made ? deepest[index] : arrival;
+      const fly = reduced ? 0 : (made ? 2500 : 1150) + Math.min(750, Math.hypot(delta, climb) * 7); // a longer trip takes longer
+      const tip = made ? 900 : 0;
+      if (made && node) made.resize(node.clientWidth, Math.min(window.devicePixelRatio || 1, 2));
+      ground.current = made ? seen : undefined;
+      hurry.current = false;
       const start = performance.now();
       const animate = (now: number) => {
-        const t = duration ? Math.min(1, (now - start) / duration) : 1;
-        const ease = t * t * (3 - 2 * t);
-        update({
-          longitude: from.longitude + delta * ease,
-          latitude: from.latitude + (mine.latitude - from.latitude) * ease,
-          zoom: from.zoom + (3.5 - from.zoom) * ease * ease,
-        });
-        if (t < 1) frame.current = requestAnimationFrame(animate);
+        const ms = hurry.current ? fly + tip : now - start;
+        const t = fly ? Math.min(1, ms / fly) : 1;
+        const turn = made ? smoother(t / 0.45) : smoother(t / 0.8),
+          close = made ? smooth((t - 0.12) / 0.88) : smooth((t - 0.1) / 0.9);
+        const zoom = Math.exp(Math.log(from.zoom) + (Math.log(deep) - Math.log(from.zoom)) * close);
+        update({ longitude: from.longitude + delta * turn, latitude: from.latitude + climb * turn, zoom });
+        if (made && node && globe && block) {
+          const depth = zoom / deep,
+            tipped = smoother((ms - fly) / tip);
+          globe.style.opacity = String(1 - smooth((ms - fly) / (tip * 0.8)));
+          node.style.setProperty("--tour-globe", String(pinsShow(zoom)));
+          block.style.opacity = String(blockShows(depth));
+          if (depth > 0.3)
+            made.render({ index, scale: depth, phi: 2 + 37 * tipped, theta: 26 * tipped, distance: 5.1 - 0.85 * tipped });
+        }
+        if (ms < fly + tip) frame.current = requestAnimationFrame(animate);
         else setSite(mine);
       };
       frame.current = requestAnimationFrame(animate);
     },
-    [update],
+    [update, stopTour],
   );
 
   const zoom = useCallback(
     (factor: number, focus?: Position) => {
+      stopTour();
       if (travelling.current) return;
       const from = current.current,
         next = clamp(from.zoom * factor, 0.76, 2.8);
@@ -227,7 +434,7 @@ export default function FootprintGlobe() {
       }
       update({ ...from, zoom: next });
     },
-    [update, flyTo],
+    [update, flyTo, stopTour],
   );
 
   useEffect(() => {
@@ -298,7 +505,7 @@ export default function FootprintGlobe() {
       if (!p.cell) continue;
       const pos = where(p),
         distance = Math.hypot(pos.x * width - x, pos.y * height - y);
-      if (pos.depth > 0 && distance < nearest) {
+      if (pos.depth > 0 && distance < nearest && Math.hypot(pos.x - 0.5, pos.y - 0.5) < lens(current.current.zoom)) {
         nearest = distance;
         selected = p.cell;
       }
@@ -306,6 +513,7 @@ export default function FootprintGlobe() {
     setCell(selected);
   }
   function reset() {
+    stopTour();
     if (!travelling.current) {
       update(initialView);
       setCell(undefined);
@@ -319,6 +527,15 @@ export default function FootprintGlobe() {
       ArrowUp: [0, 12],
       ArrowDown: [0, -12],
     };
+    if (delta[event.key] || ["Enter", "+", "=", "-", "Home"].includes(event.key)) {
+      // Enter on a mine the tour is showing opens it, as a click does.
+      const shown = stopTour();
+      if (shown && event.key === "Enter") {
+        openMine(shown);
+        event.preventDefault();
+        return;
+      }
+    }
     if (delta[event.key]) rotate(...delta[event.key]);
     else if (event.key === "Enter") {
       const r = event.currentTarget.getBoundingClientRect();
@@ -329,10 +546,30 @@ export default function FootprintGlobe() {
     else return;
     event.preventDefault();
   }
+  // Opens a mine the tour is showing, without the flight: the tour has already arrived.
+  function openMine(mine: Site) {
+    focusReturn.current = surface.current;
+    beforeFlight.current = current.current;
+    travelling.current = true;
+    setCell(undefined);
+    setDestination(mine.name);
+    setSite(mine);
+  }
+  function play() {
+    if (touring) return void stopTour(true);
+    if (travelling.current || !blocks.current) return;
+    clock.current.elapsed = 0;
+    setCell(undefined);
+    setTouring(true);
+  }
   function back() {
     setSite(undefined);
     setDestination("");
     travelling.current = false;
+    ground.current = undefined;
+    if (canvas.current) canvas.current.style.opacity = "";
+    if (mineCanvas.current) mineCanvas.current.style.opacity = "";
+    surface.current?.style.removeProperty("--tour-globe");
     update(beforeFlight.current);
     requestAnimationFrame(() => {
       (focusReturn.current?.isConnected ? focusReturn.current : surface.current)?.focus({
@@ -351,14 +588,19 @@ export default function FootprintGlobe() {
           role="group"
           aria-label="Interactive asset globe"
           aria-describedby={hint}
+          data-touring={touring || undefined}
           onKeyDown={key}
           onPointerDown={(e) => {
+            if (e.button === 0 && travelling.current) hurry.current = true; // skip the rest of a flight
             if (
               e.button !== 0 ||
               travelling.current ||
               (e.target instanceof Element && e.target.closest("button"))
             )
               return;
+            // A press during the tour takes the globe over; on a mine the tour is showing, it opens that mine.
+            const shown = stopTour(true);
+            if (shown) return openMine(shown);
             pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
             press.current = pointers.current.size === 1 ? { x: e.clientX, y: e.clientY } : undefined;
             e.currentTarget.setPointerCapture(e.pointerId);
@@ -373,14 +615,13 @@ export default function FootprintGlobe() {
           }}
         >
           <canvas ref={canvas} aria-hidden="true" />
+          <canvas ref={mineCanvas} className="globe-mine" aria-hidden="true" />
           {markers.map(({ site: mine, point }) => {
             const pos = project(view)(point);
             return (
+              !stop?.arrived &&
               pos.depth > 0.025 &&
-              pos.x > 0.045 &&
-              pos.y > 0.045 &&
-              pos.x < 0.955 &&
-              pos.y < 0.955 && (
+              Math.hypot(pos.x - 0.5, pos.y - 0.5) < lens(view.zoom) * 0.97 && (
                 <button
                   key={mine.id}
                   className="globe-pin"
@@ -402,6 +643,7 @@ export default function FootprintGlobe() {
           aria-label="Globe data layer"
           value={layer}
           onChange={(e) => {
+            stopTour();
             setLayer(e.target.value as Layer);
             setCell(undefined);
           }}
@@ -419,9 +661,18 @@ export default function FootprintGlobe() {
         <button aria-label="Reset globe view" onClick={reset}>
           <RotateCcw size={14} />
         </button>
+        {canTour && (
+          <button aria-label={touring ? "Pause the tour" : "Play the tour of three mines"} onClick={play}>
+            {touring ? <Pause size={14} /> : <Play size={14} />}
+          </button>
+        )}
       </div>
-      <div className="globe-legend" aria-live="polite">
-        {destination
+      <div className="globe-legend" aria-live={touring ? "off" : "polite"}>
+        {stop
+          ? stop.arrived
+            ? stop.site.name + " · " + stop.site.capacity + " " + stop.site.unit
+            : "Approaching " + stop.site.name
+          : destination
           ? "Approaching " + destination
           : cell
             ? cell[3] + " · " + cell[6] + " · " + cell[4] + " · " + cell[5].toLocaleString("en-GB") + " MW"
@@ -442,7 +693,13 @@ export default function FootprintGlobe() {
         </div>
       </details>
       <figcaption id={hint}>
-        <span>Drag to rotate. Select a 3D pin or zoom over it.</span>
+        <span>
+          {touring
+            ? stop?.arrived
+              ? "Select the mine to explore it in 3D."
+              : "A tour of three mines. Drag to take over."
+            : "Drag to rotate. Select a 3D pin or zoom over it."}
+        </span>
         <span className="sr-only">
           Use arrow keys to turn the globe, Enter to inspect the plant nearest the centre, and Home to
           reset.
@@ -450,7 +707,13 @@ export default function FootprintGlobe() {
         <a href="https://datasets.wri.org/datasets/global-power-plant-database">
           Power plants · WRI v1.3.0
         </a>{" "}
-        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        <a
+          href="https://s2maps.eu"
+          title="Sentinel-2 cloudless by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016)"
+        >
+          Satellite · Sentinel-2 cloudless 2016 by EOX
+        </a>{" "}
+        <a href="https://creativecommons.org/licenses/by/4.0/">Both CC BY 4.0</a>
       </figcaption>
       {site && <MineSite site={site} onClose={back} />}
     </figure>

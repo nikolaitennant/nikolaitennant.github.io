@@ -1,6 +1,6 @@
 import { education, experience, personalInfo, programmingLanguages, publication, ragScholar, senidResearch } from "./portfolio";
 
-export const cvProfile = "I’m an AI engineer with a research background. At AlphaX, my focus is asset-location data for large financial institutions. I design the multi-agent system that produces it and help build the cloud services and databases it relies on. At dunnhumby, I modelled which phones Tesco Mobile should stock. At Brown, I developed the neural network behind TimeFlies and published the study in Scientific Reports as co-first author with Ananya Pavuluri.";
+export const cvProfile = "I’m an AI engineer with a research background. At AlphaX, my focus is asset-location data for large financial institutions. I designed and built the multi-agent system that extracts and validates it, and built the review and delivery platform with our platform engineer. At dunnhumby, I modelled which phones Tesco Mobile should stock. At Brown, I developed the neural network behind TimeFlies and published the study in Scientific Reports as co-first author with Ananya Pavuluri.";
 
 export const cvLinks = [
   { label: "Portfolio", address: "nikolaitennant.com", href: "https://nikolaitennant.com" },
@@ -12,10 +12,9 @@ export const cvLinks = [
 
 const responsibilities: Record<string, string[]> = {
   naturealpha: [
-    "Write the orchestration code that assigns agents to investigate subsidiaries, directs web search, scraping and evidence extraction, and sends agents back when a coverage check identifies missing sites.",
-    "Develop probabilistic matching methods to assess whether an operator found in one source belongs to the corporate group under investigation. Design geospatial checks to verify site coordinates.",
-    "Help build cloud services that run investigations in parallel and databases that track each job and preserve the evidence behind each site record.",
-    "Build the mapping and delivery software that prepares verified site records for publication. Funds can link those records to their portfolio holdings. Across its platform, AlphaX reports 3.2 million asset locations linked to securities.",
+    "Designed and built the multi-agent extraction and validation system behind AlphaX’s asset-location data. Its agents work with tools I wrote for company and subsidiary profiling, web and filings research, probabilistic entity resolution and deduplication, asset classification, geocoding, and geospatial validation against satellite imagery and map data.",
+    "Built the review and delivery platform with our platform engineer. It lets us run production batches at scale, compare versions of the system against benchmarks and release new ones. We have run 600 companies in a weekend, where validating that many by hand took three weeks.",
+    "Deliver data to large financial institutions and run one-off client projects.",
   ],
   dunnhumby: [
     "Promoted from Associate Research Engineer in March 2025. Designed and maintained a large language model (LLM) reporting system that explained retail performance to business users.",

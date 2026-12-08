@@ -238,12 +238,12 @@ export const skillAreas = [
     { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "Used autoencoders and data from five million customers to model which phones Tesco Mobile should stock." },
     { place: "SenID", href: "/research/#senid-results", text: "Tested how well a computer vision model trained on images of mouse nuclei recognised senescence in human cells." },
   ] },
-  { area: "Data engineering", detail: "I configure databases and build pipelines for data lake ingestion and catalogue loading.", tools: ["PySpark", "BigQuery", "Databricks"], work: [
+  { area: "Data engineering", detail: "I configure databases and build pipelines for data lake ingestion and catalogue loading.", tools: ["PySpark", "BigQuery", "Databricks", "DuckDB", "PostgreSQL"], work: [
     { place: "AlphaX", href: "/experience/#naturealpha", text: "I built the databases that keep each site record linked to its operator and to the evidence collected during an investigation." },
     { place: "Singh Lab", href: "/research/#contribution", text: "The TimeFlies pipeline prepares gene-expression data and compares classifiers on held-out nuclei. Ananya Pavuluri and I used SHAP to trace predictions back to individual genes." },
     { place: "dunnhumby", href: "/experience/#dunnhumby", text: "Taught new colleagues to process retail data in Python and PySpark." },
   ] },
-  { area: "Software and infrastructure", tools: ["FastAPI", "React", "HTML", "CSS", "SwiftUI", "Docker", "AWS", "Google Cloud", "Git", "CI/CD"], work: [
+  { area: "Software and infrastructure", tools: ["FastAPI", "React", "Next.js", "HTML", "CSS", "SwiftUI", "Docker", "AWS", "Google Cloud", "Git", "CI/CD"], work: [
     { place: "AlphaX", href: "/experience/#naturealpha", text: "I built, with our platform engineer, the review and delivery platform and the cloud services that queue and run company investigations in parallel." },
     { place: "RAG Scholar", href: "/projects/#rag-scholar", text: "Built the React web and SwiftUI clients around a shared Firebase account and a server-side OpenAI service." },
     { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "Refactored research code, added automated tests and removed dependencies on external APIs." },

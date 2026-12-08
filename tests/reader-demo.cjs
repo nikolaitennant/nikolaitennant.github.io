@@ -2,6 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 const sample = require("../src/data/readerSample.json");
+const phoneTargets = require("../src/data/ragScholarTouches.json");
 
 function freshReader() {
   const binary = readFileSync(require.resolve("../public/projects/rag-scholar/page-search.wasm"));
@@ -51,5 +52,29 @@ test("Swift search ranks distinct matching words, including an unmatched query",
     memory.set(Buffer.from(query), base);
     memory.set(Buffer.from(page), base + query.length);
     assert.equal(r.rank_page(base, query.length, base + query.length, page.length), expected);
+  }
+});
+
+test("the recorded iPhone library and class switcher are reachable from each course and conversation", () => {
+  for (const course of ["film", "stats"]) {
+    const expected = {
+      home: ["classes", "documents", "new", "chat"],
+      documents: ["classes", "tabHome", "mainFile", "otherFile"],
+      chat: ["home", "rootHome", "documents", "classes", "expand"],
+      excerpt: ["rootHome", "documents", "page"],
+      new: ["rootHome", "documents", "askOwn"],
+      drawer: ["film", "stats", "manage", "close"],
+      libraryDrawer: ["film", "stats", "manage", "close"],
+    };
+    for (const [screen, actions] of Object.entries(expected)) {
+      const name = course + "-" + screen;
+      for (const action of actions) {
+        const box = phoneTargets[name]?.[action];
+        assert.ok(box, name + " needs a touch target for " + action);
+        const [x, y, width, height] = box;
+        assert.ok(x >= 0 && y >= 0 && width > 0 && height > 0 && x + width <= 1.0001 && y + height <= 1.0001,
+          name + " has an off-screen target for " + action);
+      }
+    }
   }
 });

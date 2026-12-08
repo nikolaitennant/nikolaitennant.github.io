@@ -8,36 +8,47 @@ import { ragScholar } from "@/data/portfolio";
 import { demoClasses, demoImage, demoScreenInfo, demoViewId, imageRoot, type DemoClass, type DemoScreen } from "@/data/ragScholarDemo";
 import touchMap from "@/data/ragScholarTouches.json";
 
-type Action = "classes" | "classesTab" | "home" | "tabHome" | "resume" | "chat" | "new" | "documents" | "close"
+type Action = "classes" | "manage" | "home" | "rootHome" | "tabHome" | "resume" | "chat" | "new" | "documents" | "close"
   | "film" | "stats" | "expand" | "collapse" | "page" | "question" | "mainFile" | "otherFile" | "create" | "upload"
-  | "progress" | "themes" | "previewTheme" | "openThemes" | "askOwn";
+  | "search" | "foundChat" | "clearSearch" | "closeDrawer" | "progress" | "themes" | "previewTheme" | "openThemes" | "askOwn";
 type Place = { course: DemoClass; screen: DemoScreen };
-type DemoState = Place & { trail: Place[]; last: Record<DemoClass, "chat" | "new"> };
-const initial: DemoState = { course: "film", screen: "home", trail: [], last: { film: "chat", stats: "chat" } };
+type HomeScreen = "home" | "chat" | "new" | "excerpt";
+type DemoState = Place & {
+  trail: Place[];
+  last: Record<DemoClass, "chat" | "new">;
+  libraryReturn: HomeScreen;
+};
+const initial: DemoState = { course: "film", screen: "home", trail: [], last: { film: "chat", stats: "chat" }, libraryReturn: "home" };
 const touchRegions: Record<string, Partial<Record<Action, number[]>>> = touchMap;
 
 function move(state: DemoState, action: Action): DemoState {
   const here = { course: state.course, screen: state.screen };
   const previous = state.trail[state.trail.length - 1];
   switch (action) {
-    case "close": return { ...state, ...(previous ?? { course: state.course, screen: "home" }), trail: state.trail.slice(0, -1) };
-    case "home": case "tabHome": return { ...state, screen: "home", trail: [] };
+    case "close": case "clearSearch":
+      return { ...state, ...(previous ?? { course: state.course, screen: "home" }), trail: state.trail.slice(0, -1) };
+    case "closeDrawer": return { ...state, ...(state.trail[0] ?? { course: state.course, screen: "home" }), trail: [] };
+    case "home": case "rootHome": return { ...state, screen: "home", trail: [] };
+    case "tabHome": return { ...state, screen: state.libraryReturn, trail: [] };
     case "film": case "stats": {
-      if (state.screen === "classList") return { ...state, course: action, screen: "home", trail: [] };
-      if (action === state.course && previous) return { ...state, ...previous, trail: state.trail.slice(0, -1) };
-      const origin = previous?.screen ?? "home";
-      const screen = origin === "home" || origin === "documents" ? origin : state.last[action];
-      return { ...state, course: action, screen, trail: [] };
+      const origin = state.trail[0]?.screen ?? "home";
+      const same = action === state.course;
+      const screen = same || origin === "home" || origin === "documents" ? origin : state.last[action];
+      const libraryReturn = same || state.libraryReturn === "home" ? state.libraryReturn : state.last[action];
+      return { ...state, course: action, screen, libraryReturn, trail: [] };
     }
-    case "classes": return { ...state, screen: "drawer", trail: [...state.trail, here] };
-    case "classesTab": return { ...state, screen: "classList", trail: [] };
+    case "classes": {
+      const drawer = here.screen === "home" ? "drawer" : here.screen === "documents" ? "libraryDrawer" : "chatDrawer";
+      return { ...state, screen: drawer, trail: [here] };
+    }
+    case "manage": return { ...state, screen: "classList" };
+    case "search": return { ...state, screen: "search", trail: [...state.trail, here] };
+    case "foundChat": return { ...state, course: "stats", screen: "chat", last: { ...state.last, stats: "chat" }, trail: [] };
     case "progress": case "themes": return { ...state, screen: action, trail: [{ course: state.course, screen: "home" }] };
     case "previewTheme": return { ...state, screen: "observatory", trail: [...state.trail, here] };
     case "documents": {
-      if (state.screen === "chat" || state.screen === "excerpt" || state.screen === "new") {
-        return { ...state, screen: "readingList", trail: [...state.trail, here] };
-      }
-      return { ...state, screen: "documents", trail: [] };
+      const libraryReturn = here.screen === "chat" || here.screen === "new" || here.screen === "excerpt" ? here.screen : "home";
+      return { ...state, screen: "documents", libraryReturn, trail: [] };
     }
     case "expand": return { ...state, screen: "excerpt" };
     case "collapse": return { ...state, screen: "chat" };
@@ -53,23 +64,25 @@ function move(state: DemoState, action: Action): DemoState {
 
 const hints: Record<DemoScreen, string> = {
   home: "Swipe left for chat. Tap the class name to switch subjects.",
-  drawer: "Choose a class to see its readings and conversations.",
-  classList: "Choose a class to open its Home.",
+  drawer: "Choose a class or open a recent conversation.",
+  chatDrawer: "Choose a class or open a recent conversation.",
+  libraryDrawer: "Choose a class to see its readings.",
+  search: "Open the matching conversation in Applied Statistics.",
+  classList: "Choose a course or close the class manager.",
   chat: "Tap the source beneath the answer to see the evidence.",
   excerpt: "Open page 2 to check the passage in the handout.",
   page: "Read the highlighted passage or open the complete handout.",
   new: "Try the sample question, or open one of the class readings.",
-  documents: "Choose a handout to read the original PDF.",
-  readingList: "Open a reading, or tap Done to return to the conversation.",
+  documents: "Choose a handout or use Home to return to your work.",
   progress: "See the achievements this student has earned.",
   themes: "Study points unlock new illustrations for Home.",
   observatory: "Preview the artwork and colours before spending study points.",
 };
 const shortcuts: Record<DemoScreen, Action[]> = {
-  home: ["classes", "chat"], drawer: ["film", "stats"], classList: ["film", "stats"],
+  home: ["classes", "chat"], drawer: ["film", "stats"], chatDrawer: ["film", "stats"], libraryDrawer: ["film", "stats"],
+  search: ["foundChat", "clearSearch"], classList: ["film", "stats"],
   chat: ["expand", "home"], excerpt: ["page", "collapse"], page: ["mainFile", "close"],
   new: ["question", "documents"], documents: ["mainFile", "otherFile"],
-  readingList: ["mainFile", "close"],
   progress: ["themes", "close"], themes: ["previewTheme", "close"], observatory: ["close"],
 };
 
@@ -88,11 +101,12 @@ export default function RagScholarFigure() {
   const { course, screen } = state;
   const c = demoClasses[course];
   const info = demoScreenInfo(course, screen);
-  const shot = desktop ? imageRoot + "desktop-citation.webp" : demoImage(course, screen);
+  const shot = desktop ? imageRoot + "desktop-citation.webp" : demoImage(course, screen) + "?v=12";
   const regions = touchRegions[course + "-" + screen] ?? {};
   const labels: Record<Action, string> = {
-    classes: "Switch class", classesTab: "Classes", home: "Back to Home", tabHome: "Home", resume: "Resume chat", chat: c.chat,
-    new: "Start a new chat", documents: "Class documents", close: screen === "page" ? "Back to the citation" : screen === "readingList" ? "Return to chat" : "Close",
+    classes: "Switch class", manage: "Manage classes", home: "Back to Home", rootHome: "Home", tabHome: "Home", resume: "Resume chat", chat: c.chat,
+    new: "Start a new chat", documents: "Library", close: screen === "page" ? "Back to the citation" : "Close",
+    search: "Try a search for cinema", foundChat: "The cinema survey in Applied Statistics", clearSearch: "Close search", closeDrawer: "Close class switcher",
     film: demoClasses.film.name, stats: demoClasses.stats.name, expand: "Show citation", collapse: "Close citation",
     page: "Open cited page", question: "Try the sample question", mainFile: c.main + " (PDF)", otherFile: c.other + " (PDF)",
     create: "Create a class in the live app", upload: "Upload your files in the live app",
@@ -116,10 +130,9 @@ export default function RagScholarFigure() {
       if (dx < 0) action = "resume";
       else if (fromEdge) action = "classes";
     }
-    else if (screen === "drawer" && dx < 0) action = "close";
-    else if (["new", "chat", "excerpt"].includes(screen) && dx > 0) {
-      action = fromEdge ? "classes" : "home";
-    }
+    else if (screen === "documents" && fromEdge && dx > 0) action = "classes";
+    else if (["drawer", "chatDrawer", "libraryDrawer", "search"].includes(screen) && dx < 0) action = "closeDrawer";
+    else if (["new", "chat", "excerpt"].includes(screen) && dx > 0) action = "home";
     if (action) { swiped.current = true; act(action); }
   }
   function control(action: Action, box?: number[]) {
@@ -152,7 +165,7 @@ export default function RagScholarFigure() {
       onKeyDown={e => {
         if (!expanded && e.key === "Escape" && screen !== "home") {
           e.preventDefault();
-          act(state.trail.length ? "close" : "home");
+          act(state.trail.length ? "close" : screen === "documents" ? "tabHome" : "home");
         }
       }}>
       <div className="scholar-screen">

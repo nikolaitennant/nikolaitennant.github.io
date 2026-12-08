@@ -18,7 +18,7 @@ export const demoClasses = {
 } as const;
 
 export type DemoClass = keyof typeof demoClasses;
-export const demoScreens = ["home", "drawer", "classList", "chat", "excerpt", "page", "new", "documents", "readingList", "progress", "themes", "observatory"] as const;
+export const demoScreens = ["home", "drawer", "chatDrawer", "libraryDrawer", "search", "classList", "chat", "excerpt", "page", "new", "documents", "progress", "themes", "observatory"] as const;
 export type DemoScreen = typeof demoScreens[number];
 export const imageRoot = "/projects/rag-scholar/";
 
@@ -43,15 +43,16 @@ export function demoViewId(course: DemoClass, screen: DemoScreen) {
 export function demoScreenInfo(course: DemoClass, screen: DemoScreen) {
   const c = demoClasses[course];
   switch (screen) {
-    case "home": return { title: c.name + " · Home", fact: "The illustrated Home shows learning progress and the recent chat “" + c.chat + "”. Swipe left for chat, or tap the class name to switch courses." };
-    case "drawer": return { title: "Classes", fact: "The class drawer opens from the leading edge of Home. Film Editing and Applied Statistics each have their own readings and chat history." };
-    case "classList": return { title: "Your classes", fact: "The Classes tab lists the two courses and recent chats for the selected class. Selecting a course opens its Home." };
+    case "home": return { title: c.name + " · Home", fact: "Home shows learning progress and the recent chat “" + c.chat + "”. New chat starts a question in this class, and Library opens its readings. Swipe left to resume the current conversation." };
+    case "drawer": case "chatDrawer": case "libraryDrawer":
+      return { title: "Classes", fact: "The class switcher shows Film Editing, Applied Statistics and the recent conversations for " + c.name + ". Search finds chats across courses." };
+    case "search": return { title: "Search classes and chats", fact: "Searching for “cinema” in the class switcher finds The cinema survey in Applied Statistics." };
+    case "classList": return { title: "Manage classes", fact: "Manage classes lists the student’s courses. A student can add a class, change its details or open it here." };
     case "chat": return { title: c.chat, fact: c.question + " " + c.answer + " Open the source beneath the answer to check it." };
     case "excerpt": return { title: "Cited passage", fact: "The expanded citation quotes " + c.main + ", page 2. “" + c.passage + "”" };
     case "page": return { title: "Original PDF · page 2", fact: "The original “" + c.main + "” handout is open at the cited passage on page 2. The full two-page PDF is available to read." };
     case "new": return { title: c.name + " · New chat", fact: "The new conversation shows both class readings. The sample question is “" + c.question + "”" };
-    case "documents": return { title: c.name + " · Documents", fact: "This class contains “" + c.main + "” and “" + c.other + "”. Both original handouts are available to open." };
-    case "readingList": return { title: c.name + " · Class readings", fact: "The document sheet opens over the conversation. It lists “" + c.main + "” and “" + c.other + "”. Done returns to the same chat." };
+    case "documents": return { title: c.name + " · Library", fact: "The Library holds “" + c.main + "” and “" + c.other + "”. Open either handout, switch classes here, or tap Home to return to your work." };
     case "progress": return { title: "Learning progress", fact: "Home opens a record of the student’s earned points and study achievements. The Themes tab shows what those points can unlock." };
     case "themes": return { title: "Themes", fact: "The themes gallery shows illustrated choices for the student’s workspace. Study points and unlocked themes belong to the student across their classes." };
     case "observatory": return { title: "Observatory · Theme preview", fact: "The native theme sheet previews Observatory’s artwork and colours. The student can decide whether to spend their earned points to use it." };

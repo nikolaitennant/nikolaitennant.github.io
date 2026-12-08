@@ -4,12 +4,12 @@ import Image from "next/image";
 import { ArrowRight, ExternalLink, Maximize2 } from "lucide-react";
 import { useReducer, useRef, useState, useSyncExternalStore, type PointerEvent } from "react";
 import { ragScholar } from "@/data/portfolio";
-import { demoClasses, demoImage, demoScreenInfo, demoViewId, imageRoot, type DemoClass, type DemoScreen } from "@/data/ragScholarDemo";
+import { demoClasses, demoImage, demoScreenInfo, themeOriginals, demoViewId, imageRoot, type DemoClass, type DemoScreen } from "@/data/ragScholarDemo";
 import touchMap from "@/data/ragScholarTouches.json";
 
 type Action = "classes" | "manage" | "home" | "rootHome" | "tabHome" | "resume" | "chat" | "new" | "documents" | "close"
   | "film" | "stats" | "expand" | "collapse" | "page" | "question" | "mainFile" | "otherFile" | "create" | "upload"
-  | "search" | "foundChat" | "clearSearch" | "closeDrawer" | "progress" | "themes" | "previewTheme" | "previewReadingRoom" | "previewCherryGrove" | "previewNightCircuit" | "openThemes" | "askOwn" | "readings";
+  | "artwork" | "search" | "foundChat" | "clearSearch" | "closeDrawer" | "progress" | "themes" | "previewTheme" | "previewReadingRoom" | "previewCherryGrove" | "previewNightCircuit" | "openThemes" | "askOwn" | "readings";
 type Place = { course: DemoClass; screen: DemoScreen };
 type HomeScreen = "home" | "chat" | "new" | "excerpt";
 type DemoState = Place & {
@@ -65,7 +65,7 @@ function move(state: DemoState, action: Action): DemoState {
 }
 
 const hints: Record<DemoScreen, string> = {
-  home: "Tap the chat button or swipe left to open the conversation.",
+  home: "Swipe left for the class chat or right for the class list.",
   drawer: "Choose a class or open a recent conversation.",
   chatDrawer: "Choose a class or open a recent conversation.",
   libraryDrawer: "Choose a class to see its readings.",
@@ -77,11 +77,11 @@ const hints: Record<DemoScreen, string> = {
   new: "Try the sample question or tap the reading count to open the class library.",
   documents: "Choose a handout or use Home to return to your work.",
   progress: "See the achievements this student has earned.",
-  themes: "Tap a theme to see it on this class’s Home.",
+  themes: "Tap a theme to preview it in chat.",
   readingRoom: "Reading Room is included with every class.",
-  observatory: "Preview the observatory on the class banner.",
-  cherryGrove: "Preview the cherry grove on the class banner.",
-  nightCircuit: "Preview the night tram on the class banner.",
+  observatory: "The chat preview uses Apollo 8’s Earthrise photograph.",
+  cherryGrove: "See Hiroshige’s flowering cherry branch in the chat preview.",
+  nightCircuit: "See the 1942 photograph of Chicago at twilight.",
 };
 const shortcuts: Record<DemoScreen, Action[]> = {
   home: ["resume", "classes"], drawer: ["film", "stats"], chatDrawer: ["film", "stats"], libraryDrawer: ["film", "stats"],
@@ -115,12 +115,12 @@ export default function RagScholarFigure() {
   const info = demoScreenInfo(course, screen);
   const homeWithNewChat = screen === "home" && state.last[course] === "new";
   const iphoneShot = demoImage(course, homeWithNewChat ? "homeNew" : screen, dark ? "dark" : "light");
-  const shot = desktop ? imageRoot + "desktop-citation.webp" : iphoneShot + "?v=17";
+  const shot = desktop ? imageRoot + "desktop-citation.webp" : iphoneShot + "?v=18";
   const regions = touchRegions[course + "-" + screen] ?? {};
   const labels: Record<Action, string> = {
     classes: "Switch class", manage: "Manage classes", home: "Back to Home", rootHome: "Home", tabHome: "Home", resume: "Open class chat", chat: c.chat,
     new: "Start a new chat", documents: "Library", readings: "View the class readings", close: screen === "page" ? "Back to the citation" : "Close",
-    search: "Try a search for cinema", foundChat: "The cinema survey in Applied Statistics", clearSearch: "Close search", closeDrawer: "Close class switcher",
+    artwork: "Open the original artwork", search: "Try a search for cinema", foundChat: "The cinema survey in Applied Statistics", clearSearch: "Close search", closeDrawer: "Close class switcher",
     film: demoClasses.film.name, stats: demoClasses.stats.name, expand: "Show citation", collapse: "Close citation",
     page: "Open cited page", question: "Try the sample question", mainFile: c.main + " (PDF)", otherFile: c.other + " (PDF)",
     create: "Create a class in the live app", upload: "Upload your files in the live app",
@@ -138,25 +138,27 @@ export default function RagScholarFigure() {
     gesture.current = null;
     if (!start || start.id !== event.pointerId) return;
     const dx = event.clientX - start.x, dy = event.clientY - start.y;
-    if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.7) return;
+    if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
     // A short horizontal drag should leave the control beneath the finger alone.
     swiped.current = true;
-    if (Math.abs(dx) < 48) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    if (Math.abs(dx) < Math.min(bounds.width * 0.16, 70)) return;
     let action: Action | undefined;
-    const fromEdge = start.x - event.currentTarget.getBoundingClientRect().left < 28;
-    if (screen === "home") {
-      if (dx < 0) action = "resume";
-      else if (fromEdge) action = "classes";
-    }
-    else if (screen === "documents" && fromEdge && dx > 0) action = "classes";
+    const fromLeadingThird = start.x - bounds.left <= bounds.width / 3;
+    if (screen === "home") action = dx < 0 ? "resume" : "classes";
+    else if (screen === "documents" && dx > 0) action = "classes";
     else if (["drawer", "chatDrawer", "libraryDrawer", "search"].includes(screen) && dx < 0) action = "closeDrawer";
-    else if (["new", "chat", "excerpt"].includes(screen) && dx > 0) action = "home";
+    else if (["new", "chat", "excerpt"].includes(screen) && dx > 0) action = fromLeadingThird ? "classes" : "home";
     if (action) act(action);
   }
   function control(action: Action, box?: number[]) {
     const label = labels[action];
     const style = box ? { left: box[0] * 100 + "%", top: box[1] * 100 + "%", width: box[2] * 100 + "%", height: box[3] * 100 + "%" } : undefined;
     const shared = { className: box ? "scholar-hotspot" : "scholar-demo-action", style, "aria-label": label, title: label };
+    if (action === "artwork" && screen in themeOriginals) {
+      const original = themeOriginals[screen as keyof typeof themeOriginals];
+      return <a key={action} {...shared} href={original} target="_blank" rel="noreferrer">{!box && label}</a>;
+    }
     const pdf = action === "mainFile" || action === "otherFile";
     if (pdf || action === "create" || action === "upload" || action === "askOwn" || action === "openThemes") {
       const file = action === "otherFile" ? c.otherFile : c.mainFile;

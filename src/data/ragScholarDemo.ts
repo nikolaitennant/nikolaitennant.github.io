@@ -32,6 +32,13 @@ export function demoImage(course: DemoClass, screen: DemoScreen | "homeNew", app
   return imageRoot + "iphone/" + course + "-" + screen + ".webp";
 }
 
+export const themeOriginals = {
+  readingRoom: "https://commons.wikimedia.org/wiki/File:LOC_Main_Reading_Room_Highsmith.jpg",
+  observatory: "https://commons.wikimedia.org/wiki/File:AS08-14-2383.jpg",
+  cherryGrove: "https://commons.wikimedia.org/wiki/File:Sumida_River,_the_Wood_of_the_Water_God,_at_Masaki_LACMA_M.66.35.5.jpg",
+  nightCircuit: "https://commons.wikimedia.org/wiki/File:Departure_yard_at_twilight,_Chicago,_Illinois_fsac1a34651u.jpg",
+} as const;
+
 export function demoViewId(course: DemoClass, screen: DemoScreen) {
   if (course === "film") {
     if (screen === "home") return "rag-home";
@@ -45,8 +52,8 @@ export function demoScreenInfo(course: DemoClass, screen: DemoScreen) {
   const c = demoClasses[course];
   switch (screen) {
     case "home": {
-      const artwork = course === "film" ? "a film-editing bench with two reels" : "a Galton board and a scatterplot";
-      return { title: c.name + " · Home", fact: "The banner shows " + artwork + ". Tap the main chat button or swipe left to open the current conversation. Recent chats include “" + c.chat + "”. New chat opens a fresh question." };
+      const artwork = course === "film" ? "Eadweard Muybridge’s photographic sequence of a horse in motion" : "Florence Nightingale’s 1858 diagram of mortality in the British Army";
+      return { title: c.name + " · Home", fact: "The banner shows " + artwork + ". Swipe right to see classes or left to open the current conversation. Learning progress shows earned points above recent chats, including “" + c.chat + "”. New chat opens a fresh question." };
     }
     case "drawer": case "chatDrawer": case "libraryDrawer":
       return { title: "Classes", fact: "The class switcher shows Film Editing, Applied Statistics and the recent conversations for " + c.name + ". Search finds chats across courses." };
@@ -58,10 +65,10 @@ export function demoScreenInfo(course: DemoClass, screen: DemoScreen) {
     case "new": return { title: c.name + " · New chat", fact: "The question field opens beneath a link to the two readings in the class library. In this demo the sample question is “" + c.question + "”" };
     case "documents": return { title: c.name + " · Library", fact: "The Library holds “" + c.main + "” and “" + c.other + "”. Open either handout, switch classes here, or tap Home to return to your work." };
     case "progress": return { title: "Learning progress", fact: "Home opens a record of the student’s earned points and study achievements. The Themes tab shows what those points can unlock." };
-    case "themes": return { title: "Themes", fact: "The gallery shows four illustrated study settings. Tap a cover to see how it looks on this class’s Home. Earned points and unlocked themes follow the student across classes." };
-    case "readingRoom": return { title: "Reading Room · Theme preview", fact: "The included theme leaves the subject illustration in its original colours on " + c.name + " Home." };
-    case "observatory": return { title: "Observatory · Theme preview", fact: "A telescope dome on a moonlit ridge appears beside the class illustration. The theme costs 10 study points." };
-    case "cherryGrove": return { title: "Cherry Grove · Theme preview", fact: "A flowering cherry bough and a still pond appear beside the class illustration. The theme costs 15 study points." };
-    case "nightCircuit": return { title: "Night Circuit · Theme preview", fact: "An amber-lit tram crosses the dark city beside the class illustration. The theme costs 20 study points." };
+    case "themes": return { title: "Themes", fact: "The gallery shows four themes with original photographs and prints. Tap a cover to preview its chat colours and artwork. Earned points and unlocked themes follow the student across classes." };
+    case "readingRoom": return { title: "Reading Room · Theme preview", fact: "The gallery photograph shows the Library of Congress Main Reading Room. The included theme gives the chat a quiet paper background in " + c.name + "." };
+    case "observatory": return { title: "Observatory · Theme preview", fact: "The chat preview pairs Apollo 8’s Earthrise photograph with a blue background and softly twinkling stars. The theme costs 10 study points." };
+    case "cherryGrove": return { title: "Cherry Grove · Theme preview", fact: "A cherry branch from Hiroshige’s Sumida River woodblock print fills the corner of the chat. A few petals drift through the live app. The theme costs 15 study points." };
+    case "nightCircuit": return { title: "Night Circuit · Theme preview", fact: "Jack Delano’s 1942 photograph of a Chicago railway yard appears in the corner of the chat, with green accents on the controls. The theme costs 20 study points." };
   }
 }

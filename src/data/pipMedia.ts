@@ -8,7 +8,7 @@ export const pipMedia = [
   { id: "rag-answer", topic: "rag-scholar", label: "RAG Scholar · Cited answer", src: "/projects/rag-scholar/ios-answer.webp", href: "/projects/#rag-scholar",
     caption: "The Film Editing answer cites page 2 of Picture cuts and sound bridges. The station bell starts 18 frames before the cut, a lead of 0.75 seconds at 24 frames per second." },
   { id: "rag-home", topic: "rag-scholar", label: "RAG Scholar · Class home", src: "/projects/rag-scholar/ios-home.webp", href: "/projects/#rag-scholar",
-    caption: "Film Editing opens on an illustrated editing bench. Tap the chat button or swipe left to return to the station bell conversation. Applied Statistics has its own illustration and class readings." },
+    caption: "Film Editing opens with Muybridge’s photographs of a galloping horse. Swipe left to return to the station bell conversation or right to switch classes. Applied Statistics shows Florence Nightingale’s 1858 mortality chart." },
   { id: "senid-results", topic: "senid", label: "SenID · Cross-species results", src: "/research/senid/resnet-results.png", href: "/research/#senid-results",
     caption: "The results compare the cell classifier across training and test species. Mouse-to-human transfer reached 0.848 ROC AUC." },
   { id: "senid-cell", topic: "senid", label: "SenID · Microscopy", src: "/research/senid/senescent.jpg", href: "/research/#senid",

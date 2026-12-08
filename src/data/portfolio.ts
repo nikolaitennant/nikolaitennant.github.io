@@ -227,13 +227,13 @@ export const programmingLanguages = ["Python", "SQL", "R", "Rust", "TypeScript",
 
 export const skillAreas = [
   { area: "Multi-agent orchestration and retrieval", tools: ["Model Context Protocol (MCP)", "LangGraph", "LangChain", "FAISS"], work: [
-    { place: "AlphaX", href: "/experience/#naturealpha", text: "I build tools for web discovery and extraction, and write the logic that decides when agents use them or revisit an incomplete investigation." },
+    { place: "AlphaX", href: "/experience/#naturealpha", text: "I designed and built the multi-agent system that extracts and validates AlphaX’s asset-location data: the tools its agents work with, and the orchestration that decides when they use them or revisit an incomplete investigation." },
     { place: "RAG Scholar", href: "/projects/#rag-scholar", text: "The retrieval-augmented generation (RAG) service I built links an answer to its source passage and page." },
     { place: "Pip", href: "/#pip", text: "The bird on this site uses model tool calls to look up evidence, choose a research figure and guide a visitor through the relevant pages." },
     { place: "dunnhumby", href: "/experience/#dunnhumby", text: "Built a natural language generation system that explains retail performance in writing." },
   ] },
   { area: "Modelling and evaluation", tools: ["scikit-learn", "PyTorch", "TensorFlow", "SHAP"], work: [
-    { place: "AlphaX", href: "/experience/#naturealpha", text: "I use probabilistic record matching to link operators to corporate groups, and geospatial checks to assess whether coordinates fit the site they describe." },
+    { place: "AlphaX", href: "/experience/#naturealpha", text: "I use probabilistic entity resolution to link operators to corporate groups. A second set of agents validates every file, checking each record’s logic as well as its location against satellite imagery and map data, among other methods and tools." },
     { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "Used autoencoders and data from five million customers to model which phones Tesco Mobile should stock." },
     { place: "SenID", href: "/research/#senid-results", text: "Tested how well a computer vision model trained on images of mouse nuclei recognised senescence in human cells." },
   ] },

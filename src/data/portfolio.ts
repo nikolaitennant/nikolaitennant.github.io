@@ -40,7 +40,7 @@ export const experience = [
       "My current focus at AlphaX is its asset-location data. I designed and built the multi-agent system that extracts and validates it for large financial institutions. I write the orchestration code that decides how agents divide a company investigation, which tools they use, and what evidence they need to link an operating site to a company.",
     story: [
       "The agents work with tools I wrote for each stage. They profile the company and its subsidiaries, research its websites and filings, and match what they find against registries and map databases. A fund might hold shares in a mining group while a registry lists a mine under its local operator’s name, so the matching is probabilistic and weighs the evidence linking that operator to the group. Other tools classify each asset, place it on the map, remove duplicates, and send agents back when part of the group’s operations is unaccounted for.",
-      "A second set of agents then validates every file before an analyst sees it, checking each record’s logic as well as its location against satellite imagery and map data. I also built, with our platform engineer, the review and delivery platform and cloud services that run many companies in parallel, compare versions of the system against benchmarks and release new ones. We have run 600 companies in a weekend, where validating that many by hand took three weeks. A fund can join the delivered records to its holdings to see which companies depend on mines in water-stressed regions.",
+      "A second set of agents then validates every file before an analyst sees it, checking each record’s logic as well as its location against satellite imagery and map data. I also built, with our platform engineer, the review and delivery platform and cloud services that run many companies in parallel, compare versions of the system against benchmarks and release new ones. We have run 600 companies in a weekend. By hand, extracting one company can take a day, and validating that many took three weeks. A fund can join the delivered records to its holdings to see which companies depend on mines in water-stressed regions.",
     ],
     product: { name: "Read AlphaX’s published methodology", href: "https://alphax.ai/asset-location-data.html#process" },
     technologies: ["Python", "Multi-agent orchestration", "Statistical modelling", "Geospatial validation"],
@@ -227,13 +227,13 @@ export const programmingLanguages = ["Python", "SQL", "R", "Rust", "TypeScript",
 
 export const skillAreas = [
   { area: "Multi-agent orchestration and retrieval", tools: ["Model Context Protocol (MCP)", "LangGraph", "LangChain", "FAISS"], work: [
-    { place: "AlphaX", href: "/experience/#naturealpha", text: "I designed and built the multi-agent system that extracts and validates AlphaX’s asset-location data: the tools its agents work with, and the orchestration that decides when they use them or revisit an incomplete investigation." },
+    { place: "AlphaX", href: "/experience/#naturealpha", text: "I wrote the tools the extraction and validation agents work with, and the orchestration that decides when they use them or revisit an incomplete investigation." },
     { place: "RAG Scholar", href: "/projects/#rag-scholar", text: "The retrieval-augmented generation (RAG) service I built links an answer to its source passage and page." },
     { place: "Pip", href: "/#pip", text: "The bird on this site uses model tool calls to look up evidence, choose a research figure and guide a visitor through the relevant pages." },
     { place: "dunnhumby", href: "/experience/#dunnhumby", text: "Built a natural language generation system that explains retail performance in writing." },
   ] },
   { area: "Modelling and evaluation", tools: ["scikit-learn", "PyTorch", "TensorFlow", "SHAP"], work: [
-    { place: "AlphaX", href: "/experience/#naturealpha", text: "I use probabilistic entity resolution to link operators to corporate groups. A second set of agents validates every file, checking each record’s logic as well as its location against satellite imagery and map data, among other methods and tools." },
+    { place: "AlphaX", href: "/experience/#naturealpha", text: "Probabilistic entity resolution links operators to corporate groups. Validation checks each record’s logic and location, among other methods and tools." },
     { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "Used autoencoders and data from five million customers to model which phones Tesco Mobile should stock." },
     { place: "SenID", href: "/research/#senid-results", text: "Tested how well a computer vision model trained on images of mouse nuclei recognised senescence in human cells." },
   ] },

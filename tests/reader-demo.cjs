@@ -67,6 +67,8 @@ test("the recorded iPhone library and class switcher are reachable from each cou
       new: ["rootHome", "documents", "readings", "askOwn"],
       drawer: ["film", "stats", "manage", "close"],
       libraryDrawer: ["film", "stats", "manage", "close"],
+      themes: ["previewReadingRoom", "previewTheme", "previewCherryGrove", "previewNightCircuit"],
+      readingRoom: ["close"], observatory: ["close"], cherryGrove: ["close"], nightCircuit: ["close"],
     };
     for (const [screen, actions] of Object.entries(expected)) {
       const name = course + "-" + screen;

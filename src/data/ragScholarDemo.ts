@@ -18,7 +18,7 @@ export const demoClasses = {
 } as const;
 
 export type DemoClass = keyof typeof demoClasses;
-export const demoScreens = ["home", "drawer", "chatDrawer", "libraryDrawer", "search", "classList", "chat", "excerpt", "page", "new", "documents", "progress", "themes", "observatory"] as const;
+export const demoScreens = ["home", "drawer", "chatDrawer", "libraryDrawer", "search", "classList", "chat", "excerpt", "page", "new", "documents", "progress", "themes", "readingRoom", "observatory", "cherryGrove", "nightCircuit"] as const;
 export type DemoScreen = typeof demoScreens[number];
 export const imageRoot = "/projects/rag-scholar/";
 
@@ -58,7 +58,10 @@ export function demoScreenInfo(course: DemoClass, screen: DemoScreen) {
     case "new": return { title: c.name + " · New chat", fact: "The question field opens beneath a link to the two readings in the class library. In this demo the sample question is “" + c.question + "”" };
     case "documents": return { title: c.name + " · Library", fact: "The Library holds “" + c.main + "” and “" + c.other + "”. Open either handout, switch classes here, or tap Home to return to your work." };
     case "progress": return { title: "Learning progress", fact: "Home opens a record of the student’s earned points and study achievements. The Themes tab shows what those points can unlock." };
-    case "themes": return { title: "Themes", fact: "Each preview keeps the class subject in view. Look to the edge of the illustration to see the theme’s setting. Study points and unlocked themes belong to the student across their classes." };
-    case "observatory": return { title: "Observatory · Theme preview", fact: "The preview places the class beside the Observatory’s night sky. The student can decide whether to spend their earned points to use it." };
+    case "themes": return { title: "Themes", fact: "The gallery shows four illustrated study settings. Tap a cover to see how it looks on this class’s Home. Earned points and unlocked themes follow the student across classes." };
+    case "readingRoom": return { title: "Reading Room · Theme preview", fact: "The included theme leaves the subject illustration in its original colours on " + c.name + " Home." };
+    case "observatory": return { title: "Observatory · Theme preview", fact: "A telescope dome on a moonlit ridge appears beside the class illustration. The theme costs 10 study points." };
+    case "cherryGrove": return { title: "Cherry Grove · Theme preview", fact: "A flowering cherry bough and a still pond appear beside the class illustration. The theme costs 15 study points." };
+    case "nightCircuit": return { title: "Night Circuit · Theme preview", fact: "An amber-lit tram crosses the dark city beside the class illustration. The theme costs 20 study points." };
   }
 }

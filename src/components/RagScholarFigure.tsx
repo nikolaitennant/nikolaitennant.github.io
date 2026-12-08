@@ -10,7 +10,7 @@ import touchMap from "@/data/ragScholarTouches.json";
 
 type Action = "classes" | "manage" | "home" | "rootHome" | "tabHome" | "resume" | "chat" | "new" | "documents" | "close"
   | "film" | "stats" | "expand" | "collapse" | "page" | "question" | "mainFile" | "otherFile" | "create" | "upload"
-  | "search" | "foundChat" | "clearSearch" | "closeDrawer" | "progress" | "themes" | "previewTheme" | "openThemes" | "askOwn" | "readings";
+  | "search" | "foundChat" | "clearSearch" | "closeDrawer" | "progress" | "themes" | "previewTheme" | "previewReadingRoom" | "previewCherryGrove" | "previewNightCircuit" | "openThemes" | "askOwn" | "readings";
 type Place = { course: DemoClass; screen: DemoScreen };
 type HomeScreen = "home" | "chat" | "new" | "excerpt";
 type DemoState = Place & {
@@ -45,7 +45,10 @@ function move(state: DemoState, action: Action): DemoState {
     case "search": return { ...state, screen: "search", trail: [...state.trail, here] };
     case "foundChat": return { ...state, course: "stats", screen: "chat", last: { ...state.last, stats: "chat" }, trail: [] };
     case "progress": case "themes": return { ...state, screen: action, trail: [{ course: state.course, screen: "home" }] };
-    case "previewTheme": return { ...state, screen: "observatory", trail: [...state.trail, here] };
+    case "previewReadingRoom": case "previewTheme": case "previewCherryGrove": case "previewNightCircuit": {
+      const screens = { previewReadingRoom: "readingRoom", previewTheme: "observatory", previewCherryGrove: "cherryGrove", previewNightCircuit: "nightCircuit" } as const;
+      return { ...state, screen: screens[action], trail: [...state.trail, here] };
+    }
     case "documents": case "readings": {
       const libraryReturn = here.screen === "chat" || here.screen === "new" || here.screen === "excerpt" ? here.screen : "home";
       return { ...state, screen: "documents", libraryReturn, trail: [] };
@@ -75,15 +78,18 @@ const hints: Record<DemoScreen, string> = {
   new: "Try the sample question or tap the reading count to open the class library.",
   documents: "Choose a handout or use Home to return to your work.",
   progress: "See the achievements this student has earned.",
-  themes: "Preview this class in a different colour palette.",
-  observatory: "Preview the artwork and colours before spending study points.",
+  themes: "Tap a theme to see it on this class’s Home.",
+  readingRoom: "Reading Room is included with every class.",
+  observatory: "Preview the observatory on the class banner.",
+  cherryGrove: "Preview the cherry grove on the class banner.",
+  nightCircuit: "Preview the night tram on the class banner.",
 };
 const shortcuts: Record<DemoScreen, Action[]> = {
   home: ["resume", "classes"], drawer: ["film", "stats"], chatDrawer: ["film", "stats"], libraryDrawer: ["film", "stats"],
   search: ["foundChat", "clearSearch"], classList: ["film", "stats"],
   chat: ["expand", "home"], excerpt: ["page", "collapse"], page: ["mainFile", "close"],
   new: ["question", "readings"], documents: ["mainFile", "otherFile"],
-  progress: ["themes", "close"], themes: ["previewTheme", "close"], observatory: ["close"],
+  progress: ["themes", "close"], themes: ["previewTheme", "close"], readingRoom: ["close"], observatory: ["close"], cherryGrove: ["close"], nightCircuit: ["close"],
 };
 
 function watchAppearance(onChange: () => void) {
@@ -111,7 +117,7 @@ export default function RagScholarFigure() {
   const info = demoScreenInfo(course, screen);
   const homeWithNewChat = screen === "home" && state.last[course] === "new";
   const iphoneShot = demoImage(course, homeWithNewChat ? "homeNew" : screen, dark ? "dark" : "light");
-  const shot = desktop ? imageRoot + "desktop-citation.webp" : iphoneShot + "?v=16";
+  const shot = desktop ? imageRoot + "desktop-citation.webp" : iphoneShot + "?v=17";
   const regions = touchRegions[course + "-" + screen] ?? {};
   const labels: Record<Action, string> = {
     classes: "Switch class", manage: "Manage classes", home: "Back to Home", rootHome: "Home", tabHome: "Home", resume: "Open class chat", chat: c.chat,
@@ -120,7 +126,8 @@ export default function RagScholarFigure() {
     film: demoClasses.film.name, stats: demoClasses.stats.name, expand: "Show citation", collapse: "Close citation",
     page: "Open cited page", question: "Try the sample question", mainFile: c.main + " (PDF)", otherFile: c.other + " (PDF)",
     create: "Create a class in the live app", upload: "Upload your files in the live app",
-    progress: "Learning progress", themes: "View themes", previewTheme: "Preview Observatory",
+    progress: "Learning progress", themes: "View themes", previewTheme: "Preview Observatory", previewReadingRoom: "Preview Reading Room",
+    previewCherryGrove: "Preview Cherry Grove", previewNightCircuit: "Preview Night Circuit",
     openThemes: "Choose a theme in the live app", askOwn: "Ask your own question in RAG Scholar",
   };
   function act(action: Action) {

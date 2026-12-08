@@ -1621,6 +1621,8 @@ html:not(.dark) .ghost-guide { --guide-ink: #4e4c36; --guide-bubble: #e7dfcc; --
 .retail-figure { max-width: 24rem; margin-top: 0.8rem; color: hsl(var(--foreground) / .78); }
 .retail-figure svg { display: block; width: 100%; height: auto; }
 .retail-figure figcaption { color: hsl(var(--muted-foreground)); font-size: .76rem; }
+.work-stories .retail-figure { max-width: 27rem; margin: 1.6rem auto 0; }
+.work-stories .retail-figure figcaption { margin-top: .3rem; text-align: center; }
 .system-figure { max-width: 27rem; margin-block: 1rem .4rem; }
 .system-figure .system-down { display: none; }
 @media (min-width: 1100px) {

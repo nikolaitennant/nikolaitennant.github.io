@@ -13,15 +13,29 @@ type TerrainViewer = HTMLElement & {
 };
 const orbit = "26deg 39deg 90%";
 
-export default function MineSite({ site, onClose }: { site: Site; onClose: () => void }) {
+// `origin` is where on the page the view grows out of and shrinks back into: the globe.
+export default function MineSite({ site, onClose, origin }: { site: Site; onClose: () => void; origin?: () => DOMRect | undefined }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const model = useRef<TerrainViewer>(null);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const [asking, setAsking] = useState(false);
   const image = "/models/" + site.id + "-satellite.webp";
   useEffect(() => {
-    dialog.current?.showModal();
+    const el = dialog.current;
+    if (el) {
+      el.showModal();
+      // The view grows out of the globe. A modal dialog sits in the middle of the window, so the globe's offset
+      // from the middle is how far the view starts from its place.
+      const from = origin?.();
+      if (from) {
+        el.style.setProperty("--from-x", from.left + from.width / 2 - window.innerWidth / 2 + "px");
+        el.style.setProperty("--from-y", from.top + from.height / 2 - window.innerHeight / 2 + "px");
+        el.style.setProperty("--from-scale", String(Math.max(0.25, Math.min(1, from.width / el.offsetWidth))));
+      }
+      el.dataset.motion = "in";
+    }
     let active = true;
     import("@google/model-viewer")
       .then(() => {
@@ -33,34 +47,58 @@ export default function MineSite({ site, onClose }: { site: Site; onClose: () =>
     return () => {
       active = false;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
     const el = model.current;
     if (!el) return;
-    const fail = () => setFailed(true);
+    const fail = () => setFailed(true),
+      show = () => setLoaded(true);
     el.addEventListener("error", fail);
-    return () => el.removeEventListener("error", fail);
+    el.addEventListener("load", show);
+    return () => {
+      el.removeEventListener("error", fail);
+      el.removeEventListener("load", show);
+    };
   }, [ready]);
+  // Closing plays the opening backwards, then the dialog closes and the globe takes over.
+  function shut() {
+    const el = dialog.current;
+    if (!el?.open || el.dataset.motion === "out") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return el.close();
+    el.dataset.motion = "out";
+    window.setTimeout(() => el.close(), 230);
+  }
 
   return (
-    <dialog ref={dialog} data-pip-view={site.id} className="mine-dialog" aria-labelledby="mine-title" onClose={onClose}>
+    <dialog ref={dialog} data-pip-view={site.id} className="mine-dialog" aria-labelledby="mine-title"
+      onClose={onClose}
+      onCancel={(event) => {
+        event.preventDefault();
+        shut();
+      }}
+    >
       <header className="mine-heading">
         <div>
           <p className="work-credit">{site.region}</p>
           <h3 id="mine-title">{site.name}</h3>
         </div>
-        <button aria-label="Close mine view" onClick={() => dialog.current?.close()}>
+        <button aria-label="Close mine view" onClick={shut}>
           <X size={22} />
         </button>
       </header>
       <div className="mine-layout">
         <div>
-          <div className="mine-scene">
-            {ready && !failed ? (
+          <div className="mine-scene" data-loaded={loaded || undefined}>
+            {/* The flat image stands in only if the model fails or is slow to arrive; the model fades in over it. */}
+            {(failed || !loaded) && (
+              <img className="mine-poster" data-wait={!failed || undefined} src={image} alt={"Satellite view of " + site.name} />
+            )}
+            {ready &&
+              !failed &&
               createElement("model-viewer", {
                 ref: model,
                 src: "/models/" + site.id + ".glb",
-                poster: image,
                 alt: "Interactive satellite terrain of " + site.name,
                 "camera-controls": true,
                 "touch-action": "pan-y",
@@ -72,10 +110,7 @@ export default function MineSite({ site, onClose }: { site: Site; onClose: () =>
                 "shadow-intensity": "0.24",
                 exposure: "1",
                 "tone-mapping": "neutral",
-              })
-            ) : (
-              <img className="mine-poster" src={image} alt={"Satellite view of " + site.name} />
-            )}
+              })}
             {ready && !failed && (
               <div className="mine-view-controls">
                 <button aria-label="Zoom mine in" onClick={() => model.current?.zoom(1)}>
@@ -125,7 +160,7 @@ export default function MineSite({ site, onClose }: { site: Site; onClose: () =>
         {asking && <GhostGuide mine={site.id} />}
       </details>
       <div className="mine-foot">
-        <button className="work-link" onClick={() => dialog.current?.close()}>
+        <button className="work-link" onClick={shut}>
           <ArrowLeft size={14} aria-hidden="true" /> Back to globe
         </button>
         <details>

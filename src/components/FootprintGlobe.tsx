@@ -305,6 +305,7 @@ export default function FootprintGlobe() {
       const next = s.ground + (s.arrived ? "!" : approaching ? ">" : "<");
       if (next !== label) {
         label = next;
+        if (s.arrived) void import("@google/model-viewer").catch(() => {}); // a press on the mine opens its full view
         setStop({ site: mineSites[s.ground], arrived: s.arrived, approaching });
       }
     };
@@ -383,6 +384,7 @@ export default function FootprintGlobe() {
       if (made && node) made.resize(node.clientWidth, Math.min(window.devicePixelRatio || 1, 2));
       ground.current = made ? seen : undefined;
       hurry.current = false;
+      void import("@google/model-viewer").catch(() => {}); // so the full view's own 3D is ready when the flight ends
       const start = performance.now();
       const animate = (now: number) => {
         const ms = hurry.current ? fly + tip : now - start;
@@ -563,20 +565,44 @@ export default function FootprintGlobe() {
     setCell(undefined);
     setTouring(true);
   }
+  // Back from a mine's full view. After a flight the globe is still down at the mine, so it pulls back out through
+  // the satellite views and turns to where it was.
   function back() {
     setSite(undefined);
     setDestination("");
-    travelling.current = false;
-    ground.current = undefined;
     if (canvas.current) canvas.current.style.opacity = "";
     if (mineCanvas.current) mineCanvas.current.style.opacity = "";
-    surface.current?.style.removeProperty("--tour-globe");
-    update(beforeFlight.current);
     requestAnimationFrame(() => {
       (focusReturn.current?.isConnected ? focusReturn.current : surface.current)?.focus({
         preventScroll: true,
       });
     });
+    const node = surface.current,
+      from = current.current,
+      to = beforeFlight.current;
+    const settle = () => {
+      ground.current = undefined;
+      travelling.current = false;
+      node?.style.removeProperty("--tour-globe");
+      update(to);
+    };
+    if (!ground.current || from.zoom < to.zoom * 1.05 || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return settle();
+    const delta = ((to.longitude - from.longitude + 540) % 360) - 180,
+      climb = to.latitude - from.latitude,
+      length = 620 + 90 * Math.log(from.zoom / to.zoom),
+      start = performance.now();
+    const pull = (now: number) => {
+      const t = Math.min(1, (now - start) / length);
+      if (t === 1) return settle();
+      // away from the mine quickly, then gently out to the whole globe as it turns back
+      const turn = smoother((t - 0.2) / 0.8),
+        zoom = Math.exp(Math.log(from.zoom) + (Math.log(to.zoom) - Math.log(from.zoom)) * (1 - Math.pow(1 - t, 3)));
+      node?.style.setProperty("--tour-globe", String(pinsShow(zoom)));
+      update({ longitude: from.longitude + delta * turn, latitude: from.latitude + climb * turn, zoom });
+      frame.current = requestAnimationFrame(pull);
+    };
+    frame.current = requestAnimationFrame(pull);
   }
 
   return (
@@ -735,7 +761,7 @@ export default function FootprintGlobe() {
         </a>{" "}
         <a href="https://creativecommons.org/licenses/by/4.0/">Both CC BY 4.0</a>
       </figcaption>
-      {site && <MineSite site={site} onClose={back} />}
+      {site && <MineSite site={site} onClose={back} origin={() => surface.current?.getBoundingClientRect()} />}
     </figure>
   );
 }

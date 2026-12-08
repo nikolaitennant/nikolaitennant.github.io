@@ -1642,18 +1642,27 @@ html:not(.dark) .ghost-guide { --guide-ink: #4e4c36; --guide-bubble: #e7dfcc; --
 .mine-dialog { position: fixed; margin: auto; width: min(61rem,calc(100vw - 1.5rem)); max-height: 92svh; overflow-y: auto; overscroll-behavior: contain; padding: clamp(1rem,2.5vw,2rem); background: hsl(var(--background)); color: hsl(var(--foreground)); text-align: left; border: 1px solid hsl(var(--border)); border-radius: .6rem; }
 .mine-dialog::backdrop { background: rgb(8 15 15 / .8); }
 @media (prefers-reduced-motion: no-preference) {
-  .mine-dialog[open] { animation: mine-open 320ms cubic-bezier(.2,.7,.2,1); }
-  .mine-dialog[open]::backdrop { animation: mine-veil 320ms ease-out; }
+  .mine-dialog[data-motion="in"] { animation: mine-open 520ms cubic-bezier(.16,.84,.24,1) both; }
+  .mine-dialog[data-motion="in"]::backdrop { animation: mine-veil 520ms ease-out both; }
+  .mine-dialog[data-motion="out"] { animation: mine-close 240ms cubic-bezier(.5,0,.8,.5) both; }
+  .mine-dialog[data-motion="out"]::backdrop { animation: mine-unveil 240ms ease-in both; }
+  .mine-dialog[data-motion="in"] :is(.mine-heading,.mine-info,.mine-foot,.mine-ask,.mine-view-hint) { animation: mine-settle 520ms ease-out 160ms both; }
 }
-@keyframes mine-open { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+@keyframes mine-open { from { opacity: 0; transform: translate(var(--from-x,0px),var(--from-y,12px)) scale(var(--from-scale,.98)); } }
+@keyframes mine-close { to { opacity: 0; transform: translate(var(--from-x,0px),var(--from-y,12px)) scale(var(--from-scale,.98)); } }
 @keyframes mine-veil { from { opacity: 0; } }
+@keyframes mine-unveil { to { opacity: 0; } }
+@keyframes mine-settle { from { opacity: 0; } }
 .mine-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: .95rem; }
 .mine-dialog .mine-heading h3 { max-width: none; margin: .2rem 0 0; font-size: clamp(1.65rem,3vw,2.6rem); line-height: 1.04; font-weight: 620; letter-spacing: -.045em; }
 .mine-heading button, .mine-view-controls button { display: grid; width: 2.65rem; height: 2.65rem; place-items: center; flex: none; }
 .mine-layout { display: grid; gap: 1.1rem 1.6rem; }
 .mine-layout > div { min-width: 0; }
 .mine-scene { position: relative; height: clamp(14rem,37svh,22rem); border-radius: .3rem; background: #29302e; overflow: hidden; }
-.mine-scene model-viewer, .mine-poster { width: 100%; height: 100%; display: block; object-fit: cover; --poster-color: #29302e; }
+.mine-scene model-viewer, .mine-poster { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; --poster-color: transparent; }
+.mine-scene model-viewer { opacity: 0; transition: opacity .55s ease; }
+.mine-scene[data-loaded] model-viewer { opacity: 1; }
+.mine-poster[data-wait] { animation: mine-veil .5s ease .9s both; }
 .mine-view-controls { display: flex; position: absolute; right: .5rem; bottom: .5rem; background: #18211eee; color: #f4efe5; border-radius: .3rem; }
 .mine-view-hint { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .12rem .7rem; margin-top: .45rem; color: hsl(var(--muted-foreground)); font-size: .75rem; }
 .mine-info { border-top: 1px solid hsl(var(--border)); padding-top: .8rem; }

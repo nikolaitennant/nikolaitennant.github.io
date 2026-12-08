@@ -115,7 +115,7 @@ export default function RagScholarFigure() {
   const info = demoScreenInfo(course, screen);
   const homeWithNewChat = screen === "home" && state.last[course] === "new";
   const iphoneShot = demoImage(course, homeWithNewChat ? "homeNew" : screen, dark ? "dark" : "light");
-  const shot = desktop ? imageRoot + "desktop-citation.webp" : iphoneShot + "?v=18";
+  const shot = desktop ? imageRoot + "desktop-citation.webp" : iphoneShot + "?v=19";
   const regions = touchRegions[course + "-" + screen] ?? {};
   const labels: Record<Action, string> = {
     classes: "Switch class", manage: "Manage classes", home: "Back to Home", rootHome: "Home", tabHome: "Home", resume: "Open class chat", chat: c.chat,

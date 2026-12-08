@@ -51,10 +51,8 @@ export function demoViewId(course: DemoClass, screen: DemoScreen) {
 export function demoScreenInfo(course: DemoClass, screen: DemoScreen) {
   const c = demoClasses[course];
   switch (screen) {
-    case "home": {
-      const artwork = course === "film" ? "Eadweard Muybridge’s photographic sequence of a horse in motion" : "Florence Nightingale’s 1858 diagram of mortality in the British Army";
-      return { title: c.name + " · Home", fact: "The banner shows " + artwork + ". Swipe right to see classes or left to open the current conversation. Learning progress shows earned points above recent chats, including “" + c.chat + "”. New chat opens a fresh question." };
-    }
+    case "home":
+      return { title: c.name + " · Home", fact: "The greeting and chat button appear first. Swipe right to see classes or left to open the current conversation. Learning progress shows earned points above recent chats, including “" + c.chat + "”." };
     case "drawer": case "chatDrawer": case "libraryDrawer":
       return { title: "Classes", fact: "The class switcher shows Film Editing, Applied Statistics and the recent conversations for " + c.name + ". Search finds chats across courses." };
     case "search": return { title: "Search classes and chats", fact: "Searching for “cinema” in the class switcher finds The cinema survey in Applied Statistics." };

@@ -123,7 +123,10 @@ export default function RagScholarFigure() {
     gesture.current = null;
     if (!start || start.id !== event.pointerId) return;
     const dx = event.clientX - start.x, dy = event.clientY - start.y;
-    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.7) return;
+    if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.7) return;
+    // A short horizontal drag should leave the control beneath the finger alone.
+    swiped.current = true;
+    if (Math.abs(dx) < 48) return;
     let action: Action | undefined;
     const fromEdge = start.x - event.currentTarget.getBoundingClientRect().left < 28;
     if (screen === "home") {
@@ -133,7 +136,7 @@ export default function RagScholarFigure() {
     else if (screen === "documents" && fromEdge && dx > 0) action = "classes";
     else if (["drawer", "chatDrawer", "libraryDrawer", "search"].includes(screen) && dx < 0) action = "closeDrawer";
     else if (["new", "chat", "excerpt"].includes(screen) && dx > 0) action = "home";
-    if (action) { swiped.current = true; act(action); }
+    if (action) act(action);
   }
   function control(action: Action, box?: number[]) {
     const label = labels[action];

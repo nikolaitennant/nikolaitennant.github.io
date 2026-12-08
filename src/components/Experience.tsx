@@ -8,6 +8,7 @@ import { education, experience } from "@/data/portfolio";
 import Education from "./Education";
 import GhostArtwork from "./ghost/GhostArtwork";
 import RetailFigure from "./RetailFigure";
+import SystemFigure from "./SystemFigure";
 
 const roleIcons: Record<string, typeof Microscope> = {
   "singh-lab": Microscope,
@@ -39,6 +40,7 @@ function Role({ id }: { id: string }) {
     <p>{role.description}</p>
     {role.story ? role.story.map(paragraph => <p key={paragraph}>{paragraph}</p>) :
       <ul className="timeline-facts">{role.highlights.map(item => <li key={item.label}>{item.text}</li>)}</ul>}
+    {id === "naturealpha" && <SystemFigure />}
     {role.product && <div className="station-links">
       <a href={role.product.href} className="work-link">{role.product.name} <ArrowUpRight size={14} aria-hidden="true" /></a>
       <Link className="degree-project" href="/#asset-globe">

@@ -1621,6 +1621,15 @@ html:not(.dark) .ghost-guide { --guide-ink: #4e4c36; --guide-bubble: #e7dfcc; --
 .retail-figure { max-width: 24rem; margin-top: 0.8rem; color: hsl(var(--foreground) / .78); }
 .retail-figure svg { display: block; width: 100%; height: auto; }
 .retail-figure figcaption { color: hsl(var(--muted-foreground)); font-size: .76rem; }
+.system-figure { max-width: 27rem; margin-block: 1rem .4rem; }
+.system-figure .system-down { display: none; }
+@media (min-width: 1100px) {
+  .timeline-content:has(> .system-figure) { display: grid; grid-template-columns: minmax(0, 1fr) 12.5rem; column-gap: 2rem; max-width: none; }
+  .timeline-content:has(> .system-figure) > * { grid-column: 1; }
+  .timeline-content:has(> .system-figure) > .system-figure { grid-column: 2; grid-row: 2 / span 2; align-self: center; margin: 0; }
+  .system-figure .system-across { display: none; }
+  .system-figure .system-down { display: block; }
+}
 .globe-stage { position: relative; }
 .globe-pin { position: absolute; transform: translate(-50%,-80%); display: grid; min-width: 2rem; min-height: 1.8rem; place-items: center; color: #172927; background: #f5eacc; border: 1px solid #364e49; border-radius: .32rem; font-size: .7rem; font-weight: 700; }
 .globe-pin::after { content: ""; position: absolute; width: .38rem; height: .38rem; bottom: -.22rem; background: #f5eacc; border-right: 1px solid #364e49; border-bottom: 1px solid #364e49; transform: rotate(45deg); }

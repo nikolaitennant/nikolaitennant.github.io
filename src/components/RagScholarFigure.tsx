@@ -10,7 +10,7 @@ import touchMap from "@/data/ragScholarTouches.json";
 
 type Action = "classes" | "manage" | "home" | "rootHome" | "tabHome" | "resume" | "chat" | "new" | "documents" | "close"
   | "film" | "stats" | "expand" | "collapse" | "page" | "question" | "mainFile" | "otherFile" | "create" | "upload"
-  | "search" | "foundChat" | "clearSearch" | "closeDrawer" | "progress" | "themes" | "previewTheme" | "openThemes" | "askOwn";
+  | "search" | "foundChat" | "clearSearch" | "closeDrawer" | "progress" | "themes" | "previewTheme" | "openThemes" | "askOwn" | "readings";
 type Place = { course: DemoClass; screen: DemoScreen };
 type HomeScreen = "home" | "chat" | "new" | "excerpt";
 type DemoState = Place & {
@@ -46,7 +46,7 @@ function move(state: DemoState, action: Action): DemoState {
     case "foundChat": return { ...state, course: "stats", screen: "chat", last: { ...state.last, stats: "chat" }, trail: [] };
     case "progress": case "themes": return { ...state, screen: action, trail: [{ course: state.course, screen: "home" }] };
     case "previewTheme": return { ...state, screen: "observatory", trail: [...state.trail, here] };
-    case "documents": {
+    case "documents": case "readings": {
       const libraryReturn = here.screen === "chat" || here.screen === "new" || here.screen === "excerpt" ? here.screen : "home";
       return { ...state, screen: "documents", libraryReturn, trail: [] };
     }
@@ -63,7 +63,7 @@ function move(state: DemoState, action: Action): DemoState {
 }
 
 const hints: Record<DemoScreen, string> = {
-  home: "Swipe left for chat. Tap the class name to switch subjects.",
+  home: "Tap the chat button or swipe left to open the conversation.",
   drawer: "Choose a class or open a recent conversation.",
   chatDrawer: "Choose a class or open a recent conversation.",
   libraryDrawer: "Choose a class to see its readings.",
@@ -72,17 +72,17 @@ const hints: Record<DemoScreen, string> = {
   chat: "Tap the source beneath the answer to see the evidence.",
   excerpt: "Open page 2 to check the passage in the handout.",
   page: "Read the highlighted passage or open the complete handout.",
-  new: "Try the sample question, or open one of the class readings.",
+  new: "Try the sample question or tap the reading count to open the class library.",
   documents: "Choose a handout or use Home to return to your work.",
   progress: "See the achievements this student has earned.",
-  themes: "Study points unlock new illustrations for Home.",
+  themes: "Preview this class in a different colour palette.",
   observatory: "Preview the artwork and colours before spending study points.",
 };
 const shortcuts: Record<DemoScreen, Action[]> = {
-  home: ["classes", "chat"], drawer: ["film", "stats"], chatDrawer: ["film", "stats"], libraryDrawer: ["film", "stats"],
+  home: ["resume", "classes"], drawer: ["film", "stats"], chatDrawer: ["film", "stats"], libraryDrawer: ["film", "stats"],
   search: ["foundChat", "clearSearch"], classList: ["film", "stats"],
   chat: ["expand", "home"], excerpt: ["page", "collapse"], page: ["mainFile", "close"],
-  new: ["question", "documents"], documents: ["mainFile", "otherFile"],
+  new: ["question", "readings"], documents: ["mainFile", "otherFile"],
   progress: ["themes", "close"], themes: ["previewTheme", "close"], observatory: ["close"],
 };
 
@@ -101,11 +101,13 @@ export default function RagScholarFigure() {
   const { course, screen } = state;
   const c = demoClasses[course];
   const info = demoScreenInfo(course, screen);
-  const shot = desktop ? imageRoot + "desktop-citation.webp" : demoImage(course, screen) + "?v=12";
+  const homeWithNewChat = screen === "home" && state.last[course] === "new";
+  const iphoneShot = homeWithNewChat ? imageRoot + "iphone/" + course + "-homeNew.webp" : demoImage(course, screen);
+  const shot = desktop ? imageRoot + "desktop-citation.webp" : iphoneShot + "?v=15";
   const regions = touchRegions[course + "-" + screen] ?? {};
   const labels: Record<Action, string> = {
-    classes: "Switch class", manage: "Manage classes", home: "Back to Home", rootHome: "Home", tabHome: "Home", resume: "Resume chat", chat: c.chat,
-    new: "Start a new chat", documents: "Library", close: screen === "page" ? "Back to the citation" : "Close",
+    classes: "Switch class", manage: "Manage classes", home: "Back to Home", rootHome: "Home", tabHome: "Home", resume: "Open class chat", chat: c.chat,
+    new: "Start a new chat", documents: "Library", readings: "View the class readings", close: screen === "page" ? "Back to the citation" : "Close",
     search: "Try a search for cinema", foundChat: "The cinema survey in Applied Statistics", clearSearch: "Close search", closeDrawer: "Close class switcher",
     film: demoClasses.film.name, stats: demoClasses.stats.name, expand: "Show citation", collapse: "Close citation",
     page: "Open cited page", question: "Try the sample question", mainFile: c.main + " (PDF)", otherFile: c.other + " (PDF)",

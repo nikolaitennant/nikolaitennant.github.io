@@ -57,12 +57,14 @@ test("Swift search ranks distinct matching words, including an unmatched query",
 
 test("the recorded iPhone library and class switcher are reachable from each course and conversation", () => {
   for (const course of ["film", "stats"]) {
+    const freshHome = readFileSync(require.resolve("../public/projects/rag-scholar/iphone/" + course + "-homeNew.webp"));
+    assert.equal(freshHome.toString("ascii", 8, 12), "WEBP");
     const expected = {
-      home: ["classes", "documents", "new", "chat"],
+      home: ["classes", "documents", "resume", "new", "chat"],
       documents: ["classes", "tabHome", "mainFile", "otherFile"],
       chat: ["home", "rootHome", "documents", "classes", "expand"],
       excerpt: ["rootHome", "documents", "page"],
-      new: ["rootHome", "documents", "askOwn"],
+      new: ["rootHome", "documents", "readings", "askOwn"],
       drawer: ["film", "stats", "manage", "close"],
       libraryDrawer: ["film", "stats", "manage", "close"],
     };

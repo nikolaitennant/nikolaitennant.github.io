@@ -43,7 +43,10 @@ export function demoViewId(course: DemoClass, screen: DemoScreen) {
 export function demoScreenInfo(course: DemoClass, screen: DemoScreen) {
   const c = demoClasses[course];
   switch (screen) {
-    case "home": return { title: c.name + " · Home", fact: "Home shows learning progress and the recent chat “" + c.chat + "”. New chat starts a question in this class, and Library opens its readings. Swipe left to resume the current conversation." };
+    case "home": {
+      const artwork = course === "film" ? "a film-editing bench with two reels" : "a Galton board and a scatterplot";
+      return { title: c.name + " · Home", fact: "The banner shows " + artwork + ". Tap the main chat button or swipe left to open the current conversation. Recent chats include “" + c.chat + "”. New chat opens a fresh question." };
+    }
     case "drawer": case "chatDrawer": case "libraryDrawer":
       return { title: "Classes", fact: "The class switcher shows Film Editing, Applied Statistics and the recent conversations for " + c.name + ". Search finds chats across courses." };
     case "search": return { title: "Search classes and chats", fact: "Searching for “cinema” in the class switcher finds The cinema survey in Applied Statistics." };
@@ -51,10 +54,10 @@ export function demoScreenInfo(course: DemoClass, screen: DemoScreen) {
     case "chat": return { title: c.chat, fact: c.question + " " + c.answer + " Open the source beneath the answer to check it." };
     case "excerpt": return { title: "Cited passage", fact: "The expanded citation quotes " + c.main + ", page 2. “" + c.passage + "”" };
     case "page": return { title: "Original PDF · page 2", fact: "The original “" + c.main + "” handout is open at the cited passage on page 2. The full two-page PDF is available to read." };
-    case "new": return { title: c.name + " · New chat", fact: "The new conversation shows both class readings. The sample question is “" + c.question + "”" };
+    case "new": return { title: c.name + " · New chat", fact: "The question field opens beneath a link to the two readings in the class library. In this demo the sample question is “" + c.question + "”" };
     case "documents": return { title: c.name + " · Library", fact: "The Library holds “" + c.main + "” and “" + c.other + "”. Open either handout, switch classes here, or tap Home to return to your work." };
     case "progress": return { title: "Learning progress", fact: "Home opens a record of the student’s earned points and study achievements. The Themes tab shows what those points can unlock." };
-    case "themes": return { title: "Themes", fact: "The themes gallery shows illustrated choices for the student’s workspace. Study points and unlocked themes belong to the student across their classes." };
+    case "themes": return { title: "Themes", fact: "The gallery previews the same class illustration in each theme’s colours. Study points and unlocked themes belong to the student across their classes." };
     case "observatory": return { title: "Observatory · Theme preview", fact: "The native theme sheet previews Observatory’s artwork and colours. The student can decide whether to spend their earned points to use it." };
   }
 }

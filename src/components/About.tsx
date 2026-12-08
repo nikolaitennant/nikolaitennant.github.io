@@ -20,14 +20,12 @@ export default function About() {
           <p id="brown-fellowship">Alongside history, I earned Brown’s Undergraduate Certificate in Data Fluency. As a Data Science Fellow, I developed a computing and sustainability module with <a href={brownFellowship.facultyProfile}>Dr Karianne Bergen</a> for her course <a href={brownFellowship.course}>Machine Learning for the Earth and Environment</a>. Her <a href={brownFellowship.facultyCv}>faculty CV lists the fellowship on page 7</a> under my earlier name, {brownFellowship.creditedName}. I stayed at Brown for an MSc in Data Science and graduated with a 4.0.</p>
         </div>
         <div className="about-story">
-          <p>After my coursework I spent the summer in Brown’s Singh Lab building TimeFlies. Ananya Pavuluri and I went on to publish <Link href="/research/#timeflies">our study of ageing in fruit flies</Link> as co-first authors. I kept doing research part-time when I joined <Link href="/experience/#dunnhumby-associate">dunnhumby</Link>, where I modelled which phones Tesco Mobile should stock and taught Python and PySpark to new colleagues.</p>
-          <p data-pip-view="alphax">Today I build multi-agent systems at <Link href="/experience/#naturealpha">AlphaX (NatureAlpha)</Link>. My focus is the asset-location data that links companies to the sites they operate. A fund looking at flood risk needs to know whether a factory stands on a floodplain and which company in its portfolio depends on it.</p>
+          <p data-pip-view="alphax">After my coursework I spent the summer in Brown’s Singh Lab building <Link href="/research/#timeflies">TimeFlies</Link>, and kept up the research part-time when I joined <Link href="/experience/#dunnhumby-associate">dunnhumby</Link>. Today I build multi-agent systems at <Link href="/experience/#naturealpha">AlphaX (NatureAlpha)</Link>. The full story is on the <Link href="/experience/">Experience page</Link>.</p>
         </div>
       </>} outside={<>
         <div className="about-story" data-pip-view="outside-work">
-          <p>I love film and a good story. At home I build computers and repair electronics, usually with a soldering iron close by. One of my favourite things I’ve made is a three-dimensional plague doctor’s mask in stained glass.</p>
-          <p>I’m a Chelsea fan. I built a <Link href="/projects/#premier-league">Premier League forecasting model</Link>, so you can see how much faith to put in my football predictions.</p>
-          <p>At Brown I played club lacrosse. We won the D2 regionals and finished fifth at nationals.</p>
+          <p>I’m a big Chelsea fan and I love sport. I played club lacrosse at Brown, where we won the D2 regionals and finished fifth at nationals, and I still spend a lot of time in the gym. I built a <Link href="/projects/#premier-league">Premier League forecasting model</Link>, so you can see how much faith to put in my football predictions.</p>
+          <p>I grew up around film and still love a good story. I also like making things: building computers, fixing electronics, and the odd drawing or painting.</p>
         </div>
         <figure id="art" data-pip-view="art" className="about-art">
           <Image src="/art/baby-octopus.webp" width={756} height={972} alt="My watercolour of red octopuses, lemon and capers" sizes="(max-width: 699px) 35vw, 10rem" />

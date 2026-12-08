@@ -141,7 +141,7 @@ const about: Note = {
   match: /\b(who is (?:he|nikolai)|meet nikolai|about (?:him|nikolai)$|background|his story|about me|outside (?:of )?work|lacrosse|chelsea|films?|movies?|cinema|stained glass|art|watercolou?rs?|octopus|paintings?|solder\w*|electronics|los angeles|sports?|hobb(?:y|ies)|become an? (?:ai )?engineer)\b/i,
   reference: { href: "/about/", label: "About Nikolai" },
   summary: "Nikolai grew up in Los Angeles in a family that worked in film, studied history and data science at Brown, and now works as an AI engineer in London. He supports Chelsea FC, loves film and storytelling, and played club lacrosse at Brown.",
-  details: personalInfo.bio + " His BA in History focused on the Russian Revolution and the emergence of the Soviet Union. Alongside his degree he earned Brown’s Undergraduate Certificate in Data Fluency. He repairs and solders electronics and made a three-dimensional plague doctor’s mask from stained glass. His watercolour Baby Octopus depicts a dish he liked to cook when visiting his grandmother in Australia. His lacrosse team won the D2 regionals and finished fifth at nationals.",
+  details: personalInfo.bio + " His BA in History focused on the Russian Revolution and the emergence of the Soviet Union. Alongside his degree he earned Brown’s Undergraduate Certificate in Data Fluency. He is a Chelsea fan, loves sport and spends a lot of time in the gym. He builds computers and repairs electronics. His watercolour Baby Octopus depicts a dish he liked to cook when visiting his grandmother in Australia. His lacrosse team won the D2 regionals and finished fifth at nationals.",
 };
 const career: Note = {
   id: "career",

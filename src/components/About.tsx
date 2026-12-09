@@ -9,8 +9,8 @@ export default function About() {
       <header className="about-mast">
         <div>
           <h1>About me</h1>
-          <p className="about-opening">I’m Nikolai, an AI engineer in London.</p>
-          <p className="about-lede">I grew up in Los Angeles in a family that made films. I went to Brown for history and stayed for data science.</p>
+          <p className="about-opening">I’m Nikolai.</p>
+          <p className="about-lede">I grew up in Los Angeles in a family that made films, went to Brown for history and stayed for data science. Now I’m an AI engineer in London.</p>
         </div>
         <Image src="/nikolai-tennant-garden.webp?v=2" alt="Nikolai Tennant in a garden" width={240} height={240} sizes="(max-width: 699px) 70px, 165px" priority className="about-portrait" />
       </header>

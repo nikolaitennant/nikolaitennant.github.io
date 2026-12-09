@@ -28,6 +28,7 @@ const WavyCanvas: React.FC = () => {
     const isDark = () => document.documentElement.classList.contains("dark");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let visible = true;
+    let pageColour = "";
     const darkColors = ["#1a1a2e", "#16213e", "#0f3460", "#1a1a2e", "#1b1b3a"];
     const lightColors = ["#e8dcc5", "#e5ddca", "#e8decd", "#e6d9c4", "#e9e0ce"];
 
@@ -43,7 +44,7 @@ const WavyCanvas: React.FC = () => {
       frameId = 0;
       if (reducedMotion.matches) ctx.clearRect(0, 0, w, h);
       const dark = isDark();
-      ctx.fillStyle = dark ? "hsl(0, 0%, 2%)" : "hsl(43, 42%, 93%)";
+      ctx.fillStyle = pageColour;
       ctx.globalAlpha = 0.4;
       ctx.fillRect(0, 0, w, h);
       nt += 0.0008;
@@ -65,6 +66,8 @@ const WavyCanvas: React.FC = () => {
     };
     function refresh() {
       cancelAnimationFrame(frameId);
+      // The page colour comes from the theme, so the sky never disagrees with the rest of the page.
+      pageColour = "hsl(" + getComputedStyle(document.documentElement).getPropertyValue("--background").trim() + ")";
       render();
     }
 

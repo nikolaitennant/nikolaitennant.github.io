@@ -115,6 +115,7 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
           onPointerUp={endSwipe}
           onPointerCancel={() => { touchStart.current = undefined; }}
         >
+          {(pathname === "/about/" || pathname === "/experience/") && <div className="page-sky" aria-hidden="true" />}
           {children}
         </main>
         <div ref={pipPosition} className="companion-position"><GhostVisit /></div>

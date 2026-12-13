@@ -1512,9 +1512,12 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
     --arrow-gutter: 2.75rem;
     margin-inline: var(--arrow-gutter);
   }
-  /* Let the waves reach behind the arrows while keeping the text and Pip clear. */
-  .chapter-swipe-surface > .hero-home {
+  /* Extend the backgrounds behind the arrows while keeping the content clear. */
+  .chapter-swipe-surface > .hero-home,
+  .chapter-swipe-surface > .page-sky {
     margin-inline: calc(0px - var(--arrow-gutter));
+  }
+  .chapter-swipe-surface > .hero-home {
     padding-inline: var(--arrow-gutter);
   }
 }

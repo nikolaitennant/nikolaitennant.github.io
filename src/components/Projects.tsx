@@ -17,6 +17,7 @@ export default function Projects() {
   return (
     <section id="projects" aria-labelledby="projects-heading" className="projects-page mx-auto max-w-6xl px-5 sm:px-8">
       <h1 id="projects-heading">Projects</h1>
+      <p className="page-intro">Things I’ve built for fun in my spare time, plus a few favourites from university.</p>
       <nav aria-label="Jump to a project" className="project-index">
         {projectIndex.map(([id, title]) => <a key={id} href={"#" + id}>{title}</a>)}
       </nav>

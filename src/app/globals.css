@@ -1316,6 +1316,7 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
   .hero-paper { font-size: 0.81rem; }
 }
 
+.page-intro { margin-top: .85rem; font-size: clamp(1rem, 1.4vw, 1.15rem); line-height: 1.55; color: hsl(var(--muted-foreground)); text-wrap: balance; }
 .research-mast { padding-top: clamp(2rem, 4.5vw, 4rem); }
 .research-mast h1 { font-size: clamp(2.4rem, 5.4vw, 4.4rem); line-height: 1; font-weight: 650; letter-spacing: -.065em; }
 .research-mast nav { display: flex; flex-wrap: wrap; gap: .45rem clamp(1rem, 4vw, 3.25rem); margin-top: 1.1rem; padding-block: .65rem; border-block: 1px solid hsl(var(--border)); }
@@ -1533,8 +1534,8 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
 .contact-directory > a { display: flex; align-items: baseline; gap: 0.45rem; min-height: 3rem; padding-block: 0.8rem; border-top: 1px solid hsl(var(--border)); font-size: 0.9rem; }
 .contact-directory > a span { margin-left: auto; color: hsl(var(--muted-foreground)); font-size: 0.8rem; }
 .projects-page { padding-block: clamp(2.5rem, 6vw, 5.5rem); }
-.projects-page h1 { margin-bottom: clamp(1.75rem, 3vw, 2.7rem); font-size: clamp(2.6rem, 6.3vw, 5.3rem); font-weight: 650; letter-spacing: -0.07em; line-height: 1; }
-.project-index { display:flex; flex-wrap:wrap; gap:0 1.2rem; margin:-.75rem 0 .9rem; }
+.projects-page h1 { font-size: clamp(2.6rem, 6.3vw, 5.3rem); font-weight: 650; letter-spacing: -0.07em; line-height: 1; }
+.project-index { display:flex; flex-wrap:wrap; gap:0 1.2rem; margin:.8rem 0 .9rem; }
 .project-index a { display:inline-flex; align-items:center; min-height:2.25rem; font-size:.85rem; text-decoration:underline; text-decoration-color:hsl(var(--muted-foreground) / .5); text-underline-offset:.22em; }
 .project-index a:hover, .project-index a:focus-visible { text-decoration-color:currentColor; }
 .projects-page h2 { margin-top: 0.45rem; font-size: clamp(1.7rem, 3.1vw, 2.7rem); font-weight: 630; line-height: 1.08; letter-spacing: -0.05em; }

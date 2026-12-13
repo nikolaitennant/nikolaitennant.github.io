@@ -65,8 +65,9 @@ export default function Publications() {
   return (
     <>
     <header className="research-mast mx-auto max-w-6xl px-5 sm:px-8">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-2">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3">
         <h1>Research</h1>
+        <p className="page-intro w-full min-[360px]:order-last">What can a single cell tell us about ageing?</p>
         <Link href="/contact/#research-profiles" className="work-link">Research profiles <ArrowRight size={14} aria-hidden="true" /></Link>
       </div>
       <nav aria-label="Research contents">

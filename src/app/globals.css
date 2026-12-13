@@ -1584,7 +1584,8 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
 }
 .football-project { display: grid; gap: 1.5rem clamp(2rem, 6vw, 6rem); align-items: center; margin-top: clamp(2.1rem, 5vw, 4rem); border-top: 1px solid hsl(var(--border)); padding-top: clamp(1.6rem, 4vw, 3rem); scroll-margin-top: 7rem; }
 .football-project figure { width: min(100%, 21rem); }
-.landscapes-project figure { width: 100%; max-width: 34rem; }
+.landscapes-project figure { width: 100%; min-width: 0; max-width: 34rem; }
+.landscapes-project .hero-actions { column-gap: 0.75rem; }
 .day-slider-stage { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 0.45rem; background: #0b0e14; }
 .day-slider-stage img { object-fit: cover; }
 .day-slider-controls { display: flex; align-items: center; gap: 0.65rem; margin-top: 0.65rem; }

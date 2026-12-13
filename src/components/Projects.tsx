@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
 import { airbnb, cityStudy, earendil, flowStudio, livingLandscapes, premierLeague, ragScholar } from "@/data/portfolio";
 import Orchestration from "./Orchestration";
 import RagScholarFigure from "./RagScholarFigure";
@@ -69,12 +69,21 @@ export default function Projects() {
         <figure><Link href={airbnb.report}><Image src="/projects/airbnb/regression.webp" width={988} height={557} alt="Predicted versus observed nightly prices for linear and lasso regression, from the team poster" sizes="(max-width: 767px) 85vw, 24rem" /></Link><figcaption>Each dot is one listing. On the red line, the predicted price matches the advertised price.</figcaption></figure>
       </article>
       <article data-pip-view="living-landscapes" id="living-landscapes" aria-labelledby="landscapes-heading" className="football-project landscapes-project">
-        <div><p className="work-credit">Mac app · {landscapeRelease ? "Available for macOS" : "Preview"}</p><h2 id="landscapes-heading">{livingLandscapes.title}</h2>
-          <p className="work-description">{livingLandscapes.origin}</p>
+        <div>
+          <p className="work-credit">{landscapeRelease ? `macOS 13+ · Version ${landscapeRelease.version} · ${landscapeRelease.size}` : "Mac app · Preview"}</p>
+          <h2 id="landscapes-heading">{livingLandscapes.title}</h2>
           <p className="work-description">{livingLandscapes.description}</p>
-          <div className="paper-links">
-            <Link href={landscapePage}>{landscapeRelease ? "Download Living Landscapes" : "Explore Living Landscapes"} <ArrowRight size={15} aria-hidden="true" /></Link>
+          <div className="hero-actions">
+            {landscapeRelease && (
+              <a className="hero-primary" href={landscapeRelease.url}>
+                <Download size={16} aria-hidden="true" /> Download for Mac
+              </a>
+            )}
+            <Link className="work-link" href={landscapePage} aria-describedby="landscapes-heading">
+              Learn more <ArrowRight size={16} aria-hidden="true" />
+            </Link>
           </div>
+          <p className="work-description">{livingLandscapes.origin}</p>
         </div>
         <figure><DaySlider frames={livingLandscapes.dayFrames} label={livingLandscapes.dayLabel} start={livingLandscapes.dayStart} /><figcaption>One day in the Namib dunes, rendered by the app for 21 June in London. Photograph: <a href={livingLandscapes.photoSource}>{livingLandscapes.photoTitle}</a> by {livingLandscapes.photoCredit}, <a href={livingLandscapes.photoLicenseUrl}>{livingLandscapes.photoLicense}</a>, cropped and relit.</figcaption></figure>
       </article>

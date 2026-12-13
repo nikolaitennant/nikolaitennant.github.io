@@ -13,6 +13,27 @@ const { default: worker, PipUsage } = require(join(compiled, "worker/src/index.j
 const { limits } = require(join(compiled, "worker/src/limits.js"));
 const { runPipTurn } = require(join(compiled, "src/lib/pipAgent.js"));
 
+test("Pip can look up the handset research separately from profiling and impact prediction", async () => {
+  const { notesForQuestion } = require(join(compiled, "src/data/ghostNotes.js"));
+  const question = "Why use autoencoders for Tesco Mobile?";
+  assert.equal(notesForQuestion(question, [])[0].id, "tesco-mobile");
+  assert.equal(notesForQuestion("What about repeat purchases?", [])[0].id, "tesco-mobile");
+  assert.equal(notesForQuestion("What did he test for Assortment Impact?", [])[0].id, "dunnhumby");
+  const [retail] = notesForQuestion("What were the two rotations?", []);
+  assert.match(retail.summary, /applied data science and data engineering/);
+  assert.match(retail.summary, /profiling projects.*£829,000/);
+  assert.match(retail.summary, /tests for data loading/);
+  const steps = [];
+  const reply = await runPipTurn({ question, page: "/", scope: "tesco-mobile", history: [] }, async step => {
+    steps.push(step);
+    if (steps.length === 1) return { text: "", calls: [{ name: "lookup_portfolio", arguments: JSON.stringify({ ids: ["tesco-mobile"] }) }] };
+    return { text: "The model used customer embeddings.", calls: [] };
+  });
+  for (const fact of [/limited space/, /repeat purchases/, /grocery assortment/, /five million customers/, /one input/])
+    assert.match(steps[1].input, fact);
+  assert.equal(reply.references[0].href, "/experience/#dunnhumby-associate");
+});
+
 test("Pip can redirect an unrelated request in one model call without opening portfolio tools", async () => {
   let calls = 0;
   const text = "Are you curious about Nikolai’s research or one of the apps he built?";

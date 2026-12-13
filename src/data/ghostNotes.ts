@@ -1,5 +1,5 @@
 import { landscapeFacts, landscapePage } from "./landscapeFacts";
-import { airbnb, cityStudy, earendil, education, experience, flowStudio, personalInfo, premierLeague, programmingLanguages, publication, ragScholar, senidResearch, skillAreas } from "./portfolio";
+import { airbnb, cityStudy, earendil, education, experience, flowStudio, handsetStudy, personalInfo, premierLeague, programmingLanguages, publication, ragScholar, senidResearch, skillAreas } from "./portfolio";
 import { mineSites } from "./mineSites";
 
 export type PortfolioLink = { href: string; label: string };
@@ -26,14 +26,21 @@ const currentRole: Note = {
   summary: "Nikolai is an AI engineer with a research background. His current focus at AlphaX is asset-location data (ALD), one part of the company’s wider nature, climate and geopolitical risk platform for investors. He designed and built the multi-agent system that extracts and validates that data. Its agents work with tools he wrote to profile a company and its subsidiaries, research its websites and filings, match what they find against registries and map databases, classify and geocode each asset and remove duplicates. A second set of agents validates every file before an analyst sees it. With the platform engineer he built the review and delivery platform and cloud services that run many companies in parallel. Financial institutions use the resulting data to link holdings to operating sites.",
   details: roleFacts(experience[0]) + " " + publicMethod,
 };
+const tescoMobile: Note = {
+  id: "tesco-mobile",
+  match: /\b(tesco|handsets?|auto[- ]?encoders?|grocery|groceries|repeat purchases?|assortment(?! impact)|in-store phones?|phone range)\b/i,
+  reference: { href: "/experience/#dunnhumby-associate", label: "Tesco Mobile handset assortment at dunnhumby" },
+  summary: "Nikolai researched how to adapt grocery assortment models to select phones for shops with limited space. Customers rarely buy phones, so there were few repeat purchases to learn from. Autoencoder embeddings from five million customers were one input. The £829,000 in measured business value came from separate customer profiling projects.",
+  details: [handsetStudy.problem, handsetStudy.method].join(" "),
+};
 const retailRoles = experience.filter(role => role.company === "dunnhumby").map(roleFacts).join("\n");
 const retailExamples = skillAreas.flatMap(area => area.work)
   .filter(item => item.place === "dunnhumby" && !retailRoles.includes(item.text));
 const pastRoles: Note = {
   id: "dunnhumby",
-  match: /\b(dunnhumby|tesco|829k|829,?000|5m|promotion|promoted|reporting|customer profiling|product ranking|range planning|impact prediction|previous role)\b/i,
+  match: /\b(dunnhumby|829k|829,?000|5m|rotations?|promotion|promoted|reporting|customer profiling|product ranking|range planning|impact prediction|assortment impact|previous role)\b/i,
   reference: { href: "/experience/#dunnhumby", label: "The dunnhumby roles" },
-  summary: "At dunnhumby, Nikolai progressed from Associate Research Engineer to Research Engineer. He helped rebuild an impact prediction model as a Python package, maintained PySpark pipelines and CI/CD jobs, and built a validation framework. He contributed rules and tests to his team’s reporting system, which combined rules with large language models. He led customer profiling projects that generated over £829,000 in measured business value. His separate Tesco Mobile modelling used data from five million customers.",
+  summary: "Nikolai progressed from Associate Research Engineer to Research Engineer at dunnhumby. He completed rotations in applied data science and data engineering. He led customer profiling projects worth over £829,000 in measured business value. Separately, he adapted grocery assortment models to help Tesco Mobile select a limited in-store range despite infrequent repeat purchases, using autoencoder embeddings from five million customers. He also helped turn a model of how range changes affect sales and profit into a Python package and wrote tests for data loading and calculations.",
   details: [retailRoles, ...retailExamples.map(item => item.text)].join("\n"),
 };
 const research: Note = {
@@ -190,7 +197,7 @@ const orcid: Note = {
   summary: "Nikolai Tennant’s ORCID iD is " + personalInfo.orcid.split("/").pop() + ".",
   details: "Nikolai and Ananya Pavuluri are co-first authors of the TimeFlies study. The 2024 bioRxiv preprint and 2026 Scientific Reports article are versions of the same study. " + publication.preprint + " " + publication.doi,
 };
-const namedNotes = [currentRole, pastRoles, research, alzheimers, benchmark, scholarProfile, orcid, rag, senid, experiments, cities, pricing, simulation, flow, landscapes, atlas, ghost];
+const namedNotes = [currentRole, tescoMobile, pastRoles, research, alzheimers, benchmark, scholarProfile, orcid, rag, senid, experiments, cities, pricing, simulation, flow, landscapes, atlas, ghost];
 export const portfolioNotes = [...namedNotes, about, background, methods, toolkit, career, cv, contact];
 
 const commonWords = new Set("the and with how who what which where when why his him her you your for can could would should tell take please show find from about that this work project projects portfolio nikolai tennant".split(" "));

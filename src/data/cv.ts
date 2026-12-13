@@ -1,6 +1,6 @@
 import { education, experience, personalInfo, programmingLanguages, publication, ragScholar, senidResearch } from "./portfolio";
 
-export const cvProfile = "I’m an AI engineer with a research background. At AlphaX, I designed and built the multi-agent system that finds and verifies where companies operate. Our platform engineer and I built the platform for reviewing and delivering that data to financial institutions. At dunnhumby, I built data pipelines and turned research models into software for retail planning. At Brown, I developed the neural network behind TimeFlies and published the study in Scientific Reports as co-first author with Ananya Pavuluri.";
+export const cvProfile = "I’m an AI engineer with a research background. At AlphaX, I designed and built the multi-agent system that finds and verifies where companies operate. Our platform engineer and I built the platform for reviewing and delivering that data to financial institutions. At dunnhumby, I completed rotations in applied data science and data engineering, researching retail models and turning them into software. At Brown, I developed the neural network behind TimeFlies and published the study in Scientific Reports as co-first author with Ananya Pavuluri.";
 
 export const cvLinks = [
   { label: "Portfolio", address: "nikolaitennant.com", href: "https://nikolaitennant.com" },
@@ -23,9 +23,9 @@ const responsibilities: Record<string, string[]> = {
     "Built cost modelling and product ranking modules. Trained new colleagues in Python and PySpark.",
   ],
   "dunnhumby-associate": [
+    "Researched and adapted grocery assortment models to help Tesco Mobile choose which handsets to stock within each shop’s space constraints. With few repeat phone purchases to learn from, I used autoencoder embeddings derived from data on five million customers as one input to the model.",
     "Led customer profiling projects that generated over £829,000 in measured business value.",
-    "Modelled which phones Tesco Mobile should stock, using autoencoder embeddings from five million customers as a key input.",
-    "Rebuilt a research model with a colleague as a Python package to predict how product launches and range changes affect sales and profit. Wrote data preparation code and automated tests.",
+    "Worked with a colleague to turn research code into a Python package that estimated how adding or removing products would affect sales and profit. Wrote automated tests for data loading and the impact calculations.",
     "Moved a product ranking algorithm from an API into a Python module and became its main maintainer.",
   ],
 };

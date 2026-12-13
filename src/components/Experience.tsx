@@ -38,6 +38,13 @@ function Role({ id }: { id: string }) {
   return <>
     <p className="employer-context"><a href={role.companyUrl}>{role.company}<ArrowUpRight size={13} aria-hidden="true" /></a> {role.companyContext}</p>
     <p>{role.description}</p>
+    {"study" in role && role.study && <>
+      <h3 className="timeline-subheading">{role.study.title}</h3>
+      <p>{role.study.problem}</p>
+      <p>{role.study.method}</p>
+      <RetailFigure />
+      <h3 className="timeline-subheading">Other projects at dunnhumby</h3>
+    </>}
     {role.story ? role.story.map(paragraph => <p key={paragraph}>{paragraph}</p>) :
       <ul className="timeline-facts">{role.highlights.map(item => <li key={item.label}>{item.text}</li>)}</ul>}
     {id === "naturealpha" && <SystemFigure />}
@@ -48,7 +55,6 @@ function Role({ id }: { id: string }) {
         <span>Explore an operating site on my public-data globe <ArrowRight size={14} aria-hidden="true" /></span>
       </Link>
     </div>}
-    {id === "dunnhumby-associate" && <RetailFigure />}
     {id === "singh-lab" && <figure className="career-paper" data-pip-view="timeflies-6">
       <Link href="/research/#model-heading" aria-label="Explore the published TimeFlies model">
         <Image src="/research/timeflies/figure-6.webp" width={2008} height={902} sizes="(max-width:600px) 78vw, 350px" alt="Figure 6 compares five model families and diagrams the neural network that predicts donor age." />
@@ -158,7 +164,7 @@ export default function Experience() {
   return <section data-pip-view="career" className="career-path mx-auto max-w-6xl px-5 sm:px-8" id="experience" aria-labelledby="path-heading">
     <header className="path-intro">
       <div className="path-title"><p>Providence <span aria-hidden="true">⟶</span> London</p><h1 id="path-heading">Experience</h1></div>
-      <div className="path-preface"><p>I studied history at Brown University. Since then I’ve built an ageing clock with biologists, helped retailers decide which phones to stock and built AI that finds where companies operate.</p>
+      <div className="path-preface"><p>I studied history at Brown University. Since then I’ve built an ageing clock with biologists, adapted grocery models to help Tesco Mobile choose its handset range and built AI that finds where companies operate.</p>
         <a className="work-link" href="#naturealpha" onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); choose(current, true); }}>My current role at AlphaX <ArrowDown size={15} aria-hidden="true" /></a>
       </div>
       <svg className="path-tide" aria-hidden="true" viewBox="0 0 360 96" preserveAspectRatio="none">

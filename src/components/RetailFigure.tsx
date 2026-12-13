@@ -1,8 +1,8 @@
 export default function RetailFigure() {
   const inputs = [17, 27, 37, 47, 57], hidden = [24, 37, 50];
   return (
-    <figure className="retail-figure">
-      <svg viewBox="-8 0 408 90" role="img" aria-label="Very simplified view of the Tesco Mobile modelling. Data from five million customers fed an autoencoder that produced customer embeddings, one input to the assortment logic that chose the handset range.">
+    <figure className="retail-figure" data-pip-view="tesco-mobile">
+      <svg viewBox="-8 0 408 90" role="img" aria-label="An autoencoder learned embeddings from five million customers’ data. With few repeat purchases to learn from, the assortment model used those embeddings as one input to help select a range of phones for limited shop space.">
         <g fill="none" stroke="currentColor" strokeWidth="1.1">
           {[19, 29, 39, 49].map(y => <path key={y} d={`M12 ${y}h38m4 0h13`} />)}
           <path d="M76 37h23m-4-3 4 3-4 3M207 37h23m-4-3 4 3-4 3M286 37h23m-4-3 4 3-4 3" />
@@ -14,7 +14,7 @@ export default function RetailFigure() {
         </g>
         <g fill="currentColor" fontSize="9.4" textAnchor="middle"><text x="39" y="77">Customer data (5M)</text><text x="155" y="77">Autoencoder embeddings</text><text x="258" y="77">Assortment logic</text><text x="356" y="77">Handset range</text></g>
       </svg>
-      <figcaption>How customer data informed Tesco Mobile’s handset range</figcaption>
+      <figcaption>Customer embeddings were one input to Tesco Mobile’s in-store range model.</figcaption>
     </figure>
   );
 }

@@ -38,13 +38,13 @@ export default function HomeHighlights() {
       <ResearchHighlight />
 
       <div className="work-stories mx-auto max-w-6xl px-5 sm:px-8">
-        <article data-pip-view="dunnhumby">
+        <article data-pip-view="tesco-mobile">
           <p className="work-credit">dunnhumby <span>·</span> 2023–2026</p>
-          <h3>Machine learning in retail</h3>
+          <h3>Which phones should a shop stock?</h3>
           <p className="work-description">
-            I modelled which phones Tesco Mobile should stock using data from five million customers. Separately, I led customer profiling projects that generated over £829,000 in measured business value.
+            A Tesco Mobile shop has limited space, and customers can go years between phones. How do you adapt a grocery model that relies on frequent purchases? I used an autoencoder to learn patterns from five million customers and fed those patterns into the model that helped select the in-store range.
           </p>
-          <Link href="/experience/#dunnhumby-associate" className="work-link">Explore my two roles <ArrowRight size={16} aria-hidden="true" /></Link>
+          <Link href="/experience/#dunnhumby-associate" className="work-link">The Tesco Mobile study <ArrowRight size={16} aria-hidden="true" /></Link>
           <RetailFigure />
         </article>
         <article data-pip-view="rag-scholar" id="projects">

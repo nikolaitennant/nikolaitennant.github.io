@@ -10,7 +10,7 @@ export const personalInfo = {
   orcid: "https://orcid.org/0009-0006-0563-2105",
   openAlex: "https://openalex.org/A5114821001",
   semanticScholar: "https://www.semanticscholar.org/author/Nikolai-Tennant/2332751490",
-  bio: "Nikolai is an AI engineer in London. At AlphaX he designed and built the multi-agent system that finds and validates where companies operate, and built the review and delivery platform with the company’s platform engineer. At dunnhumby he built data pipelines and software for retail planning. At Brown he developed the neural network behind TimeFlies. He still maintains the research software with the Singh Lab. His independent work includes RAG Scholar, a study app for web, iPhone and iPad.",
+  bio: "Nikolai is an AI engineer in London. At AlphaX he designed and built the multi-agent system that finds and validates where companies operate, and built the review and delivery platform with the company’s platform engineer. At dunnhumby he adapted grocery assortment models for Tesco Mobile and built software for retail planning. At Brown he developed the neural network behind TimeFlies. He still maintains the research software with the Singh Lab. His independent work includes RAG Scholar, a study app for web, iPhone and iPad.",
   citizenship: "Dual US/UK citizen",
 };
 
@@ -25,6 +25,12 @@ const dunnhumby = {
   company: "dunnhumby",
   companyUrl: "https://www.dunnhumby.com/who-we-are/",
   companyContext: "helps retailers and brands use shopper data to decide what to stock and how to promote it.",
+};
+
+export const handsetStudy = {
+  title: "Choosing which phones to stock at Tesco Mobile",
+  problem: "Each Tesco Mobile shop had room for only a limited range of handsets. In grocery, we could learn which products customers preferred by looking at what they bought week after week. When people go years between phones, there’s very little repeat purchasing to learn from.",
+  method: "I researched and designed a way to adapt dunnhumby’s grocery assortment models to handset selection. I used an autoencoder to learn patterns in data from five million customers. It represented each customer as a set of numbers called an embedding. Those embeddings were one input to the model that helped us decide which phones to stock in store.",
 };
 
 export const experience = [
@@ -66,14 +72,16 @@ export const experience = [
     title: "Associate Research Engineer",
     ...dunnhumby,
     period: "Sep 2023 – Mar 2025",
-    mapSummary: "Led customer profiling projects that generated over £829,000 in measured business value.",
+    mapSummary: "Adapted grocery assortment models to help Tesco Mobile choose its in-store handset range.",
     description:
-      "I led customer profiling projects that generated over £829,000 in measured business value. In a separate project for Tesco Mobile, I used data from five million customers to model which phones to stock.",
+      "I completed two rotations at dunnhumby, one in applied data science and one in data engineering.",
+    study: handsetStudy,
     highlights: [
-      { label: "Impact prediction", text: "When a shop stops selling a product, how much of that spend shifts to other products? A colleague and I rebuilt the research model behind that estimate as a Python package. I wrote code to load and prepare store and product data and added automated tests for the sales and profit calculations." },
+      { label: "Customer profiling", text: "I led customer profiling projects that generated over £829,000 in measured business value." },
+      { label: "Impact prediction", text: "A colleague and I turned research code into a Python package that estimated how adding or removing products would affect a retailer’s sales and profit. I wrote automated tests to check that the package loaded its inputs correctly and calculated the impact of each change." },
       { label: "Product ranking", text: "I moved a product ranking algorithm out of an API and into a Python module. I separated data preparation from ranking, became the main maintainer and released new features." },
     ],
-    technologies: ["Python", "SQL", "PySpark", "AWS", "GCP", "Data Pipelines"],
+    technologies: ["Python", "SQL", "PySpark", "Autoencoders", "Assortment modelling", "Data pipelines"],
   },
   {
     id: "singh-lab",
@@ -265,12 +273,12 @@ export const skillAreas = [
   ] },
   { area: "Modelling and evaluation", tools: ["scikit-learn", "PyTorch", "TensorFlow", "SHAP"], work: [
     { place: "AlphaX", href: "/experience/#naturealpha", text: "I use probabilistic entity resolution to link local operators to corporate groups and geospatial checks to verify site locations." },
-    { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "I used autoencoder embeddings from five million customers as a key input to a model of which phones Tesco Mobile should stock." },
+    { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "With few repeat phone purchases to learn from, I adapted grocery assortment models to help Tesco Mobile choose a limited in-store range. I used autoencoder embeddings learned from data on five million customers." },
     { place: "SenID", href: "/research/#senid-results", text: "Tested how well a computer vision model trained on images of mouse nuclei recognised senescence in human cells." },
   ] },
   { area: "Data engineering", tools: ["PySpark", "BigQuery", "Google Cloud", "Databricks", "DuckDB", "PostgreSQL", "Data lake ingestion", "Catalogue loading"], work: [
     { place: "AlphaX", href: "/experience/#naturealpha", text: "I built the databases that link each site to its operator and supporting evidence. I also help process the monthly files in BigQuery on Google Cloud." },
-    { place: "dunnhumby", href: "/experience/#dunnhumby", text: "A colleague and I rebuilt an impact prediction model as a Python package. I built the pipeline that prepared store and product data and wrote automated tests. Across projects, I maintained PySpark pipelines and CI/CD jobs." },
+    { place: "dunnhumby", href: "/experience/#dunnhumby", text: "I maintained PySpark pipelines and CI/CD jobs for retail analytics. I built a framework that let teams add model-specific checks to standard tests for missing values, duplicate records and row counts in pandas and PySpark." },
     { place: "Singh Lab", href: "/research/#contribution", text: "The TimeFlies pipeline prepares gene-expression data and compares classifiers on held-out nuclei. Ananya Pavuluri and I used SHAP to trace predictions back to individual genes." },
   ] },
   { area: "Software and infrastructure", tools: ["FastAPI", "React", "Next.js", "HTML", "CSS", "SwiftUI", "Docker", "AWS", "Google Cloud", "Git", "CI/CD"], work: [

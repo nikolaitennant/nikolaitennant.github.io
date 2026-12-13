@@ -71,7 +71,7 @@ export default function Projects() {
         <div><p className="work-credit">Mac app · Personal</p><h2 id="landscapes-heading">{livingLandscapes.title}</h2>
           <p className="work-description">{livingLandscapes.description}</p><p className="work-description">{livingLandscapes.longDescription}</p>
         </div>
-        <figure><DaySlider frames={livingLandscapes.dayFrames} label={livingLandscapes.dayLabel} start={livingLandscapes.dayStart} /><figcaption>One day at Emerald Bay, rendered by the app for 21 June in London. Photograph: <a href={livingLandscapes.photoSource}>{livingLandscapes.photoTitle}</a> by {livingLandscapes.photoCredit}, <a href={livingLandscapes.photoLicenseUrl}>{livingLandscapes.photoLicense}</a>, cropped and relit.</figcaption></figure>
+        <figure><DaySlider frames={livingLandscapes.dayFrames} label={livingLandscapes.dayLabel} start={livingLandscapes.dayStart} /><figcaption>One day in the Namib dunes, rendered by the app for 21 June in London. Photograph: <a href={livingLandscapes.photoSource}>{livingLandscapes.photoTitle}</a> by {livingLandscapes.photoCredit}, <a href={livingLandscapes.photoLicenseUrl}>{livingLandscapes.photoLicense}</a>, cropped and relit.</figcaption></figure>
       </article>
       <article data-pip-view="earendil" id="earendil" aria-labelledby="earendil-heading" className="city-project">
         <div><p className="work-credit">Work in progress · Built with a friend</p><h2 id="earendil-heading">{earendil.title}</h2></div>

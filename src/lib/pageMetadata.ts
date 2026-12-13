@@ -18,8 +18,8 @@ export const senidImage = {
   alt: "Fluorescence microscopy from SenID, showing a cycling human nucleus beside a senescent one.",
 };
 export const livingLandscapesImage = {
-  url: "/projects/living-landscapes/share.jpg", width: 1200, height: 630, type: "image/jpeg",
-  alt: "Sunrise over Emerald Bay on Lake Tahoe, one of the landscapes in Living Landscapes.",
+  url: "/projects/living-landscapes/share-dunes.jpg", width: 1200, height: 630, type: "image/jpeg",
+  alt: "Early light on a Namib sand dune, one of the landscapes in Living Landscapes.",
 };
 export const reportImages: Partial<Record<string, typeof identityImage>> = {
   senid: senidImage,

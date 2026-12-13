@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { airbnb, cityStudy, earendil, flowStudio, livingLandscapes, premierLeague, ragScholar } from "@/data/portfolio";
 import Orchestration from "./Orchestration";
 import RagScholarFigure from "./RagScholarFigure";
+import DaySlider from "./DaySlider";
 
 const projectIndex = [
   ["rag-scholar", ragScholar.title], ["premier-league", "Football forecasts"],
@@ -66,11 +67,11 @@ export default function Projects() {
         </div>
         <figure><Link href={airbnb.report}><Image src="/projects/airbnb/regression.webp" width={988} height={557} alt="Predicted versus observed nightly prices for linear and lasso regression, from the team poster" sizes="(max-width: 767px) 85vw, 24rem" /></Link><figcaption>Each dot is one listing. On the red line, the predicted price matches the advertised price.</figcaption></figure>
       </article>
-      <article data-pip-view="living-landscapes" id="living-landscapes" aria-labelledby="landscapes-heading" className="football-project">
+      <article data-pip-view="living-landscapes" id="living-landscapes" aria-labelledby="landscapes-heading" className="football-project landscapes-project">
         <div><p className="work-credit">Mac app · Personal</p><h2 id="landscapes-heading">{livingLandscapes.title}</h2>
           <p className="work-description">{livingLandscapes.description}</p><p className="work-description">{livingLandscapes.longDescription}</p>
         </div>
-        <figure><Image src={livingLandscapes.image} width={1600} height={1000} alt={livingLandscapes.imageAlt} sizes="(max-width: 767px) 85vw, 24rem" /><figcaption>One of the landscapes: <a href={livingLandscapes.photoSource}>{livingLandscapes.photoTitle}</a> by {livingLandscapes.photoCredit}, <a href={livingLandscapes.photoLicenseUrl}>{livingLandscapes.photoLicense}</a>, cropped.</figcaption></figure>
+        <figure><DaySlider frames={livingLandscapes.dayFrames} label={livingLandscapes.dayLabel} start={livingLandscapes.dayStart} /><figcaption>One day at Emerald Bay, rendered by the app for 21 June in London. Photograph: <a href={livingLandscapes.photoSource}>{livingLandscapes.photoTitle}</a> by {livingLandscapes.photoCredit}, <a href={livingLandscapes.photoLicenseUrl}>{livingLandscapes.photoLicense}</a>, cropped and relit.</figcaption></figure>
       </article>
       <article data-pip-view="earendil" id="earendil" aria-labelledby="earendil-heading" className="city-project">
         <div><p className="work-credit">Work in progress · Built with a friend</p><h2 id="earendil-heading">{earendil.title}</h2></div>

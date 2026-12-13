@@ -112,7 +112,7 @@ const landscapes: Note = {
   id: "living-landscapes",
   match: /\b(living landscapes?|wallpapers?|menu[- ]bar app|mac app|metal shader|segformer|depth anything)\b/i,
   reference: { href: "/projects/#living-landscapes", label: "Living Landscapes Mac app" },
-  summary: "Living Landscapes is Nikolai’s Mac menu-bar app: a desktop wallpaper with a new landscape each day, lit for the time of day, where one small part of the scene moves. He built it with Codex and Claude Code.",
+  summary: "Living Landscapes is Nikolai’s Mac menu-bar app: a desktop wallpaper with a new landscape each day, lit for the time of day, where one small part of the scene moves.",
   details: [livingLandscapes.description, livingLandscapes.longDescription].join(" "),
 };
 const ghost: Note = {

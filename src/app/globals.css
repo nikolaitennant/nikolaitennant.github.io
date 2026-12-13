@@ -1584,6 +1584,16 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
 }
 .football-project { display: grid; gap: 1.5rem clamp(2rem, 6vw, 6rem); align-items: center; margin-top: clamp(2.1rem, 5vw, 4rem); border-top: 1px solid hsl(var(--border)); padding-top: clamp(1.6rem, 4vw, 3rem); scroll-margin-top: 7rem; }
 .football-project figure { width: min(100%, 21rem); }
+.landscapes-project figure { width: 100%; max-width: 34rem; }
+.day-slider-stage { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 0.45rem; background: #0b0e14; }
+.day-slider-stage img { object-fit: cover; }
+.day-slider-controls { display: flex; align-items: center; gap: 0.65rem; margin-top: 0.65rem; }
+.day-slider-controls button { display: grid; flex: none; place-items: center; width: 2rem; height: 2rem; border: 1px solid hsl(var(--border)); border-radius: 999px; color: hsl(var(--foreground)); }
+.day-slider-controls button:hover { background: hsl(var(--foreground) / 0.06); }
+.day-slider-controls input { flex: 1; min-width: 0; height: 2rem; accent-color: hsl(var(--foreground)); cursor: pointer; }
+.day-slider-controls button:focus-visible, .day-slider-controls input:focus-visible { outline: 2px solid hsl(var(--foreground)); outline-offset: 2px; }
+.day-slider-controls output { flex: none; min-width: 8.2rem; font-size: 0.8rem; color: hsl(var(--muted-foreground)); font-variant-numeric: tabular-nums; }
+.day-slider-controls output span { margin-right: 0.3rem; color: hsl(var(--foreground)); font-weight: 600; }
 .city-project { display: grid; gap: 1rem 3rem; min-width: 0; margin-top: 2.6rem; padding-top: 1.6rem; border-top: 1px solid hsl(var(--border)); scroll-margin-top: 7rem; }
 .previous-projects { margin-top: 2.6rem; border-top: 1px solid hsl(var(--border)); padding-block: 1rem; scroll-margin-top: 7rem; }
 .previous-projects summary { width: fit-content; padding-block: .5rem; font-weight: 600; cursor: pointer; }
@@ -1594,6 +1604,7 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
   .brown-layout { grid-template-columns: 0.8fr 1.2fr; }
   .contact-page { grid-template-columns: 1.1fr 0.85fr; }
   .football-project { grid-template-columns: minmax(0, 1fr) minmax(12rem, 0.65fr); }
+  .football-project.landscapes-project { grid-template-columns: minmax(0, 0.9fr) minmax(16rem, 1fr); }
   .scholar-project { grid-template-areas: "intro screens" "method screens"; grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.85fr); grid-template-rows: auto 1fr; }
   .scholar-intro { padding-top: 2.75rem; }
   .city-project { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }

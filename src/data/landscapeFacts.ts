@@ -21,11 +21,12 @@ export const landscapeRelease = publishedRelease(publication.release);
 export const landscapeAvailability = landscapeRelease
   ? `Version ${landscapeRelease.version} is on the Living Landscapes page and GitHub Releases. Signed with Developer ID, notarised by Apple. Private source code.`
   : "The interactive preview is available now. The first public Mac download is still in preparation.";
-export const landscapeUsage = "The Account usage card shows remaining Claude and Codex allowances on this Mac. Off by default. It reads local data every 15 seconds and normally refreshes each account every five minutes. Expand to refresh manually. Rate limits can delay checks. Click an account for its last reading and next check.";
-export const landscapeUpdates = "Sparkle checks for app updates every six hours when automatic checks are on. You can also choose Check for updates in the guide. Installation is optional.";
+export const landscapeEditions = "Both editions use the same app, version and updater. The AlphaX edition adds company logo controls.";
+export const landscapeUsage = "Account usage shows remaining Claude and Codex allowances. Off by default. It reads local data every 15 seconds and normally refreshes accounts every five minutes. Expand to refresh. Rate limits can delay checks. Click an account for reading times.";
+export const landscapeUpdates = "Sparkle checks every six hours by default. Choose Check for updates in the guide to check now. You decide when to install.";
 export const landscapeFacts = [
   `Nikolai wrote, “${livingLandscapes.origin}”`,
-  landscapeAvailability, "macOS 13+ on Apple silicon or Intel. No Mac App Store listing.",
+  landscapeEditions, landscapeAvailability, "macOS 13+ on Apple silicon or Intel. No Mac App Store listing.",
   "117 scenes, including photos and Apple Aerial footage fetched by the Mac.",
   livingLandscapes.longDescription, landscapeUsage, landscapeUpdates,
   "The demo slider shows Andrew Svk’s Namib dunes lit for 21 June in London.",

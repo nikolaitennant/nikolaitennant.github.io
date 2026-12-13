@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Download } from "lucide-react";
 import DaySlider from "@/components/DaySlider";
 import { livingLandscapes as app } from "@/data/portfolio";
-import { landscapeAvailability, landscapePage, landscapeRelease as release, landscapeUpdates } from "@/data/landscapeFacts";
+import { landscapeAvailability, landscapeEditions, landscapePage, landscapeRelease as release, landscapeUpdates } from "@/data/landscapeFacts";
 import { livingLandscapesImage, pageMetadata } from "@/lib/pageMetadata";
 import styles from "./landscapes.module.css";
 
@@ -40,7 +40,10 @@ export default function LivingLandscapesPage() {
       </div>
       <section className={styles.section} aria-labelledby="origin">
         <h2 id="origin">Why I built it</h2>
-        <div><p>{app.origin}</p></div>
+        <div>
+          <p>{app.origin}</p>
+          <p>{landscapeEditions}</p>
+        </div>
       </section>
       <section className={styles.section} aria-labelledby="motion">
         <h2 id="motion">From dawn to dusk</h2>
@@ -69,6 +72,9 @@ export default function LivingLandscapesPage() {
         <div>
           {release && <p>{release.file.endsWith(".zip") ? "Unzip the download, then move Living Landscapes to Applications." : "Open the disk image and drag Living Landscapes into Applications."} Open the app and look for the mountains in the menu bar. Apple has notarised this Developer ID–signed release.</p>}
           <p>{landscapeUpdates}</p>
+          {release?.version === "6.0" && <details><summary>Why did the version jump from 1.1 to 6.0?</summary>
+            <p>The original team edition had reached 5.9. Version 6.0 brings both editions onto the same release. If you already use Living Landscapes 1.1, open the guide and choose Check for updates. Your settings carry over.</p>
+          </details>}
           {release && <details><summary>Verify the download</summary>
             <p>Compare the SHA-256 checksum of {release.file} with this value.</p><code>{release.sha256}</code>
           </details>}

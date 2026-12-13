@@ -160,6 +160,8 @@ test("Pip retrieves the same Living Landscapes facts on a lookup and on the open
     assert(evidence.includes(landscapeFacts));
     assert(evidence.includes(livingLandscapes.origin));
     assert.match(evidence, /for the team at AlphaX.*my own Mac/);
+    assert.match(evidence, /same app, version and updater.*company logo controls/);
+    assert.doesNotMatch(evidence, /drive\.google\.com|\.lledition|drive\.usercontent/i);
     assert.match(evidence, /15 seconds.*five minutes.*six hours/);
     assert.match(evidence, /SegFormer.*Depth Anything V2/);
     assert.match(evidence, landscapeRelease ? /notarised by Apple/ : /still in preparation/);

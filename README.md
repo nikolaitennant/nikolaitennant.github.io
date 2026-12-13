@@ -9,6 +9,7 @@ Pip, the paper bird you can talk to, uses the section you’re reading to answer
 - [Pip’s interface](src/components/ghost/) and [the model worker](worker/src/) handle conversations, source links and figure requests.
 - [The globe](src/components/FootprintGlobe.tsx) connects power-plant data to maps and three interactive mine views.
 - [The research and project material](src/data/) supplies the pages, reports and references that Pip can use.
+- [Living Landscapes](src/app/projects/living-landscapes/) shares its [public release record](src/data/landscapesRelease.json) with [Pip](src/data/landscapeFacts.ts). The [release repository](https://github.com/nikolaitennant/living-landscapes-releases) hosts the Mac download. The signed [update feed](public/updates/living-landscapes/appcast.xml) must be published byte for byte.
 
 ## Run locally
 

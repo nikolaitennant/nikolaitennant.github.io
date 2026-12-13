@@ -5,24 +5,23 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <title>Living Landscapes</title>
     <link>https://nikolaitennant.com/projects/living-landscapes/</link>
     <item>
-      <title>Living Landscapes 1.1</title>
-      <pubDate>Sun, 13 Dec 2026 17:51:10 GMT</pubDate>
-      <description sparkle:format="plain-text">Living Landscapes for Mac
+      <title>Living Landscapes 6.0</title>
+      <pubDate>Sun, 13 Dec 2026 18:23:13 GMT</pubDate>
+      <description sparkle:format="plain-text">Living Landscapes 6.0
 
-• Choose from 117 landscapes or let a new scene appear each day.
-• Watch shadows move with your local daylight and adjust the motion from the menu bar.
-• See remaining Claude and Codex allowances on an optional desktop card.
-• Receive signed updates through Sparkle. The app checks every six hours by default and asks before installing.
+• One Mac app and a single stream of signed updates for all editions.
+• Edition preferences stay on your Mac when the app updates.
+• Keep your existing landscapes, daylight settings and account usage card.
 
-Requires macOS 13 or later on an Intel or Apple silicon Mac. Unzip Living-Landscapes.zip, move Living Landscapes to Applications and open it. Select the mountains in the menu bar to get started.</description>
-      <sparkle:version>2</sparkle:version>
-      <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
+The version number jumps from 1.1 to 6.0 to bring both editions onto the same release. Requires macOS 13 or later on Apple silicon or Intel.</description>
+      <sparkle:version>60</sparkle:version>
+      <sparkle:shortVersionString>6.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-      <sparkle:fullReleaseNotesLink>https://github.com/nikolaitennant/living-landscapes-releases/releases/tag/v1.1</sparkle:fullReleaseNotesLink>
-      <enclosure url="https://github.com/nikolaitennant/living-landscapes-releases/releases/download/v1.1/Living-Landscapes.zip" length="172726974" type="application/octet-stream" sparkle:edSignature="6Qp7QIyuoZvfewNXweWYONNYl0jCD2bCrKQ3RZhij1Qcl3yLKhvexLfS2tCkXLTXM21KAlokceeJRK/CQ0rQBA=="></enclosure>
+      <sparkle:fullReleaseNotesLink>https://github.com/nikolaitennant/living-landscapes-releases/releases/tag/v6.0</sparkle:fullReleaseNotesLink>
+      <enclosure url="https://github.com/nikolaitennant/living-landscapes-releases/releases/download/v6.0/Living-Landscapes.zip" length="172755422" type="application/octet-stream" sparkle:edSignature="04Mpv4Kbf+8Ssfb5fbBNz+6srsQnz8FNdynO4RchBSS+GfFNRD8t2606+ZBEDiefY/IXBo++c7rdrBj8/Nt2DA=="></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: SGdXFcIU4ZIgh/ahvOSB1/oPK4ziYpx9ri/nSVrgxkDOf7fej6v4uOjyIIRNodr/aAK1NknqICjnqNfm/t8UDw==
-length: 1901
+edSignature: KcTwPhRdfZtYC5/B6QZuncGUsiyMaG92DlwKVjTo23JY4AGYruh49/Vgb9beJa+8UjURoWeyT/Vuc9yx2B3UAQ==
+length: 1711
 -->

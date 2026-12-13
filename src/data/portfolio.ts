@@ -51,9 +51,10 @@ export const experience = [
     period: "Mar 2025 – Jan 2026",
     mapSummary: "Promoted within Customer Decision Sciences. Built automated retail reporting.",
     description:
-      "After my promotion in Customer Decision Sciences, I designed and maintained a language-model system for automated business reporting and analysis.",
+      "On the Data Science Engineering team, I designed and maintained a reporting system that used a language model to explain changes in retail performance.",
     highlights: [
       { label: "Decision modelling", text: "Built modules for cost modelling, impact prediction and dynamic product ranking." },
+      { label: "Data pipelines", text: "Built configurable checks for the data our models produced and updated CI/CD templates for several modules." },
       { label: "Teaching", text: "Trained new hires in Python and PySpark." },
     ],
     technologies: ["Python", "SQL", "PySpark", "AWS", "GCP", "Machine Learning"],
@@ -66,11 +67,12 @@ export const experience = [
     period: "Sep 2023 – Mar 2025",
     mapSummary: "Customer profiling and Tesco Mobile’s handset range.",
     description:
-      "I modelled which phones Tesco Mobile should stock and built customer profiles that retailers used to understand their shoppers.",
+      "I helped retailers understand who shopped with them and decide which products to stock.",
     highlights: [
       { label: "Tesco Mobile", text: "Modelled which handsets Tesco Mobile should stock, using autoencoder embeddings of five million customers as a core input to the assortment logic." },
       { label: "Customer profiling", text: "Generated £829K+ in measured business value through customer profiling projects." },
-      { label: "Engineering", text: "Refactored code, introduced tests and removed external API dependencies." },
+      { label: "Product ranking", text: "Moved a product ranking algorithm from an API into a Python module with separate classes for data preparation and ranking. I became its main maintainer and released new features." },
+      { label: "Range planning", text: "Worked with a colleague to turn a research model into a Python package for estimating how changes to a retailer’s product range affect sales and profit." },
     ],
     technologies: ["Python", "SQL", "PySpark", "AWS", "GCP", "Data Pipelines"],
   },
@@ -270,11 +272,11 @@ export const skillAreas = [
   { area: "Data engineering", detail: "I configure databases and build pipelines for data lake ingestion and catalogue loading.", tools: ["PySpark", "BigQuery", "Databricks", "DuckDB", "PostgreSQL"], work: [
     { place: "AlphaX", href: "/experience/#naturealpha", text: "I built the databases that keep each site record linked to its operator and to the evidence collected during an investigation." },
     { place: "Singh Lab", href: "/research/#contribution", text: "The TimeFlies pipeline prepares gene-expression data and compares classifiers on held-out nuclei. Ananya Pavuluri and I used SHAP to trace predictions back to individual genes." },
-    { place: "dunnhumby", href: "/experience/#dunnhumby", text: "I refactored an API-based retail planning workflow into separate Python classes for preparing the input data and running the calculations." },
+    { place: "dunnhumby", href: "/experience/#dunnhumby", text: "I built configurable checks for pandas and PySpark pipelines to flag duplicate records, missing values and tables with too few rows." },
   ] },
   { area: "Software and infrastructure", tools: ["FastAPI", "React", "Next.js", "HTML", "CSS", "SwiftUI", "Docker", "AWS", "Google Cloud", "Git", "CI/CD"], work: [
     { place: "AlphaX", href: "/experience/#naturealpha", text: "I built, with our platform engineer, the review and delivery platform and the cloud services that queue and run company investigations in parallel." },
     { place: "RAG Scholar", href: "/projects/#rag-scholar", text: "Built the React web and SwiftUI clients around a shared Firebase account and a server-side OpenAI service." },
-    { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "I reorganised research code into smaller modules and added automated tests so we could check each part independently." },
+    { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "I refactored a model that estimates how adding or dropping a product affects sales and profit. I also wrote automated tests for the calculations." },
   ] },
 ];

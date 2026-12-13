@@ -26,12 +26,15 @@ const currentRole: Note = {
   summary: "Nikolai is an AI engineer with a research background. His current focus at AlphaX is asset-location data (ALD), one part of the company’s wider nature, climate and geopolitical risk platform for investors. He designed and built the multi-agent system that extracts and validates that data. Its agents work with tools he wrote to profile a company and its subsidiaries, research its websites and filings, match what they find against registries and map databases, classify and geocode each asset and remove duplicates. A second set of agents validates every file before an analyst sees it. With the platform engineer he built the review and delivery platform and cloud services that run many companies in parallel. Financial institutions use the resulting data to link holdings to operating sites.",
   details: roleFacts(experience[0]) + " " + publicMethod,
 };
+const retailRoles = experience.filter(role => role.company === "dunnhumby").map(roleFacts).join("\n");
+const retailExamples = skillAreas.flatMap(area => area.work)
+  .filter(item => item.place === "dunnhumby" && !retailRoles.includes(item.text));
 const pastRoles: Note = {
   id: "dunnhumby",
-  match: /\b(dunnhumby|tesco|829k|5m|promotion|promoted|reporting|customer profiling|previous role)\b/i,
+  match: /\b(dunnhumby|tesco|829k|5m|promotion|promoted|reporting|customer profiling|product ranking|range planning|previous role)\b/i,
   reference: { href: "/experience/#dunnhumby", label: "The dunnhumby roles" },
-  summary: "At dunnhumby, Nikolai progressed from Associate Research Engineer to Research Engineer. The Tesco Mobile modelling used data from five million customers. Separate customer profiling projects generated £829K+ in measured value.",
-  details: [experience[1], experience[2]].map(roleFacts).join("\n"),
+  summary: "At dunnhumby, Nikolai progressed from Associate Research Engineer to Research Engineer. He turned retail models into Python software and built data quality checks. The Tesco Mobile modelling used data from five million customers. Separate customer profiling projects generated £829K+ in measured value.",
+  details: [retailRoles, ...retailExamples.map(item => item.text)].join("\n"),
 };
 const research: Note = {
   id: "timeflies",

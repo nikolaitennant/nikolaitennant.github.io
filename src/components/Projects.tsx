@@ -73,6 +73,7 @@ export default function Projects() {
           <p className="work-credit">{landscapeRelease ? `macOS 13+ · Version ${landscapeRelease.version} · ${landscapeRelease.size}` : "Mac app · Preview"}</p>
           <h2 id="landscapes-heading">{livingLandscapes.title}</h2>
           <p className="work-description">{livingLandscapes.description}</p>
+          <p className="work-description">{livingLandscapes.origin}</p>
           <div className="hero-actions">
             {landscapeRelease && (
               <a className="hero-primary" href={landscapeRelease.url}>
@@ -83,7 +84,6 @@ export default function Projects() {
               Learn more <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
-          <p className="work-description">{livingLandscapes.origin}</p>
         </div>
         <figure><DaySlider frames={livingLandscapes.dayFrames} label={livingLandscapes.dayLabel} start={livingLandscapes.dayStart} /><figcaption>One day in the Namib dunes, rendered by the app for 21 June in London. Photograph: <a href={livingLandscapes.photoSource}>{livingLandscapes.photoTitle}</a> by {livingLandscapes.photoCredit}, <a href={livingLandscapes.photoLicenseUrl}>{livingLandscapes.photoLicense}</a>, cropped and relit.</figcaption></figure>
       </article>

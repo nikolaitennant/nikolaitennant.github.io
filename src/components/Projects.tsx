@@ -5,6 +5,7 @@ import { airbnb, cityStudy, earendil, flowStudio, livingLandscapes, premierLeagu
 import Orchestration from "./Orchestration";
 import RagScholarFigure from "./RagScholarFigure";
 import DaySlider from "./DaySlider";
+import { landscapePage, landscapeRelease } from "@/data/landscapeFacts";
 
 const projectIndex = [
   ["rag-scholar", ragScholar.title], ["premier-league", "Football forecasts"],
@@ -68,8 +69,11 @@ export default function Projects() {
         <figure><Link href={airbnb.report}><Image src="/projects/airbnb/regression.webp" width={988} height={557} alt="Predicted versus observed nightly prices for linear and lasso regression, from the team poster" sizes="(max-width: 767px) 85vw, 24rem" /></Link><figcaption>Each dot is one listing. On the red line, the predicted price matches the advertised price.</figcaption></figure>
       </article>
       <article data-pip-view="living-landscapes" id="living-landscapes" aria-labelledby="landscapes-heading" className="football-project landscapes-project">
-        <div><p className="work-credit">Mac app · Personal</p><h2 id="landscapes-heading">{livingLandscapes.title}</h2>
+        <div><p className="work-credit">Mac app · {landscapeRelease ? "Available for macOS" : "Preview"}</p><h2 id="landscapes-heading">{livingLandscapes.title}</h2>
           <p className="work-description">{livingLandscapes.description}</p><p className="work-description">{livingLandscapes.longDescription}</p>
+          <div className="paper-links">
+            <Link href={landscapePage}>{landscapeRelease ? "Download Living Landscapes" : "Explore Living Landscapes"} <ArrowRight size={15} aria-hidden="true" /></Link>
+          </div>
         </div>
         <figure><DaySlider frames={livingLandscapes.dayFrames} label={livingLandscapes.dayLabel} start={livingLandscapes.dayStart} /><figcaption>One day in the Namib dunes, rendered by the app for 21 June in London. Photograph: <a href={livingLandscapes.photoSource}>{livingLandscapes.photoTitle}</a> by {livingLandscapes.photoCredit}, <a href={livingLandscapes.photoLicenseUrl}>{livingLandscapes.photoLicense}</a>, cropped and relit.</figcaption></figure>
       </article>

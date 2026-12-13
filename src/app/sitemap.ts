@@ -7,6 +7,6 @@ import { siteOrigin } from "@/lib/pageMetadata";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = [...chapters.map(chapter => chapter.href), "/cv/", "/guide/", ragScholar.evaluation, ...projectReports.map(report => report.href)];
+  const paths = [...chapters.map(chapter => chapter.href), "/cv/", "/guide/", "/projects/living-landscapes/", ragScholar.evaluation, ...projectReports.map(report => report.href)];
   return paths.map(path => ({ url: new URL(path, siteOrigin).href }));
 }

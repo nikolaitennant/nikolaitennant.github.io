@@ -161,8 +161,8 @@ export const flowStudio = {
 };
 export const livingLandscapes = {
   title: "Living Landscapes",
-  description: "A Mac menu-bar app that turns the desktop into a living landscape. Each day brings a new scene, lit for the time of day where the Mac is. One small part of it moves: water ripples, grass bends, mist drifts.",
-  longDescription: "Each photograph comes with maps made by models. A segmentation model (SegFormer) marks the sky, water and plants, so the light can change each one differently from sunrise to night. A depth model (Depth Anything V2) gives the shape of the ground, which becomes shadows that move with the sun. A Metal shader puts them together. The collection mixes public-domain, Creative Commons and Unsplash photographs with stills and films from Apple’s Aerial screensavers. A card on the desktop shows how much is left of each Claude and Codex allowance on the Mac. It is written in Swift without an Xcode project, and released signed and notarised.",
+  description: "A new landscape on your Mac each morning. The light follows the sun where you are, and small details move throughout the day. Mist drifts across a forest, or a breeze catches the grass.",
+  longDescription: "I built Living Landscapes in Swift and Metal. SegFormer picks out sky, water and vegetation in a photograph. Depth Anything V2 estimates the shape of the terrain. A Metal shader uses those maps to move the shadows and change the light as the sun crosses the sky.",
   image: "/projects/living-landscapes/dunes/0500.webp",
   imageAlt: "A Namib sand dune at sunrise, its sharp crest casting a long curved shadow across orange sand",
   dayFrames: [

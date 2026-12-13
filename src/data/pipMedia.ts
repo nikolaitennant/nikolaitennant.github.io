@@ -1,4 +1,6 @@
 export const pipMedia = [
+  { id: "landscapes-dawn", topic: "living-landscapes", label: "Living Landscapes · Namib dunes at sunrise", src: "/projects/living-landscapes/dunes/0500.webp", href: "/projects/living-landscapes/",
+    caption: "Living Landscapes renders Andrew Svk’s photograph Sculpted dunes with the light at 05:00 on 21 June in London. The time slider lets visitors compare dawn, midday and night on the same dune." },
   { id: "rag-desktop", topic: "rag-scholar", label: "RAG Scholar · Desktop reader", src: "/projects/rag-scholar/desktop-citation.webp", href: "/projects/#rag-scholar",
     caption: "A student asks for the response rate in a sample museum survey. The answer uses the class documents and the cited audit sheet opens beside it." },
   { id: "timeflies-6", topic: "timeflies", label: "TimeFlies · Figure 6", src: "/research/timeflies/figure-6.png", href: "/research/#model-heading",

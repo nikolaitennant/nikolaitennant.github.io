@@ -1,30 +1,76 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import GoTo from "@/components/GoTo";
-import { livingLandscapes } from "@/data/portfolio";
+import { ArrowLeft, ArrowUpRight, Download } from "lucide-react";
+import DaySlider from "@/components/DaySlider";
+import { livingLandscapes as app } from "@/data/portfolio";
+import { landscapeAvailability, landscapePage, landscapeRelease as release, landscapeUpdates } from "@/data/landscapeFacts";
 import { livingLandscapesImage, pageMetadata } from "@/lib/pageMetadata";
+import styles from "./landscapes.module.css";
 
-// The address to share for Living Landscapes (LinkedIn, messages): it has its own title and picture, then opens the
-// project on the Projects page.
-export const metadata: Metadata = {
-  ...pageMetadata(
-    "/projects/living-landscapes/",
-    "Living Landscapes | Nikolai Tennant",
-    livingLandscapes.description,
-    "Living Landscapes, a Mac app by Nikolai Tennant",
-    livingLandscapesImage,
-  ),
-  robots: { index: false, follow: true },
-};
+export const metadata: Metadata = pageMetadata(
+  landscapePage, "Living Landscapes for Mac | Nikolai Tennant", app.description,
+  "Living Landscapes, a Mac app by Nikolai Tennant", livingLandscapesImage,
+);
 
 export default function LivingLandscapesPage() {
   return (
-    <section className="projects-page mx-auto max-w-6xl px-5 sm:px-8">
-      <GoTo href="/projects/#living-landscapes" />
-      <h1>{livingLandscapes.title}</h1>
-      <p className="work-description">{livingLandscapes.description}</p>
-      <p className="paper-links"><Link href="/projects/#living-landscapes">See it on the Projects page <ArrowRight size={14} aria-hidden="true" /></Link></p>
-    </section>
+    <article data-pip-view="living-landscapes" className={styles.page}>
+      <Link href="/projects/#living-landscapes" className={styles.back}><ArrowLeft size={15} aria-hidden="true" /> Projects</Link>
+      <div className={styles.hero}>
+        <header>
+          <p className={styles.kicker}>A wallpaper app for Mac</p>
+          <h1>Living<br />Landscapes</h1>
+          <p className={styles.intro}>{app.description}</p>
+          {release ? (
+            <div className="hero-actions">
+              <a className="hero-primary" href={release.url}><Download size={16} aria-hidden="true" /> Download for Mac</a>
+              <a className="hero-secondary" href={release.notes}>Release notes <ArrowUpRight size={15} aria-hidden="true" /></a>
+            </div>
+          ) : <p className={styles.availability}>{landscapeAvailability}</p>}
+          <p className={styles.system}>
+            {release && <>Version {release.version} · {release.size}<br /></>}
+            macOS 13 or later · Apple silicon and Intel
+          </p>
+        </header>
+        <figure>
+          <DaySlider frames={app.dayFrames} label={app.dayLabel} start={app.dayStart} />
+          <figcaption>Namib Desert, lit for 21 June in London. Drag the slider to change the time.
+            {" "}<a href={app.photoSource}>{app.photoTitle}</a> by {app.photoCredit}, cropped and relit under the <a href={app.photoLicenseUrl}>{app.photoLicense}</a>.</figcaption>
+        </figure>
+      </div>
+      <section className={styles.section} aria-labelledby="motion">
+        <h2 id="motion">From dawn to dusk</h2>
+        <div>
+          <p>Follow the line of light along the ridge in the preview. The dune stays in place while the shadow changes shape. On the desktop the light follows your Mac’s local time, from first light to nightfall.</p>
+          <p>{app.longDescription}</p>
+          <p>Choose from 117 scenes or leave the daily rotation on. The collection combines photographs with Apple Aerial footage that your Mac downloads as needed. Use the mountains in the menu bar to preview the week, adjust the motion or pause it.</p>
+        </div>
+      </section>
+      <section className={styles.section} data-pip-view="landscapes-usage" id="usage" aria-labelledby="usage-heading">
+        <h2 id="usage-heading">Account usage</h2>
+        <div>
+          <p>An optional desktop card shows how much of your Claude and Codex allowances remains and when each one resets. The wallpaper works on its own. The card starts switched off.</p>
+          <details>
+            <summary>How often does the card refresh?</summary>
+            <p>It reads local updates every 15 seconds and normally checks each account every five minutes. Expand the card for a manual refresh. If a provider asks it to wait, the card dims the last reading. Select the account to see when it will try again.</p>
+          </details>
+          <details>
+            <summary>Which account data does the app use?</summary>
+            <p>With the card on, the app uses existing Claude Code and Codex sign-ins on your Mac to request usage from the respective providers. It saves readings in your Mac’s cache. The card needs Python 3, available with Apple’s Command Line Tools.</p>
+          </details>
+        </div>
+      </section>
+      <section className={styles.section} aria-labelledby="installation">
+        <h2 id="installation">{release ? "Install and update" : "App updates"}</h2>
+        <div>
+          {release && <p>{release.file.endsWith(".zip") ? "Unzip the download, then move Living Landscapes to Applications." : "Open the disk image and drag Living Landscapes into Applications."} Open the app and look for the mountains in the menu bar. Apple has notarised this Developer ID–signed release.</p>}
+          <p>{landscapeUpdates}</p>
+          {release && <details><summary>Verify the download</summary>
+            <p>Compare the SHA-256 checksum of {release.file} with this value.</p><code>{release.sha256}</code>
+          </details>}
+          <Link className="hero-secondary mt-3" href="/contact/">Contact Nikolai for support <ArrowUpRight size={15} aria-hidden="true" /></Link>
+        </div>
+      </section>
+    </article>
   );
 }

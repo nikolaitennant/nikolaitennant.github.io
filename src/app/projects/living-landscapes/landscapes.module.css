@@ -1,0 +1,32 @@
+.page {
+  width: min(100%, 74rem);
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2.5rem) clamp(1.25rem, 3.5vw, 2.75rem) 4rem;
+  --secondary-text: hsl(var(--muted-foreground));
+}
+.back, .system, .page figcaption, .kicker { color: var(--secondary-text); }
+.back { display: inline-flex; align-items: center; gap: .4rem; font-size: .88rem; min-height: 2.75rem; }
+.back:hover { color: inherit; }
+.hero { display: grid; align-items: center; gap: clamp(2rem, 4.6vw, 4rem); padding: clamp(1.45rem, 4vw, 3.3rem) 0 clamp(2.25rem, 6vw, 5.5rem); }
+.kicker { font-size: .73rem; letter-spacing: .1em; font-weight: 600; text-transform: uppercase; }
+.page h1 { font-size: clamp(3.25rem, 12.6vw, 5.7rem); letter-spacing: -.071em; line-height: .94; font-weight: 630; margin: .85rem 0 1.5rem; }
+.intro { font-size: clamp(1.05rem, 1.42vw, 1.23rem); line-height: 1.55; text-wrap: pretty; max-width: 37rem; }
+.availability { margin-top: 1.4rem; font-size: .92rem; font-weight: 550; max-width: 28rem; }
+.system { font-size: .81rem; margin-top: .85rem; line-height: 1.65; }
+.hero figure { min-width: 0; }
+.hero :global(.day-slider-stage) { border-radius: .85rem; box-shadow: 0 1.3rem 3rem -2rem #4e2b14aa; }
+.page figcaption { font-size: .78rem; line-height: 1.55; margin-top: .5rem; max-width: 68ch; }
+.page figcaption a { text-decoration: underline; text-underline-offset: .18em; }
+.section { border-top: 1px solid hsl(var(--border)); padding-block: clamp(1.8rem, 4vw, 3rem); display: grid; gap: 1rem; scroll-margin-top: 6rem; }
+.section h2 { font-size: clamp(1.68rem, 2.65vw, 2.3rem); letter-spacing: -.045em; line-height: 1.14; font-weight: 600; }
+.section > div { min-width: 0; max-width: 68ch; line-height: 1.7; }
+.section p + p { margin-top: 1em; }
+.section p + details { margin-top: 1.4rem; }
+.section details { padding: .65rem 0; border-top: 1px solid hsl(var(--border)); }
+.section summary { cursor: pointer; font-weight: 550; }
+.section details p { color: var(--secondary-text); margin-block: .65rem; }
+.section code { font-size: .82rem; overflow-wrap: anywhere; }
+@media (min-width: 850px) {
+  .hero, .section { grid-template-columns: minmax(0, .75fr) minmax(0, 1.15fr); column-gap: clamp(2rem, 4.6vw, 4rem); }
+  .page h1 { font-size: clamp(3rem, 5.5vw, 4.55rem); }
+}

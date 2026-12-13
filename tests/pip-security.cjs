@@ -136,3 +136,44 @@ test("visitor, daily and monthly limits apply across windows and roll over at UT
   now = Date.UTC(2026, 11, 1);
   assert.equal((await reserve(1)).status, 204);
 });
+
+test("Pip retrieves the same Living Landscapes facts on a lookup and on the open page", async () => {
+  const { notesForQuestion } = require(join(compiled, "src/data/ghostNotes.js"));
+  const { landscapeFacts, landscapePage, landscapeRelease } = require(join(compiled, "src/data/landscapeFacts.js"));
+  assert(landscapeFacts.length <= 1350);
+  assert.equal(notesForQuestion("How does this Mac wallpaper work?", [])[0].id, "living-landscapes");
+  assert.equal(notesForQuestion("And can I download it?", [{ role: "ai", text: "", sourceIds: ["living-landscapes"] }])[0].id, "living-landscapes");
+  for (const [name, args, scope] of [
+    ["lookup_portfolio", { ids: ["living-landscapes"] }, undefined],
+    ["read_current_section", {}, "living-landscapes"],
+    ["read_current_section", {}, "landscapes-usage"],
+  ]) {
+    const steps = [];
+    const reply = await runPipTurn({ question: "How often does the usage card refresh?", page: landscapePage, scope, history: [] }, async step => {
+      steps.push(step);
+      return steps.length === 1 ? { text: "", calls: [{ name, arguments: JSON.stringify(args) }] } : { text: "Model output", calls: [] };
+    });
+    assert.equal(reply.text, "Model output");
+    assert(reply.references[0].href.startsWith(landscapePage));
+    const evidence = steps[1].input;
+    assert(evidence.includes(landscapeFacts));
+    assert.match(evidence, /15 seconds.*five minutes.*six hours/);
+    assert.match(evidence, /SegFormer.*Depth Anything V2/);
+    assert.match(evidence, landscapeRelease ? /notarised by Apple/ : /still in preparation/);
+    assert.doesNotMatch(evidence, /@|claude-na|98777012|AlphaX Motion/i);
+  }
+});
+
+test("Pip can show the published Living Landscapes render and guide visitors to its page", async () => {
+  const page = "/projects/living-landscapes/";
+  for (const [question, name, args] of [
+    ["Show me a picture of Living Landscapes", "show_figure", { id: "landscapes-dawn" }],
+    ["Take me to Living Landscapes", "guide_visit", { ids: ["living-landscapes"] }],
+  ]) {
+    const reply = await runPipTurn({ question, page: "/", history: [] }, async step =>
+      step.tools ? { text: "", calls: [{ name, arguments: JSON.stringify(args) }] } : { text: "Model output", calls: [] });
+    assert.equal(reply.references[0].href, page);
+    if (name === "show_figure") assert.equal(reply.mediaId, "landscapes-dawn");
+    else assert.equal(reply.stops[0].href, page);
+  }
+});

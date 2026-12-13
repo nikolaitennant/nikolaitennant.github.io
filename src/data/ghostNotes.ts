@@ -1,4 +1,5 @@
-import { airbnb, cityStudy, earendil, education, experience, flowStudio, livingLandscapes, personalInfo, premierLeague, programmingLanguages, publication, ragScholar, senidResearch, skillAreas } from "./portfolio";
+import { landscapeFacts, landscapePage } from "./landscapeFacts";
+import { airbnb, cityStudy, earendil, education, experience, flowStudio, personalInfo, premierLeague, programmingLanguages, publication, ragScholar, senidResearch, skillAreas } from "./portfolio";
 import { mineSites } from "./mineSites";
 
 export type PortfolioLink = { href: string; label: string };
@@ -110,10 +111,10 @@ const flow: Note = {
 };
 const landscapes: Note = {
   id: "living-landscapes",
-  match: /\b(living landscapes?|wallpapers?|menu[- ]bar app|mac app|metal shader|segformer|depth anything)\b/i,
-  reference: { href: "/projects/#living-landscapes", label: "Living Landscapes Mac app" },
-  summary: "Living Landscapes is Nikolai’s Mac menu-bar app: a desktop wallpaper with a new landscape each day, lit for the time of day, where one small part of the scene moves.",
-  details: [livingLandscapes.description, livingLandscapes.longDescription].join(" "),
+  match: /\b(living landscapes?|wallpapers?|menu[- ]bar app|mac app|metal shader|segformer|depth anything|namib dunes|account usage card|claude and codex|sparkle updates?)\b/i,
+  reference: { href: landscapePage, label: "Living Landscapes for Mac" },
+  summary: "Living Landscapes is Nikolai’s Mac menu-bar wallpaper app. A new scene appears each day, with local sunlight and subtle movement. It also includes an optional account usage card.",
+  details: landscapeFacts,
 };
 const ghost: Note = {
   id: "pip",
@@ -215,7 +216,7 @@ function explicitNotes(question: string): Note[] {
   if (/\bresearch(?: projects?)?\b/i.test(question)) return [research, senid];
   if (/\b(papers?|publications?|co-first|f1)\b/i.test(question)) return [research];
   if (/\b(projects?|side project)\b/i.test(question)) {
-    const projects = [rag, simulation, flow, experiments, pricing, cities];
+    const projects = [rag, landscapes, simulation, flow, experiments, pricing, cities];
     const specificProject = searchNotes(question).filter(note => projects.includes(note));
     return specificProject.length ? specificProject : projects;
   }

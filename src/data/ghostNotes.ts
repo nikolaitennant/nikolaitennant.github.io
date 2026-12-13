@@ -1,4 +1,4 @@
-import { airbnb, cityStudy, earendil, education, experience, flowStudio, personalInfo, premierLeague, programmingLanguages, publication, ragScholar, senidResearch, skillAreas } from "./portfolio";
+import { airbnb, cityStudy, earendil, education, experience, flowStudio, livingLandscapes, personalInfo, premierLeague, programmingLanguages, publication, ragScholar, senidResearch, skillAreas } from "./portfolio";
 import { mineSites } from "./mineSites";
 
 export type PortfolioLink = { href: string; label: string };
@@ -108,6 +108,13 @@ const flow: Note = {
   summary: "Flow Studio is Nikolai’s private, rule-based Vinyasa class-planning prototype. An instructor can lock part of a sequence and regenerate the rest.",
   details: flowStudio.description,
 };
+const landscapes: Note = {
+  id: "living-landscapes",
+  match: /\b(living landscapes?|wallpapers?|menu[- ]bar app|mac app|metal shader|segformer|depth anything)\b/i,
+  reference: { href: "/projects/#living-landscapes", label: "Living Landscapes Mac app" },
+  summary: "Living Landscapes is Nikolai’s Mac menu-bar app: a desktop wallpaper with a new landscape each day, lit for the time of day, where one small part of the scene moves. He built it with Codex and Claude Code.",
+  details: [livingLandscapes.description, livingLandscapes.longDescription].join(" "),
+};
 const ghost: Note = {
   id: "pip",
   match: /\b(pip|ghost|paper bird|origami|this (?:chatbot|assistant|chat)|cursor)\b/i,
@@ -179,7 +186,7 @@ const orcid: Note = {
   summary: "Nikolai Tennant’s ORCID iD is " + personalInfo.orcid.split("/").pop() + ".",
   details: "Nikolai and Ananya Pavuluri are co-first authors of the TimeFlies study. The 2024 bioRxiv preprint and 2026 Scientific Reports article are versions of the same study. " + publication.preprint + " " + publication.doi,
 };
-const namedNotes = [currentRole, pastRoles, research, alzheimers, benchmark, scholarProfile, orcid, rag, senid, experiments, cities, pricing, simulation, flow, atlas, ghost];
+const namedNotes = [currentRole, pastRoles, research, alzheimers, benchmark, scholarProfile, orcid, rag, senid, experiments, cities, pricing, simulation, flow, landscapes, atlas, ghost];
 export const portfolioNotes = [...namedNotes, about, background, methods, toolkit, career, cv, contact];
 
 const commonWords = new Set("the and with how who what which where when why his him her you your for can could would should tell take please show find from about that this work project projects portfolio nikolai tennant".split(" "));

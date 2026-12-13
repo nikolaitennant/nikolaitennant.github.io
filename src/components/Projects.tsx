@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { airbnb, cityStudy, earendil, flowStudio, premierLeague, ragScholar } from "@/data/portfolio";
+import { airbnb, cityStudy, earendil, flowStudio, livingLandscapes, premierLeague, ragScholar } from "@/data/portfolio";
 import Orchestration from "./Orchestration";
 import RagScholarFigure from "./RagScholarFigure";
 
 const projectIndex = [
   ["rag-scholar", ragScholar.title], ["premier-league", "Football forecasts"],
-  ["airbnb", "Airbnb pricing"],
+  ["airbnb", "Airbnb pricing"], ["living-landscapes", livingLandscapes.title],
   ["earendil", earendil.title], ["flow-studio", flowStudio.title],
 ];
 
@@ -65,6 +65,12 @@ export default function Projects() {
           <div className="paper-links"><Link href={airbnb.report}>Read the study <ArrowRight size={14} aria-hidden="true" /></Link><a href={airbnb.github}>Analysis in R <ArrowUpRight size={14} aria-hidden="true" /></a></div>
         </div>
         <figure><Link href={airbnb.report}><Image src="/projects/airbnb/regression.webp" width={988} height={557} alt="Predicted versus observed nightly prices for linear and lasso regression, from the team poster" sizes="(max-width: 767px) 85vw, 24rem" /></Link><figcaption>Each dot is one listing. On the red line, the predicted price matches the advertised price.</figcaption></figure>
+      </article>
+      <article data-pip-view="living-landscapes" id="living-landscapes" aria-labelledby="landscapes-heading" className="football-project">
+        <div><p className="work-credit">Mac app · Personal</p><h2 id="landscapes-heading">{livingLandscapes.title}</h2>
+          <p className="work-description">{livingLandscapes.description}</p><p className="work-description">{livingLandscapes.longDescription}</p>
+        </div>
+        <figure><Image src={livingLandscapes.image} width={1600} height={1000} alt={livingLandscapes.imageAlt} sizes="(max-width: 767px) 85vw, 24rem" /><figcaption>One of the landscapes: <a href={livingLandscapes.photoSource}>{livingLandscapes.photoTitle}</a> by {livingLandscapes.photoCredit}, <a href={livingLandscapes.photoLicenseUrl}>{livingLandscapes.photoLicense}</a>, cropped.</figcaption></figure>
       </article>
       <article data-pip-view="earendil" id="earendil" aria-labelledby="earendil-heading" className="city-project">
         <div><p className="work-credit">Work in progress · Built with a friend</p><h2 id="earendil-heading">{earendil.title}</h2></div>

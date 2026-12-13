@@ -42,7 +42,7 @@ export default function HomeHighlights() {
           <p className="work-credit">dunnhumby <span>·</span> 2023–2026</p>
           <h3>Machine learning in retail</h3>
           <p className="work-description">
-            Over two years I went from modelling Tesco Mobile’s handset assortment to building an LLM reporting system. My customer profiling projects generated £829K+ in measured business value.
+            I modelled which phones Tesco Mobile should stock using data from five million customers. Separately, I led customer profiling projects that generated over £829,000 in measured business value.
           </p>
           <Link href="/experience/#dunnhumby-associate" className="work-link">Explore my two roles <ArrowRight size={16} aria-hidden="true" /></Link>
           <RetailFigure />

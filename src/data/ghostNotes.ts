@@ -31,9 +31,9 @@ const retailExamples = skillAreas.flatMap(area => area.work)
   .filter(item => item.place === "dunnhumby" && !retailRoles.includes(item.text));
 const pastRoles: Note = {
   id: "dunnhumby",
-  match: /\b(dunnhumby|tesco|829k|5m|promotion|promoted|reporting|customer profiling|product ranking|range planning|previous role)\b/i,
+  match: /\b(dunnhumby|tesco|829k|829,?000|5m|promotion|promoted|reporting|customer profiling|product ranking|range planning|impact prediction|previous role)\b/i,
   reference: { href: "/experience/#dunnhumby", label: "The dunnhumby roles" },
-  summary: "At dunnhumby, Nikolai progressed from Associate Research Engineer to Research Engineer. He turned retail models into Python software and built data quality checks. The Tesco Mobile modelling used data from five million customers. Separate customer profiling projects generated £829K+ in measured value.",
+  summary: "At dunnhumby, Nikolai progressed from Associate Research Engineer to Research Engineer. He helped rebuild an impact prediction model as a Python package, maintained PySpark pipelines and CI/CD jobs, and built a validation framework. He contributed rules and tests to his team’s reporting system, which combined rules with large language models. He led customer profiling projects that generated over £829,000 in measured business value. His separate Tesco Mobile modelling used data from five million customers.",
   details: [retailRoles, ...retailExamples.map(item => item.text)].join("\n"),
 };
 const research: Note = {
@@ -145,7 +145,7 @@ const toolkit: Note = {
   match: /\b(tech|stack|skills?|python|sql|rust|typescript|swift|languages?|tools?|evaluation|aws|pytorch|machine learning|data engineer(?:ing)?|pipelines?|databases?|catalogue|data lakes?|infrastructure)\b/i,
   reference: { href: "/experience/#skills", label: "Technical toolkit" },
   summary: "Nikolai designs multi-agent AI systems, trains and evaluates machine-learning and statistical models, and builds data pipelines, applications and cloud services. His work spans company-site discovery at AlphaX, retail decision science at dunnhumby, computational biology and independent software. His languages include " + programmingLanguages.join(", ") + ".",
-  details: skillAreas.map(({ area, detail, tools, work }) => [area, detail, tools.join(", "), ...work.map(({ place, text }) => place + ": " + text)].filter(Boolean).join("\n")).join("\n\n"),
+  details: skillAreas.map(({ area, tools, work }) => [area, tools.join(", "), ...work.map(({ place, text }) => place + ": " + text)].join("\n")).join("\n\n"),
 };
 const about: Note = {
   id: "about",

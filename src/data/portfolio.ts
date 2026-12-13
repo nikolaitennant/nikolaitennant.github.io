@@ -10,7 +10,7 @@ export const personalInfo = {
   orcid: "https://orcid.org/0009-0006-0563-2105",
   openAlex: "https://openalex.org/A5114821001",
   semanticScholar: "https://www.semanticscholar.org/author/Nikolai-Tennant/2332751490",
-  bio: "Nikolai is an AI engineer in London. At AlphaX he designed and built the multi-agent system that finds and validates where companies operate, and built the review and delivery platform with the company’s platform engineer. At dunnhumby he modelled retail decisions, and at Brown he developed the neural network behind TimeFlies. He still maintains the research software with the Singh Lab. His independent work includes RAG Scholar, a study app for web, iPhone and iPad.",
+  bio: "Nikolai is an AI engineer in London. At AlphaX he designed and built the multi-agent system that finds and validates where companies operate, and built the review and delivery platform with the company’s platform engineer. At dunnhumby he built data pipelines and software for retail planning. At Brown he developed the neural network behind TimeFlies. He still maintains the research software with the Singh Lab. His independent work includes RAG Scholar, a study app for web, iPhone and iPad.",
   citizenship: "Dual US/UK citizen",
 };
 
@@ -39,23 +39,24 @@ export const experience = [
     description:
       "My current focus at AlphaX is its asset-location data. I designed and built the multi-agent system that extracts and validates it for large financial institutions. I write the orchestration code that decides how agents divide a company investigation, which tools they use, and what evidence they need to link an operating site to a company. I also built, with our platform engineer, the review and delivery platform and cloud services that run many companies in parallel, compare versions of the system against benchmarks and release new ones. For instance, we can now run 600 companies in a weekend, whereas by hand extracting one company could take a day and validating that many took three weeks across several people.",
     story: [
-      "To put this in context, a fund might hold shares in a mining group while a registry lists a mine under its local operator’s name. The agents and tools I built work through many steps to weigh the evidence linking that operator to the group, classify the asset, place it on the map, remove duplicates, and go back when part of the group’s operations is unaccounted for. Validation then runs as a separate pass, with its own tools and geospatial techniques, and checks the whole file before an analyst sees it. The fund can then join the delivered records to its holdings to see which companies depend on mines in water-stressed regions. Accurate locations like these are the foundation for the nature, climate and geopolitical risk data AlphaX provides.",
+      "A fund might hold shares in a mining group while a registry lists a mine under its local operator’s name. The agents and tools I built weigh the evidence linking that operator to the group, classify the asset, place it on the map, remove duplicates and go back when part of the group’s operations is unaccounted for. A separate set of agents checks the whole file before an analyst sees it.",
+      "I also help process the monthly data files using BigQuery on Google Cloud. A fund can match the site records to its holdings to see which companies depend on mines in water-stressed regions. Accurate locations like these underpin the nature, climate and geopolitical risk data AlphaX provides.",
     ],
     product: { name: "Read AlphaX’s published methodology", href: "https://alphax.ai/asset-location-data.html#process" },
-    technologies: ["Python", "Multi-agent orchestration", "Statistical modelling", "Geospatial validation"],
+    technologies: ["Python", "Multi-agent orchestration", "Statistical modelling", "Geospatial validation", "BigQuery", "Google Cloud"],
   },
   {
     id: "dunnhumby",
     title: "Research Engineer",
     ...dunnhumby,
     period: "Mar 2025 – Jan 2026",
-    mapSummary: "Promoted within Customer Decision Sciences. Built automated retail reporting.",
+    mapSummary: "Promoted within Customer Decision Sciences. Maintained PySpark pipelines and helped automate retail reporting.",
     description:
-      "On the Data Science Engineering team, I designed and maintained a reporting system that used a language model to explain changes in retail performance.",
+      "On the Data Science Engineering team, I maintained PySpark pipelines and CI/CD jobs for retail analytics. I also built software for cost modelling, impact prediction and product ranking.",
     highlights: [
-      { label: "Decision modelling", text: "Built modules for cost modelling, impact prediction and dynamic product ranking." },
-      { label: "Data pipelines", text: "Built configurable checks for the data our models produced and updated CI/CD templates for several modules." },
-      { label: "Teaching", text: "Trained new hires in Python and PySpark." },
+      { label: "Retail reporting", text: "Our team combined a rules engine with large language models to explain changes in retail performance. I developed and tested reporting rules that could show, for example, how much of a sales decline came from a lower average price per item." },
+      { label: "Data quality", text: "I built a validation framework for pandas and PySpark. Teams could add their own rules for each model alongside standard checks for missing data, duplicate records and row counts." },
+      { label: "Engineering practice", text: "I updated CI/CD templates across several modules and trained new colleagues in Python and PySpark." },
     ],
     technologies: ["Python", "SQL", "PySpark", "AWS", "GCP", "Machine Learning"],
     promotion: true,
@@ -65,14 +66,12 @@ export const experience = [
     title: "Associate Research Engineer",
     ...dunnhumby,
     period: "Sep 2023 – Mar 2025",
-    mapSummary: "Customer profiling and Tesco Mobile’s handset range.",
+    mapSummary: "Led customer profiling projects that generated over £829,000 in measured business value.",
     description:
-      "I helped retailers understand who shopped with them and decide which products to stock.",
+      "I led customer profiling projects that generated over £829,000 in measured business value. In a separate project for Tesco Mobile, I used data from five million customers to model which phones to stock.",
     highlights: [
-      { label: "Tesco Mobile", text: "Modelled which handsets Tesco Mobile should stock, using autoencoder embeddings of five million customers as a core input to the assortment logic." },
-      { label: "Customer profiling", text: "Generated £829K+ in measured business value through customer profiling projects." },
-      { label: "Product ranking", text: "Moved a product ranking algorithm from an API into a Python module with separate classes for data preparation and ranking. I became its main maintainer and released new features." },
-      { label: "Range planning", text: "Worked with a colleague to turn a research model into a Python package for estimating how changes to a retailer’s product range affect sales and profit." },
+      { label: "Impact prediction", text: "When a shop stops selling a product, how much of that spend shifts to other products? A colleague and I rebuilt the research model behind that estimate as a Python package. I wrote code to load and prepare store and product data and added automated tests for the sales and profit calculations." },
+      { label: "Product ranking", text: "I moved a product ranking algorithm out of an API and into a Python module. I separated data preparation from ranking, became the main maintainer and released new features." },
     ],
     technologies: ["Python", "SQL", "PySpark", "AWS", "GCP", "Data Pipelines"],
   },
@@ -258,25 +257,25 @@ export const citation = `${publication.authors} (2026). ${publication.title}. ${
 export const programmingLanguages = ["Python", "SQL", "R", "Rust", "TypeScript", "Swift"];
 
 export const skillAreas = [
-  { area: "Multi-agent orchestration and retrieval", tools: ["Model Context Protocol (MCP)", "LangGraph", "LangChain", "FAISS"], work: [
-    { place: "AlphaX", href: "/experience/#naturealpha", text: "I wrote the tools the extraction and validation agents work with, and the orchestration that decides when they use them or revisit an incomplete investigation." },
+  { area: "AI systems and retrieval", tools: ["Multi-agent orchestration", "Model Context Protocol (MCP)", "LangGraph", "LangChain", "FAISS"], work: [
+    { place: "AlphaX", href: "/experience/#naturealpha", text: "I built the tools agents use to locate and verify company sites. I also wrote the orchestration code that sends agents back to investigate gaps in coverage." },
     { place: "RAG Scholar", href: "/projects/#rag-scholar", text: "The retrieval-augmented generation (RAG) service I built links an answer to its source passage and page." },
     { place: "Pip", href: "/#pip", text: "The bird on this site uses model tool calls to look up evidence, choose a research figure and guide a visitor through the relevant pages." },
-    { place: "dunnhumby", href: "/experience/#dunnhumby", text: "Built a natural language generation system that explains retail performance in writing." },
+    { place: "dunnhumby", href: "/experience/#dunnhumby", text: "Our team combined a rules engine with large language models to explain changes in retail sales. I wrote and tested rules that identified what drove those changes." },
   ] },
   { area: "Modelling and evaluation", tools: ["scikit-learn", "PyTorch", "TensorFlow", "SHAP"], work: [
-    { place: "AlphaX", href: "/experience/#naturealpha", text: "Probabilistic entity resolution links operators to corporate groups. Validation checks each record’s logic and location, among other methods and tools." },
-    { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "Modelled which handsets Tesco Mobile should stock, using autoencoder embeddings of five million customers as a core input to the assortment logic." },
+    { place: "AlphaX", href: "/experience/#naturealpha", text: "I use probabilistic entity resolution to link local operators to corporate groups and geospatial checks to verify site locations." },
+    { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "I used autoencoder embeddings from five million customers as a key input to a model of which phones Tesco Mobile should stock." },
     { place: "SenID", href: "/research/#senid-results", text: "Tested how well a computer vision model trained on images of mouse nuclei recognised senescence in human cells." },
   ] },
-  { area: "Data engineering", detail: "I configure databases and build pipelines for data lake ingestion and catalogue loading.", tools: ["PySpark", "BigQuery", "Databricks", "DuckDB", "PostgreSQL"], work: [
-    { place: "AlphaX", href: "/experience/#naturealpha", text: "I built the databases that keep each site record linked to its operator and to the evidence collected during an investigation." },
+  { area: "Data engineering", tools: ["PySpark", "BigQuery", "Google Cloud", "Databricks", "DuckDB", "PostgreSQL", "Data lake ingestion", "Catalogue loading"], work: [
+    { place: "AlphaX", href: "/experience/#naturealpha", text: "I built the databases that link each site to its operator and supporting evidence. I also help process the monthly files in BigQuery on Google Cloud." },
+    { place: "dunnhumby", href: "/experience/#dunnhumby", text: "A colleague and I rebuilt an impact prediction model as a Python package. I built the pipeline that prepared store and product data and wrote automated tests. Across projects, I maintained PySpark pipelines and CI/CD jobs." },
     { place: "Singh Lab", href: "/research/#contribution", text: "The TimeFlies pipeline prepares gene-expression data and compares classifiers on held-out nuclei. Ananya Pavuluri and I used SHAP to trace predictions back to individual genes." },
-    { place: "dunnhumby", href: "/experience/#dunnhumby", text: "I built configurable checks for pandas and PySpark pipelines to flag duplicate records, missing values and tables with too few rows." },
   ] },
   { area: "Software and infrastructure", tools: ["FastAPI", "React", "Next.js", "HTML", "CSS", "SwiftUI", "Docker", "AWS", "Google Cloud", "Git", "CI/CD"], work: [
-    { place: "AlphaX", href: "/experience/#naturealpha", text: "I built, with our platform engineer, the review and delivery platform and the cloud services that queue and run company investigations in parallel." },
+    { place: "AlphaX", href: "/experience/#naturealpha", text: "Our platform engineer and I built the review and delivery platform and the cloud services that run company investigations in parallel. We processed 600 companies in one weekend." },
     { place: "RAG Scholar", href: "/projects/#rag-scholar", text: "Built the React web and SwiftUI clients around a shared Firebase account and a server-side OpenAI service." },
-    { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "I refactored a model that estimates how adding or dropping a product affects sales and profit. I also wrote automated tests for the calculations." },
+    { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "I moved a product ranking algorithm from an API into a Python module with separate classes for preparing data and ranking products. I took over maintenance and released new features." },
   ] },
 ];

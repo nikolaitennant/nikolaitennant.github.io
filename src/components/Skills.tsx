@@ -9,14 +9,17 @@ export default function Skills() {
         <dl className="skill-languages"><dt>Languages</dt><dd>{programmingLanguages.join(" · ")}</dd></dl>
       </header>
       <div className="skill-examples">
-        {skillAreas.map(({ area, detail, tools, work }) => <section key={area} aria-label={area}>
-          <h3>{area}</h3>
-          {detail && <p>{detail}</p>}
-          <ul>{work.map(item => <li key={item.place}>
-            <a href={item.href}>{item.place} <ArrowRight size={13} aria-hidden="true" /></a>
+        {skillAreas.map(({ area, tools, work }) => <section key={area} aria-label={area}>
+          <header>
+            <h3>{area}</h3>
+            <ul className="skill-tools" aria-label="Tools and methods">
+              {tools.map(tool => <li key={tool}>{tool}</li>)}
+            </ul>
+          </header>
+          <ul className="skill-work">{work.map(item => <li key={item.place}>
+            <a href={item.href}>{item.place} <ArrowRight size={14} aria-hidden="true" /></a>
             <span>{item.text}</span>
           </li>)}</ul>
-          <p className="skill-tools"><span className="sr-only">Tools used in this area. </span>{tools.join(" · ")}</p>
         </section>)}
       </div>
     </section>

@@ -1955,28 +1955,39 @@ html:not(.dark) .ghost-guide { --guide-ink: #4e4c36; --guide-bubble: #e7dfcc; --
  @keyframes pip-cruise { 0%,29%,57%,100% { transform:none; } 13% { transform:rotate(18deg) scaleY(.34); } 42% { transform:rotate(13deg) scaleY(.5); } 69%,90% { transform:rotate(-6deg); } }
  @keyframes pip-leaves { to { transform:rotate(3deg); } }
 }
-.career-skills h2 { font-size:clamp(1.55rem,3vw,2.3rem); font-weight:600; letter-spacing:-.045em; line-height:1.1; margin-bottom:1.1rem; }
-.skill-languages { margin-block:.9rem .55rem; }
+.skills-intro, .skill-examples > section {
+  display:grid;
+  grid-template-columns:minmax(0,.88fr) minmax(0,1.92fr);
+  column-gap:clamp(2rem,4.6vw,4rem);
+  align-items:baseline;
+}
+.skills-intro { padding-bottom:1.55rem; }
+.career-skills h2 { font-size:clamp(1.55rem,3vw,2.3rem); font-weight:600; letter-spacing:-.045em; line-height:1.1; }
+.skill-languages { display:flex; align-items:baseline; flex-wrap:wrap; gap:.25rem 1.1rem; }
 .skill-languages dt { font-weight:600; font-size:.83rem; }
-.skill-languages dd { font-size:.87rem; margin-top:.2rem; line-height:1.55; color:hsl(var(--foreground) / .8); }
-.skill-examples > section { padding:.85rem 0 1.15rem; border-top:1px solid hsl(var(--border)); }
-.skill-examples h3 { margin:0 0 .45rem; font-size:1.09rem; font-weight:600; letter-spacing:-.025em; }
-.skill-examples section > p { margin:0 0 .4rem; font-size:.91rem; line-height:1.5; color:hsl(var(--muted-foreground)); }
-.skill-examples .skill-tools { margin:.65rem 0 0; font-size:.8rem; line-height:1.6; }
-.skill-examples li { display:grid; grid-template-columns:6.1rem 1fr; gap:.6rem; align-items:baseline; padding:.28rem 0; font-size:.89rem; line-height:1.5; color:hsl(var(--foreground) / .76); }
-.skill-examples li a { display:inline-flex; align-items:center; gap:.2rem; width:fit-content; padding:.15rem 0; color:hsl(var(--foreground)); font-size:.8rem; font-weight:550; }
-.skill-examples li a svg { opacity:.55; }
-.skill-examples li a:hover, .skill-examples li a:focus-visible { text-decoration:underline; text-underline-offset:.21em; }
-@media(min-width:960px) {
- .career-skills { display:grid; grid-template-columns:minmax(15rem,.86fr) minmax(0,1.95fr); column-gap:clamp(2rem,5vw,5rem); align-items:start; }
+.skill-languages dd { font-size:.89rem; line-height:1.55; color:hsl(var(--foreground) / .82); }
+.skill-examples > section { padding:1.55rem 0 1.75rem; border-top:1px solid hsl(var(--border)); }
+.skill-examples h3 { font-weight:600; font-size:clamp(1.1rem,1.65vw,1.32rem); letter-spacing:-.035em; line-height:1.25; text-wrap:balance; }
+.skill-tools { margin-top:.65rem; font-size:.83rem; line-height:1.7; color:hsl(var(--muted-foreground)); text-wrap:pretty; }
+.skill-tools li { display:inline; }
+.skill-tools li:not(:last-child)::after { content:" · "; }
+.skill-work li { display:grid; grid-template-columns:6.25rem minmax(0,1fr); column-gap:.65rem; align-items:baseline; font-size:.915rem; line-height:1.6; color:hsl(var(--foreground) / .82); text-wrap:pretty; }
+.skill-work li + li { margin-top:.8rem; }
+.skill-work a { display:inline-flex; align-items:center; gap:.25rem; width:fit-content; color:hsl(var(--foreground)); font-size:.82rem; font-weight:600; }
+.skill-work a svg { color:hsl(var(--muted-foreground)); }
+.skill-work a:hover, .skill-work a:focus-visible { text-decoration:underline; text-underline-offset:.21em; }
+@media(max-width:900px) {
+  .skills-intro, .skill-examples > section { grid-template-columns:1fr; row-gap:.9rem; }
+  .skills-intro { padding-bottom:1.2rem; }
+  .skill-examples > section { padding-block:1.35rem; }
+  .skill-examples h3 { font-size:1.18rem; }
+  .skill-tools { margin-top:.3rem; }
 }
-@media(max-width:959px) {
- .skills-intro { margin-bottom:1.15rem; }
-}
-@media(max-width:550px) {
- .skill-examples li { grid-template-columns:5.35rem minmax(0,1fr); gap:.6rem; padding:.34rem 0; font-size:.86rem; }
- .skill-examples li a { text-decoration:underline; text-decoration-color:hsl(var(--muted-foreground) / .55); text-underline-offset:.2em; }
- .skill-examples li a svg { display:none; }
+@media(max-width:650px) {
+  .skill-languages { flex-direction:column; }
+  .skill-work li { grid-template-columns:1fr; row-gap:.2rem; font-size:.91rem; }
+  .skill-work li + li { margin-top:.95rem; }
+  .skill-work a { font-size:.87rem; min-height:1.5rem; }
 }
 @media (scripting:none) {
  .road-instruction, .strip-bird, .map-chevron { display:none; }

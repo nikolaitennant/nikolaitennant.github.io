@@ -1,6 +1,6 @@
 import { education, experience, personalInfo, programmingLanguages, publication, ragScholar, senidResearch } from "./portfolio";
 
-export const cvProfile = "I’m an AI engineer with a research background. At AlphaX, my focus is asset-location data for large financial institutions. I designed and built the multi-agent system that extracts and validates it, and built the review and delivery platform with our platform engineer. At dunnhumby, I modelled which phones Tesco Mobile should stock. At Brown, I developed the neural network behind TimeFlies and published the study in Scientific Reports as co-first author with Ananya Pavuluri.";
+export const cvProfile = "I’m an AI engineer with a research background. At AlphaX, I designed and built the multi-agent system that finds and verifies where companies operate. Our platform engineer and I built the platform for reviewing and delivering that data to financial institutions. At dunnhumby, I built data pipelines and turned research models into software for retail planning. At Brown, I developed the neural network behind TimeFlies and published the study in Scientific Reports as co-first author with Ananya Pavuluri.";
 
 export const cvLinks = [
   { label: "Portfolio", address: "nikolaitennant.com", href: "https://nikolaitennant.com" },
@@ -14,17 +14,19 @@ const responsibilities: Record<string, string[]> = {
   naturealpha: [
     "Designed and built the multi-agent extraction and validation system behind AlphaX’s asset-location data. Its agents work with tools I wrote for company and subsidiary profiling, web and filings research, probabilistic entity resolution and deduplication, asset classification, geocoding, and geospatial validation against satellite imagery and map data.",
     "Built the review and delivery platform with our platform engineer. It lets us run production batches at scale, compare versions of the system against benchmarks and release new ones. We have run 600 companies in a weekend, where validating that many by hand took three weeks.",
-    "Deliver data to large financial institutions and run one-off client projects.",
+    "Help process monthly data files in BigQuery on Google Cloud, deliver data to financial institutions and run one-off client projects.",
   ],
   dunnhumby: [
-    "Promoted from Associate Research Engineer in March 2025. Designed and maintained a large language model (LLM) reporting system that explained retail performance to business users.",
-    "Built modules for cost modelling, impact prediction and dynamic product ranking in Customer Decision Sciences.",
-    "Trained new colleagues in Python and PySpark.",
+    "Promoted within Customer Decision Sciences in March 2025. Maintained PySpark pipelines and CI/CD jobs on the Data Science Engineering team.",
+    "Built a validation framework for pandas and PySpark that let teams combine standard data quality checks with rules specific to each model.",
+    "Developed and tested sales analysis rules for our team’s reporting system, which combined a rules engine with large language models to explain changes in retail performance.",
+    "Built cost modelling and product ranking modules. Trained new colleagues in Python and PySpark.",
   ],
   "dunnhumby-associate": [
-    "Delivered customer profiling projects that generated over £829,000 in measured business value.",
-    "Modelled Tesco Mobile’s handset range, with autoencoder embeddings of five million customers as a core input.",
-    "Refactored research code, added automated tests and removed external API dependencies.",
+    "Led customer profiling projects that generated over £829,000 in measured business value.",
+    "Modelled which phones Tesco Mobile should stock, using autoencoder embeddings from five million customers as a key input.",
+    "Rebuilt a research model with a colleague as a Python package to predict how product launches and range changes affect sales and profit. Wrote data preparation code and automated tests.",
+    "Moved a product ranking algorithm from an API into a Python module and became its main maintainer.",
   ],
 };
 

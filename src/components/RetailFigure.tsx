@@ -14,7 +14,7 @@ export default function RetailFigure() {
         </g>
         <g fill="currentColor" fontSize="9.4" textAnchor="middle"><text x="39" y="77">Customer data (5M)</text><text x="155" y="77">Autoencoder embeddings</text><text x="258" y="77">Assortment logic</text><text x="356" y="77">Handset range</text></g>
       </svg>
-      <figcaption>A very simplified view of the Tesco Mobile assortment modelling</figcaption>
+      <figcaption>How customer data informed Tesco Mobile’s handset range</figcaption>
     </figure>
   );
 }

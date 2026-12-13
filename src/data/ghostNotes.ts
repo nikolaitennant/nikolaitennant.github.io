@@ -40,7 +40,7 @@ const pastRoles: Note = {
   id: "dunnhumby",
   match: /\b(dunnhumby|829k|829,?000|5m|rotations?|promotion|promoted|reporting|customer profiling|product ranking|range planning|impact prediction|assortment impact|previous role)\b/i,
   reference: { href: "/experience/#dunnhumby", label: "The dunnhumby roles" },
-  summary: "Nikolai progressed from Associate Research Engineer to Research Engineer at dunnhumby. He completed rotations in applied data science and data engineering. He led customer profiling projects worth over £829,000 in measured business value. Separately, he adapted grocery assortment models to help Tesco Mobile select a limited in-store range despite infrequent repeat purchases, using autoencoder embeddings from five million customers. He also helped turn a model of how range changes affect sales and profit into a Python package and wrote tests for data loading and calculations.",
+  summary: "Nikolai was a Research Engineer on dunnhumby’s Data Science Engineering team within Customer Decision Sciences from March 2025 to January 2026. He joined as an Associate Research Engineer in September 2023 and was promoted in March 2025. He completed rotations in applied data science and data engineering. He led customer profiling projects worth over £829,000 in measured business value. Separately, he adapted grocery assortment models to help Tesco Mobile select a limited in-store range despite infrequent repeat purchases, using autoencoder embeddings from five million customers. On the separate impact prediction project, he restructured the original research code and co-developed a reusable Python package with a colleague. He worked on data processing, calculations of how adding or removing products affected sales and profit, and automated tests of the full workflow.",
   details: [retailRoles, ...retailExamples.map(item => item.text)].join("\n"),
 };
 const research: Note = {
@@ -165,7 +165,7 @@ const career: Note = {
   id: "career",
   match: /\b(who|about nikolai|job|employer|career|experience|work|role|based|location|london)\b/i,
   reference: { href: "/experience/", label: "Full experience" },
-  summary: "Nikolai is a London-based AI engineer. He joined AlphaX (NatureAlpha) in January 2026 after two research engineering roles at dunnhumby.",
+  summary: "Nikolai is a London-based AI engineer. He joined AlphaX (NatureAlpha) in January 2026 after working as a Research Engineer on dunnhumby’s Data Science Engineering team.",
   details: "The career road has six stops. The Brown MSc stop features SenID microscopy. The Singh Lab stop shows the TimeFlies paper from his research assistant work. Its four paper illustrations mark Brown’s Van Wickle Gates, a fruit fly in Singh Lab, the dunnhumby handset study and an open-pit mine for AlphaX." + "\n" + experience.map(roleFacts).join("\n"),
 };
 const cv: Note = {

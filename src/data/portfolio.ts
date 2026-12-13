@@ -10,7 +10,7 @@ export const personalInfo = {
   orcid: "https://orcid.org/0009-0006-0563-2105",
   openAlex: "https://openalex.org/A5114821001",
   semanticScholar: "https://www.semanticscholar.org/author/Nikolai-Tennant/2332751490",
-  bio: "Nikolai is an AI engineer in London. At AlphaX he designed and built the multi-agent system that finds and validates where companies operate, and built the review and delivery platform with the company’s platform engineer. At dunnhumby he adapted grocery assortment models for Tesco Mobile and built software for retail planning. At Brown he developed the neural network behind TimeFlies. He still maintains the research software with the Singh Lab. His independent work includes RAG Scholar, a study app for web, iPhone and iPad.",
+  bio: "Nikolai is an AI engineer in London. At AlphaX he designed and built the multi-agent system that finds and validates where companies operate, and built the review and delivery platform with the company’s platform engineer. Previously, he was a Research Engineer on dunnhumby’s Data Science Engineering team. His work at dunnhumby included adapting grocery assortment models for Tesco Mobile. At Brown he developed the neural network behind TimeFlies. He still maintains the research software with the Singh Lab. His independent work includes RAG Scholar, a study app for web, iPhone and iPad.",
   citizenship: "Dual US/UK citizen",
 };
 
@@ -43,10 +43,12 @@ export const experience = [
     period: "Jan 2026 – Present",
     mapSummary: "Multi-agent orchestration and the infrastructure behind AlphaX’s asset-location data.",
     description:
-      "My current focus at AlphaX is its asset-location data. I designed and built the multi-agent system that extracts and validates it for large financial institutions. I write the orchestration code that decides how agents divide a company investigation, which tools they use, and what evidence they need to link an operating site to a company. I also built, with our platform engineer, the review and delivery platform and cloud services that run many companies in parallel, compare versions of the system against benchmarks and release new ones. For instance, we can now run 600 companies in a weekend, whereas by hand extracting one company could take a day and validating that many took three weeks across several people.",
+      "At AlphaX, I help financial institutions identify the mines, factories and other sites that companies in their portfolios operate. I designed and built the multi-agent system that finds these sites, verifies their locations and links them to the right companies.",
     story: [
-      "A fund might hold shares in a mining group while a registry lists a mine under its local operator’s name. The agents and tools I built weigh the evidence linking that operator to the group, classify the asset, place it on the map, remove duplicates and go back when part of the group’s operations is unaccounted for. A separate set of agents checks the whole file before an analyst sees it.",
-      "I also help process the monthly data files using BigQuery on Google Cloud. A fund can match the site records to its holdings to see which companies depend on mines in water-stressed regions. Accurate locations like these underpin the nature, climate and geopolitical risk data AlphaX provides.",
+      "For instance, a fund might hold shares in a mining group while a public registry lists one of its mines under a local subsidiary’s name. The agents check the evidence connecting the subsidiary to the group, classify the mine and locate it on a map. The fund can then see whether the mine is in an area facing water stress.",
+      "I wrote the orchestration code that decides how agents divide an investigation, which tools they use and when to look for missing sites. The system removes duplicate records, and a separate set of agents checks the whole file before an analyst sees it.",
+      "Our platform engineer and I built the review and delivery platform and the cloud services that run investigations in parallel. We use it to compare new versions against benchmarks before release. We processed 600 companies in a weekend. Manual validation alone had taken a team three weeks for the same number.",
+      "I also help process monthly data files in BigQuery on Google Cloud and deliver the results to financial institutions.",
     ],
     product: { name: "Read AlphaX’s published methodology", href: "https://alphax.ai/asset-location-data.html#process" },
     technologies: ["Python", "Multi-agent orchestration", "Statistical modelling", "Geospatial validation", "BigQuery", "Google Cloud"],
@@ -56,9 +58,9 @@ export const experience = [
     title: "Research Engineer",
     ...dunnhumby,
     period: "Mar 2025 – Jan 2026",
-    mapSummary: "Promoted within Customer Decision Sciences. Maintained PySpark pipelines and helped automate retail reporting.",
+    mapSummary: "Built retail planning software and maintained PySpark pipelines on the Data Science Engineering team.",
     description:
-      "On the Data Science Engineering team, I maintained PySpark pipelines and CI/CD jobs for retail analytics. I also built software for cost modelling, impact prediction and product ranking.",
+      "I was a Research Engineer on dunnhumby’s Data Science Engineering team within Customer Decision Sciences. I maintained PySpark pipelines and CI/CD jobs for retail analytics and built software for cost modelling, impact prediction and product ranking.",
     highlights: [
       { label: "Retail reporting", text: "Our team combined a rules engine with large language models to explain changes in retail performance. I developed and tested reporting rules that could show, for example, how much of a sales decline came from a lower average price per item." },
       { label: "Data quality", text: "I built a validation framework for pandas and PySpark. Teams could add their own rules for each model alongside standard checks for missing data, duplicate records and row counts." },
@@ -78,7 +80,7 @@ export const experience = [
     study: handsetStudy,
     highlights: [
       { label: "Customer profiling", text: "I led customer profiling projects that generated over £829,000 in measured business value." },
-      { label: "Impact prediction", text: "A colleague and I turned research code into a Python package that estimated how adding or removing products would affect a retailer’s sales and profit. I wrote automated tests to check that the package loaded its inputs correctly and calculated the impact of each change." },
+      { label: "Impact prediction", text: "If a shop stops selling a product, how much will shoppers spend on alternatives? I restructured the research code behind that model and then worked with a colleague to turn it into a reusable Python package. I helped develop the code that processed proposed range changes and estimated their impact on sales and profit, then wrote automated tests for the full workflow." },
       { label: "Product ranking", text: "I moved a product ranking algorithm out of an API and into a Python module. I separated data preparation from ranking, became the main maintainer and released new features." },
     ],
     technologies: ["Python", "SQL", "PySpark", "Autoencoders", "Assortment modelling", "Data pipelines"],

@@ -23,9 +23,11 @@ test("Pip can look up the handset research separately from profiling and impact 
   assert.equal(notesForQuestion("What about repeat purchases?", [])[0].id, "tesco-mobile");
   assert.equal(notesForQuestion("What did he test for Assortment Impact?", [])[0].id, "dunnhumby");
   const [retail] = notesForQuestion("What were the two rotations?", []);
+  assert.match(retail.summary, /Research Engineer on dunnhumby’s Data Science Engineering team/);
+  assert.match(retail.summary, /Associate Research Engineer in September 2023/);
   assert.match(retail.summary, /applied data science and data engineering/);
   assert.match(retail.summary, /profiling projects.*£829,000/);
-  assert.match(retail.summary, /tests for data loading/);
+  assert.match(retail.summary, /restructured the original research code and co-developed a reusable Python package/);
   const steps = [];
   const reply = await runPipTurn({ question, page: "/", scope: "tesco-mobile", history: [] }, async step => {
     steps.push(step);

@@ -1,6 +1,6 @@
 import { education, experience, personalInfo, programmingLanguages, publication, ragScholar, senidResearch } from "./portfolio";
 
-export const cvProfile = "I’m an AI engineer with a research background. At AlphaX, I designed and built the multi-agent system that finds and verifies where companies operate. Our platform engineer and I built the platform for reviewing and delivering that data to financial institutions. At dunnhumby, I completed rotations in applied data science and data engineering, researching retail models and turning them into software. At Brown, I developed the neural network behind TimeFlies and published the study in Scientific Reports as co-first author with Ananya Pavuluri.";
+export const cvProfile = "I’m an AI engineer with a research background. At AlphaX, I designed and built the multi-agent system that finds and verifies where companies operate. Our platform engineer and I built the platform for reviewing and delivering that data to financial institutions. Previously, I was a Research Engineer on dunnhumby’s Data Science Engineering team. At Brown, I developed the neural network behind TimeFlies and published the study in Scientific Reports as co-first author with Ananya Pavuluri.";
 
 export const cvLinks = [
   { label: "Portfolio", address: "nikolaitennant.com", href: "https://nikolaitennant.com" },
@@ -17,15 +17,16 @@ const responsibilities: Record<string, string[]> = {
     "Help process monthly data files in BigQuery on Google Cloud, deliver data to financial institutions and run one-off client projects.",
   ],
   dunnhumby: [
-    "Promoted within Customer Decision Sciences in March 2025. Maintained PySpark pipelines and CI/CD jobs on the Data Science Engineering team.",
+    "Maintained PySpark pipelines and CI/CD jobs for retail analytics on the Data Science Engineering team within Customer Decision Sciences.",
     "Built a validation framework for pandas and PySpark that let teams combine standard data quality checks with rules specific to each model.",
     "Developed and tested sales analysis rules for our team’s reporting system, which combined a rules engine with large language models to explain changes in retail performance.",
     "Built cost modelling and product ranking modules. Trained new colleagues in Python and PySpark.",
   ],
   "dunnhumby-associate": [
+    "Completed rotations in applied data science and data engineering. Promoted to Research Engineer in March 2025.",
     "Researched and adapted grocery assortment models to help Tesco Mobile choose which handsets to stock within each shop’s space constraints. With few repeat phone purchases to learn from, I used autoencoder embeddings derived from data on five million customers as one input to the model.",
     "Led customer profiling projects that generated over £829,000 in measured business value.",
-    "Worked with a colleague to turn research code into a Python package that estimated how adding or removing products would affect sales and profit. Wrote automated tests for data loading and the impact calculations.",
+    "Restructured research code and co-developed a reusable Python package to predict how adding or removing products would affect sales and profit. Contributed to data processing, impact calculations and automated testing.",
     "Moved a product ranking algorithm from an API into a Python module and became its main maintainer.",
   ],
 };

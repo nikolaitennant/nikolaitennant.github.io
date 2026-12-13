@@ -19,13 +19,14 @@ function publishedRelease(release: Release | null) {
 
 export const landscapeRelease = publishedRelease(publication.release);
 export const landscapeAvailability = landscapeRelease
-  ? `Version ${landscapeRelease.version} is available from the Living Landscapes page and GitHub Releases. The app is signed with Developer ID and notarised by Apple. The source code is private.`
+  ? `Version ${landscapeRelease.version} is on the Living Landscapes page and GitHub Releases. Signed with Developer ID, notarised by Apple. Private source code.`
   : "The interactive preview is available now. The first public Mac download is still in preparation.";
-export const landscapeUsage = "The optional Account usage card shows remaining Claude and Codex allowances for accounts signed in on the Mac. It is off by default. When enabled, it checks local readings every 15 seconds and normally refreshes each account every five minutes. Expand the card to refresh manually. Provider rate limits can delay a refresh. Click an account for its last reading and next check.";
+export const landscapeUsage = "The Account usage card shows remaining Claude and Codex allowances on this Mac. Off by default. It reads local data every 15 seconds and normally refreshes each account every five minutes. Expand to refresh manually. Rate limits can delay checks. Click an account for its last reading and next check.";
 export const landscapeUpdates = "Sparkle checks for app updates every six hours when automatic checks are on. You can also choose Check for updates in the guide. Installation is optional.";
 export const landscapeFacts = [
-  landscapeAvailability, "Requires macOS 13 or later on Apple silicon or Intel. Distributed directly outside the Mac App Store.",
-  "The collection has 117 scenes, including photographs and Apple Aerial footage fetched by the Mac.",
+  `Nikolai wrote, “${livingLandscapes.origin}”`,
+  landscapeAvailability, "macOS 13+ on Apple silicon or Intel. No Mac App Store listing.",
+  "117 scenes, including photos and Apple Aerial footage fetched by the Mac.",
   livingLandscapes.longDescription, landscapeUsage, landscapeUpdates,
-  "The demo shows Andrew Svk’s Namib dunes rendered for 21 June in London. The slider moves through the day.",
+  "The demo slider shows Andrew Svk’s Namib dunes lit for 21 June in London.",
 ].join(" ");

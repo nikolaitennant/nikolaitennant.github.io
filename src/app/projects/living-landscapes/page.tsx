@@ -38,6 +38,10 @@ export default function LivingLandscapesPage() {
             {" "}<a href={app.photoSource}>{app.photoTitle}</a> by {app.photoCredit}, cropped and relit under the <a href={app.photoLicenseUrl}>{app.photoLicense}</a>.</figcaption>
         </figure>
       </div>
+      <section className={styles.section} aria-labelledby="origin">
+        <h2 id="origin">Why I built it</h2>
+        <div><p>{app.origin}</p></div>
+      </section>
       <section className={styles.section} aria-labelledby="motion">
         <h2 id="motion">From dawn to dusk</h2>
         <div>

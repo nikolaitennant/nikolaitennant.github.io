@@ -70,7 +70,8 @@ export default function Projects() {
       </article>
       <article data-pip-view="living-landscapes" id="living-landscapes" aria-labelledby="landscapes-heading" className="football-project landscapes-project">
         <div><p className="work-credit">Mac app · {landscapeRelease ? "Available for macOS" : "Preview"}</p><h2 id="landscapes-heading">{livingLandscapes.title}</h2>
-          <p className="work-description">{livingLandscapes.description}</p><p className="work-description">{livingLandscapes.longDescription}</p>
+          <p className="work-description">{livingLandscapes.origin}</p>
+          <p className="work-description">{livingLandscapes.description}</p>
           <div className="paper-links">
             <Link href={landscapePage}>{landscapeRelease ? "Download Living Landscapes" : "Explore Living Landscapes"} <ArrowRight size={15} aria-hidden="true" /></Link>
           </div>

@@ -161,6 +161,7 @@ export const flowStudio = {
 };
 export const livingLandscapes = {
   title: "Living Landscapes",
+  origin: "I started building a wallpaper app for the team at AlphaX. Somewhere along the way, I realised I wanted it on my own Mac too. So I made a version without the company logo and called it Living Landscapes.",
   description: "A new landscape on your Mac each morning. The light follows the sun where you are, and small details move throughout the day. Mist drifts across a forest, or a breeze catches the grass.",
   longDescription: "I built Living Landscapes in Swift and Metal. SegFormer picks out sky, water and vegetation in a photograph. Depth Anything V2 estimates the shape of the terrain. A Metal shader uses those maps to move the shadows and change the light as the sun crosses the sky.",
   image: "/projects/living-landscapes/dunes/0500.webp",

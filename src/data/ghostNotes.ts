@@ -113,7 +113,7 @@ const landscapes: Note = {
   id: "living-landscapes",
   match: /\b(living landscapes?|wallpapers?|menu[- ]bar app|mac app|metal shader|segformer|depth anything|namib dunes|account usage card|claude and codex|sparkle updates?)\b/i,
   reference: { href: landscapePage, label: "Living Landscapes for Mac" },
-  summary: "Living Landscapes is Nikolai’s Mac menu-bar wallpaper app. A new scene appears each day, with local sunlight and subtle movement. It also includes an optional account usage card.",
+  summary: "Living Landscapes is Nikolai’s personal Mac wallpaper app, based on one he built for the team at AlphaX. A new scene appears each day, with local sunlight and subtle movement. It includes an optional account usage card.",
   details: landscapeFacts,
 };
 const ghost: Note = {

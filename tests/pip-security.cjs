@@ -140,6 +140,7 @@ test("visitor, daily and monthly limits apply across windows and roll over at UT
 test("Pip retrieves the same Living Landscapes facts on a lookup and on the open page", async () => {
   const { notesForQuestion } = require(join(compiled, "src/data/ghostNotes.js"));
   const { landscapeFacts, landscapePage, landscapeRelease } = require(join(compiled, "src/data/landscapeFacts.js"));
+  const { livingLandscapes } = require(join(compiled, "src/data/portfolio.js"));
   assert(landscapeFacts.length <= 1350);
   assert.equal(notesForQuestion("How does this Mac wallpaper work?", [])[0].id, "living-landscapes");
   assert.equal(notesForQuestion("And can I download it?", [{ role: "ai", text: "", sourceIds: ["living-landscapes"] }])[0].id, "living-landscapes");
@@ -157,6 +158,8 @@ test("Pip retrieves the same Living Landscapes facts on a lookup and on the open
     assert(reply.references[0].href.startsWith(landscapePage));
     const evidence = steps[1].input;
     assert(evidence.includes(landscapeFacts));
+    assert(evidence.includes(livingLandscapes.origin));
+    assert.match(evidence, /for the team at AlphaX.*my own Mac/);
     assert.match(evidence, /15 seconds.*five minutes.*six hours/);
     assert.match(evidence, /SegFormer.*Depth Anything V2/);
     assert.match(evidence, landscapeRelease ? /notarised by Apple/ : /still in preparation/);

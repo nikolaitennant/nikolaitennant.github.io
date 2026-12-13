@@ -30,7 +30,7 @@ const tescoMobile: Note = {
   id: "tesco-mobile",
   match: /\b(tesco|handsets?|auto[- ]?encoders?|grocery|groceries|repeat purchases?|assortment(?! impact)|in-store phones?|phone range)\b/i,
   reference: { href: "/experience/#dunnhumby-associate", label: "Tesco Mobile handset assortment at dunnhumby" },
-  summary: "Nikolai researched how to adapt grocery assortment models to select phones for shops with limited space. Customers rarely buy phones, so there were few repeat purchases to learn from. Autoencoder embeddings from five million customers were one input. The £829,000 in measured business value came from separate customer profiling projects.",
+  summary: "At dunnhumby, Nikolai researched and designed an adaptation of grocery assortment models for Tesco Mobile. Each shop had limited space. Customers could go years between phones, so there were few repeat purchases to learn from. Autoencoder embeddings learned from data on five million customers were one input to the handset selection model.",
   details: [handsetStudy.problem, handsetStudy.method].join(" "),
 };
 const retailRoles = experience.filter(role => role.company === "dunnhumby").map(roleFacts).join("\n");

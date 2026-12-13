@@ -15,8 +15,11 @@ const { runPipTurn } = require(join(compiled, "src/lib/pipAgent.js"));
 
 test("Pip can look up the handset research separately from profiling and impact prediction", async () => {
   const { notesForQuestion } = require(join(compiled, "src/data/ghostNotes.js"));
+  const { pipView } = require(join(compiled, "src/data/pipViews.js"));
   const question = "Why use autoencoders for Tesco Mobile?";
   assert.equal(notesForQuestion(question, [])[0].id, "tesco-mobile");
+  assert.doesNotMatch(pipView("tesco-mobile").fact, /829,000/);
+  assert.match(pipView("dunnhumby-associate").fact, /autoencoder/);
   assert.equal(notesForQuestion("What about repeat purchases?", [])[0].id, "tesco-mobile");
   assert.equal(notesForQuestion("What did he test for Assortment Impact?", [])[0].id, "dunnhumby");
   const [retail] = notesForQuestion("What were the two rotations?", []);

@@ -38,7 +38,8 @@ detail("globe-capacity", "asset-globe", "Installed plant capacity", "Brighter do
 
 for (const role of experience) {
   const note = role.id === "naturealpha" ? "alphax" : role.id === "singh-lab" ? "timeflies" : "dunnhumby";
-  detail(role.id, note, role.title + " at " + role.company, role.period + ". " + role.company + " " + role.companyContext + " " + role.description, "/experience/#" + role.id);
+  const study = "study" in role && role.study ? " " + role.study.problem + " " + role.study.method : "";
+  detail(role.id, note, role.title + " at " + role.company, role.period + ". " + role.company + " " + role.companyContext + " " + role.description + study, "/experience/#" + role.id);
 }
 for (const report of projectReports) {
   const facts = [report.authors, report.intro];

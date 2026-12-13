@@ -42,7 +42,7 @@ export default function HomeHighlights() {
           <p className="work-credit">dunnhumby <span>·</span> 2023–2026</p>
           <h3>Which phones should a shop stock?</h3>
           <p className="work-description">
-            A Tesco Mobile shop has limited space, and customers can go years between phones. How do you adapt a grocery model that relies on frequent purchases? I used an autoencoder to learn patterns from five million customers and fed those patterns into the model that helped select the in-store range.
+            Tesco Mobile shops have limited space, and customers can go years between phones. I researched how to adapt a grocery model that relied on frequent purchases. To help choose the in-store range, I used patterns an autoencoder learned from data on five million customers.
           </p>
           <Link href="/experience/#dunnhumby-associate" className="work-link">The Tesco Mobile study <ArrowRight size={16} aria-hidden="true" /></Link>
           <RetailFigure />

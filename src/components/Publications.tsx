@@ -133,6 +133,7 @@ export default function Publications() {
         <div>
           <p className="work-credit">Brown University · 2023 · Unpublished research</p>
           <h2 id="senid-heading">SenID</h2>
+          <p className="work-description">{senidResearch.background}</p>
           <p className="work-description">{senidResearch.motivation}</p>
           <p className="work-description">During my MSc at Brown, I developed SenID with Anthony Agudelo and Matt Murakami. Anthony cultured the cells and imaged their nuclei under a fluorescence microscope. I built the image classifiers and tested whether they could recognise senescence across species. Our team placed second at Brown’s deep learning hackathon, which drew more than 225 participants.</p>
           <div className="paper-links"><Link href={senidResearch.report}>Project report <ArrowRight size={14} aria-hidden="true" /></Link><a href={senidResearch.github}>SenID code and data <ArrowUpRight size={14} aria-hidden="true" /></a></div>

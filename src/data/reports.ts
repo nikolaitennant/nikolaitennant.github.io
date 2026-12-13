@@ -39,7 +39,7 @@ export const projectReports: ProjectReport[] = [
     title: "Recognising senescence from the shape of a nucleus",
     subject: "SenID · Research during my MSc at Brown, 2023 · Unpublished",
     authors: "Anthony Agudelo, Matt Murakami and Nikolai Tennant",
-    intro: "We compared cells that were still dividing (cycling) with cells in which we had induced senescence in the lab. Could a neural network trained on fluorescence images of mouse cell nuclei tell the two states apart in human cells?",
+    intro: "We asked whether a neural network trained on mouse cells could recognise senescence in human cells. Using fluorescence images of individual nuclei, we compared cells that were still dividing (cycling) with cells in which we had induced senescence.",
     back: "/research/#senid", backLabel: "SenID research", pdf: "/reports/originals/senid.pdf",
     pdfLabel: "Original report (PDF)", code: senidResearch.github,
     sections: [

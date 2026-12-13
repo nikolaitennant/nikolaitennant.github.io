@@ -66,7 +66,7 @@ const senid: Note = {
   match: /\b(senid|senescen\w*|nuclei|nuclear morphology|hackathon|anthony|agudelo|murakami|neretti|spatial omics)\b/i,
   reference: { href: "/research/#senid", label: "The SenID research project" },
   summary: "SenID was Nikolai’s MSc project at Brown with Anthony Agudelo and Matt Murakami. Anthony did the wet-lab work. Nikolai developed image classifiers to distinguish senescent from cycling cells and tested whether they transferred from mice to humans.",
-  details: [senidResearch.credits, senidResearch.motivation, "Anthony’s cultures yielded roughly 40,000 cycling and 2,000 senescent cells.", senidResearch.description, senidResearch.followUp].join(" "),
+  details: [senidResearch.credits, senidResearch.background, senidResearch.motivation, "SenID tested cell classification. The team did not study Alzheimer’s disease in this project.", "Anthony’s cultures yielded roughly 40,000 cycling and 2,000 senescent cells.", senidResearch.description, senidResearch.followUp].join(" "),
 };
 const experiments: Note = {
   id: "football",

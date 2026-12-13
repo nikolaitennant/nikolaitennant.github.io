@@ -270,11 +270,11 @@ export const skillAreas = [
   { area: "Data engineering", detail: "I configure databases and build pipelines for data lake ingestion and catalogue loading.", tools: ["PySpark", "BigQuery", "Databricks", "DuckDB", "PostgreSQL"], work: [
     { place: "AlphaX", href: "/experience/#naturealpha", text: "I built the databases that keep each site record linked to its operator and to the evidence collected during an investigation." },
     { place: "Singh Lab", href: "/research/#contribution", text: "The TimeFlies pipeline prepares gene-expression data and compares classifiers on held-out nuclei. Ananya Pavuluri and I used SHAP to trace predictions back to individual genes." },
-    { place: "dunnhumby", href: "/experience/#dunnhumby", text: "Taught new colleagues to process retail data in Python and PySpark." },
+    { place: "dunnhumby", href: "/experience/#dunnhumby", text: "I refactored an API-based retail planning workflow into separate Python classes for preparing the input data and running the calculations." },
   ] },
   { area: "Software and infrastructure", tools: ["FastAPI", "React", "Next.js", "HTML", "CSS", "SwiftUI", "Docker", "AWS", "Google Cloud", "Git", "CI/CD"], work: [
     { place: "AlphaX", href: "/experience/#naturealpha", text: "I built, with our platform engineer, the review and delivery platform and the cloud services that queue and run company investigations in parallel." },
     { place: "RAG Scholar", href: "/projects/#rag-scholar", text: "Built the React web and SwiftUI clients around a shared Firebase account and a server-side OpenAI service." },
-    { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "Refactored research code, added automated tests and removed dependencies on external APIs." },
+    { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "I reorganised research code into smaller modules and added automated tests so we could check each part independently." },
   ] },
 ];

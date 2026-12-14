@@ -56,7 +56,12 @@ export default function LivingLandscapesPage() {
       <section className={styles.section} data-pip-view="landscapes-usage" id="usage" aria-labelledby="usage-heading">
         <h2 id="usage-heading">Account usage</h2>
         <div>
-          <p>An optional desktop card shows how much of your Claude and Codex allowances remains and when each one resets. The wallpaper works on its own. The card starts switched off.</p>
+          <p>An optional desktop card shows how much usage you have left on each Claude and Codex account and when it resets. The card starts switched off.</p>
+          <details>
+            <summary>Can I continue a chat on another account?</summary>
+            <p>Yes. Open the guide, choose Account usage and select Hand off a chat. Open an export or paste an excerpt, remove anything private, then copy the text into a new chat in Claude Code or Codex. The app clears your draft when you close the window. The clipboard and the receiving chat can keep the text.</p>
+            <p>New accounts start with separate histories and memories. To resume the original chat on the same Mac, choose Share history &amp; memory when adding a second account in the same tool. Only do this if both accounts can read and change all past and future chats. Codex also shares local data such as jobs and logs.</p>
+          </details>
           <details>
             <summary>How often does the card refresh?</summary>
             <p>It reads local updates every 15 seconds and normally checks each account every five minutes. Expand the card for a manual refresh. If a provider asks it to wait, the card dims the last reading. Select the account to see when it will try again.</p>
@@ -72,8 +77,8 @@ export default function LivingLandscapesPage() {
         <div>
           {release && <p>{release.file.endsWith(".zip") ? "Unzip the download, then move Living Landscapes to Applications." : "Open the disk image and drag Living Landscapes into Applications."} Open the app and look for the mountains in the menu bar. Apple has notarised this Developer ID–signed release.</p>}
           <p>{landscapeUpdates}</p>
-          {release?.version === "6.0" && <details><summary>Why did the version jump from 1.1 to 6.0?</summary>
-            <p>The original team edition had reached 5.9. Version 6.0 brings both editions onto the same release. If you already use Living Landscapes 1.1, open the guide and choose Check for updates. Your settings carry over.</p>
+          {release && <details><summary>How do I update an older version?</summary>
+            <p>On version 1.1 or later, select the mountains in the menu bar, open the guide with <strong>?</strong> and choose <strong>Check for updates</strong>. On version 1.0, quit the app and install the latest download once to enable future updates.</p>
           </details>}
           {release && <details><summary>Verify the download</summary>
             <p>Compare the SHA-256 checksum of {release.file} with this value.</p><code>{release.sha256}</code>

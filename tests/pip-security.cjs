@@ -213,6 +213,7 @@ test("Pip retrieves the same Living Landscapes facts on a lookup and on the open
   const { livingLandscapes } = require(join(compiled, "src/data/portfolio.js"));
   assert(landscapeFacts.length <= 1350);
   assert.equal(notesForQuestion("How does this Mac wallpaper work?", [])[0].id, "living-landscapes");
+  assert.equal(notesForQuestion("Can I hand off a chat between accounts?", [])[0].id, "living-landscapes");
   assert.equal(notesForQuestion("And can I download it?", [{ role: "ai", text: "", sourceIds: ["living-landscapes"] }])[0].id, "living-landscapes");
   for (const [name, args, scope] of [
     ["lookup_portfolio", { ids: ["living-landscapes"] }, undefined],
@@ -232,7 +233,9 @@ test("Pip retrieves the same Living Landscapes facts on a lookup and on the open
     assert.match(evidence, /for the team at AlphaX.*my own Mac/);
     assert.match(evidence, /same app, version and updater.*company logo controls/);
     assert.doesNotMatch(evidence, /drive\.google\.com|\.lledition|drive\.usercontent/i);
-    assert.match(evidence, /15 seconds.*five minutes.*six hours/);
+    assert.match(evidence, /15 seconds.*five minutes.*after your Mac wakes.*30 minutes/);
+    assert.match(evidence, /New accounts start separate.*reviewed excerpt.*sharing history and memory/);
+    assert.doesNotMatch(evidence, /every six hours/);
     assert.match(evidence, /SegFormer.*Depth Anything V2/);
     assert.match(evidence, landscapeRelease ? /notarised by Apple/ : /still in preparation/);
     assert.doesNotMatch(evidence, /@|claude-na|98777012|AlphaX Motion/i);

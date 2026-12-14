@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/pageMetadata";
 export const metadata = pageMetadata(
   "/cv/",
   "CV · Nikolai Tennant | AI Engineer",
-  "Nikolai Tennant’s work at AlphaX and dunnhumby, his co-first-author paper in Scientific Reports, education and software. Read his CV or download the PDF.",
+  "Read or download Nikolai Tennant’s CV, covering AI engineering at AlphaX, retail data science at dunnhumby and research on ageing published in Scientific Reports.",
   "Nikolai Tennant’s CV",
 );
 

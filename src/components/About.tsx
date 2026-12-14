@@ -10,7 +10,7 @@ export default function About() {
         <div>
           <h1>About me</h1>
           <p className="about-opening">I’m Nikolai.</p>
-          <p className="about-lede">I grew up in Los Angeles in a family that made films, went to Brown for history and stayed for data science. Now I’m an AI engineer in London.</p>
+          <p className="about-lede">I grew up in Los Angeles in a family that made films, went to Brown for history and stayed for data science. I’m now an AI engineer in London. My research focuses on the biology of ageing.</p>
         </div>
         <Image src="/nikolai-tennant-garden.webp?v=2" alt="Nikolai Tennant in a garden" width={240} height={240} sizes="(max-width: 699px) 70px, 165px" priority className="about-portrait" />
       </header>
@@ -20,7 +20,8 @@ export default function About() {
           <p id="brown-fellowship">Alongside history, I earned Brown’s Undergraduate Certificate in Data Fluency. As a Data Science Fellow, I developed a computing and sustainability module with <a href={brownFellowship.facultyProfile}>Dr Karianne Bergen</a> for her course <a href={brownFellowship.course}>Machine Learning for the Earth and Environment</a>. Her <a href={brownFellowship.facultyCv}>faculty CV lists the fellowship on page 7</a> under my earlier name, {brownFellowship.creditedName}. I stayed at Brown for an MSc in Data Science and graduated with a 4.0.</p>
         </div>
         <div className="about-story">
-          <p>During my postgraduate year at Brown, I joined the Singh Lab and developed the neural network behind <Link href="/research/#timeflies">TimeFlies</Link>. I continued the research part-time when I joined <Link href="/experience/#dunnhumby-associate">dunnhumby</Link>.</p>
+          <p>In summer 2023, after finishing my MSc coursework, I joined Brown’s Singh Lab. We asked whether gene expression in a single nucleus could tell us how old a fruit fly was. I developed the neural network behind <Link href="/research/#timeflies">TimeFlies</Link>, which predicts the fly’s age group.</p>
+          <p>After graduating, I continued the research part-time alongside my work at <Link href="/experience/#dunnhumby-associate">dunnhumby</Link>. Ananya Pavuluri and I are co-first authors of the study, published in <i>Scientific Reports</i> in 2026.</p>
           <p data-pip-view="alphax">Today I build multi-agent systems at <Link href="/experience/#naturealpha">AlphaX (NatureAlpha)</Link>. The full story is on the <Link href="/experience/">Experience page</Link>.</p>
         </div>
       </>} outside={<>

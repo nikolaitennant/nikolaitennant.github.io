@@ -14,7 +14,10 @@ type Note = {
 
 const roleFacts = (role: typeof experience[number]) => {
   const details = "highlights" in role && role.highlights ? role.highlights.map(item => item.text) : role.story ?? [];
-  return [role.title, role.period + ".", role.company + " " + role.companyContext, role.description, ...details].join(" ");
+  const rotations = "study" in role && role.study
+    ? ["Applied data science rotation.", role.description, role.profiling, "Data engineering rotation."]
+    : [role.description];
+  return [role.title, role.period + ".", role.company + " " + role.companyContext, ...rotations, ...details].join(" ");
 };
 
 export const alphaMethodology = { href: "https://alphax.ai/asset-location-data.html#process", label: "AlphaX’s published methodology" };
@@ -30,7 +33,7 @@ const tescoMobile: Note = {
   id: "tesco-mobile",
   match: /\b(tesco|handsets?|auto[- ]?encoders?|grocery|groceries|repeat purchases?|assortment(?! impact)|in-store phones?|phone range)\b/i,
   reference: { href: "/experience/#dunnhumby-associate", label: "Tesco Mobile handset assortment at dunnhumby" },
-  summary: "At dunnhumby, Nikolai researched and designed an adaptation of grocery assortment models for Tesco Mobile. Each shop had limited space. Customers could go years between phones, so there were few repeat purchases to learn from. Autoencoder embeddings learned from data on five million customers were one input to the handset selection model.",
+  summary: "Nikolai’s main project during his applied data science rotation at dunnhumby was adapting grocery assortment models for Tesco Mobile. Each shop had limited space. Customers could go years between phones, so there were few repeat purchases to learn from. Autoencoder embeddings learned from data on five million customers were one input to the handset selection model.",
   details: [handsetStudy.problem, handsetStudy.method].join(" "),
 };
 const retailRoles = experience.filter(role => role.company === "dunnhumby").map(roleFacts).join("\n");
@@ -38,16 +41,16 @@ const retailExamples = skillAreas.flatMap(area => area.work)
   .filter(item => item.place === "dunnhumby" && !retailRoles.includes(item.text));
 const pastRoles: Note = {
   id: "dunnhumby",
-  match: /\b(dunnhumby|829k|829,?000|5m|rotations?|promotion|promoted|reporting|customer profiling|product ranking|range planning|impact prediction|assortment impact|previous role)\b/i,
+  match: /\b(dunnhumby|829k|829,?000|5m|rotations?|promotion|promoted|reporting|customer profiling|product ranking|range planning|impact prediction|assortment impact|previous role|module outputs?|validation framework|pandas|pyspark)\b/i,
   reference: { href: "/experience/#dunnhumby", label: "The dunnhumby roles" },
-  summary: "Nikolai was a Research Engineer on dunnhumby’s Data Science Engineering team within Customer Decision Sciences from March 2025 to January 2026. He joined as an Associate Research Engineer in September 2023 and was promoted in March 2025. He completed rotations in applied data science and data engineering. He led customer profiling projects worth over £829,000 in measured business value. Separately, he adapted grocery assortment models to help Tesco Mobile select a limited in-store range despite infrequent repeat purchases, using autoencoder embeddings from five million customers. On the separate impact prediction project, he restructured the original research code and co-developed a reusable Python package with a colleague. He worked on data processing, calculations of how adding or removing products affected sales and profit, and automated tests of the full workflow.",
+  summary: "Nikolai was a Research Engineer on dunnhumby’s Data Science Engineering team within Customer Decision Sciences from March 2025 to January 2026. He joined as an Associate Research Engineer in September 2023 and was promoted in March 2025. He completed rotations in applied data science and data engineering. His main applied data science project was adapting grocery assortment models for Tesco Mobile. Separate customer profiling projects he led generated over £829,000 in measured business value. In data engineering, he restructured the original research code and co-developed a reusable Python package with a colleague. He worked on data processing, calculations of how adding or removing products affected sales and profit, and automated tests of the full workflow. As a Research Engineer, he built a reusable framework for validating module outputs, including pandas and PySpark DataFrames.",
   details: [retailRoles, ...retailExamples.map(item => item.text)].join("\n"),
 };
 const research: Note = {
   id: "timeflies",
   match: /\b(time\s?flies|scientific reports|fruit fl(?:y|ies)|ageing|aging|singh lab|iisage|snrna-seq|roX[12]|CLAMP|Gunjan Singh|Ananya Pavuluri)\b/i,
   reference: { href: "/research/", label: "TimeFlies research and paper" },
-  summary: "TimeFlies predicts the age group of a fruit fly from gene expression in a single nucleus. Nikolai and Ananya Pavuluri are co-first authors of the paper in Scientific Reports, a Nature Portfolio journal. The held-out accuracy was 94.6%.",
+  summary: "Nikolai’s research focuses on the biology of ageing. In Brown’s Singh Lab, he developed the neural network behind TimeFlies to study sex differences in ageing. It predicts a fruit fly’s age group from gene expression in a single nucleus with 94.6% held-out accuracy. Nikolai and Ananya Pavuluri are co-first authors of the paper in Scientific Reports, a Nature Portfolio journal.",
   details: [roleFacts(experience.find(role => role.id === "singh-lab")!), publication.title, publication.status, publication.contribution, publication.software, "The study classified four donor ages with an F1 score of 0.945. Two long noncoding RNAs, roX1 and roX2, helped distinguish ages across cell types. Both help regulate X-chromosome dosage compensation. Gunjan Singh and Ananya Pavuluri performed the survival experiment. Adult flies with reduced neuronal CLAMP, a protein regulating both RNAs, had shorter lifespans than controls. Kaitlyn Cortez, Ananya Pavuluri and Gunjan Singh analysed the experimental results."].join(" "),
 };
 const alzheimers: Note = {

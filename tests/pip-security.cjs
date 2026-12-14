@@ -29,6 +29,8 @@ test("Pip can look up the handset research separately from profiling and impact 
   assert.match(retail.summary, /promoted in March 2025/);
   assert.match(pipView("dunnhumby").fact, /promoted to Research Engineer/);
   assert.match(retail.summary, /applied data science and data engineering/);
+  assert.match(retail.summary, /main applied data science project.*Tesco Mobile.*Separate customer profiling/);
+  assert.match(pipView("dunnhumby-associate").fact, /Applied data science rotation.*Tesco Mobile.*separate customer profiling.*Data engineering rotation.*product ranking/);
   assert.match(retail.summary, /profiling projects.*£829,000/);
   assert.match(retail.summary, /restructured the original research code and co-developed a reusable Python package/);
   const steps = [];
@@ -40,6 +42,14 @@ test("Pip can look up the handset research separately from profiling and impact 
   for (const fact of [/limited space/, /repeat purchases/, /grocery assortment/, /five million customers/, /one input/])
     assert.match(steps[1].input, fact);
   assert.equal(reply.references[0].href, "/experience/#dunnhumby-associate");
+});
+
+test("Pip distinguishes reusable module validation from the supported data formats", () => {
+  const { notesForQuestion } = require(join(compiled, "src/data/ghostNotes.js"));
+  const [retail] = notesForQuestion("How did the validation framework work?", []);
+  assert.equal(retail.id, "dunnhumby");
+  assert.match(retail.details, /validate outputs across retail analytics modules/);
+  assert.match(retail.details, /its own rules.*standard checks.*pandas and PySpark/);
 });
 
 test("Pip can redirect an unrelated request in one model call without opening portfolio tools", async () => {

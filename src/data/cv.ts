@@ -1,6 +1,6 @@
 import { education, experience, personalInfo, programmingLanguages, publication, ragScholar, senidResearch } from "./portfolio";
 
-export const cvProfile = "I’m an AI engineer with a research background. At AlphaX, I designed and built the multi-agent system that finds and verifies where companies operate. Our platform engineer and I built the platform for reviewing and delivering that data to financial institutions. Previously, I was a Research Engineer on dunnhumby’s Data Science Engineering team. At Brown, I developed the neural network behind TimeFlies and published the study in Scientific Reports as co-first author with Ananya Pavuluri.";
+export const cvProfile = "At AlphaX, I designed and built the multi-agent system that helps financial institutions verify where companies operate. Previously, I was a Research Engineer on dunnhumby’s Data Science Engineering team. My research focuses on the biology of ageing. At Brown, I developed the neural network behind TimeFlies. Ananya Pavuluri and I share first authorship on the study in Scientific Reports.";
 
 export const cvLinks = [
   { label: "Portfolio", address: "nikolaitennant.com", href: "https://nikolaitennant.com" },
@@ -19,12 +19,12 @@ const responsibilities: Record<string, string[]> = {
   dunnhumby: [
     "Promoted to Research Engineer in March 2025 after rotations in applied data science and data engineering.",
     "Maintained PySpark pipelines and CI/CD jobs for retail analytics on the Data Science Engineering team within Customer Decision Sciences.",
-    "Built a validation framework for pandas and PySpark that let teams combine standard data quality checks with rules specific to each model.",
+    "Built a reusable framework to validate outputs across retail analytics modules. It combined shared checks with rules specific to each module and supported pandas and PySpark DataFrames.",
     "Developed and tested sales analysis rules for our team’s reporting system, which combined a rules engine with large language models to explain changes in retail performance.",
     "Built cost modelling and product ranking modules. Trained new colleagues in Python and PySpark.",
   ],
   "dunnhumby-associate": [
-    "Researched and adapted grocery assortment models to help Tesco Mobile choose which handsets to stock within each shop’s space constraints. With few repeat phone purchases to learn from, I used autoencoder embeddings derived from data on five million customers as one input to the model.",
+    "Focused on handset selection for Tesco Mobile during my applied data science rotation. I adapted grocery assortment models to each shop’s space constraints and the scarcity of repeat phone purchases, using autoencoder embeddings from five million customers as one input.",
     "Led customer profiling projects that generated over £829,000 in measured business value.",
     "Restructured research code and co-developed a reusable Python package to predict how adding or removing products would affect sales and profit. Contributed to data processing, impact calculations and automated testing.",
     "Moved a product ranking algorithm from an API into a Python module and became its main maintainer.",
@@ -40,15 +40,15 @@ export const cvResearch = {
   lab: labAppointment.company,
   role: labAppointment.title,
   dates: labAppointment.period,
-  affiliation: "I joined Ritambhara Singh’s lab at Brown after my MSc coursework and continued part-time alongside my role at dunnhumby. My appointment ended in 2025. I worked with the team through publication in April 2026 and still help maintain TimeFlies.",
+  affiliation: "In Ritambhara Singh’s lab at Brown University, we studied how gene expression changes with age in male and female fruit flies. I joined during my MSc and continued part-time alongside my work at dunnhumby. My appointment ended in 2025, and I still maintain the TimeFlies software.",
   authors: "Tennant N, Pavuluri A, et al.",
   title: publication.title,
   reference: "Scientific Reports 16, 17434 (2026). Co-first author with Ananya Pavuluri.",
   doi: publication.doi,
   repository: publication.repository,
   bullets: [
-    "Developed the computational method, convolutional neural network and software for TimeFlies. It classified four donor-age groups from single-nucleus gene expression with 94.6% test accuracy (F1 0.945) in the fruit fly head.",
-    "Used SHAP with Pavuluri to identify genes that influenced age predictions. Gunjan Singh and Pavuluri showed that reducing the regulator CLAMP in adult neurons shortened fly lifespan.",
+    "Developed the computational method, convolutional neural network and software for TimeFlies. Using gene expression from individual nuclei in fly heads, the model distinguished four age groups with 94.6% test accuracy (F1 0.945).",
+    "Used SHAP with Pavuluri to identify genes that influenced age predictions. In follow-up experiments, Gunjan Singh and Pavuluri found that reducing CLAMP in adult neurons shortened lifespan in both sexes, with a larger effect in males.",
   ],
 };
 

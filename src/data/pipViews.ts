@@ -38,8 +38,10 @@ detail("globe-capacity", "asset-globe", "Installed plant capacity", "Brighter do
 
 for (const role of experience) {
   const note = role.id === "naturealpha" ? "alphax" : role.id === "singh-lab" ? "timeflies" : "dunnhumby";
-  const study = "study" in role && role.study ? " " + role.study.problem + " " + role.study.method : "";
-  detail(role.id, note, role.title + " at " + role.company, role.period + ". " + role.company + " " + role.companyContext + " " + role.description + study, "/experience/#" + role.id);
+  const description = "study" in role && role.study
+    ? ["Applied data science rotation.", role.description, role.study.problem, role.study.method, role.profiling, "Data engineering rotation.", ...role.highlights.map(item => item.text)].join(" ")
+    : role.description;
+  detail(role.id, note, role.title + " at " + role.company, role.period + ". " + role.company + " " + role.companyContext + " " + description, "/experience/#" + role.id);
 }
 for (const report of projectReports) {
   const facts = [report.authors, report.intro];

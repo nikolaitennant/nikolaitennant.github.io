@@ -10,7 +10,7 @@ export const personalInfo = {
   orcid: "https://orcid.org/0009-0006-0563-2105",
   openAlex: "https://openalex.org/A5114821001",
   semanticScholar: "https://www.semanticscholar.org/author/Nikolai-Tennant/2332751490",
-  bio: "Nikolai is an AI engineer in London. At AlphaX he designed and built the multi-agent system that finds and validates where companies operate, and built the review and delivery platform with the company’s platform engineer. Previously, he was a Research Engineer on dunnhumby’s Data Science Engineering team. His work at dunnhumby included adapting grocery assortment models for Tesco Mobile. At Brown he developed the neural network behind TimeFlies. He still maintains the research software with the Singh Lab. His independent work includes RAG Scholar, a study app for web, iPhone and iPad.",
+  bio: "Nikolai is an AI engineer in London. At AlphaX he designed and built the multi-agent system that finds and validates where companies operate, and built the review and delivery platform with the company’s platform engineer. Previously, he was a Research Engineer on dunnhumby’s Data Science Engineering team. His work at dunnhumby included adapting grocery assortment models for Tesco Mobile. His research focuses on the biology of ageing. At Brown he developed the neural network behind TimeFlies. He still maintains the research software with the Singh Lab. His independent work includes RAG Scholar, a study app for web, iPhone and iPad.",
   citizenship: "Dual US/UK citizen",
 };
 
@@ -28,9 +28,8 @@ const dunnhumby = {
 };
 
 export const handsetStudy = {
-  title: "Choosing which phones to stock at Tesco Mobile",
-  problem: "Each Tesco Mobile shop had room for only a limited range of handsets. In grocery, we could learn which products customers preferred by looking at what they bought week after week. When people go years between phones, there’s very little repeat purchasing to learn from.",
-  method: "I researched how to adapt dunnhumby’s grocery assortment models to handset selection. Using an autoencoder trained on data from five million customers, I derived an embedding for each customer. I then incorporated those embeddings as one input to the model that helped Tesco Mobile choose its in-store range.",
+  problem: "Each shop had space for only a limited range. Our grocery assortment models could learn from what customers bought week after week. Phone purchases can be years apart, so we had very little repeat purchasing to learn from.",
+  method: "I researched how to adapt those models to handset selection. Using an autoencoder trained on data from five million customers, I derived an embedding for each customer. I used those embeddings as one input to the model that helped Tesco Mobile choose its in-store range.",
 };
 
 export const experience = [
@@ -63,7 +62,7 @@ export const experience = [
       "In March 2025, I was promoted to Research Engineer on dunnhumby’s Data Science Engineering team within Customer Decision Sciences. I maintained PySpark pipelines and CI/CD jobs for retail analytics and built software for cost modelling, impact prediction and product ranking.",
     highlights: [
       { label: "Retail reporting", text: "Our team combined a rules engine with large language models to explain changes in retail performance. I developed and tested reporting rules that could show, for example, how much of a sales decline came from a lower average price per item." },
-      { label: "Data quality", text: "I built a validation framework for pandas and PySpark. Teams could add their own rules for each model alongside standard checks for missing data, duplicate records and row counts." },
+      { label: "Data quality", text: "I built a reusable framework to validate outputs across retail analytics modules. Each module could combine its own rules with standard checks for missing values, duplicate records and row counts. The framework supported both pandas and PySpark DataFrames." },
       { label: "Engineering practice", text: "I updated CI/CD templates across several modules and trained new colleagues in Python and PySpark." },
     ],
     technologies: ["Python", "SQL", "PySpark", "AWS", "GCP", "Machine Learning"],
@@ -75,10 +74,10 @@ export const experience = [
     period: "Sep 2023 – Mar 2025",
     mapSummary: "Adapted grocery assortment models to help Tesco Mobile choose its in-store handset range.",
     description:
-      "I completed two rotations at dunnhumby, one in applied data science and one in data engineering.",
+      "My main project was helping Tesco Mobile decide which handsets to stock in each shop.",
     study: handsetStudy,
+    profiling: "I also led separate customer profiling projects that generated over £829,000 in measured business value.",
     highlights: [
-      { label: "Customer profiling", text: "I led customer profiling projects that generated over £829,000 in measured business value." },
       { label: "Impact prediction", text: "If a shop stops selling a product, how much will shoppers spend on alternatives? I restructured the research code behind that model and then worked with a colleague to turn it into a reusable Python package. I helped develop the code that processed proposed range changes and estimated their impact on sales and profit, then wrote automated tests for the full workflow." },
       { label: "Product ranking", text: "I moved a product ranking algorithm out of an API and into a Python module. I separated data preparation from ranking, became the main maintainer and released new features." },
     ],
@@ -93,7 +92,7 @@ export const experience = [
     period: "2023 – 2025",
     mapSummary: "Developed TimeFlies’ neural network. Co-first author in Scientific Reports.",
     description:
-      "I joined Ritambhara Singh’s lab at Brown in summer 2023 and developed the neural network and research software behind TimeFlies. When I started full-time at dunnhumby that September, I continued the research part-time. My appointment ended in 2025. I worked with the team through publication in April 2026 and still help maintain TimeFlies.",
+      "In Ritambhara Singh’s lab at Brown, we studied how gene expression changes with age in male and female fruit flies. I joined in summer 2023 and developed the neural network and software behind TimeFlies. I continued the research part-time when I joined dunnhumby that September. My appointment ended in 2025. I worked with the team through publication in April 2026 and still help maintain TimeFlies.",
     highlights: [
       { label: "TimeFlies", text: "From gene expression in a single nucleus, our model identified the donor fly’s age group with 94.6% test accuracy. Ananya Pavuluri and I published the work as co-first authors in Scientific Reports in 2026." },
       { label: "Interpreting the model", text: "Ananya and I used SHAP to identify which genes contributed to an age prediction. She and Gunjan Singh then tested one of those leads in living flies." },
@@ -279,7 +278,7 @@ export const skillAreas = [
   ] },
   { area: "Data engineering", tools: ["PySpark", "BigQuery", "Google Cloud", "Databricks", "DuckDB", "PostgreSQL", "Data lake ingestion", "Catalogue loading"], work: [
     { place: "AlphaX", href: "/experience/#naturealpha", text: "I built the databases that link each site to its operator and supporting evidence. I also help process the monthly files in BigQuery on Google Cloud." },
-    { place: "dunnhumby", href: "/experience/#dunnhumby", text: "I maintained PySpark pipelines and CI/CD jobs for retail analytics. I built a framework that let teams add model-specific checks to standard tests for missing values, duplicate records and row counts in pandas and PySpark." },
+    { place: "dunnhumby", href: "/experience/#dunnhumby", text: "I maintained PySpark pipelines and CI/CD jobs for retail analytics. I built a shared framework so teams could reuse data quality checks across modules and add rules specific to each one." },
     { place: "Singh Lab", href: "/research/#contribution", text: "The TimeFlies pipeline prepares gene-expression data and compares classifiers on held-out nuclei. Ananya Pavuluri and I used SHAP to trace predictions back to individual genes." },
   ] },
   { area: "Software and infrastructure", tools: ["FastAPI", "React", "Next.js", "HTML", "CSS", "SwiftUI", "Docker", "AWS", "Google Cloud", "Git", "CI/CD"], work: [

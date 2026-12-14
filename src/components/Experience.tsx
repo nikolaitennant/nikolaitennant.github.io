@@ -37,20 +37,21 @@ function Role({ id }: { id: string }) {
   if (!role) return <Education level={id === "brown-masters" ? "masters" : "bachelors"} />;
   return <>
     <p className="employer-context"><a href={role.companyUrl}>{role.company}<ArrowUpRight size={13} aria-hidden="true" /></a> {role.companyContext}</p>
-    {role.story ? <div className="role-story">
+    {"study" in role && role.study ? <>
+      <h3 className="timeline-subheading">Applied data science rotation</h3>
+      <p>{role.description}</p>
+      <p>{role.study.problem}</p>
+      <p>{role.study.method}</p>
+      <RetailFigure />
+      <p>{role.profiling}</p>
+      <h3 className="timeline-subheading">Data engineering rotation</h3>
+    </> : role.story ? <div className="role-story">
       <div className="role-prose">
         <p>{role.description}</p>
         {role.story.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
       </div>
       {id === "naturealpha" && <SystemFigure />}
     </div> : <p>{role.description}</p>}
-    {"study" in role && role.study && <>
-      <h3 className="timeline-subheading">{role.study.title}</h3>
-      <p>{role.study.problem}</p>
-      <p>{role.study.method}</p>
-      <RetailFigure />
-      <h3 className="timeline-subheading">Other projects at dunnhumby</h3>
-    </>}
     {"highlights" in role && role.highlights && <ul className="timeline-facts">{role.highlights.map(item => <li key={item.label}>{item.text}</li>)}</ul>}
     {role.product && <div className="station-links">
       <a href={role.product.href} className="work-link">{role.product.name} <ArrowUpRight size={14} aria-hidden="true" /></a>

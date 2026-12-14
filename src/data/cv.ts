@@ -1,6 +1,6 @@
 import { education, experience, personalInfo, programmingLanguages, publication, ragScholar, senidResearch } from "./portfolio";
 
-export const cvProfile = "At AlphaX, I designed and built the multi-agent system that helps financial institutions verify where companies operate. Previously, I was a Research Engineer on dunnhumby’s Data Science Engineering team. My research focuses on the biology of ageing. At Brown, I developed the neural network behind TimeFlies. Ananya Pavuluri and I share first authorship on the study in Scientific Reports.";
+export const cvProfile = "At AlphaX, I help investors identify the mines, factories and other sites that companies in their portfolios operate. Previously, I was a Research Engineer on dunnhumby’s Data Science Engineering team. At Brown, I used machine learning to study the biology of ageing. Ananya Pavuluri and I are co-first authors of the TimeFlies study in Scientific Reports.";
 
 export const cvLinks = [
   { label: "Portfolio", address: "nikolaitennant.com", href: "https://nikolaitennant.com" },

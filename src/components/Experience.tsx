@@ -32,11 +32,11 @@ const landmarks = [
   { id: "naturealpha", short: "AlphaX", art: "mine", caption: "An open-pit copper mine" },
 ];
 
-function Role({ id }: { id: string }) {
+function Role({ id, repeatEmployer }: { id: string; repeatEmployer: boolean }) {
   const role = experience.find(item => item.id === id);
   if (!role) return <Education level={id === "brown-masters" ? "masters" : "bachelors"} />;
   return <>
-    <p className="employer-context"><a href={role.companyUrl}>{role.company}<ArrowUpRight size={13} aria-hidden="true" /></a> {role.companyContext}</p>
+    {!repeatEmployer && <p className="employer-context"><a href={role.companyUrl}>{role.company}<ArrowUpRight size={13} aria-hidden="true" /></a> {role.companyContext}</p>}
     {"study" in role && role.study ? <>
       <h3 className="timeline-subheading">Applied data science rotation</h3>
       <p>{role.description}</p>
@@ -196,6 +196,7 @@ export default function Experience() {
         {stops.map((stop, index) => {
           const active = openStops.includes(index), Icon = stop.icon;
           const place = landmarks.find(item => item.id === stop.id);
+          const repeatEmployer = stops[index - 1]?.label === stop.label && (!enhanced || openStops.includes(index - 1));
           return <li key={stop.id} className="map-station" data-pip-view={stop.id} data-active={active} data-landmark={place?.art}>
             {place && <figure className="route-landmark">
               <Image src={"/experience/" + place.art + ".webp"} width={590} height={365} alt="" sizes="(max-width:650px) 80px, (max-width:959px) 145px, 235px" />
@@ -215,7 +216,7 @@ export default function Experience() {
             <section id={stop.id} data-pip-view={stop.id} className="station-reveal" data-open={active}
               inert={enhanced && !active} aria-hidden={enhanced ? !active : undefined} aria-label={stop.label + " · " + stop.title}>
               <div className="station-clip"><div className="timeline-content map-detail">
-                {index === 0 && <span id="education" />}<Role id={stop.id} />
+                {index === 0 && <span id="education" />}<Role id={stop.id} repeatEmployer={repeatEmployer} />
               </div></div>
             </section>
           </li>;

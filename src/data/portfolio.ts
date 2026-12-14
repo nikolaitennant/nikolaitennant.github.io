@@ -45,7 +45,7 @@ export const experience = [
     period: "Jan 2026 – Present",
     mapSummary: "Multi-agent orchestration and the infrastructure behind AlphaX’s asset-location data.",
     description:
-      "At AlphaX, I help financial institutions identify the mines, factories and other sites that companies in their portfolios operate. I designed and built the multi-agent system that finds these sites, verifies their locations and links them to the right companies.",
+      "I designed and built the multi-agent system that maps the mines, factories and other sites operated by companies in an investor’s portfolio. It verifies each location and links the site to the right company.",
     story: [
       "For instance, a fund might hold shares in a mining group while a public registry lists one of its mines under a local subsidiary’s name. The agents check the evidence connecting the subsidiary to the group, classify the mine and locate it on a map. The fund can then see whether the mine is in an area facing water stress.",
       "I wrote the orchestration code that decides how agents divide an investigation, which tools they use and when to look for missing sites. The system removes duplicate records, and a separate set of agents checks the whole file before an analyst sees it.",
@@ -250,8 +250,6 @@ export const publication = {
   link: "https://www.nature.com/articles/s41598-026-48613-0",
   description:
     "Co-developed TimeFlies, a deep-learning model that estimates donor age from single-nucleus RNA sequencing data. It achieved 94.6% accuracy and a 0.945 F1 score in the fruit fly head.",
-  longDescription:
-    "As part of the NSF-funded IISAGE initiative, developed TimeFlies as a single-cell transcriptomic ageing clock that classifies donor age based on genome-wide gene expression. Used explainability methods to identify key biomarker genes including lncRNA:roX1, validated experimentally with in vivo survival studies. Sex-specific clocks revealed significant differences in ageing pathways between males and females.",
   keyFindings: [
     "1D CNN with 94.6% accuracy and 0.945 F1",
     "Model generalises across cell types in the fly head",
@@ -274,7 +272,7 @@ export const skillAreas = [
   ] },
   { area: "Modelling and evaluation", tools: ["scikit-learn", "PyTorch", "TensorFlow", "SHAP"], work: [
     { place: "AlphaX", href: "/experience/#naturealpha", text: "I use probabilistic entity resolution to link local operators to corporate groups and geospatial checks to verify site locations." },
-    { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "With few repeat phone purchases to learn from, I adapted grocery assortment models to help Tesco Mobile choose a limited in-store range. I used autoencoder embeddings learned from data on five million customers." },
+    { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "I used customer embeddings from an autoencoder as one input to Tesco Mobile’s handset assortment model." },
     { place: "SenID", href: "/research/#senid-results", text: "Tested how well a computer vision model trained on images of mouse nuclei recognised senescence in human cells." },
   ] },
   { area: "Data engineering", tools: ["PySpark", "BigQuery", "Google Cloud", "Databricks", "DuckDB", "PostgreSQL", "Data lake ingestion", "Catalogue loading"], work: [
@@ -283,8 +281,8 @@ export const skillAreas = [
     { place: "Singh Lab", href: "/research/#contribution", text: "The TimeFlies pipeline prepares gene-expression data and compares classifiers on held-out nuclei. Ananya Pavuluri and I used SHAP to trace predictions back to individual genes." },
   ] },
   { area: "Software and infrastructure", tools: ["FastAPI", "React", "Next.js", "HTML", "CSS", "SwiftUI", "Docker", "AWS", "Google Cloud", "Git", "CI/CD"], work: [
-    { place: "AlphaX", href: "/experience/#naturealpha", text: "Our platform engineer and I built the review and delivery platform and the cloud services that run company investigations in parallel. We processed 600 companies in one weekend." },
+    { place: "AlphaX", href: "/experience/#naturealpha", text: "Our platform engineer and I built cloud services to run investigations in parallel and benchmark new versions before release." },
     { place: "RAG Scholar", href: "/projects/#rag-scholar", text: "Built the React web and SwiftUI clients around a shared Firebase account and a server-side OpenAI service." },
-    { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "I moved a product ranking algorithm from an API into a Python module with separate classes for preparing data and ranking products. I took over maintenance and released new features." },
+    { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "I separated data preparation and product ranking into Python classes so the ranking algorithm could run independently of the API." },
   ] },
 ];

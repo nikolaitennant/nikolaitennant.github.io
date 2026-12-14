@@ -6,4 +6,8 @@
 .evaluation-markdown pre { margin-top: 1rem; padding: .85rem 1rem; border-radius: .45rem; background: hsl(var(--muted)); overflow: auto; }
 .evaluation-markdown table { display: block; overflow-x: auto; margin: 1.25rem 0; font-size: .9rem; border-collapse: collapse; }
 .evaluation-markdown :is(th, td) { border-bottom: 1px solid hsl(var(--border)); padding: .6rem .75rem .6rem 0; text-align: left; vertical-align: top; }
+@media (max-width: 399px) {
+  .evaluation-markdown :is(th, td) { padding-right: .45rem; hyphens: auto; }
+  .evaluation-markdown :is(th, td):last-child { padding-right: 0; }
+}
 .evaluation-markdown :is(ol,ul) { padding-left: 1.5rem; margin-top: .9rem; list-style: revert; }

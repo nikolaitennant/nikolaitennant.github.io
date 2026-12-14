@@ -20,6 +20,7 @@ test("Pip can look up the handset research separately from profiling and impact 
   assert.equal(notesForQuestion(question, [])[0].id, "tesco-mobile");
   assert.doesNotMatch(pipView("tesco-mobile").fact, /829,000/);
   assert.match(pipView("dunnhumby-associate").fact, /autoencoder/);
+  assert.match(pipView("dunnhumby-associate").fact, /embedding for each customer/);
   assert.equal(notesForQuestion("What about repeat purchases?", [])[0].id, "tesco-mobile");
   assert.equal(notesForQuestion("What did he test for Assortment Impact?", [])[0].id, "dunnhumby");
   const [retail] = notesForQuestion("What were the two rotations?", []);

@@ -30,7 +30,7 @@ const dunnhumby = {
 export const handsetStudy = {
   title: "Choosing which phones to stock at Tesco Mobile",
   problem: "Each Tesco Mobile shop had room for only a limited range of handsets. In grocery, we could learn which products customers preferred by looking at what they bought week after week. When people go years between phones, there’s very little repeat purchasing to learn from.",
-  method: "I researched and designed a way to adapt dunnhumby’s grocery assortment models to handset selection. I used an autoencoder to learn patterns in data from five million customers. It represented each customer as a set of numbers called an embedding. Those embeddings were one input to the model that helped us decide which phones to stock in store.",
+  method: "I researched how to adapt dunnhumby’s grocery assortment models to handset selection. Using an autoencoder trained on data from five million customers, I derived an embedding for each customer. I then incorporated those embeddings as one input to the model that helped Tesco Mobile choose its in-store range.",
 };
 
 export const experience = [
@@ -47,7 +47,7 @@ export const experience = [
     story: [
       "For instance, a fund might hold shares in a mining group while a public registry lists one of its mines under a local subsidiary’s name. The agents check the evidence connecting the subsidiary to the group, classify the mine and locate it on a map. The fund can then see whether the mine is in an area facing water stress.",
       "I wrote the orchestration code that decides how agents divide an investigation, which tools they use and when to look for missing sites. The system removes duplicate records, and a separate set of agents checks the whole file before an analyst sees it.",
-      "Our platform engineer and I built the review and delivery platform and the cloud services that run investigations in parallel. We use it to compare new versions against benchmarks before release. We processed 600 companies in a weekend. Manual validation alone had taken a team three weeks for the same number.",
+      "Our platform engineer and I then built the review and delivery system. Analysts use it to check the agents’ findings before the data goes to clients. We also built the cloud services that run investigations in parallel and let us benchmark new versions before release. We processed 600 companies in a weekend. Manual validation alone had taken a team three weeks for the same number.",
       "I also help process monthly data files in BigQuery on Google Cloud and deliver the results to financial institutions.",
     ],
     product: { name: "Read AlphaX’s published methodology", href: "https://alphax.ai/asset-location-data.html#process" },

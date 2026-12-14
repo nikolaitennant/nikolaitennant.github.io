@@ -154,8 +154,21 @@ const toolkit: Note = {
   id: "skills",
   match: /\b(tech|stack|skills?|python|sql|rust|typescript|swift|languages?|tools?|evaluation|aws|pytorch|machine learning|data engineer(?:ing)?|pipelines?|databases?|catalogue|data lakes?|infrastructure)\b/i,
   reference: { href: "/experience/#skills", label: "Technical toolkit" },
-  summary: "Nikolai designs multi-agent AI systems, trains and evaluates machine-learning and statistical models, and builds data pipelines, applications and cloud services. His work spans company-site discovery at AlphaX, retail decision science at dunnhumby, computational biology and independent software. His languages include " + programmingLanguages.join(", ") + ".",
-  details: skillAreas.map(({ area, tools, work }) => [area, tools.join(", "), ...work.map(({ place, text }) => place + ": " + text)].join("\n")).join("\n\n"),
+  summary: [
+    "Nikolai’s programming languages include " + programmingLanguages.join(", ") + ".",
+    "At AlphaX he built the multi-agent system that maps company sites, wrote its tools and helps process monthly files in BigQuery on Google Cloud.",
+    "At dunnhumby he maintained PySpark pipelines and CI/CD jobs, built reusable data validation for retail modules and used autoencoder embeddings in Tesco Mobile’s handset assortment model.",
+    "At Brown he used neural networks to study ageing through gene expression and microscopy.",
+  ].join(" "),
+  // Keep every area in the lookup budget. The project notes hold the longer case studies.
+  details: [
+    ...skillAreas.map(({ area, tools }) => area + " · " + tools.join(", ")),
+    "TimeFlies · Nikolai developed the convolutional network. He and Ananya Pavuluri used SHAP to interpret age predictions.",
+    "SenID · He tested ResNet50 on human nuclei after training on mouse nuclei.",
+    "RAG Scholar · Keyword and vector search with citation checks. The React and SwiftUI clients share data through Firebase.",
+    "Living Landscapes · A Swift and AppKit Mac app with a Metal shader that adjusts light and shadows.",
+    "Pip · Model tool calls retrieve portfolio evidence and figures.",
+  ].join("\n"),
 };
 const about: Note = {
   id: "about",

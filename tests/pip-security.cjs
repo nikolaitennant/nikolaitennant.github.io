@@ -13,6 +13,27 @@ const { default: worker, PipUsage } = require(join(compiled, "worker/src/index.j
 const { limits } = require(join(compiled, "worker/src/limits.js"));
 const { runPipTurn } = require(join(compiled, "src/lib/pipAgent.js"));
 
+test("Pip receives every toolkit area through lookup and current-section reads", async () => {
+  const { skillAreas, programmingLanguages } = require(join(compiled, "src/data/portfolio.js"));
+  const { portfolioNotes } = require(join(compiled, "src/data/ghostNotes.js"));
+  const note = portfolioNotes.find(item => item.id === "skills");
+  for (const [name, args] of [["lookup_portfolio", { ids: ["skills"] }], ["read_current_section", {}]]) {
+    const steps = [];
+    await runPipTurn({ question: "Which skills does he use?", page: "/experience/", scope: "skills", history: [] }, async step => {
+      steps.push(step);
+      return steps.length === 1 ? { text: "", calls: [{ name, arguments: JSON.stringify(args) }] } : { text: "Model output", calls: [] };
+    });
+    const [evidence] = JSON.parse(steps[1].input.split("\nPublished tool results\n")[1]);
+    const received = evidence.facts ?? [evidence.summary, evidence.details].join("\n");
+    assert.equal(received, note.summary + "\n" + note.details);
+    for (const skill of [...programmingLanguages, ...skillAreas.flatMap(({ area, tools }) => [area, ...tools])])
+      assert.ok(received.includes(skill), name + " missing " + skill);
+    assert.match(received, /AlphaX.*BigQuery.*Google Cloud/);
+    assert.match(received, /dunnhumby.*PySpark pipelines.*CI\/CD/);
+    assert.match(received, /Living Landscapes.*AppKit.*Metal/);
+  }
+});
+
 test("Pip distinguishes Brown fellowship selection from the Data Fluency certificate", () => {
   const { notesForQuestion } = require(join(compiled, "src/data/ghostNotes.js"));
   const { pipView } = require(join(compiled, "src/data/pipViews.js"));

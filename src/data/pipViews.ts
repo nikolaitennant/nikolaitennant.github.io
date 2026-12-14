@@ -11,7 +11,7 @@ type View = { noteId: string; label: string; fact?: string; link?: PortfolioLink
 // Only these published topics can become page context. The browser sends one
 // ID, never the visitor's screen, form values or arbitrary page text.
 const views = new Map<string, View>(portfolioNotes.map(note => [
-  note.id, { noteId: note.id, label: note.reference.label, fact: note.summary, link: note.reference },
+  note.id, { noteId: note.id, label: note.reference.label, fact: note.id === "skills" ? note.summary + "\n" + note.details : note.summary, link: note.reference },
 ]));
 
 function detail(id: string, noteId: string, label: string, fact: string, href: string, question?: string) {

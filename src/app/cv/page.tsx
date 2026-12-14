@@ -66,14 +66,14 @@ export default function CVPage() {
       </section>
 
       <section aria-labelledby="cv-education" data-pip-view="education">
-        <h2 id="cv-education">Education</h2>
-        {cvEducation.map(degree => (
-          <div className="cv-entry" key={degree.title}>
-            <p className="cv-date">{degree.date}</p>
+        <h2 id="cv-education">Education and fellowship</h2>
+        {cvEducation.map(entry => (
+          <div className="cv-entry" key={entry.title}>
+            <p className="cv-date">{entry.date}</p>
             <div>
-              <h3>{degree.title} · Brown University</h3>
-              <p>{degree.detail}</p>
-              {degree.coursework && <p>Selected coursework · {degree.coursework.join(", ")}</p>}
+              <h3>{entry.title} · Brown University</h3>
+              <p>{entry.detail}</p>
+              {entry.coursework && <p>Selected coursework · {entry.coursework.join(", ")}</p>}
             </div>
           </div>
         ))}

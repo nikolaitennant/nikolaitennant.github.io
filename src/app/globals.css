@@ -1296,7 +1296,7 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
 .hero-identity { display: flex; align-items: center; gap: 0.65rem; }
 .hero-identity img { width: 2.45rem; height: 2.45rem; object-fit: cover; border-radius: 50%; }
 .hero-intro .hero-specialty { font-size: clamp(1.45rem, 2.9vw, 2.4rem); font-weight: 600; }
-.hero-bio { max-width: 43ch; margin-top: 0.45rem; font-size: 0.99rem; line-height: 1.5; color: hsl(var(--muted-foreground)); }
+.hero-bio { max-width: 43ch; text-wrap: pretty; margin-top: 0.45rem; font-size: 0.99rem; line-height: 1.5; color: hsl(var(--muted-foreground)); }
 .hero-paper { display: inline-block; margin-top: 0.75rem; padding-block: 0.15rem; font-size: 0.9rem; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: hsl(var(--muted-foreground) / 0.65); text-underline-offset: 0.23em; }
 .hero-paper i { font-family: Georgia, serif; font-weight: normal; }
 .hero-paper svg { display: inline-block; }

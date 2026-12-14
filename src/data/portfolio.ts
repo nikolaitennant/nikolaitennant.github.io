@@ -10,11 +10,14 @@ export const personalInfo = {
   orcid: "https://orcid.org/0009-0006-0563-2105",
   openAlex: "https://openalex.org/A5114821001",
   semanticScholar: "https://www.semanticscholar.org/author/Nikolai-Tennant/2332751490",
-  bio: "Nikolai is an AI engineer in London. At AlphaX he designed and built the multi-agent system that finds and validates where companies operate, and built the review and delivery platform with the company’s platform engineer. Previously, he was a Research Engineer on dunnhumby’s Data Science Engineering team. His work at dunnhumby included adapting grocery assortment models for Tesco Mobile. His research focuses on the biology of ageing. At Brown he developed the neural network behind TimeFlies. He still maintains the research software with the Singh Lab. His independent work includes RAG Scholar, a study app for web, iPhone and iPad.",
+  bio: "Nikolai is an AI engineer in London. At AlphaX he designed and built the multi-agent system that finds and validates where companies operate, and built the review and delivery platform with the company’s platform engineer. Previously, he was a Research Engineer on dunnhumby’s Data Science Engineering team. His work at dunnhumby included adapting grocery assortment models for Tesco Mobile. He uses machine learning to study the biology of ageing. At Brown he developed SenID’s image classifiers and the neural network behind TimeFlies. He still maintains the research software with the Singh Lab. His independent work includes RAG Scholar, a study app for web, iPhone and iPad.",
   citizenship: "Dual US/UK citizen",
 };
 
 export const brownFellowship = {
+  programme: "https://dsi.brown.edu/academics/undergraduate-programs/data-science-fellows",
+  selection: "Nikolai applied separately to Brown’s Data Science Fellows programme and was selected for the 2021 cohort. The fellowship was independent of his Undergraduate Certificate in Data Fluency.",
+  contribution: "He developed a computing and sustainability module with Dr Karianne Bergen for Machine Learning for the Earth and Environment. He selected readings and wrote activities on the ethics of using machine learning in scientific research.",
   creditedName: "Nikolai Stambler",
   facultyProfile: "https://vivo.brown.edu/display/kbergen",
   facultyCv: "https://vivo.brown.edu/source-documents/docs/k/kbergen_cv.pdf#page=7",
@@ -132,8 +135,6 @@ export const education = [
     period: "2018 - 2022",
     achievements: [
       "Data Science Club Team Lead",
-      "Data Science Fellow",
-      "Research Assistant, ML for Earth & Environment",
     ],
     coursework: [
       "Data Structures & Algorithms",

@@ -13,6 +13,16 @@ const { default: worker, PipUsage } = require(join(compiled, "worker/src/index.j
 const { limits } = require(join(compiled, "worker/src/limits.js"));
 const { runPipTurn } = require(join(compiled, "src/lib/pipAgent.js"));
 
+test("Pip distinguishes Brown fellowship selection from the Data Fluency certificate", () => {
+  const { notesForQuestion } = require(join(compiled, "src/data/ghostNotes.js"));
+  const { pipView } = require(join(compiled, "src/data/pipViews.js"));
+  const [entry] = notesForQuestion("Was the Data Science Fellowship part of the Data Fluency certificate?", []);
+  assert.equal(entry.id, "education");
+  assert.match(entry.summary, /applied separately.*Data Science Fellows.*2021/);
+  assert.match(entry.details, /Dr Karianne Bergen/);
+  assert.match(pipView("brown-history").fact, /independent of his Undergraduate Certificate in Data Fluency/);
+});
+
 test("Pip can look up the handset research separately from profiling and impact prediction", async () => {
   const { notesForQuestion } = require(join(compiled, "src/data/ghostNotes.js"));
   const { pipView } = require(join(compiled, "src/data/pipViews.js"));

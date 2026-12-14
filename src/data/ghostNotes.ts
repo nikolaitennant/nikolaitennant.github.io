@@ -1,5 +1,5 @@
 import { landscapeFacts, landscapePage } from "./landscapeFacts";
-import { airbnb, cityStudy, earendil, education, experience, flowStudio, handsetStudy, personalInfo, premierLeague, programmingLanguages, publication, ragScholar, senidResearch, skillAreas } from "./portfolio";
+import { airbnb, brownFellowship, cityStudy, earendil, education, experience, flowStudio, handsetStudy, personalInfo, premierLeague, programmingLanguages, publication, ragScholar, senidResearch, skillAreas } from "./portfolio";
 import { mineSites } from "./mineSites";
 
 export type PortfolioLink = { href: string; label: string };
@@ -50,7 +50,7 @@ const research: Note = {
   id: "timeflies",
   match: /\b(time\s?flies|scientific reports|fruit fl(?:y|ies)|ageing|aging|singh lab|iisage|snrna-seq|roX[12]|CLAMP|Gunjan Singh|Ananya Pavuluri)\b/i,
   reference: { href: "/research/", label: "TimeFlies research and paper" },
-  summary: "Nikolai’s research focuses on the biology of ageing. In Brown’s Singh Lab, he developed the neural network behind TimeFlies to study sex differences in ageing. It predicts a fruit fly’s age group from gene expression in a single nucleus with 94.6% held-out accuracy. Nikolai and Ananya Pavuluri are co-first authors of the paper in Scientific Reports, a Nature Portfolio journal.",
+  summary: "Nikolai uses machine learning to study the biology of ageing. In Brown’s Singh Lab, he developed the neural network behind TimeFlies to study sex differences in ageing. It predicts a fruit fly’s age group from gene expression in a single nucleus with 94.6% held-out accuracy. Nikolai and Ananya Pavuluri are co-first authors of the paper in Scientific Reports, a Nature Portfolio journal.",
   details: [roleFacts(experience.find(role => role.id === "singh-lab")!), publication.title, publication.status, publication.contribution, publication.software, "The study classified four donor ages with an F1 score of 0.945. Two long noncoding RNAs, roX1 and roX2, helped distinguish ages across cell types. Both help regulate X-chromosome dosage compensation. Gunjan Singh and Ananya Pavuluri performed the survival experiment. Adult flies with reduced neuronal CLAMP, a protein regulating both RNAs, had shorter lifespans than controls. Kaitlyn Cortez, Ananya Pavuluri and Gunjan Singh analysed the experimental results."].join(" "),
 };
 const alzheimers: Note = {
@@ -138,10 +138,10 @@ const ghost: Note = {
 };
 const background: Note = {
   id: "education",
-  match: /\b(education|degrees?|gpa|school|brown|university|studied|graduate|history|msc)\b/i,
+  match: /\b(education|degrees?|gpa|school|brown|university|studied|graduate|history|msc|data fluency|data science fellows?|fellowships?|karianne bergen)\b/i,
   reference: { href: "/experience/#education", label: "Education at Brown" },
-  summary: "Nikolai earned an MSc in Data Science at Brown University (" + education[0].academicRecord + ") after a BA in History and an Undergraduate Certificate in Data Fluency. His history degree focused on the Russian Revolution and the emergence of the Soviet Union.",
-  details: [senid.summary, ...education.map(e => [e.degree, e.school, e.academicRecord, "Awarded " + e.awarded, e.period, ...e.coursework, ...e.achievements].join(", "))].join("\n"),
+  summary: "Nikolai earned an MSc in Data Science at Brown University (" + education[0].academicRecord + ") after a BA in History and an Undergraduate Certificate in Data Fluency. His history degree focused on the Russian Revolution and the emergence of the Soviet Union. " + brownFellowship.selection,
+  details: [brownFellowship.contribution, senid.summary, ...education.map(e => [e.degree, e.school, e.academicRecord, "Awarded " + e.awarded, e.period, ...e.coursework, ...e.achievements].join(", "))].join("\n"),
 };
 const methods: Note = {
   id: "orchestration",
@@ -161,7 +161,7 @@ const about: Note = {
   id: "about",
   match: /\b(who is (?:he|nikolai)|meet nikolai|about (?:him|nikolai)$|background|his story|about me|outside (?:of )?work|lacrosse|chelsea|films?|movies?|cinema|stained glass|art|watercolou?rs?|octopus|paintings?|solder\w*|electronics|los angeles|sports?|hobb(?:y|ies)|become an? (?:ai )?engineer)\b/i,
   reference: { href: "/about/", label: "About Nikolai" },
-  summary: "Nikolai grew up in Los Angeles in a family that worked in film, studied history and data science at Brown, and now works as an AI engineer in London. He supports Chelsea FC, loves film and storytelling, and played club lacrosse at Brown.",
+  summary: "Nikolai grew up in Los Angeles in a family that worked in film, studied history and data science at Brown, and now works as an AI engineer at AlphaX in London. He uses machine learning to study the biology of ageing. He supports Chelsea FC, loves film and storytelling, and played club lacrosse at Brown.",
   details: personalInfo.bio + " His BA in History focused on the Russian Revolution and the emergence of the Soviet Union. Alongside his degree he earned Brown’s Undergraduate Certificate in Data Fluency. He is a Chelsea fan, loves sport and spends a lot of time in the gym. He builds computers and repairs electronics. His watercolour Baby Octopus depicts a dish he liked to cook when visiting his grandmother in Australia. His lacrosse team won the D2 regionals and finished fifth at nationals.",
 };
 const career: Note = {

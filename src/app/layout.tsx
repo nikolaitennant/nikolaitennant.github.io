@@ -4,7 +4,7 @@ import SiteFrame from "@/components/SiteFrame";
 import { pageMetadata, siteOrigin } from "@/lib/pageMetadata";
 
 const title = "Nikolai Tennant | AI Engineer";
-const description = "Nikolai Tennant is an AI engineer in London. Explore his multi-agent systems at AlphaX, research on ageing at Brown University and independent software projects.";
+const description = "Nikolai Tennant is an AI engineer in London. He builds AI agents at AlphaX and uses machine learning to study the biology of ageing.";
 
 export const metadata: Metadata = {
   metadataBase: siteOrigin,

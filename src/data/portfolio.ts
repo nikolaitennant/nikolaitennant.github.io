@@ -16,7 +16,7 @@ export const personalInfo = {
 
 export const brownFellowship = {
   programme: "https://dsi.brown.edu/academics/undergraduate-programs/data-science-fellows",
-  selection: "Nikolai applied separately to Brown’s Data Science Fellows programme and was selected for the 2021 cohort. The fellowship was independent of his Undergraduate Certificate in Data Fluency.",
+  selection: "Nikolai applied separately to Brown’s Data Science Fellows programme and was selected for the 2021 cohort. Selection as a Fellow was independent of his Undergraduate Certificate in Data Fluency. He held the fellowship as an undergraduate.",
   contribution: "He developed a computing and sustainability module with Dr Karianne Bergen for Machine Learning for the Earth and Environment. He selected readings and wrote activities on the ethics of using machine learning in scientific research.",
   creditedName: "Nikolai Stambler",
   facultyProfile: "https://vivo.brown.edu/display/kbergen",
@@ -68,7 +68,7 @@ export const experience = [
       { label: "Data quality", text: "I built a reusable framework to validate outputs across retail analytics modules. Each module could combine its own rules with standard checks for missing values, duplicate records and row counts. The framework supported both pandas and PySpark DataFrames." },
       { label: "Engineering practice", text: "I updated CI/CD templates across several modules and trained new colleagues in Python and PySpark." },
     ],
-    technologies: ["Python", "SQL", "PySpark", "AWS", "GCP", "Machine Learning"],
+    technologies: ["Python", "SQL", "pandas", "PySpark", "Data validation", "CI/CD"],
   },
   {
     id: "dunnhumby-associate",
@@ -264,7 +264,7 @@ export const citation = `${publication.authors} (2026). ${publication.title}. ${
 export const programmingLanguages = ["Python", "SQL", "R", "Rust", "TypeScript", "Swift"];
 
 export const skillAreas = [
-  { area: "AI systems and retrieval", tools: ["Multi-agent orchestration", "Model Context Protocol (MCP)", "LangGraph", "LangChain", "FAISS"], work: [
+  { area: "AI systems and retrieval", tools: ["Multi-agent orchestration", "Tool calling", "Agent evaluation", "Model Context Protocol (MCP)", "LangGraph", "LangChain", "FAISS"], work: [
     { place: "AlphaX", href: "/experience/#naturealpha", text: "I built the tools agents use to locate and verify company sites. I also wrote the orchestration code that sends agents back to investigate gaps in coverage." },
     { place: "RAG Scholar", href: "/projects/#rag-scholar", text: "The retrieval-augmented generation (RAG) service I built links an answer to its source passage and page." },
     { place: "Pip", href: "/#pip", text: "The bird on this site uses model tool calls to look up evidence, choose a research figure and guide a visitor through the relevant pages." },
@@ -273,16 +273,18 @@ export const skillAreas = [
   { area: "Modelling and evaluation", tools: ["scikit-learn", "PyTorch", "TensorFlow", "SHAP"], work: [
     { place: "AlphaX", href: "/experience/#naturealpha", text: "I use probabilistic entity resolution to link local operators to corporate groups and geospatial checks to verify site locations." },
     { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "I used customer embeddings from an autoencoder as one input to Tesco Mobile’s handset assortment model." },
-    { place: "SenID", href: "/research/#senid-results", text: "Tested how well a computer vision model trained on images of mouse nuclei recognised senescence in human cells." },
+    { place: "TimeFlies", href: "/research/#contribution", text: "Ananya Pavuluri and I used SHAP to identify which genes influenced the neural network’s age predictions." },
+    { place: "SenID", href: "/research/#senid-results", text: "I tested how well a model trained on images of mouse nuclei recognised senescence in human cells." },
   ] },
-  { area: "Data engineering", tools: ["PySpark", "BigQuery", "Google Cloud", "Databricks", "DuckDB", "PostgreSQL", "Data lake ingestion", "Catalogue loading"], work: [
+  { area: "Data engineering", tools: ["PySpark", "pandas", "BigQuery", "Databricks", "DuckDB", "PostgreSQL", "Data validation", "Data lake ingestion", "Catalogue loading"], work: [
     { place: "AlphaX", href: "/experience/#naturealpha", text: "I built the databases that link each site to its operator and supporting evidence. I also help process the monthly files in BigQuery on Google Cloud." },
     { place: "dunnhumby", href: "/experience/#dunnhumby", text: "I maintained PySpark pipelines and CI/CD jobs for retail analytics. I built a shared framework so teams could reuse data quality checks across modules and add rules specific to each one." },
-    { place: "Singh Lab", href: "/research/#contribution", text: "The TimeFlies pipeline prepares gene-expression data and compares classifiers on held-out nuclei. Ananya Pavuluri and I used SHAP to trace predictions back to individual genes." },
+    { place: "Singh Lab", href: "/research/#contribution", text: "The TimeFlies pipeline prepares gene-expression data and sets aside the same nuclei for testing each model." },
   ] },
-  { area: "Software and infrastructure", tools: ["FastAPI", "React", "Next.js", "HTML", "CSS", "SwiftUI", "Docker", "AWS", "Google Cloud", "Git", "CI/CD"], work: [
+  { area: "Software and infrastructure", tools: ["FastAPI", "React", "Next.js", "SwiftUI", "AppKit", "Metal", "Docker", "AWS", "Google Cloud", "Git", "CI/CD", "Automated testing"], work: [
     { place: "AlphaX", href: "/experience/#naturealpha", text: "Our platform engineer and I built cloud services to run investigations in parallel and benchmark new versions before release." },
-    { place: "RAG Scholar", href: "/projects/#rag-scholar", text: "Built the React web and SwiftUI clients around a shared Firebase account and a server-side OpenAI service." },
+    { place: "RAG Scholar", href: "/projects/#rag-scholar", text: "I used Firebase to keep each student’s readings and conversations in sync across the React web app and the SwiftUI apps for iPhone and iPad." },
+    { place: "Living Landscapes", href: "/projects/living-landscapes/", text: "I built the Mac app in Swift with AppKit. A Metal shader adjusts the light and shadows in each photograph as the sun moves." },
     { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "I separated data preparation and product ranking into Python classes so the ranking algorithm could run independently of the API." },
   ] },
 ];

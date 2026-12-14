@@ -90,6 +90,6 @@ export const cvSkills = [
   { label: "Languages", items: programmingLanguages },
   { label: "AI engineering", items: ["Multi-agent orchestration", "Agent evaluation", "Tool calling", "Retrieval-augmented generation (RAG)", "LangGraph", "LangChain", "FAISS"] },
   { label: "Modelling and evaluation", items: ["Statistical modelling", "Entity resolution", "Geospatial validation", "Computer vision", "scikit-learn", "PyTorch", "TensorFlow", "SHAP"] },
-  { label: "Data engineering", items: ["Database configuration", "Data lake ingestion", "Catalogue loading", "PySpark", "BigQuery", "Databricks", "DuckDB", "PostgreSQL"] },
-  { label: "Software and infrastructure", items: ["FastAPI", "React", "Next.js", "SwiftUI", "Docker", "AWS", "Google Cloud", "Automated testing", "CI/CD"] },
+  { label: "Data engineering", items: ["PySpark", "pandas", "BigQuery", "Databricks", "DuckDB", "PostgreSQL", "Data validation", "Database configuration", "Data lake ingestion", "Catalogue loading"] },
+  { label: "Software and infrastructure", items: ["FastAPI", "React", "Next.js", "SwiftUI", "AppKit", "Metal", "Docker", "AWS", "Google Cloud", "Automated testing", "CI/CD"] },
 ];

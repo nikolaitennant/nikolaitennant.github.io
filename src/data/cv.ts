@@ -1,4 +1,4 @@
-import { education, experience, personalInfo, programmingLanguages, publication, ragScholar, senidResearch } from "./portfolio";
+import { education, experience, personalInfo, programmingLanguages, publication, ragScholar, senidResearch, skillAreas } from "./portfolio";
 
 export const cvProfile = "At AlphaX, I help investors identify the mines, factories and other sites that companies in their portfolios operate. Previously, I was a Research Engineer on dunnhumby’s Data Science Engineering team. At Brown, I used machine learning to study the biology of ageing. Ananya Pavuluri and I are co-first authors of the TimeFlies study in Scientific Reports.";
 
@@ -88,8 +88,5 @@ export const cvEducation = [
 
 export const cvSkills = [
   { label: "Languages", items: programmingLanguages },
-  { label: "AI engineering", items: ["Multi-agent orchestration", "Agent evaluation", "Tool calling", "Retrieval-augmented generation (RAG)", "LangGraph", "LangChain", "FAISS"] },
-  { label: "Modelling and evaluation", items: ["Statistical modelling", "Entity resolution", "Geospatial validation", "Computer vision", "scikit-learn", "PyTorch", "TensorFlow", "SHAP"] },
-  { label: "Data engineering", items: ["PySpark", "pandas", "BigQuery", "Databricks", "DuckDB", "PostgreSQL", "Data validation", "Database configuration", "Data lake ingestion", "Catalogue loading"] },
-  { label: "Software and infrastructure", items: ["FastAPI", "React", "Next.js", "SwiftUI", "AppKit", "Metal", "Docker", "AWS", "Google Cloud", "Automated testing", "CI/CD"] },
+  ...skillAreas.map(({ area, tools }) => ({ label: area, items: tools })),
 ];

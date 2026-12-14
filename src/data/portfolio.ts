@@ -261,27 +261,27 @@ export const publication = {
 
 export const citation = `${publication.authors} (2026). ${publication.title}. ${publication.journal}, 16, Article 17434. ${publication.doi}`;
 
-export const programmingLanguages = ["Python", "SQL", "R", "Rust", "TypeScript", "Swift"];
+export const programmingLanguages = ["Python", "SQL", "TypeScript", "Swift", "R", "Rust"];
 
 export const skillAreas = [
-  { area: "AI systems and retrieval", tools: ["Multi-agent orchestration", "Tool calling", "Agent evaluation", "Model Context Protocol (MCP)", "LangGraph", "LangChain", "FAISS"], work: [
+  { area: "AI systems and retrieval", tools: ["Multi-agent orchestration", "Tool calling", "Agent evaluation", "Retrieval-augmented generation (RAG)", "Model Context Protocol (MCP)", "LangGraph", "LangChain", "FAISS"], work: [
     { place: "AlphaX", href: "/experience/#naturealpha", text: "I built the tools agents use to locate and verify company sites. I also wrote the orchestration code that sends agents back to investigate gaps in coverage." },
-    { place: "RAG Scholar", href: "/projects/#rag-scholar", text: "The retrieval-augmented generation (RAG) service I built links an answer to its source passage and page." },
+    { place: "RAG Scholar", href: "/projects/#rag-scholar", text: "I combined keyword and vector search to find relevant passages, then built checks to verify each quotation against the original text." },
     { place: "Pip", href: "/#pip", text: "The bird on this site uses model tool calls to look up evidence, choose a research figure and guide a visitor through the relevant pages." },
     { place: "dunnhumby", href: "/experience/#dunnhumby", text: "Our team combined a rules engine with large language models to explain changes in retail sales. I wrote and tested rules that identified what drove those changes." },
   ] },
-  { area: "Modelling and evaluation", tools: ["scikit-learn", "PyTorch", "TensorFlow", "SHAP"], work: [
+  { area: "Machine learning and evaluation", tools: ["Statistical modelling", "Deep learning", "Computer vision", "Entity resolution", "Geospatial validation", "scikit-learn", "PyTorch", "TensorFlow", "SHAP"], work: [
     { place: "AlphaX", href: "/experience/#naturealpha", text: "I use probabilistic entity resolution to link local operators to corporate groups and geospatial checks to verify site locations." },
     { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "I used customer embeddings from an autoencoder as one input to Tesco Mobile’s handset assortment model." },
-    { place: "TimeFlies", href: "/research/#contribution", text: "Ananya Pavuluri and I used SHAP to identify which genes influenced the neural network’s age predictions." },
-    { place: "SenID", href: "/research/#senid-results", text: "I tested how well a model trained on images of mouse nuclei recognised senescence in human cells." },
+    { place: "TimeFlies", href: "/research/#contribution", text: "I developed a convolutional neural network to predict a fruit fly’s age group. Ananya Pavuluri and I used SHAP to identify which genes influenced its predictions." },
+    { place: "SenID", href: "/research/#senid-results", text: "I trained ResNet50 on images of mouse nuclei and tested whether it could recognise senescence in human cells." },
   ] },
-  { area: "Data engineering", tools: ["PySpark", "pandas", "BigQuery", "Databricks", "DuckDB", "PostgreSQL", "Data validation", "Data lake ingestion", "Catalogue loading"], work: [
+  { area: "Data engineering", tools: ["PySpark", "pandas", "BigQuery", "Databricks", "PostgreSQL", "DuckDB", "Data validation", "Database configuration", "Data lake ingestion", "Catalogue loading"], work: [
     { place: "AlphaX", href: "/experience/#naturealpha", text: "I built the databases that link each site to its operator and supporting evidence. I also help process the monthly files in BigQuery on Google Cloud." },
     { place: "dunnhumby", href: "/experience/#dunnhumby", text: "I maintained PySpark pipelines and CI/CD jobs for retail analytics. I built a shared framework so teams could reuse data quality checks across modules and add rules specific to each one." },
     { place: "Singh Lab", href: "/research/#contribution", text: "The TimeFlies pipeline prepares gene-expression data and sets aside the same nuclei for testing each model." },
   ] },
-  { area: "Software and infrastructure", tools: ["FastAPI", "React", "Next.js", "SwiftUI", "AppKit", "Metal", "Docker", "AWS", "Google Cloud", "Git", "CI/CD", "Automated testing"], work: [
+  { area: "Software and infrastructure", tools: ["FastAPI", "React", "Next.js", "SwiftUI", "AppKit", "Metal", "Firebase", "Docker", "AWS", "Google Cloud", "Git", "CI/CD", "Automated testing"], work: [
     { place: "AlphaX", href: "/experience/#naturealpha", text: "Our platform engineer and I built cloud services to run investigations in parallel and benchmark new versions before release." },
     { place: "RAG Scholar", href: "/projects/#rag-scholar", text: "I used Firebase to keep each student’s readings and conversations in sync across the React web app and the SwiftUI apps for iPhone and iPad." },
     { place: "Living Landscapes", href: "/projects/living-landscapes/", text: "I built the Mac app in Swift with AppKit. A Metal shader adjusts the light and shadows in each photograph as the sun moves." },

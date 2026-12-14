@@ -51,7 +51,7 @@ function Role({ id }: { id: string }) {
       <RetailFigure />
       <h3 className="timeline-subheading">Other projects at dunnhumby</h3>
     </>}
-    {role.highlights && <ul className="timeline-facts">{role.highlights.map(item => <li key={item.label}>{item.text}</li>)}</ul>}
+    {"highlights" in role && role.highlights && <ul className="timeline-facts">{role.highlights.map(item => <li key={item.label}>{item.text}</li>)}</ul>}
     {role.product && <div className="station-links">
       <a href={role.product.href} className="work-link">{role.product.name} <ArrowUpRight size={14} aria-hidden="true" /></a>
       <Link className="degree-project" href="/#asset-globe">

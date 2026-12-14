@@ -17,13 +17,13 @@ const responsibilities: Record<string, string[]> = {
     "Help process monthly data files in BigQuery on Google Cloud, deliver data to financial institutions and run one-off client projects.",
   ],
   dunnhumby: [
+    "Promoted to Research Engineer in March 2025 after rotations in applied data science and data engineering.",
     "Maintained PySpark pipelines and CI/CD jobs for retail analytics on the Data Science Engineering team within Customer Decision Sciences.",
     "Built a validation framework for pandas and PySpark that let teams combine standard data quality checks with rules specific to each model.",
     "Developed and tested sales analysis rules for our team’s reporting system, which combined a rules engine with large language models to explain changes in retail performance.",
     "Built cost modelling and product ranking modules. Trained new colleagues in Python and PySpark.",
   ],
   "dunnhumby-associate": [
-    "Completed rotations in applied data science and data engineering. Promoted to Research Engineer in March 2025.",
     "Researched and adapted grocery assortment models to help Tesco Mobile choose which handsets to stock within each shop’s space constraints. With few repeat phone purchases to learn from, I used autoencoder embeddings derived from data on five million customers as one input to the model.",
     "Led customer profiling projects that generated over £829,000 in measured business value.",
     "Restructured research code and co-developed a reusable Python package to predict how adding or removing products would affect sales and profit. Contributed to data processing, impact calculations and automated testing.",

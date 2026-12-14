@@ -26,6 +26,8 @@ test("Pip can look up the handset research separately from profiling and impact 
   const [retail] = notesForQuestion("What were the two rotations?", []);
   assert.match(retail.summary, /Research Engineer on dunnhumby’s Data Science Engineering team/);
   assert.match(retail.summary, /Associate Research Engineer in September 2023/);
+  assert.match(retail.summary, /promoted in March 2025/);
+  assert.match(pipView("dunnhumby").fact, /promoted to Research Engineer/);
   assert.match(retail.summary, /applied data science and data engineering/);
   assert.match(retail.summary, /profiling projects.*£829,000/);
   assert.match(retail.summary, /restructured the original research code and co-developed a reusable Python package/);

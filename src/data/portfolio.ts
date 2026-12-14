@@ -58,16 +58,15 @@ export const experience = [
     title: "Research Engineer",
     ...dunnhumby,
     period: "Mar 2025 – Jan 2026",
-    mapSummary: "Built retail planning software and maintained PySpark pipelines on the Data Science Engineering team.",
+    mapSummary: "Promoted from Associate Research Engineer. Built retail planning software and maintained PySpark pipelines.",
     description:
-      "I was a Research Engineer on dunnhumby’s Data Science Engineering team within Customer Decision Sciences. I maintained PySpark pipelines and CI/CD jobs for retail analytics and built software for cost modelling, impact prediction and product ranking.",
+      "In March 2025, I was promoted to Research Engineer on dunnhumby’s Data Science Engineering team within Customer Decision Sciences. I maintained PySpark pipelines and CI/CD jobs for retail analytics and built software for cost modelling, impact prediction and product ranking.",
     highlights: [
       { label: "Retail reporting", text: "Our team combined a rules engine with large language models to explain changes in retail performance. I developed and tested reporting rules that could show, for example, how much of a sales decline came from a lower average price per item." },
       { label: "Data quality", text: "I built a validation framework for pandas and PySpark. Teams could add their own rules for each model alongside standard checks for missing data, duplicate records and row counts." },
       { label: "Engineering practice", text: "I updated CI/CD templates across several modules and trained new colleagues in Python and PySpark." },
     ],
     technologies: ["Python", "SQL", "PySpark", "AWS", "GCP", "Machine Learning"],
-    promotion: true,
   },
   {
     id: "dunnhumby-associate",

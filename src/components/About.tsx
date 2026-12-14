@@ -20,7 +20,8 @@ export default function About() {
           <p id="brown-fellowship">Alongside history, I earned Brown’s Undergraduate Certificate in Data Fluency. As a Data Science Fellow, I developed a computing and sustainability module with <a href={brownFellowship.facultyProfile}>Dr Karianne Bergen</a> for her course <a href={brownFellowship.course}>Machine Learning for the Earth and Environment</a>. Her <a href={brownFellowship.facultyCv}>faculty CV lists the fellowship on page 7</a> under my earlier name, {brownFellowship.creditedName}. I stayed at Brown for an MSc in Data Science and graduated with a 4.0.</p>
         </div>
         <div className="about-story">
-          <p data-pip-view="alphax">After my coursework I spent the summer in Brown’s Singh Lab building <Link href="/research/#timeflies">TimeFlies</Link>, and kept up the research part-time when I joined <Link href="/experience/#dunnhumby-associate">dunnhumby</Link>. Today I build multi-agent systems at <Link href="/experience/#naturealpha">AlphaX (NatureAlpha)</Link>. The full story is on the <Link href="/experience/">Experience page</Link>.</p>
+          <p>During my postgraduate year at Brown, I joined the Singh Lab and developed the neural network behind <Link href="/research/#timeflies">TimeFlies</Link>. I continued the research part-time when I joined <Link href="/experience/#dunnhumby-associate">dunnhumby</Link>.</p>
+          <p data-pip-view="alphax">Today I build multi-agent systems at <Link href="/experience/#naturealpha">AlphaX (NatureAlpha)</Link>. The full story is on the <Link href="/experience/">Experience page</Link>.</p>
         </div>
       </>} outside={<>
         <div className="about-story" data-pip-view="outside-work">

@@ -2,7 +2,8 @@ import { livingLandscapes } from "./portfolio";
 import publication from "./landscapesRelease.json";
 
 export const landscapePage = "/projects/living-landscapes/";
-export const landscapeReleases = "https://github.com/nikolaitennant/living-landscapes-releases/releases";
+export const landscapeRepository = "https://github.com/nikolaitennant/living-landscapes-releases";
+export const landscapeReleases = landscapeRepository + "/releases";
 
 type Release = { version: string; build: number; file: string; bytes: number; sha256: string };
 
@@ -19,17 +20,17 @@ function publishedRelease(release: Release | null) {
 
 export const landscapeRelease = publishedRelease(publication.release);
 export const landscapeAvailability = landscapeRelease
-  ? `Version ${landscapeRelease.version} is on the Living Landscapes page and GitHub Releases. Signed with Developer ID, notarised by Apple. Private source code.`
+  ? `Free download v${landscapeRelease.version} on the website and GitHub Releases. Developer ID signed, notarised by Apple. Private source.`
   : "The interactive preview is available now. The first public Mac download is still in preparation.";
 export const landscapeEditions = "Both editions use the same app, version and updater. The AlphaX edition adds company logo controls.";
-export const landscapeUsage = "Claude and Codex usage card off by default. Local reads every 15 seconds, provider checks every five minutes unless rate limited. Expand to refresh.";
-export const landscapeSharing = "New accounts start separate. In Account usage, choose Hand off a chat and paste a reviewed excerpt into a new chat in either tool. Within one tool, opt in to sharing history and memory to resume the original chat. Codex also shares local jobs and logs.";
+export const landscapeUsage = "Optional Claude/Codex usage card, off by default. Local reads every 15 seconds, provider checks every five minutes with backoff.";
+export const landscapeSharing = "New accounts start separate. Hand off a chat via a reviewed excerpt. In one tool, sharing history and memory enables resume. Codex also shares jobs and logs.";
 export const landscapeUpdates = "By default, Sparkle checks for updates when you open the app, after your Mac wakes and every 30 minutes while the app runs. You decide when to install.";
 export const landscapeFacts = [
   `Nikolai wrote, “${livingLandscapes.origin}”`,
   landscapeEditions, landscapeAvailability, "macOS 13+ on Apple silicon or Intel. No Mac App Store listing.",
-  "117 scenes with photos and Apple Aerial downloads.",
+  "117 scenes, photos and Apple Aerial downloads. No account required.",
   "Swift and AppKit. SegFormer identifies sky, water and vegetation. Depth Anything V2 estimates terrain. Metal adjusts light and shadows to the local sun.",
   landscapeUsage, landscapeSharing, landscapeUpdates,
-  "Preview of Andrew Svk’s Namib dunes on 21 June in London.",
+  "Day slider, Namib and Acadia clips, terrain maps. GitHub roadmap features are previews.",
 ].join(" ");

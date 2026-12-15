@@ -1,0 +1,91 @@
+// Optional UI check after npm run build. Provide Playwright, Chromium and WebKit locally.
+// Serve just the export on loopback. External requests and app downloads stay blocked.
+const assert = require("node:assert/strict");
+const { createServer } = require("node:http");
+const { resolve } = require("node:path");
+const send = require("next/dist/compiled/send");
+const pw = require("playwright");
+const { release } = require("../src/data/landscapesRelease.json");
+
+const server = createServer((req, res) => {
+  const path = new URL(req.url, "http://localhost").pathname;
+  send(req, path, { root: resolve(__dirname, "../out") }).on("error", () => {
+    res.writeHead(404).end();
+  }).pipe(res);
+});
+
+async function check(name, origin) {
+  const browser = await pw[name].launch({ headless: true, executablePath: name === "webkit" ? process.env.WEBKIT_PATH : process.env.CHROMIUM_PATH });
+  try {
+    for (const width of [360, 390, 820, 880, 1380]) {
+      const js = width !== 360;
+      const page = await browser.newPage({ viewport: { width, height: 910 }, reducedMotion: "reduce", javaScriptEnabled: js });
+      const failures = [], videos = [];
+      page.setDefaultTimeout(7000);
+      page.on("pageerror", err => failures.push(String(err)));
+      page.on("request", req => { if (req.url().endsWith(".mp4")) videos.push(req.url()); });
+      await page.route("**/*", r => r.request().url().startsWith(origin) ? r.continue() : r.abort());
+      await page.goto(origin + "/projects/living-landscapes/");
+      const root = page.locator('article[data-pip-view="living-landscapes"]');
+      const size = () => page.evaluate(() => Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth));
+      assert.equal(await size(), 0, name + " overflow at " + width);
+      if (release) {
+        const links = await root.locator('a[download], a[href$=".zip"]').evaluateAll(nodes => nodes.map(n => n.href));
+        assert.equal(links.length, 2);
+        assert(links.every(link => link.endsWith("/v" + release.version + "/" + release.file)));
+      }
+      assert.equal(await root.locator('a[href$=".mp4"]').count(), 2);
+      assert.equal(videos.length, 0);
+      if (js) {
+        const slider = root.locator('input[type="range"]');
+        await root.getByRole("button", { name: "Play the day" }).waitFor();
+        assert.equal(await slider.inputValue(), "3");
+        await slider.press("ArrowRight");
+        await page.waitForFunction(() => document.querySelector(".day-slider-controls output").textContent.includes("06:00"));
+        await slider.press("End");
+        assert.equal(await slider.inputValue(), "11");
+        await slider.press("Home");
+        assert.equal(await slider.inputValue(), "0");
+        await slider.press("ArrowRight");
+        await slider.press("ArrowRight");
+        await slider.press("ArrowRight");
+      }
+      await root.locator("#technical summary").press("Enter");
+      await root.locator("#technical[open]").waitFor();
+      await root.locator("#technical").scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => [...document.querySelectorAll("#technical img")].every(img => img.naturalWidth > 0));
+      assert.equal(await size(), 0);
+      assert.equal(videos.length, 0);
+      if (process.env.REVIEW_DIR && (width === 1380 || width === 390)) {
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await page.screenshot({ path: resolve(process.env.REVIEW_DIR, name + "-" + width + ".png"), fullPage: true });
+      }
+      if (width === 1380) {
+        for (const file of ["ridge.mp4", "coast.mp4"]) {
+          await root.locator('a[href$="' + file + '"]').press("Enter");
+          await page.waitForFunction(file => {
+            const v = document.querySelector("video");
+            return v?.src.endsWith(file) && v.videoWidth === 960 && v.currentTime > 0;
+          }, file);
+          assert.equal(await root.locator("video").count(), 1);
+        }
+        await root.getByRole("button", { name: "Play the day" }).click();
+        await page.waitForFunction(() => !document.querySelector("video") && Number(document.querySelector('input[type="range"]').value) > 3);
+      }
+      assert.deepEqual(failures, []);
+      console.log(name, width, js ? "interactive" : "static", "OK");
+      await page.close();
+    }
+  } finally {
+    await browser.close();
+  }
+}
+
+server.listen(0, "127.0.0.1", async () => {
+  try {
+    for (const name of process.argv.length > 2 ? process.argv.slice(2) : ["chromium","webkit"]) await check(name, "http://127.0.0.1:" + server.address().port);
+  } catch (error) {
+    console.error(error);
+    process.exitCode = 1;
+  } finally { server.close(); }
+});

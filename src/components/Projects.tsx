@@ -72,7 +72,7 @@ export default function Projects() {
       </article>
       <article data-pip-view="living-landscapes" id="living-landscapes" aria-labelledby="landscapes-heading" className="football-project landscapes-project">
         <div>
-          <p className="work-credit">{landscapeRelease ? `macOS 13+ · Version ${landscapeRelease.version} · ${landscapeRelease.size}` : "Mac app · Preview"}</p>
+          <p className="work-credit">{landscapeRelease ? `Free · macOS 13+ · Version ${landscapeRelease.version} · ${landscapeRelease.size}` : "Mac app · Preview"}</p>
           <h2 id="landscapes-heading">{livingLandscapes.title}</h2>
           <p className="work-description">{livingLandscapes.description}</p>
           <p className="work-description">{livingLandscapes.origin}</p>

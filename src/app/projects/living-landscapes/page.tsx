@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Download } from "lucide-react";
-import DaySlider from "@/components/DaySlider";
+import LandscapeShowcase from "./LandscapeShowcase";
 import { livingLandscapes as app } from "@/data/portfolio";
-import { landscapeAvailability, landscapeEditions, landscapePage, landscapeRelease as release, landscapeUpdates } from "@/data/landscapeFacts";
+import { landscapeAvailability, landscapeEditions, landscapePage, landscapeRepository, landscapeRelease as release, landscapeUpdates } from "@/data/landscapeFacts";
 import { livingLandscapesImage, pageMetadata } from "@/lib/pageMetadata";
 import styles from "./landscapes.module.css";
 
@@ -16,11 +16,11 @@ export default function LivingLandscapesPage() {
   return (
     <article data-pip-view="living-landscapes" className={styles.page}>
       <Link href="/projects/#living-landscapes" className={styles.back}><ArrowLeft size={15} aria-hidden="true" /> Projects</Link>
-      <div className={styles.hero}>
+      <LandscapeShowcase>
         <header>
-          <p className={styles.kicker}>A wallpaper app for Mac</p>
+          <p className={styles.kicker}>Free wallpaper app for Mac</p>
           <h1>Living<br />Landscapes</h1>
-          <p className={styles.intro}>{app.description}</p>
+          <p className={styles.intro}>Wake up to a new landscape each morning. Watch the light move across the dunes as the sun rises where you live.</p>
           {release ? (
             <div className="hero-actions">
               <a className="hero-primary" href={release.url}><Download size={16} aria-hidden="true" /> Download for Mac</a>
@@ -28,16 +28,18 @@ export default function LivingLandscapesPage() {
             </div>
           ) : <p className={styles.availability}>{landscapeAvailability}</p>}
           <p className={styles.system}>
-            {release && <>Version {release.version} · {release.size}<br /></>}
+            {release && <>Version {release.version} · {release.size} · No account required<br /></>}
             macOS 13 or later · Apple silicon and Intel
           </p>
         </header>
-        <figure>
-          <DaySlider frames={app.dayFrames} label={app.dayLabel} start={app.dayStart} />
-          <figcaption>Namib Desert, lit for 21 June in London. Drag the slider to change the time.
-            {" "}<a href={app.photoSource}>{app.photoTitle}</a> by {app.photoCredit}, cropped and relit under the <a href={app.photoLicenseUrl}>{app.photoLicense}</a>.</figcaption>
-        </figure>
-      </div>
+      </LandscapeShowcase>
+      <section className={styles.section} aria-labelledby="scenes">
+        <h2 id="scenes">A week of landscapes</h2>
+        <div>
+          <p>Choose one of 117 scenes or let the app pick a new one each morning. Open the mountains in the menu bar to preview the week, keep a favourite on your desktop or pause the motion.</p>
+          <p>The library combines photographs with Apple Aerial footage that your Mac downloads as needed.</p>
+        </div>
+      </section>
       <section className={styles.section} aria-labelledby="origin">
         <h2 id="origin">Why I built it</h2>
         <div>
@@ -45,18 +47,21 @@ export default function LivingLandscapesPage() {
           <p>{landscapeEditions}</p>
         </div>
       </section>
-      <section className={styles.section} aria-labelledby="motion">
-        <h2 id="motion">From dawn to dusk</h2>
-        <div>
-          <p>Follow the line of light along the ridge in the preview. The dune stays in place while the shadow changes shape. On the desktop the light follows your Mac’s local time, from first light to nightfall.</p>
-          <p>{app.longDescription}</p>
-          <p>Choose from 117 scenes or leave the daily rotation on. The collection combines photographs with Apple Aerial footage that your Mac downloads as needed. Use the mountains in the menu bar to preview the week, adjust the motion or pause it.</p>
-        </div>
-      </section>
       <section className={styles.section} data-pip-view="landscapes-usage" id="usage" aria-labelledby="usage-heading">
-        <h2 id="usage-heading">Account usage</h2>
+        <h2 id="usage-heading">Optional account usage</h2>
         <div>
-          <p>An optional desktop card shows how much usage you have left on each Claude and Codex account and when it resets. The card starts switched off.</p>
+          <p>If you use Claude Code or Codex, you can see your remaining allowance and when it resets. The desktop card starts switched off. You can use the wallpaper without either account.</p>
+          <div className={styles.example} aria-label="Example of weekly usage with fictional accounts" role="group">
+            <div><strong>Weekly allowance left</strong><span>Example accounts</span></div>
+            {[["Claude · Studio", 64, "Tue 16:30"], ["Codex · Personal", 38, "Fri 09:00"]].map(([account, amount, reset]) => (
+              <div key={account}>
+                <span>{account}</span>
+                <span className={styles.meter} aria-hidden><span style={{ width: amount + "%" }} /></span>
+                <strong>{amount}%</strong>
+                <span>Resets {reset}</span>
+              </div>
+            ))}
+          </div>
           <details>
             <summary>Can I continue a chat on another account?</summary>
             <p>Yes. Open the guide, choose Account usage and select Hand off a chat. Open an export or paste an excerpt, remove anything private, then copy the text into a new chat in Claude Code or Codex. The app clears your draft when you close the window. The clipboard and the receiving chat can keep the text.</p>
@@ -85,7 +90,11 @@ export default function LivingLandscapesPage() {
             <p>Compare the SHA-256 checksum of {release.file} with this value.</p><code>{release.sha256}</code>
           </details>}
           {release && <p className={styles.notes}><a href={release.notes}>Release notes for version {release.version}</a></p>}
-          <Link className="hero-secondary mt-3" href="/contact/">Contact Nikolai for support <ArrowUpRight size={15} aria-hidden="true" /></Link>
+          <p className={styles.notes}>The <a href={landscapeRepository}>public GitHub repository</a> has the <a href={landscapeRepository + "/blob/main/CHANGELOG.md"}>changelog</a>, <a href={landscapeRepository + "/blob/main/ROADMAP.md"}>roadmap</a> and <a href={landscapeRepository + "/blob/main/LICENSE"}>licence</a>. The source code stays private.</p>
+          <div className="hero-actions">
+            {release && <a className="hero-primary" href={release.url}><Download size={16} aria-hidden="true" /> Download for Mac</a>}
+            <Link className="hero-secondary" href="/contact/">Contact Nikolai for support <ArrowUpRight size={15} aria-hidden="true" /></Link>
+          </div>
         </div>
       </section>
     </article>

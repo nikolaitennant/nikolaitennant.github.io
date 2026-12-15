@@ -10,7 +10,9 @@ const SECONDS_PER_FRAME = 1.7;
 
 // A day at one scene, rendered by the app. It plays through the day while it is on screen;
 // dragging the slider or pressing pause stops it, and reduced motion never starts it.
-export default function DaySlider({ frames, label, start = 0 }: { frames: Frame[]; label: string; start?: number }) {
+export default function DaySlider({ frames, label, start = 0, suspended = false, onInteract }: {
+  frames: Frame[]; label: string; start?: number; suspended?: boolean; onInteract?: () => void;
+}) {
   const [position, setPosition] = useState(start);
   const [playing, setPlaying] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
@@ -19,11 +21,21 @@ export default function DaySlider({ frames, label, start = 0 }: { frames: Frame[
 
   useEffect(() => {
     const element = stage.current;
-    if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const observer = new IntersectionObserver(([entry]) => { if (!stopped.current) setPlaying(entry.isIntersecting); }, { threshold: 0.35 });
+    if (!element || suspended) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const reduce = () => { if (motion.matches) setPlaying(false); };
+    motion.addEventListener("change", reduce);
+    const observer = new IntersectionObserver(([entry]) => {
+      const visible = entry.intersectionRatio >= 0.35;
+      if (!visible || (!stopped.current && !motion.matches)) setPlaying(visible);
+    }, { threshold: 0.35 });
     observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
+    return () => { observer.disconnect(); motion.removeEventListener("change", reduce); };
+  }, [suspended]);
+
+  useEffect(() => {
+    if (suspended) { stopped.current = true; setPlaying(false); }
+  }, [suspended]);
 
   useEffect(() => {
     if (!playing) return;
@@ -44,6 +56,11 @@ export default function DaySlider({ frames, label, start = 0 }: { frames: Frame[
   const blend = fraction * fraction * (3 - 2 * fraction);
   const shown = frames[Math.round(position)];
   const stop = () => { stopped.current = true; setPlaying(false); };
+  const scrub = (value: number) => {
+    onInteract?.();
+    stop();
+    setPosition(Math.max(0, Math.min(last, value)));
+  };
 
   return (
     <div className="day-slider">
@@ -54,13 +71,21 @@ export default function DaySlider({ frames, label, start = 0 }: { frames: Frame[
         ))}
       </div>
       <div className="day-slider-controls">
-        <button type="button" onClick={() => { if (playing) stop(); else { stopped.current = false; setPlaying(true); } }}
+        <button type="button" onClick={() => { onInteract?.(); if (playing) stop(); else { stopped.current = false; setPlaying(true); } }}
           aria-label={playing ? "Pause the day" : "Play the day"}>
           {playing ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
         </button>
         <input type="range" min={0} max={last} step={0.01} value={position} aria-label="Time of day"
           aria-valuetext={`${shown.time}, ${shown.label}`}
-          onChange={(event) => { stop(); setPosition(Number(event.target.value)); }} />
+          onKeyDown={(event) => {
+            const key = event.key;
+            const forward = key === "ArrowRight" || key === "ArrowUp";
+            if (!forward && key !== "ArrowLeft" && key !== "ArrowDown") return;
+            event.preventDefault();
+            event.stopPropagation();
+            scrub(forward ? Math.floor(position) + 1 : Math.ceil(position) - 1);
+          }}
+          onChange={(event) => scrub(Number(event.target.value))} />
         <output aria-hidden="true"><span>{shown.time}</span> {shown.label}</output>
       </div>
     </div>

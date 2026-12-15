@@ -87,7 +87,12 @@ export default function Projects() {
             </Link>
           </div>
         </div>
-        <figure><DaySlider frames={livingLandscapes.dayFrames} label={livingLandscapes.dayLabel} start={livingLandscapes.dayStart} /><figcaption>One day in the Namib dunes, rendered by the app for 21 June in London. Photograph: <a href={livingLandscapes.photoSource}>{livingLandscapes.photoTitle}</a> by {livingLandscapes.photoCredit}, <a href={livingLandscapes.photoLicenseUrl}>{livingLandscapes.photoLicense}</a>, cropped and relit.</figcaption></figure>
+        <figure>
+          <DaySlider frames={livingLandscapes.dayFrames.map(frame => ({
+            ...frame, src: landscapePage + "week/forest/" + frame.time.replace(":", "") + ".jpg",
+          }))} start={livingLandscapes.dayStart} label="Morning light, midday and night on forested slopes in the French Pyrenees" />
+          <figcaption>The Pyrenees, lit for 21 June in London. Photograph by <a href="https://unsplash.com/photos/2GeemxzkzY8">Damien Dufour</a>, cropped and relit under the <a href={livingLandscapes.photoLicenseUrl}>Unsplash License</a>.</figcaption>
+        </figure>
       </article>
       <article data-pip-view="earendil" id="earendil" aria-labelledby="earendil-heading" className="city-project">
         <div><p className="work-credit">Work in progress · Built with a friend</p><h2 id="earendil-heading">{earendil.title}</h2></div>

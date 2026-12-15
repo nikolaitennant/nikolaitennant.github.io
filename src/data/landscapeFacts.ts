@@ -27,10 +27,11 @@ export const landscapeUsage = "Optional Claude/Codex usage card, off by default.
 export const landscapeSharing = "New accounts start separate. Hand off a chat via a reviewed excerpt. In one tool, sharing history and memory enables resume. Codex also shares jobs and logs.";
 export const landscapeUpdates = "By default, Sparkle checks for updates when you open the app, after your Mac wakes and every 30 minutes while the app runs. You decide when to install.";
 export const landscapeFacts = [
-  `Nikolai wrote, “${livingLandscapes.origin}”`,
+  livingLandscapes.origin,
   landscapeEditions, landscapeAvailability, "macOS 13+ on Apple silicon or Intel. No Mac App Store listing.",
   "117 scenes, photos and Apple Aerial downloads. No account required.",
-  "Swift and AppKit. SegFormer identifies sky, water and vegetation. Depth Anything V2 estimates terrain. Metal adjusts light and shadows to the local sun.",
+  "Swift, AppKit. SegFormer maps sky, water and vegetation. Depth Anything V2 estimates terrain. Metal simulates local sunlight and shadows.",
   landscapeUsage, landscapeSharing, landscapeUpdates,
-  "Day slider, Namib and Acadia clips, terrain maps. GitHub roadmap features are previews.",
+  "Pyrenees and Namib day sliders, terrain maps, seven clips including lava at dusk.",
+  "6.2 preview only. Snow, rain, logo shadows, Lake Tahoe photo import, night sky. Google team sign-in is in a private pilot.",
 ].join(" ");

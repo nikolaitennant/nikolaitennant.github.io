@@ -2,20 +2,36 @@
 
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
-import { Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, Play } from "lucide-react";
 import DaySlider from "@/components/DaySlider";
 import { livingLandscapes as app } from "@/data/portfolio";
 import { landscapePage } from "@/data/landscapeFacts";
 import styles from "./landscapes.module.css";
 
-const films = [
-  { id: "ridge", title: "Namib Desert, Namibia", duration: 7, poster: landscapePage + "dunes/2030.webp",
-    alt: "Evening shadows cover the slope below a sand dune.",
-    description: "Watch the shadow cross the ridge from 04:30 to 21:30. Seventeen hours of sunlight pass in seven seconds." },
-  { id: "coast", title: "Otter Cliff, Maine", duration: 5, poster: landscapePage + "coast.jpg",
-    alt: "Waves meet the rocky shore below the cliffs of Acadia National Park.",
-    description: "Look at the water just below the cliff. The camera and midday sun stay still while the sea moves at its usual speed." },
+const week = [
+  { id: "lava", day: "Monday", title: "Volcanic valley", duration: 7, timing: "19:45 – 22:30",
+    alt: "Orange lava winding across a dark volcanic valley beneath a plume of steam.",
+    description: "Watch the last daylight leave the valley. As the rock darkens, the river of lava is still glowing." },
+  { id: "snow", day: "Tuesday", title: "Snow on the lake", duration: 6, timing: "Real time", preview: true,
+    alt: "Snow falling over a mountain lake with reflections of a white pine forest.",
+    description: "Snow drifts across the pines as ripples break up their reflection. I picked snow for this scene, but you can also use the forecast for a city you choose." },
+  { id: "forest", day: "Wednesday", title: "Dawn in the Pyrenees", duration: 7, timing: "04:00 – 07:00",
+    alt: "Sunlight catching the mist between forested slopes in the French Pyrenees.",
+    description: "The upper slopes catch the first light while the valley is still in shade. Three hours of a London morning pass in seven seconds." },
+  { id: "savanna", day: "Thursday", title: "A logo in the grass", duration: 8, timing: "06:00 – 20:00", preview: true,
+    alt: "A small mountain logo standing in golden grass, with a shadow stretching to the right.",
+    description: "I placed a sample logo in the grass. Watch its shadow shorten towards noon, then stretch out in the opposite direction." },
+  { id: "river", day: "Friday", title: "A tropical downpour", duration: 6, timing: "Real time", preview: true,
+    alt: "A rain shower over a green river surrounded by dense tropical forest.",
+    description: "Look across the river at the far bank. Rain softens the tree line while the current keeps moving in the foreground." },
+  { id: "tahoe", day: "Saturday", title: "One photo of Lake Tahoe", duration: 8, timing: "05:00 – 21:45", preview: true,
+    alt: "Pine trees framing Emerald Bay and the mountains on the opposite shore.",
+    description: "I imported a single JPEG. The app estimated the depth of the scene on my Mac, then used it to move shadows across the trees and hills." },
+  { id: "moon", day: "Sunday", title: "Dunes after dark", duration: 7, timing: "20:30 – 23:00", preview: true,
+    alt: "A crescent moon and stars above a ridge of blue sand at night.",
+    description: "As the last strip of sunlight leaves the ridge, a crescent moon and stars appear. You can switch the night sky on for selected dunes." },
 ];
+const media = landscapePage + "week/";
 
 const stages = [
   ["source.jpg", "Photograph", "The camera captured one moment, complete with the original shadows.", "Orange dunes in bright light under a blue sky"],
@@ -29,51 +45,76 @@ function DuneCredit() {
 }
 
 export default function LandscapeShowcase({ children }: { children: ReactNode }) {
-  const [active, setActive] = useState<string | null>(null);
+  const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState<string | null>(null);
+  const scene = week[index];
+  const poster = media + scene.id + ".jpg";
+  const url = media + scene.id + ".mp4";
+  function select(day: number) {
+    setPlaying(false);
+    setIndex((day + week.length) % week.length);
+  }
   return (
     <>
       <div className={styles.hero}>
         {children}
         <figure>
           <DaySlider frames={app.dayFrames} label={app.dayLabel} start={app.dayStart}
-            suspended={active !== null} onInteract={() => setActive(null)} />
+            suspended={playing} onInteract={() => setPlaying(false)} />
           <figcaption>Namib Desert, lit for 21 June in London. <span className={styles.drag}>Drag the slider to change the time. </span><DuneCredit /></figcaption>
         </figure>
       </div>
       <section id="motion" className={styles.showcase} aria-labelledby="motion-heading">
-        <div className={styles.movieIntro}>
-          <h2 id="motion-heading">Light and motion</h2>
-          <p>The shadows on your desktop follow the sun in your time zone. I sped up the first clip to show a whole day and left the second at normal speed.</p>
-        </div>
-        <div className={styles.films}>
-          {films.map(film => {
-            const url = landscapePage + film.id + ".mp4";
-            return (
-              <figure key={film.id}>
-                {active === film.id ? (
-                  <video key={film.id} className={styles.stage} src={url} poster={film.poster}
-                    controls autoPlay muted playsInline aria-label={film.title} aria-describedby={film.id + "-caption"}
-                    ref={node => { if (node) node.focus({ preventScroll: true }); }}
-                    onError={() => { setFailed(film.id); setActive(null); }} />
-                ) : (
-                  <a className={styles.stage} href={url} aria-label={`Play ${film.title}, ${film.duration} seconds`}
-                    onClick={event => {
-                      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || failed === film.id) return;
-                      event.preventDefault();
-                      setActive(film.id);
-                    }}>
-                    <Image src={film.poster} width={960} height={600} alt={film.alt} />
-                    <span><Play size={14} fill="currentColor" aria-hidden /> {failed === film.id ? "Open video" : "Play"} · {film.duration}s</span>
-                  </a>
-                )}
-                <figcaption id={film.id + "-caption"}>
-                  <strong>{film.title}</strong>
-                  {film.description}
-                </figcaption>
-              </figure>
-            );
-          })}
+        <div className={styles.week} id="scenes">
+          <div className={styles.movieIntro}>
+            <h2 id="motion-heading">A week on your Mac</h2>
+            <p>Pick a day to see what I’d put on my desktop. I rendered all seven clips in Living Landscapes. Those marked <strong>6.2 preview</strong> show features I’m still testing.</p>
+          </div>
+          <div className={styles.scene}>
+            <div aria-live="polite" aria-atomic="true">
+              <p className={styles.kicker}>{scene.day} · {scene.preview ? "6.2 preview" : "Available now"}</p>
+              <h3>{scene.title}</h3>
+              <p id="scene-description">{scene.description}</p>
+            </div>
+            <div className={styles.stepper}>
+              <button type="button" aria-label="Previous day" onClick={() => select(index - 1)}><ArrowLeft size={18} aria-hidden /></button>
+              <span>{index + 1} / {week.length}</span>
+              <button type="button" aria-label="Next day" onClick={() => select(index + 1)}><ArrowRight size={18} aria-hidden /></button>
+            </div>
+          </div>
+          <div className={styles.player}>
+            {playing ? (
+              <video key={scene.id} className={styles.stage} src={url} poster={poster}
+                controls autoPlay muted playsInline aria-label={scene.title} aria-describedby="scene-description"
+                ref={node => { if (node) node.focus({ preventScroll: true }); }}
+                onError={() => { setFailed(scene.id); setPlaying(false); }} />
+            ) : (
+              <a className={styles.stage} href={url} aria-label={`${failed === scene.id ? "Open" : "Play"} ${scene.title}, ${scene.duration} seconds, ${scene.timing}`}
+                aria-describedby="scene-description"
+                onClick={event => {
+                  if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || failed === scene.id) return;
+                  event.preventDefault();
+                  setPlaying(true);
+                }}>
+                <Image key={scene.id} src={poster} width={1280} height={800} alt={scene.alt} />
+                <span><Play size={14} fill="currentColor" aria-hidden /> {failed === scene.id ? "Open video" : "Play"} · {scene.duration}s</span>
+                <span className={styles.timing}>{scene.timing}</span>
+              </a>
+            )}
+            <div className={styles.days} role="group" aria-label="Choose a day">
+              {week.map((item, i) => (
+                <button key={item.id} type="button" onClick={() => select(i)} aria-pressed={index === i}
+                  aria-label={`${item.day}, ${item.title}${item.preview ? ", 6.2 preview" : ""}`}>
+                  <Image src={media + item.id + "-small.jpg"} width={240} height={150} alt="" />
+                  {item.day.slice(0, 3)}
+                </button>
+              ))}
+            </div>
+            <noscript><ul className={styles.plainLinks}>
+              {week.slice(1).map(item => <li key={item.id}><a href={media + item.id + ".mp4"}>{item.day} · {item.title}{item.preview && " (6.2 preview)"}</a></li>)}
+            </ul></noscript>
+          </div>
         </div>
         <details id="technical" className={styles.process}>
           <summary>How does a photograph cast a moving shadow?</summary>
@@ -87,7 +128,7 @@ export default function LandscapeShowcase({ children }: { children: ReactNode })
             ))}
           </div>
         </details>
-        <p className={styles.credits}>Both clips use London daylight on 21 June. The dune and maps use the photograph credited above. Coast by <a href="https://commons.wikimedia.org/wiki/File:Acadia_National_Park,_Otter_Cliff.jpg">Matthew Lambert, National Park Service</a>. Public domain in the US. Cropped, relit and animated.</p>
+        <p className={styles.credits}>Rendered for London on 21 June. Pyrenees by <a href="https://unsplash.com/photos/2GeemxzkzY8">Damien Dufour</a> (<a href={app.photoLicenseUrl}>Unsplash</a>). <a href="https://commons.wikimedia.org/wiki/File:Emerald_Bay,_Lake_Tahoe_01.jpg">Emerald Bay</a> by Blake Everett (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>). Both photographs were cropped and relit in the app.</p>
       </section>
     </>
   );

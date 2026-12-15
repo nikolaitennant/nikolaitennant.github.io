@@ -33,11 +33,10 @@ export default function LivingLandscapesPage() {
           </p>
         </header>
       </LandscapeShowcase>
-      <section className={styles.section} aria-labelledby="scenes">
-        <h2 id="scenes">A week of landscapes</h2>
+      <section className={styles.section} aria-labelledby="library">
+        <h2 id="library">Choose your rotation</h2>
         <div>
-          <p>Choose one of 117 scenes or let the app pick a new one each morning. Open the mountains in the menu bar to preview the week, keep a favourite on your desktop or pause the motion.</p>
-          <p>The library combines photographs with Apple Aerial footage that your Mac downloads as needed.</p>
+          <p>Pick from 117 scenes, including photographs and Apple Aerial films. Open the mountains in the menu bar to see the next seven days, reshuffle the week or keep a favourite on your desktop. You can pause the motion at any time.</p>
         </div>
       </section>
       <section className={styles.section} aria-labelledby="origin">
@@ -45,6 +44,7 @@ export default function LivingLandscapesPage() {
         <div>
           <p>{app.origin}</p>
           <p>{landscapeEditions}</p>
+          <p>In a private pilot, team members can sign in with Google to unlock company artwork and collections. I use their verified email and Workspace membership to check access. The wallpaper works without signing in.</p>
         </div>
       </section>
       <section className={styles.section} data-pip-view="landscapes-usage" id="usage" aria-labelledby="usage-heading">

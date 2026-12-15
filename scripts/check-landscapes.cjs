@@ -17,7 +17,7 @@ const server = createServer((req, res) => {
 async function check(name, origin) {
   const browser = await pw[name].launch({ headless: true, executablePath: name === "webkit" ? process.env.WEBKIT_PATH : process.env.CHROMIUM_PATH });
   try {
-    for (const width of [360, 390, 820, 880, 1380]) {
+    for (const width of [320, 360, 390, 820, 880, 1380]) {
       const js = width !== 360;
       const page = await browser.newPage({ viewport: { width, height: 910 }, reducedMotion: "reduce", javaScriptEnabled: js });
       const failures = [], videos = [];
@@ -34,7 +34,8 @@ async function check(name, origin) {
         assert.equal(links.length, 2);
         assert(links.every(link => link.endsWith("/v" + release.version + "/" + release.file)));
       }
-      assert.equal(await root.locator('a[href$=".mp4"]').count(), 2);
+      const clips = ["lava", "snow", "forest", "savanna", "river", "tahoe", "moon"];
+      assert.equal(await root.locator('a[href$=".mp4"]').count(), js ? 1 : clips.length);
       assert.equal(videos.length, 0);
       if (js) {
         const slider = root.locator('input[type="range"]');
@@ -60,25 +61,59 @@ async function check(name, origin) {
         await page.evaluate(() => window.scrollTo(0, 0));
         await page.screenshot({ path: resolve(process.env.REVIEW_DIR, name + "-" + width + ".png"), fullPage: true });
       }
-      if (width === 1380) {
-        for (const file of ["ridge.mp4", "coast.mp4"]) {
-          await root.locator('a[href$="' + file + '"]').press("Enter");
-          await page.waitForFunction(file => {
-            const v = document.querySelector("video");
-            return v?.src.endsWith(file) && v.videoWidth === 960 && v.currentTime > 0;
-          }, file);
-          assert.equal(await root.locator("video").count(), 1);
+      if (js) {
+        const days = root.getByRole("group", { name: "Choose a day" }).getByRole("button");
+        assert.equal(await days.count(), clips.length);
+        await root.getByRole("button", { name: "Previous day" }).click();
+        await root.locator('a[href$="moon.mp4"]').waitFor();
+        await root.getByRole("button", { name: "Next day" }).click();
+        await root.locator('a[href$="lava.mp4"]').waitFor();
+        assert.equal(videos.length, 0, "Switching days should not fetch a movie");
+        for (const [i, id] of clips.entries()) {
+          await days.nth(i).click();
+          const file = id + ".mp4";
+          const play = root.locator('a[href$="' + file + '"]');
+          await play.waitFor();
+          assert.equal(await days.nth(i).getAttribute("aria-pressed"), "true");
+          assert.equal(await root.locator("video").count(), 0);
+          await page.waitForFunction(id => document.querySelector('a[href$="/' + id + '.mp4"] img')?.naturalWidth === 1280, id);
+          assert.equal(await size(), 0);
+          const available = id === "lava" || id === "forest";
+          assert.match(await root.locator("#scenes [aria-live]").innerText(), available ? /available now/i : /6\.2 preview/i);
+          if (width === 1380 || (width === 390 && i === 0)) {
+            await play.press("Enter");
+            await page.waitForFunction(file => {
+              const v = document.querySelector("#motion video");
+              return v?.src.endsWith(file) && v.videoWidth === 1280 && v.currentTime > 0;
+            }, file);
+            assert.equal(await root.locator("video").count(), 1);
+          }
         }
         await root.getByRole("button", { name: "Play the day" }).click();
-        await page.waitForFunction(() => !document.querySelector("video") && Number(document.querySelector('input[type="range"]').value) > 3);
+        await page.waitForFunction(() => !document.querySelector("#motion video") && Number(document.querySelector('.day-slider-controls input').value) > 3);
       }
       const privacy = root.getByRole("link", { name: "privacy policy" });
       assert.equal(await privacy.getAttribute("href"), "/projects/living-landscapes/privacy/");
+      // Let local Next prefetches settle before navigating away. WebKit otherwise
+      // reports aborted requests from the previous document as access failures.
+      await page.waitForLoadState("networkidle");
       await page.goto(origin + "/projects/living-landscapes/privacy/");
       await page.getByRole("heading", { name: "Privacy policy", exact: true }).waitFor();
       assert.equal(await size(), 0, name + " privacy overflow at " + width);
       assert.equal(await page.locator('a[href="https://myaccount.google.com/connections"]').count(), 1);
       assert.match(await page.locator("article").innerText(), /Private pilot only/);
+      await page.waitForLoadState("networkidle");
+      await page.goto(origin + "/projects/#living-landscapes");
+      const project = page.locator("#living-landscapes");
+      await project.scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => {
+        const images = [...document.querySelectorAll("#living-landscapes .day-slider-stage img")];
+        return images.length === 12 && images.every(img => img.src.includes("/week/forest/") && img.naturalWidth === 960);
+      });
+      assert.equal(await size(), 0, name + " project index overflow at " + width);
+      if (process.env.REVIEW_DIR && (width === 1380 || width === 390)) {
+        await project.screenshot({ path: resolve(process.env.REVIEW_DIR, name + "-projects-" + width + ".png") });
+      }
       assert.deepEqual(failures, []);
       console.log(name, width, js ? "interactive" : "static", "OK");
       await page.close();

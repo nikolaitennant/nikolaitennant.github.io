@@ -21,3 +21,5 @@ npm run dev
 ```
 
 Open [localhost:3000](http://localhost:3000). Run `npm test` for the automated checks, `npm run typecheck` for TypeScript, and `npm run build` to create the static site in `out/`. GitHub Pages serves the site on the custom domain.
+
+With Playwright and its browsers installed, run `node scripts/check-landscapes.cjs` after building to check the [weekly gallery](https://nikolaitennant.com/projects/living-landscapes/#motion). The check covers the Projects slider, keyboard controls, video loading, direct links without JavaScript and the privacy page in Chromium and WebKit.

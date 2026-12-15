@@ -232,6 +232,8 @@ test("Pip retrieves the same Living Landscapes facts on a lookup and on the open
     assert(evidence.includes(livingLandscapes.origin));
     assert.match(evidence, /for the team at AlphaX.*my own Mac/);
     assert.match(evidence, /same app, version and updater.*company logo controls/);
+    assert.match(evidence, /own logo without signing in.*verified work accounts.*6\.1 download has no profile backup/);
+    assert.match(evidence, /56-second Full wave.*private Drive app folder.*same account.*usage accounts are excluded/);
     assert.doesNotMatch(evidence, /drive\.google\.com|\.lledition|drive\.usercontent/i);
     assert.match(evidence, /15 seconds.*five minutes.*after your Mac wakes.*30 minutes/);
     assert.match(evidence, /New accounts start separate.*reviewed excerpt.*sharing history and memory/);

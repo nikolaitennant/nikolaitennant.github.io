@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Download } from "lucide-react";
 import LandscapeShowcase, { WidgetPreview } from "./LandscapeShowcase";
 import { livingLandscapes as app } from "@/data/portfolio";
-import { landscapeAvailability, landscapeEditions, landscapePage, landscapeRepository, landscapeRelease as release, landscapeUpdates } from "@/data/landscapeFacts";
+import { landscapeAvailability, landscapePage, landscapeRepository, landscapeRelease as release, landscapeUpdates } from "@/data/landscapeFacts";
 import { livingLandscapesImage, pageMetadata } from "@/lib/pageMetadata";
 import styles from "./landscapes.module.css";
 
@@ -37,7 +37,7 @@ export default function LivingLandscapesPage() {
       <section className={styles.section} id="preview" aria-labelledby="library">
         <h2 id="library">Inside the 7.0 preview</h2>
         <div>
-          <p>In the Tahiti scene, the same wave breaks at noon and again at sunset. The surf is recorded footage. I wrote a Metal renderer that changes the light while the film plays.</p>
+          <p>In Tahiti, watch a wave curl overhead and disappear into the foam. The 56-second loop uses recorded footage. I wrote a Metal renderer that changes the light while the film plays.</p>
           <p>Of the 117 views in the library, 89 have recorded footage. Open <strong>Films</strong> to preview a loop or see what’s available offline. A <strong>Living Photo</strong> starts from a still, with effects such as ripples and moving shadows.</p>
           <details>
             <summary>Bring your own photos and films</summary>
@@ -63,7 +63,11 @@ export default function LivingLandscapesPage() {
         <h2 id="origin">Why I built it</h2>
         <div>
           <p>{app.origin} I made it free so anyone could wake up to a different landscape each morning.</p>
-          <p>{landscapeEditions} I’m testing optional Google sign-in for team artwork and collections in a private pilot.</p>
+          <p>In the 7.0 preview, anyone can drag a logo onto a photo and see how it looks in the morning light. You can do that without signing in.</p>
+          <details>
+            <summary>Can I take my setup to another Mac?</summary>
+            <p>I’m testing optional backups in a private pilot. The idea is to sign in with the same Google account on a new Mac and choose a saved setup. Each backup can include your favourites, motion and sky settings, and a photo or logo you select.</p>
+          </details>
         </div>
       </section>
       <section className={styles.section} data-pip-view="landscapes-usage" id="usage" aria-labelledby="usage-heading">

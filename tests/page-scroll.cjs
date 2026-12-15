@@ -11,3 +11,11 @@ test("a page change jumps to the top instead of scrolling smoothly", () => {
   assert.match(css, /html\s*\{\s*scroll-behavior:\s*smooth;/);
   assert.match(layout, /<html[^>]*data-scroll-behavior="smooth"/);
 });
+
+// Safari can drop the entire launcher once the flight ends if the sticky box has zero height.
+test("Pip has room to land without adding space above the footer", () => {
+  const css = readFileSync(join(__dirname, "../src/app/globals.css"), "utf8");
+  const dock = css.match(/\.companion-position\s*\{([^}]+)\}/)?.[1] ?? "";
+  assert.match(dock, /height:\s*100dvh;/);
+  assert.match(dock, /margin-top:\s*-100dvh;/);
+});

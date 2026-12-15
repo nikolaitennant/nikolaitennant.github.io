@@ -1420,8 +1420,17 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
 .ghost-guide-form { min-height: 2.7rem; }
 .ghost-enter-hint { margin-right: 0.3rem; font-family: inherit; font-size: 0.72rem; color: hsl(var(--muted-foreground)); }
 @media (hover: none) { .ghost-enter-hint { display: none; } }
-/* Pip's perch shares the chapter's bottom edge and clears the footer as it enters. */
-.companion-position { height: 0; position: sticky; bottom: 0; z-index: 55; overflow-x: clip; pointer-events: none; }
+/* Safari stops painting a zero-height sticky container when Pip lands.
+   Overlap the chapter by the flight area's height so the footer stays in place. */
+.companion-position {
+  position: sticky;
+  bottom: 0;
+  height: 100dvh;
+  margin-top: -100dvh;
+  z-index: 55;
+  overflow: clip;
+  pointer-events: none;
+}
 .companion-position > aside { position: absolute; right: max(1rem, env(safe-area-inset-right)); bottom: max(.85rem, env(safe-area-inset-bottom)); pointer-events: auto; }
 .pip-companion, .ghost-visit { --pip-paper: #f8f2e5; --pip-edge: #cabfa9; --pip-accent: #66593d; max-width: calc(100vw - 2rem); }
 .dark :is(.pip-companion,.ghost-visit) { --pip-paper: #151a20; --pip-edge: #404c57; --pip-accent: #b6cdd9; }
@@ -1722,8 +1731,9 @@ html:not(.dark) .ghost-guide { --guide-ink: #4e4c36; --guide-bubble: #e7dfcc; --
 .cv-evidence { display: inline-block; margin-top: .6rem; font-size: .87rem; }
 @media (min-width: 700px) { .cv-entry { grid-template-columns: 11rem minmax(0,1fr); } }
 @media print {
+  .companion-position { display: none; }
   body:has(.web-cv) { background: white; color: #111; }
-  body:has(.web-cv) :is(.site-header,.portfolio-footer,.pip-companion,.cv-download) { display: none; }
+  body:has(.web-cv) :is(.site-header,.portfolio-footer,.cv-download) { display: none; }
   .web-cv { padding: 0; }
   .web-cv section, .web-cv .cv-date, .web-cv dt { color: #222; border-color: #888; }
   .web-cv h2, .web-cv h3 { break-after: avoid; }
@@ -1829,7 +1839,7 @@ html:not(.dark) .ghost-guide { --guide-ink: #4e4c36; --guide-bubble: #e7dfcc; --
 .pip-companion .ghost-guide-form:focus-within { box-shadow: 0 1px var(--pip-accent); }
 .pip-companion .ghost-guide-prompts:empty { display: none; }
 @media (max-width: 767px) {
-  .companion-position { position: fixed; inset: 0; height: auto; overflow: clip; }
+  .companion-position { position: fixed; inset: 0; height: auto; margin-top: 0; }
   .companion-position > aside { bottom: calc(var(--pip-bottom-inset, 0px) + max(.7rem, env(safe-area-inset-bottom))); }
   .pip-chat-panel { max-height: calc(var(--pip-available-height, 100dvh) - 1.5rem); overflow-y: auto; overscroll-behavior: contain; }
   .pip-companion .ghost-guide-log { max-height: clamp(4rem, calc(var(--pip-available-height, 100dvh) - 11rem), 40dvh); }

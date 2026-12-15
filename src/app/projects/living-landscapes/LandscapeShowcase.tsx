@@ -69,11 +69,11 @@ export default function LandscapeShowcase({ children }: { children: ReactNode })
         <div className={styles.week} id="scenes">
           <div className={styles.movieIntro}>
             <h2 id="motion-heading">A week on your Mac</h2>
-            <p>Pick a day to see what I’d put on my desktop. I rendered all seven clips in Living Landscapes. Those marked <strong>6.2 preview</strong> show features I’m still testing.</p>
+            <p>Pick a day to see what I’d put on my desktop. I rendered all seven clips in Living Landscapes. Those marked <strong>7.0 preview</strong> show features I’m still testing.</p>
           </div>
           <div className={styles.scene}>
             <div aria-live="polite" aria-atomic="true">
-              <p className={styles.kicker}>{scene.day} · {scene.preview ? "6.2 preview" : "Available now"}</p>
+              <p className={styles.kicker}>{scene.day} · {scene.preview ? "7.0 preview" : "Available now"}</p>
               <h3>{scene.title}</h3>
               <p id="scene-description">{scene.description}</p>
             </div>
@@ -105,14 +105,14 @@ export default function LandscapeShowcase({ children }: { children: ReactNode })
             <div className={styles.days} role="group" aria-label="Choose a day">
               {week.map((item, i) => (
                 <button key={item.id} type="button" onClick={() => select(i)} aria-pressed={index === i}
-                  aria-label={`${item.day}, ${item.title}${item.preview ? ", 6.2 preview" : ""}`}>
+                  aria-label={`${item.day}, ${item.title}${item.preview ? ", 7.0 preview" : ""}`}>
                   <Image src={media + item.id + "-small.jpg"} width={240} height={150} alt="" />
                   {item.day.slice(0, 3)}
                 </button>
               ))}
             </div>
             <noscript><ul className={styles.plainLinks}>
-              {week.slice(1).map(item => <li key={item.id}><a href={media + item.id + ".mp4"}>{item.day} · {item.title}{item.preview && " (6.2 preview)"}</a></li>)}
+              {week.slice(1).map(item => <li key={item.id}><a href={media + item.id + ".mp4"}>{item.day} · {item.title}{item.preview && " (7.0 preview)"}</a></li>)}
             </ul></noscript>
           </div>
         </div>

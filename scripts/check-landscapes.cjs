@@ -79,7 +79,7 @@ async function check(name, origin) {
           await page.waitForFunction(id => document.querySelector('a[href$="/' + id + '.mp4"] img')?.naturalWidth === 1280, id);
           assert.equal(await size(), 0);
           const available = id === "lava" || id === "forest";
-          assert.match(await root.locator("#scenes [aria-live]").innerText(), available ? /available now/i : /6\.2 preview/i);
+          assert.match(await root.locator("#scenes [aria-live]").innerText(), available ? /available now/i : /7\.0 preview/i);
           if (width === 1380 || (width === 390 && i === 0)) {
             await play.press("Enter");
             await page.waitForFunction(file => {

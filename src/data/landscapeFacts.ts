@@ -33,5 +33,5 @@ export const landscapeFacts = [
   "Swift, AppKit. SegFormer maps sky, water and vegetation. Depth Anything V2 estimates terrain. Metal simulates local sunlight and shadows.",
   landscapeUsage, landscapeSharing, landscapeUpdates,
   "Pyrenees and Namib day sliders, seven clips. Mon lava, Wed Pyrenees.",
-  "6.2 preview only. Tue alpine lake snowfall, Thu savanna logo shadows, Fri rainforest rain, Sat imported Lake Tahoe JPEG with depth, Sun moonlit dunes. Google team sign-in is in a private pilot.",
+  "7.0 preview only. Tue alpine lake snowfall, Thu savanna logo shadows, Fri rainforest rain, Sat imported Lake Tahoe JPEG with depth, Sun moonlit dunes. Google team sign-in is in a private pilot.",
 ].join(" ");

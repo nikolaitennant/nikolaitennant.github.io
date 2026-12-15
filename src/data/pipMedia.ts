@@ -4,7 +4,7 @@ export const pipMedia = [
   { id: "landscapes-lava", topic: "living-landscapes", label: "Living Landscapes · Volcanic valley", src: "/projects/living-landscapes/week/lava.jpg", href: "/projects/living-landscapes/#motion",
     caption: "The first of seven desktop examples. Monday shows orange lava at dusk, with the light set for London at 20:30. Play the clip to see how the rocks darken as the sky fades." },
   { id: "landscapes-logo", topic: "living-landscapes", label: "Living Landscapes · Logo shadow preview", src: "/projects/living-landscapes/week/savanna.jpg", href: "/projects/living-landscapes/#motion",
-    caption: "Thursday in the 6.2 preview. The sample mountain logo casts a shadow into the grass. The shadow changes direction as the sun crosses the sky. This custom logo feature is still in testing." },
+    caption: "Thursday in the 7.0 preview. The sample mountain logo casts a shadow into the grass. The shadow changes direction as the sun crosses the sky. This custom logo feature is still in testing." },
   { id: "rag-desktop", topic: "rag-scholar", label: "RAG Scholar · Desktop reader", src: "/projects/rag-scholar/desktop-citation.webp", href: "/projects/#rag-scholar",
     caption: "A student asks for the response rate in a sample museum survey. The answer uses the class documents and the cited audit sheet opens beside it." },
   { id: "timeflies-6", topic: "timeflies", label: "TimeFlies · Figure 6", src: "/research/timeflies/figure-6.png", href: "/research/#model-heading",

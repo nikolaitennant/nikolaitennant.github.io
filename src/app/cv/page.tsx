@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Download } from "lucide-react";
-import { cvEducation, cvExperience, cvLinks, cvProfile, cvProjects, cvResearch, cvSkills } from "@/data/cv";
+import { cvEducation, cvExperience, cvLinkGroups, cvProfile, cvProjects, cvResearch, cvSkills } from "@/data/cv";
 import { personalInfo } from "@/data/portfolio";
 import { pageMetadata } from "@/lib/pageMetadata";
 
@@ -29,10 +29,16 @@ export default function CVPage() {
         </a>
       </header>
       <p className="cv-profile">{cvProfile}</p>
-      <p className="cv-links">
+      <div className="cv-links">
         <a href={`mailto:${personalInfo.email}`}>{personalInfo.email}</a>
-        {cvLinks.filter(link => link.label !== "Portfolio").map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
-      </p>
+        {cvLinkGroups.map(group => (
+          <ul key={group.label} aria-label={group.label}>
+            {group.links.map(({ label, href }) => (
+              <li key={href}><a href={href} rel="me">{label}</a></li>
+            ))}
+          </ul>
+        ))}
+      </div>
 
       <section aria-labelledby="cv-experience">
         <h2 id="cv-experience">Professional experience</h2>

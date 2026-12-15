@@ -1,13 +1,16 @@
-import { education, experience, personalInfo, programmingLanguages, publication, ragScholar, senidResearch, skillAreas } from "./portfolio";
+import { education, experience, personalInfo, programmingLanguages, publication, ragScholar, researchProfileLinks, senidResearch, skillAreas } from "./portfolio";
 
 export const cvProfile = "At AlphaX, I help investors identify the mines, factories and other sites that companies in their portfolios operate. Previously, I was a Research Engineer on dunnhumby’s Data Science Engineering team. At Brown, I used machine learning to study the biology of ageing. Ananya Pavuluri and I are co-first authors of the TimeFlies study in Scientific Reports.";
 
-export const cvLinks = [
-  { label: "Portfolio", address: "nikolaitennant.com", href: "https://nikolaitennant.com" },
-  { label: "GitHub", address: "github.com/nikolaitennant", href: personalInfo.github },
-  { label: "LinkedIn", address: "linkedin.com/in/nikolai-tennant", href: personalInfo.linkedin },
-  { label: "Google Scholar", address: personalInfo.scholar.replace("https://", ""), href: personalInfo.scholar },
-  { label: "ORCID", address: personalInfo.orcid.replace("https://", ""), href: personalInfo.orcid },
+export const cvLinkGroups = [
+  {
+    label: "Professional profiles",
+    links: [
+      { label: "GitHub", href: personalInfo.github },
+      { label: "LinkedIn", href: personalInfo.linkedin },
+    ],
+  },
+  { label: "Research profiles", links: researchProfileLinks },
 ];
 
 const responsibilities: Record<string, string[]> = {

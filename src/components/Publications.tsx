@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Download, Maximize2 } from "lucide-react";
-import { citation, personalInfo, publication, senidResearch } from "@/data/portfolio";
+import { citation, personalInfo, publication, researchProfileLinks, senidResearch } from "@/data/portfolio";
 import CopyCitation from "./CopyCitation";
 import { timefliesImage } from "@/lib/pageMetadata";
 
@@ -65,10 +65,19 @@ export default function Publications() {
   return (
     <>
     <header className="research-mast mx-auto max-w-6xl px-5 sm:px-8">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-        <h1>Research</h1>
-        <p className="page-intro w-full min-[360px]:order-last">What can a single cell tell us about ageing?</p>
-        <Link href="/contact/#research-profiles" className="work-link">Research profiles <ArrowRight size={14} aria-hidden="true" /></Link>
+      <div className="flex flex-wrap items-baseline gap-x-5">
+        <h1 className="mr-auto">Research</h1>
+        <p className="page-intro order-1 w-full md:order-last">What can a single cell tell us about ageing?</p>
+        <ul aria-label="Research profiles" className="order-2 flex flex-wrap gap-x-4 md:order-none md:gap-x-5">
+          {researchProfileLinks.map(({ label, href }) => (
+            <li key={href}>
+              <a href={href} rel="me" className="work-link max-[379px]:underline max-[379px]:underline-offset-4">
+                {label} <ArrowUpRight size={14} className="max-[379px]:hidden" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <Link href="/contact/#research-profiles" className="work-link">All profiles <ArrowRight size={14} aria-hidden="true" /></Link>
       </div>
       <nav aria-label="Research contents">
         {[

@@ -15,6 +15,12 @@ export const personalInfo = {
   citizenship: "Dual US/UK citizen",
 };
 
+export const researchProfileLinks = [
+  { label: "Google Scholar", href: personalInfo.scholar },
+  { label: "ORCID", href: personalInfo.orcid },
+  { label: "ResearchGate", href: personalInfo.researchGate },
+];
+
 export const brownFellowship = {
   programme: "https://dsi.brown.edu/academics/undergraduate-programs/data-science-fellows",
   selection: "Nikolai applied separately to Brown’s Data Science Fellows programme and was selected for the 2021 cohort. Selection as a Fellow was independent of his Undergraduate Certificate in Data Fluency. He held the fellowship as an undergraduate.",

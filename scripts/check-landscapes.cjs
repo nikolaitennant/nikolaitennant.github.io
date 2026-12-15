@@ -94,8 +94,7 @@ async function check(name, origin) {
           assert.equal(await root.locator("video").count(), 0);
           await page.waitForFunction(id => document.querySelector('a[href$="/' + id + '.mp4"] img')?.naturalWidth === 1280, id);
           assert.equal(await size(), 0);
-          const available = id === "lava" || id === "forest";
-          assert.match(await root.locator("#scenes [aria-live]").innerText(), available ? /available now/i : /7\.0 preview/i);
+          assert.match(await root.locator("#scenes [aria-live]").innerText(), /\d+ seconds/i);
           if (width === 1380 || (width === 390 && i === 0)) {
             await play.press("Enter");
             await page.waitForFunction(file => {
@@ -117,7 +116,7 @@ async function check(name, origin) {
       await page.getByRole("heading", { name: "Privacy policy", exact: true }).waitFor();
       assert.equal(await size(), 0, name + " privacy overflow at " + width);
       assert.equal(await page.locator('a[href="https://myaccount.google.com/connections"]').count(), 1);
-      assert.match(await page.locator("article").innerText(), /Private pilot only/);
+      assert.match(await page.locator("article").innerText(), /Sign-in is optional/i);
       await page.waitForLoadState("networkidle");
       await page.goto(origin + "/projects/#living-landscapes");
       const project = page.locator("#living-landscapes");

@@ -12,22 +12,22 @@ const week = [
   { id: "lava", day: "Monday", title: "Volcanic valley", duration: 7, timing: "19:45 – 22:30",
     alt: "Orange lava winding across a dark volcanic valley beneath a plume of steam.",
     description: "Watch the last daylight leave the valley. As the rock darkens, the river of lava is still glowing." },
-  { id: "snow", day: "Tuesday", title: "Snow on the lake", duration: 6, timing: "Real time", preview: true,
+  { id: "snow", day: "Tuesday", title: "Snow on the lake", duration: 6, timing: "Real time",
     alt: "Snow falling over a mountain lake with reflections of a white pine forest.",
     description: "Snow drifts across the pines as ripples break up their reflection. I picked snow for this scene, but you can also use the forecast for a city you choose." },
   { id: "forest", day: "Wednesday", title: "Dawn in the Pyrenees", duration: 7, timing: "04:00 – 07:00",
     alt: "Sunlight catching the mist between forested slopes in the French Pyrenees.",
     description: "The upper slopes catch the first light while the valley is still in shade. Three hours of a London morning pass in seven seconds." },
-  { id: "savanna", day: "Thursday", title: "A logo in the grass", duration: 8, timing: "06:00 – 20:00", preview: true,
+  { id: "savanna", day: "Thursday", title: "A logo in the grass", duration: 8, timing: "06:00 – 20:00",
     alt: "A small mountain logo standing in golden grass, with a shadow stretching to the right.",
     description: "I placed a sample logo in the grass. Watch its shadow shorten towards noon, then stretch out in the opposite direction." },
-  { id: "river", day: "Friday", title: "A tropical downpour", duration: 6, timing: "Real time", preview: true,
+  { id: "river", day: "Friday", title: "A tropical downpour", duration: 6, timing: "Real time",
     alt: "A rain shower over a green river surrounded by dense tropical forest.",
     description: "Look across the river at the far bank. Rain softens the tree line while the current keeps moving in the foreground." },
-  { id: "tahoe", day: "Saturday", title: "One photo of Lake Tahoe", duration: 8, timing: "05:00 – 21:45", preview: true,
+  { id: "tahoe", day: "Saturday", title: "One photo of Lake Tahoe", duration: 8, timing: "05:00 – 21:45",
     alt: "Pine trees framing Emerald Bay and the mountains on the opposite shore.",
     description: "I imported a single JPEG. The app estimated the depth of the scene on my Mac, then used it to move shadows across the trees and hills." },
-  { id: "moon", day: "Sunday", title: "Dunes after dark", duration: 7, timing: "20:30 – 23:00", preview: true,
+  { id: "moon", day: "Sunday", title: "Dunes after dark", duration: 7, timing: "20:30 – 23:00",
     alt: "A crescent moon and stars above a ridge of blue sand at night.",
     description: "As the last strip of sunlight leaves the ridge, a crescent moon and stars appear. You can switch the night sky on for selected dunes." },
 ];
@@ -128,7 +128,7 @@ export function WidgetPreview() {
           alt={`Living Landscapes 7.0 Settings showing weekly allowances and reset times for four sample accounts in the ${style.name} widget`} />
         <Expand size={17} aria-hidden />
       </a>
-      <figcaption>Settings in the 7.0 preview with fictional accounts. Open the image to see it full size.</figcaption>
+      <figcaption>Living Landscapes settings with fictional accounts. Open the image to see it full size.</figcaption>
     </figure>
   );
 }
@@ -154,11 +154,11 @@ export default function LandscapeShowcase({ children }: { children: ReactNode })
         <div className={styles.week} id="scenes">
           <div className={styles.movieIntro}>
             <h2 id="motion-heading">A week on your Mac</h2>
-            <p>Pick a day to play a clip I rendered in Living Landscapes. Monday and Wednesday show what you can download today. The other five are from the <strong>7.0 preview</strong>.</p>
+            <p>Pick a day to play a clip I rendered in Living Landscapes. Each clip shows a different way to use the app.</p>
           </div>
           <div className={styles.scene}>
             <div aria-live="polite" aria-atomic="true">
-              <p className={styles.kicker}>{scene.day} · {scene.preview ? "7.0 preview" : "Available now"}</p>
+              <p className={styles.kicker}>{scene.day} · {scene.duration} seconds</p>
               <h3>{scene.title}</h3>
               <p id="scene-description">{scene.description}</p>
             </div>
@@ -190,14 +190,14 @@ export default function LandscapeShowcase({ children }: { children: ReactNode })
             <div className={styles.days} role="group" aria-label="Choose a day">
               {week.map((item, i) => (
                 <button key={item.id} type="button" onClick={() => select(i)} aria-pressed={index === i}
-                  aria-label={`${item.day}, ${item.title}${item.preview ? ", 7.0 preview" : ""}`}>
+                  aria-label={`${item.day}, ${item.title}`}>
                   <Image src={media + item.id + "-small.jpg"} width={240} height={150} alt="" />
                   {item.day.slice(0, 3)}
                 </button>
               ))}
             </div>
             <noscript><ul className={styles.plainLinks}>
-              {week.slice(1).map(item => <li key={item.id}><a href={media + item.id + ".mp4"}>{item.day} · {item.title}{item.preview && " (7.0 preview)"}</a></li>)}
+              {week.slice(1).map(item => <li key={item.id}><a href={media + item.id + ".mp4"}>{item.day} · {item.title}</a></li>)}
             </ul></noscript>
           </div>
         </div>

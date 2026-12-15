@@ -5,24 +5,37 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <title>Living Landscapes</title>
     <link>https://nikolaitennant.com/projects/living-landscapes/</link>
     <item>
-      <title>Living Landscapes 6.1</title>
-      <pubDate>Mon, 14 Dec 2026 16:18:16 GMT</pubDate>
-      <description sparkle:format="plain-text">Living Landscapes 6.1
+      <title>Living Landscapes 7.0</title>
+      <pubDate>Tue, 15 Dec 2026 23:46:05 GMT</pubDate>
+      <description sparkle:format="plain-text">Living Landscapes 7.0
 
-• New Claude Code and Codex accounts keep their chats and memory separate by default. You can opt in to sharing both across trusted accounts in the same tool.
-• Hand off a single conversation by reviewing an export or excerpt before pasting it into a new chat. This also works between Claude Code and Codex.
-• Automatic update checks now run at launch, after your Mac wakes and every 30 minutes while the app is running.
-• Fixed a logo display issue in the wallpaper and preview.
+Watch a wave break off Tahiti as the light changes outside. Open Settings from the menu bar, then choose Landscapes and select Films.
 
-Existing account settings stay as they are. Requires macOS 13 or later on Apple silicon or Intel.</description>
-      <sparkle:version>61</sparkle:version>
-      <sparkle:shortVersionString>6.1</sparkle:shortVersionString>
+• Search 117 landscapes, save favourites and rotate through a collection.
+• Preview 89 views with recorded footage. The Films collection rotates offline videos. Prefer video when available also plays footage in mixed collections.
+• Choose Import photo or video… to try your own JPEG, HEIC, MOV, MP4 or M4V. Trim, crop and crossfade a silent loop. Your original stays untouched.
+• Choose a 4, 8 or 12 second cut for short films. For either Tahiti surf close-up, try Full wave to watch the full 56-second sequence.
+• Choose a different landscape for each display or use related views of the same place. Keep each display’s scene when you switch desktops.
+• Try rain, mist or snow offline. You can also choose a city and opt in to its forecast.
+• Add a sun, moon or stars to photos with visible sky. Preview the result at noon and midnight.
+• Drop your logo onto the preview in Appearance. Keep the original colours or let a custom tint follow the sun. Try shadows and reflections.
+• Choose Automatic for lower rendering rates on battery, or set a limit of 15, 30, 60 or 120 fps. Playback depends on the recording and display.
+• Customise the Claude Code and Codex usage widget. Reorder accounts, choose an appearance and hide it when presenting.
+• Sign in with Google to save favourites, motion and sky settings. Choose separately whether to include personal photos and logos. Preview your setup on another Mac before applying it. Sync is off by default.
+• Eligible team members can sign in to load their artwork. Existing offline installations still work.
+• Reduce motion automatically behind a maximised window and pause it when the desktop is fully hidden.
+
+The floating controls now close when you check for updates. Existing team artwork and settings stay in place.
+
+Free for macOS 13 or later on Apple silicon and Intel. On-device depth estimation requires macOS 14 or later. No account is required for the wallpaper.</description>
+      <sparkle:version>78</sparkle:version>
+      <sparkle:shortVersionString>7.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-      <sparkle:fullReleaseNotesLink>https://github.com/nikolaitennant/living-landscapes-releases/releases/tag/v6.1</sparkle:fullReleaseNotesLink>
-      <enclosure url="https://github.com/nikolaitennant/living-landscapes-releases/releases/download/v6.1/Living-Landscapes.zip" length="172841676" type="application/octet-stream" sparkle:edSignature="4VVdWRmHRT8Uwe31pMby4yec1UsOe0VtVRfUGdk0RancFoRBqGXS6is1kGfvB3z/B6yvy9E04Q+o5Qk33rBDCg=="></enclosure>
+      <sparkle:fullReleaseNotesLink>https://github.com/nikolaitennant/living-landscapes-releases/releases/tag/v7.0</sparkle:fullReleaseNotesLink>
+      <enclosure url="https://github.com/nikolaitennant/living-landscapes-releases/releases/download/v7.0/Living-Landscapes.zip" length="192978262" type="application/octet-stream" sparkle:edSignature="JnbS2Lrhvh9FwcsaVKi/EJtPJ9OtHIvsaxKAs2KKt1LDJqQPyImn2R0SNsdilCjTXXdUZtmE0dQBDbceWsEWCw=="></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: fInwNq0Izq+FtgOC4CisB3nOIr8sLfPCi4tgUjiseWmCNlydDggyeZyY45f4BRsZc0dBDGQsFkGXi4gKht/0CA==
-length: 1944
+edSignature: Kp+k3LHD70WmgnRtIIotrUZutlZTbTpcEAxZdiHSbrm2iy/c9UDhBQFvkE5/YFXB2NRnBAfG6Iu1ceMMnpuYAw==
+length: 3444
 -->

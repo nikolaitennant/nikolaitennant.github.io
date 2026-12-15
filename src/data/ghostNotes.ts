@@ -166,7 +166,7 @@ const toolkit: Note = {
     "TimeFlies · Nikolai developed the convolutional network. He and Ananya Pavuluri used SHAP to interpret age predictions.",
     "SenID · He tested ResNet50 on human nuclei after training on mouse nuclei.",
     "RAG Scholar · Keyword and vector search with citation checks. The React and SwiftUI clients share data through Firebase.",
-    "Living Landscapes · A Swift, AppKit and SwiftUI Mac app with a Metal renderer for photographs and films. The 7.0 preview uses Core ML to estimate depth for imported photos.",
+    "Living Landscapes · A Swift, AppKit and SwiftUI Mac app with a Metal renderer for photographs and films. On macOS 14 and later the app can use Core ML to estimate depth for imported photos.",
     "Pip · Model tool calls retrieve portfolio evidence and figures.",
   ].join("\n"),
 };

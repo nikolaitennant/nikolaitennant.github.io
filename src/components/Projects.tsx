@@ -72,7 +72,7 @@ export default function Projects() {
       </article>
       <article data-pip-view="living-landscapes" id="living-landscapes" aria-labelledby="landscapes-heading" className="football-project landscapes-project">
         <div>
-          <p className="work-credit">Mac app · Swift and Metal · 7.0 preview</p>
+          <p className="work-credit">Mac app · Swift and Metal</p>
           <h2 id="landscapes-heading">{livingLandscapes.title}</h2>
           <p className="work-description">{livingLandscapes.origin}</p>
           <p className="work-description">{livingLandscapes.preview}</p>

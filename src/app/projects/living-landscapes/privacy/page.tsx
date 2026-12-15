@@ -6,7 +6,7 @@ import styles from "../landscapes.module.css";
 
 export const metadata = pageMetadata(
   landscapePage + "privacy/", "Living Landscapes privacy policy | Nikolai Tennant",
-  "What Living Landscapes stores on your Mac, what you can choose to sync in the private 7.0 pilot and how to delete cloud copies.",
+  "What Living Landscapes stores on your Mac, what you can choose to sync and how to delete cloud copies.",
   "Privacy in Living Landscapes", livingLandscapesImage,
 );
 
@@ -37,7 +37,7 @@ export default function LandscapePrivacy() {
       <section className={styles.section}>
         <h2>Optional Google sign-in</h2>
         <div>
-          <p><strong>Private pilot only.</strong> The public 6.1 download works without an account. In the new 7.0 pilot, signing in with Google requests your identity and email. It doesn’t give Living Landscapes access to your Google Drive, Gmail or contacts.</p>
+          <p><strong>Sign-in is optional.</strong> Living Landscapes asks Google for your identity and email only. It doesn’t give Living Landscapes access to your Google Drive, Gmail or contacts.</p>
           <p>My sign-in service on Cloudflare checks your Google account identifier, verified email and, when present, your managed domain. It processes tokens in memory and uses verified membership to supply approved artwork to eligible accounts.</p>
           <p>Google Cloud Firestore in London holds a one-way hash of your Google account identifier, your sign-in provider and the times you created the account and last signed in. The account record contains no email address, passwords, images or access tokens.</p>
           <p>Your Mac keeps the renewal token and encryption key in Keychain. It encrypts the local profile and any downloaded team artwork. The app checks membership again after 12 hours and hides managed artwork 72 hours after the last successful check if the service is unavailable. Signed offline installations work independently.</p>
@@ -47,9 +47,9 @@ export default function LandscapePrivacy() {
       <section className={styles.section}>
         <h2>Personal library</h2>
         <div>
-          <p>The private 7.0 pilot offers an optional library to invited accounts. The service checks a hash of your verified email against the invitation list. Firebase Authentication identifies your library using a separate identifier derived from your Google account. Sync starts off on each new sign-in.</p>
+          <p>Firebase Authentication identifies your library using an identifier derived from your Google account. Sync starts off on each new sign-in.</p>
           <p>Choose <strong>Turn on sync</strong> to save favourites, motion and sky settings as you make changes. You can separately include the current and future photos and custom logos you save in the app. My service transfers these copies to Cloud Storage for Firebase in the eastern United States. Photo copies can include depth data. Settings and the file index are kept in Firestore in London.</p>
-          <p>The pilot allows 20 photos and five logos, up to 24 MB per processed image and 100 MB in total. Videos, location, account usage, chat history, private team artwork and display identifiers are excluded. You can preview a setup on another Mac before applying it. Turning off sync or signing out leaves cloud copies in place.</p>
+          <p>Each library allows 20 photos and five logos, up to 24 MB per processed image and 100 MB in total. Videos, location, account usage, chat history, private team artwork and display identifiers are excluded. You can preview a setup on another Mac before applying it. Turning off sync or signing out leaves cloud copies in place.</p>
           <p>Use <strong>Delete</strong> to remove a saved image or the latest cloud settings. Choose <strong>Manage → Delete account</strong> to remove your library and account record. Your local wallpaper and original files remain on your Mac.</p>
           <p>The earlier private RC 7 test used an optional hidden Google Drive folder. Its files are separate and aren’t imported. If you used that test, you can remove its hidden data in Google Drive and revoke the old permission in your Google Account.</p>
         </div>
@@ -57,7 +57,8 @@ export default function LandscapePrivacy() {
       <section className={styles.section}>
         <h2>Photos, video and weather</h2>
         <div>
-          <p>In preview builds, your Mac processes personal photos, video, depth estimates and custom logos locally. Saving wallpaper stores a copy on the Mac. For video this is a silent clip and a still frame. Restoring the landscape collection removes the saved copy and leaves your original intact.</p>
+          <p>Your Mac processes personal photos, video, depth estimates and custom logos locally. Saving wallpaper stores a copy on the Mac. For video this is a silent clip and a still frame. Restoring the landscape collection removes the saved copy and leaves your original intact.</p>
+          <p>To reduce power use behind other apps, Living Landscapes checks window positions and sizes locally. It does not capture screen contents or save window titles.</p>
           <p>Weather effects work offline. If you save a live forecast, <a href="https://api.met.no/">MET Norway</a> receives the rounded coordinates of the city you chose and your IP address. Choose an offline effect to stop requests and clear the saved forecast.</p>
         </div>
       </section>

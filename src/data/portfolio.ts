@@ -179,8 +179,8 @@ export const flowStudio = {
 export const livingLandscapes = {
   title: "Living Landscapes",
   origin: "I built this wallpaper app for the team at AlphaX, then realised I wanted it on my own Mac too.",
-  description: "A free Mac wallpaper app with 117 landscapes that follow your local daylight. See an imported photo at sunset and try the 7.0 personal library demo.",
-  preview: "I wrote a Metal renderer that follows the sun where you live. Drag the clock to see the light reach the valley in the Pyrenees. I’m testing personal photos, film loops and an optional library for moving your setup to another Mac.",
+  description: "Choose from 117 landscapes or use your own photo or film. Living Landscapes brings the changing light outside to your Mac. Free for macOS 13 and later.",
+  preview: "Drag the clock to see sunlight move across the Pyrenees. I wrote a Metal renderer that does this on your Mac with your own photos and films, or any of the 117 landscapes in the library.",
   image: "/projects/living-landscapes/dunes/0500.webp",
   imageAlt: "A Namib sand dune at sunrise, its sharp crest casting a long curved shadow across orange sand",
   dayFrames: [
@@ -291,7 +291,7 @@ export const skillAreas = [
   { area: "Software and infrastructure", tools: ["FastAPI", "React", "Next.js", "SwiftUI", "AppKit", "Metal", "Firebase", "Docker", "AWS", "Google Cloud", "Git", "CI/CD", "Automated testing"], work: [
     { place: "AlphaX", href: "/experience/#naturealpha", text: "Our platform engineer and I built cloud services to run investigations in parallel and benchmark new versions before release." },
     { place: "RAG Scholar", href: "/projects/#rag-scholar", text: "I used Firebase to keep each student’s readings and conversations in sync across the React web app and the SwiftUI apps for iPhone and iPad." },
-    { place: "Living Landscapes", href: "/projects/living-landscapes/", text: "I built the Mac app in Swift with AppKit and SwiftUI. In the 7.0 preview, Core ML estimates depth from an imported photograph so Metal can cast shadows as the sun moves." },
+    { place: "Living Landscapes", href: "/projects/living-landscapes/", text: "I built the Mac app in Swift with AppKit and SwiftUI. On macOS 14 and later, Core ML can estimate depth from a single photograph so Metal can cast shadows as the sun moves." },
     { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "I separated data preparation and product ranking into Python classes so the ranking algorithm could run independently of the API." },
   ] },
 ];

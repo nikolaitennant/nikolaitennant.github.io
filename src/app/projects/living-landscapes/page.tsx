@@ -9,7 +9,7 @@ import styles from "./landscapes.module.css";
 
 export const metadata: Metadata = pageMetadata(
   landscapePage, "Living Landscapes for Mac | Nikolai Tennant", app.description,
-  "Living Landscapes for Mac · Explore the 7.0 preview", livingLandscapesImage,
+  "Living Landscapes for Mac · Download for Mac", livingLandscapesImage,
 );
 
 export default function LivingLandscapesPage() {
@@ -18,10 +18,10 @@ export default function LivingLandscapesPage() {
       <Link href="/projects/#living-landscapes" className={styles.back}><ArrowLeft size={15} aria-hidden="true" /> Projects</Link>
       <LandscapeShowcase>
         <header>
-          <p className={styles.kicker}>Mac wallpaper · 7.0 preview</p>
+          <p className={styles.kicker}>Free for Mac</p>
           <h1>Living <br />Landscapes</h1>
           <p className={styles.intro}>What would a photo you took at noon look like at sunset? Drag the slider to see how your desktop follows the daylight where you live.</p>
-          <p className={styles.previewNote}>Try the <a href="#motion">seven short films</a> or see how a <a href="#sync">personal library</a> works in the private 7.0 preview.</p>
+          <p className={styles.previewNote}>Watch <a href="#motion">a week of landscapes</a> or try <a href="#sync">moving a setup between Macs</a>.</p>
           {release ? (
             <div className="hero-actions">
               <a className="hero-primary" href={release.url}><Download size={16} aria-hidden="true" /> Download for Mac · {release.version}</a>
@@ -35,7 +35,7 @@ export default function LivingLandscapesPage() {
         </header>
       </LandscapeShowcase>
       <section className={styles.section} id="preview" aria-labelledby="library">
-        <h2 id="library">Inside the 7.0 preview</h2>
+        <h2 id="library">Photos and films</h2>
         <div>
           <p>In Tahiti, watch a wave curl overhead and disappear into the foam. The 56-second loop uses recorded footage. I wrote a Metal renderer that changes the light while the film plays.</p>
           <p>Of the 117 views in the library, 89 have recorded footage. Open <strong>Films</strong> to preview a loop or see what’s available offline. A <strong>Living Photo</strong> starts from a still, with effects such as ripples and moving shadows.</p>
@@ -46,7 +46,7 @@ export default function LivingLandscapesPage() {
           <details>
             <summary>Try a forecast or a clear night sky</summary>
             <p>Choose mist, rain or snow offline, or follow a city’s forecast. The effect depends on the scene. Playing films get cloud cover at most. Underwater scenes and lava close-ups keep their own lighting.</p>
-            <p>Try the Namib dunes after dark to see a crescent moon and stars. The moon’s phase is approximate. I’m also testing separate controls for the sun, moon and stars wherever a photo has enough open sky. Winter snow settles on the slopes of three alpine and Icelandic views.</p>
+            <p>Try the Namib dunes after dark to see a crescent moon and stars. The moon’s phase is approximate. On photos with enough open sky, you can switch the sun, moon and stars on individually. Winter snow settles on the slopes of three alpine and Icelandic views.</p>
           </details>
           <details>
             <summary>Set up more than one display</summary>
@@ -63,19 +63,19 @@ export default function LivingLandscapesPage() {
         <h2 id="origin">Why I built it</h2>
         <div>
           <p>{app.origin} I made it free so anyone could wake up to a different landscape each morning.</p>
-          <p>I wanted the logo to feel like part of the landscape. That led me to try casting its shadow across the grass and reflecting it in water. In 7.0 you can use your own logo without signing in.</p>
+          <p>I wanted the logo to feel like part of the landscape. That led me to try casting its shadow across the grass and reflecting it in water. You can use your own logo without signing in.</p>
         </div>
       </section>
       <section className={styles.section} id="sync" data-pip-view="landscapes-library" aria-labelledby="sync-heading">
         <div>
-          <p className={styles.kicker}>7.0 · Private pilot</p>
+          <p className={styles.kicker}>Optional sync</p>
           <h2 id="sync-heading" className={styles.libraryHeading}>Moving to a new Mac</h2>
           <p>Suppose you’ve set up a photo of Lake Tahoe on your laptop. You want the same light and motion on a second Mac, but you’d like to leave the logo behind.</p>
-          <p>In the pilot, Google sign-in gives you a personal library. Choose whether to include photos and logos, then turn on sync to save them alongside your favourites, sky and motion settings.</p>
+          <p>You can use the app without an account. To take your setup to another Mac, sign in with Google and turn on sync. You can save your favourites, sky and motion settings and choose separately whether to include photos and logos.</p>
           <details>
             <summary>How do I restore a setup?</summary>
             <p>Sign in with the same account on the second Mac. Under <strong>Settings → General → My library</strong>, select <strong>Latest setup</strong> or one saved image. Choose <strong>Preview</strong>, then save or cancel. Signing in alone leaves the desktop unchanged.</p>
-            <p>The pilot holds up to 20 photos and five logos within 100 MB. Videos, location, chats, usage accounts and company artwork stay out of the library. {release && <>The public {release.version} download stores your setup locally.</>}</p>
+            <p>Your library holds up to 20 photos and five logos within 100 MB. Videos, location, chats, usage accounts and company artwork stay out of the library.</p>
           </details>
         </div>
         <LibraryPreview />
@@ -84,7 +84,7 @@ export default function LivingLandscapesPage() {
         <div>
           <h2 id="usage-heading">Claude Code and Codex</h2>
           <p className={styles.previewNote}>An optional desktop widget shows your remaining allowance and when it resets. It starts switched off.</p>
-          <p>In 7.0, one Settings window lets you preview the wallpaper and customise the widget. Choose a layout, reorder accounts or hide them during presentations. The glass style uses Liquid Glass on macOS 26 or later and frosted glass on earlier versions.</p>
+          <p>One Settings window lets you preview the wallpaper and customise the widget. Choose a layout, reorder accounts or hide them during presentations. The glass style uses Liquid Glass on macOS 26 or later and frosted glass on earlier versions.</p>
         </div>
         <div>
           <WidgetPreview />
@@ -106,11 +106,11 @@ export default function LivingLandscapesPage() {
       <section className={styles.section} aria-labelledby="installation">
         <h2 id="installation">{release ? "Install and update" : "App updates"}</h2>
         <div>
-          {release && <p><strong>Version {release.version} is available now.</strong> Choose a favourite, preview the week or let the app pick a new landscape each morning. The features marked 7.0 are still in testing.</p>}
+          {release && <p><strong>Version {release.version} is available now.</strong> Choose a favourite, preview the week or let the app pick a new landscape each morning.</p>}
           {release && <p>Choose <strong>Download for Mac</strong> above or select <strong>{release.file}</strong> under Assets on <a href={release.notes}>GitHub Releases</a>. Both links give you the same signed, Apple-notarised app.</p>}
           {release && <p>{release.file.endsWith(".zip") ? "Unzip the download, then move Living Landscapes to Applications." : "Open the disk image and drag Living Landscapes into Applications."} Open the app and look for the mountains in the menu bar.</p>}
           <p>{landscapeUpdates}</p>
-          <p className={styles.notes}>Read the <Link href={landscapePage + "privacy/"}>privacy policy</Link> for details on local storage, optional account features and the Google sign-in pilot.</p>
+          <p className={styles.notes}>Read the <Link href={landscapePage + "privacy/"}>privacy policy</Link> for details on local storage, optional account features and Google sign-in.</p>
           {release && <details><summary>How do I update an older version?</summary>
             <p>On version 1.1 or later, select the mountains in the menu bar, open the guide with <strong>?</strong> and choose <strong>Check for updates</strong>. On version 1.0, quit the app and install the latest download once to enable future updates.</p>
           </details>}

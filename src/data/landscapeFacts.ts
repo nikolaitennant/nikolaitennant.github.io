@@ -22,14 +22,14 @@ export const landscapeRelease = publishedRelease(publication.release);
 export const landscapeAvailability = landscapeRelease
   ? `Free download v${landscapeRelease.version} on the website and GitHub Releases. Developer ID signed, notarised by Apple. Private source.`
   : "The interactive preview is available now. The first public Mac download is still in preparation.";
-export const landscapeEditions = "Both editions use the same app, version and updater. The AlphaX edition adds company logo controls.";
+export const landscapeEditions = "Everyone downloads the same app and updater. Anyone can import their own logo. Verified company accounts also load private artwork and collections.";
 export const landscapeUsage = "Claude/Codex card off by default. Local reads every 15 seconds, providers every five minutes with backoff.";
 export const landscapeSharing = "New accounts start separate. Hand off a reviewed excerpt. Within one tool, sharing history and memory lets you resume. Codex also shares jobs and logs.";
 export const landscapeUpdates = "By default, Sparkle checks for updates at launch, after your Mac wakes and every 30 minutes. You choose when to install.";
 export const landscapePreview = [
-  "7.0 is in private testing. Import photos and films, trim silent loops. The Tahiti wave uses recorded footage with a 56-second Full wave option.",
-  "Anyone can add their own logo without signing in. Only verified work accounts get private presets. The 6.1 download keeps settings local.",
-  "Invited 7.0 testers have a Firebase library. Google requests identity and email only. No Drive access. Sync starts off. Save favourites, motion and sky settings. Photos and logos are separate choices. Up to 20 photos and 5 logos within 100 MB, 24 MB each.",
+  "Import photos and films, trim silent loops. The Tahiti wave uses recorded footage with a 56-second Full wave option.",
+  "Use the app locally without an account. For sync, a Cloudflare Worker checks Google sign-in and mediates the private library. Firestore in London holds account records and saved settings. Firebase Storage in the eastern US holds selected images.",
+  "Google requests identity and email only. No Drive access. Sync starts off. Save favourites, motion and sky settings. Photos and logos are separate choices. Up to 20 photos and 5 logos within 100 MB, 24 MB each.",
   "On a new Mac use the same account, Settings → General → My library → Latest setup → Preview. Save or cancel. Videos, location, chats, team art and usage accounts are excluded. The transfer demo only changes sample images in the browser.",
   "Per-display controls, logo shadows, reflections, separate sun, moon and stars on photos, Liquid Glass widget. Up to 120 fps depending on footage and display.",
 ].join(" ");
@@ -40,5 +40,5 @@ export const landscapeFacts = [
   "Swift, AppKit, SwiftUI. SegFormer maps sky, water and plants. Depth Anything V2 estimates terrain. Metal renders local light and shadows.",
   landscapeUsage, landscapeSharing, landscapeUpdates,
   "Pyrenees and Namib day sliders, seven clips. Mon lava, Wed Pyrenees.",
-  "7.0 preview only. Tue alpine lake snowfall, Thu savanna logo shadows, Fri rainforest rain, Sat imported Lake Tahoe JPEG with depth, Sun moonlit dunes. Weather presets or city forecast. Films get at most clouds. Google team sign-in is in a private pilot.",
+  "Tue alpine lake snowfall, Thu savanna logo shadows, Fri rainforest rain, Sat imported Lake Tahoe JPEG with depth, Sun moonlit dunes. Weather presets or city forecast. Films get at most clouds.",
 ].join(" ");

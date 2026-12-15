@@ -38,6 +38,7 @@ export default function Projects() {
           <Orchestration />
           <p className="work-description scholar-evaluation">{ragScholar.evaluationSummary}</p>
           <div className="paper-links">
+            <Link href="/blog/rag-scholar/">When a citation gets it wrong <ArrowRight size={14} aria-hidden="true" /></Link>
             <a href={ragScholar.iosSource}>Read the iOS source <ArrowUpRight size={14} aria-hidden="true" /></a>
             <a href={ragScholar.github}>Retrieval code <ArrowUpRight size={14} aria-hidden="true" /></a>
           </div>

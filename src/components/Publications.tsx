@@ -100,6 +100,7 @@ export default function Publications() {
           <a className="hero-primary" href={publication.link}>Read the paper <ArrowUpRight size={16} aria-hidden="true" /></a>
           <a href={publication.link + ".pdf"}>Manuscript PDF <Download size={14} aria-hidden="true" /></a>
           <a href={publication.repository}>Model code <ArrowUpRight size={14} aria-hidden="true" /></a>
+          <Link href="/blog/timeflies/">How we read the predictions <ArrowRight size={14} aria-hidden="true" /></Link>
         </div>
       </header>
       <div className="paper-reading">

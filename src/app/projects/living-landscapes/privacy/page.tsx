@@ -37,19 +37,21 @@ export default function LandscapePrivacy() {
       <section className={styles.section}>
         <h2>Optional Google sign-in</h2>
         <div>
-          <p><strong>Private pilot only.</strong> In test builds with profiles, you can sign in to back up your setup and restore it on another Mac. The public 6.1 download works without a Living Landscapes account.</p>
-          <p>Google handles authentication. My service on Cloudflare exchanges a sign-in code with Google and checks your account identifier, verified email and, when present, your managed domain. It processes sign-in and renewal tokens in memory. It uses verified membership to supply approved artwork to eligible accounts.</p>
-          <p>For profiles, I keep a record in Google Cloud Firestore in London. A one-way hash of your Google account identifier identifies the record. It contains the provider, creation time and last sign-in time. Passwords, email addresses, access tokens and pictures stay out of this database.</p>
+          <p><strong>Private pilot only.</strong> The public 6.1 download works without an account. In the new 7.0 pilot, signing in with Google requests your identity and email. It doesn’t give Living Landscapes access to your Google Drive, Gmail or contacts.</p>
+          <p>My sign-in service on Cloudflare checks your Google account identifier, verified email and, when present, your managed domain. It processes tokens in memory and uses verified membership to supply approved artwork to eligible accounts.</p>
+          <p>Google Cloud Firestore in London holds a one-way hash of your Google account identifier, your sign-in provider and the times you created the account and last signed in. The account record contains no email address, passwords, images or access tokens.</p>
           <p>Your Mac keeps the renewal token and encryption key in Keychain. It encrypts the local profile and any downloaded team artwork. The app checks membership again after 12 hours and hides managed artwork 72 hours after the last successful check if the service is unavailable. Signed offline installations work independently.</p>
-          <p>In Settings → General, choose <strong>Sign out on this Mac</strong> to remove the local session. Choose <strong>Manage → Delete account record</strong> to remove the Firestore record and sign out. The record persists until you delete it. Signing in again can create a new record. Earlier team pilots have sign-out under Appearance. You can also revoke access in <a href="https://myaccount.google.com/connections">Google Account connections</a>.</p>
+          <p>Choose <strong>Settings → General → Sign out on this Mac</strong> to clear the session. You can also revoke access through <a href="https://myaccount.google.com/connections">Google Account connections</a>.</p>
         </div>
       </section>
       <section className={styles.section}>
-        <h2>Optional backups</h2>
+        <h2>Personal library</h2>
         <div>
-          <p>When you allow Google Drive backups, the app requests access only to its <a href="https://developers.google.com/workspace/drive/api/guides/appdata">private app folder</a>. It can list your saved setups there. It cannot browse your other Drive files. Google sign-in does not grant access to Gmail or contacts.</p>
-          <p>Choose <strong>Back up now</strong> to save favourites, motion preferences and sky effects. You can include your current wallpaper photo, its depth effects and a custom logo. The Mac sends that copy directly to your Google Drive. Backups exclude personal videos, account usage, chat history, private team artwork, location and display identifiers.</p>
-          <p>Each copy remains in your Drive until removed. Sign in with the same account to preview and restore one. Select a backup and choose <strong>Delete</strong> to remove it permanently. Signing out or deleting the sign-in record leaves your backups and local wallpaper in place.</p>
+          <p>I’m testing a private library for 7.0. When available to your account, it uses Firebase Authentication with a pseudonymous identifier. Signing in lets you see your library. Sync starts off on each new sign-in.</p>
+          <p>Choose <strong>Turn on sync</strong> to save favourites, motion and sky settings as you make changes. You can separately include the current and future photos and custom logos you save in the app. My service transfers these copies to Cloud Storage for Firebase in the eastern United States. Photo copies can include depth data. Settings and the file index are kept in Firestore in London.</p>
+          <p>Videos, location, account usage, chat history, private team artwork and display identifiers are excluded. You can preview a setup on another Mac before applying it. Turning off sync or signing out leaves cloud copies in place.</p>
+          <p>Use <strong>Delete</strong> to remove a saved image or the latest cloud settings. Choose <strong>Manage → Delete account</strong> to remove your library and account record. Your local wallpaper and original files remain on your Mac.</p>
+          <p>The earlier private RC 7 test used an optional hidden Google Drive folder. Its files are separate and aren’t imported. If you used that test, you can remove its hidden data in Google Drive and revoke the old permission in your Google Account.</p>
         </div>
       </section>
       <section className={styles.section}>

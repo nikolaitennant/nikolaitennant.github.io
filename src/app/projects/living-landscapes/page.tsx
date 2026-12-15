@@ -66,7 +66,7 @@ export default function LivingLandscapesPage() {
           <p>In the 7.0 preview, anyone can drag a logo onto a photo and see how it looks in the morning light. You can do that without signing in.</p>
           <details>
             <summary>Can I take my setup to another Mac?</summary>
-            <p>I’m testing optional backups in a private pilot. The idea is to sign in with the same Google account on a new Mac and choose a saved setup. Each backup can include your favourites, motion and sky settings, and a photo or logo you select.</p>
+            <p>I’m testing a personal library for 7.0. You’ll be able to sign in with Google on a new Mac, preview your favourite landscapes, settings, photos and logos, then choose what to use. The current 6.1 download keeps your setup on your Mac.</p>
           </details>
         </div>
       </section>

@@ -32,6 +32,19 @@
 .section summary { cursor: pointer; font-weight: 550; }
 .section details p { color: var(--secondary-text); margin-block: .65rem; }
 .section code { font-size: .82rem; overflow-wrap: anywhere; }
+.section .libraryHeading { margin: .45rem 0 1.15rem; text-wrap: balance; }
+.library { min-width: 0; }
+.transfer { isolation: isolate; position: relative; border-radius: .85rem; overflow: hidden; }
+.transfer img { display: block; width: 100%; aspect-ratio: 16/9; height: auto; object-fit: cover; }
+.transfer span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: .5em; color: white; font-size: clamp(1.15rem, 2.5vw, 2rem); letter-spacing: .2em; filter: drop-shadow(0 .08em .16em #0009); }
+.transfer svg { width: 1.45em; height: 1.45em; }
+.library fieldset { min-width: 0; margin-top: .95rem; }
+.library legend { font-weight: 580; font-size: .96rem; }
+.library fieldset > div { display: flex; flex-wrap: wrap; gap: 0 1.3rem; }
+.library label { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; cursor: pointer; font-size: .9rem; }
+.library input { width: 1.1rem; height: 1.1rem; accent-color: hsl(var(--foreground)); cursor: pointer; }
+.library input:focus-visible { outline: 2px solid hsl(var(--foreground)); outline-offset: 3px; }
+.library figcaption strong { display: block; color: hsl(var(--foreground)); font-size: .9rem; font-weight: 550; }
 @media (min-width: 850px) {
   .hero, .section { grid-template-columns: minmax(0, .75fr) minmax(0, 1.15fr); column-gap: clamp(2rem, 4.6vw, 4rem); }
   .page h1 { font-size: clamp(3rem, 5.5vw, 4.55rem); }
@@ -125,5 +138,5 @@
   .days img { aspect-ratio: 1; }
 }
 @media (scripting: none) {
-  .hero :global(.day-slider-controls), .choices, .days, .stepper { display: none; }
+  .hero :global(.day-slider-controls), .choices, .days, .stepper, .library fieldset { display: none; }
 }

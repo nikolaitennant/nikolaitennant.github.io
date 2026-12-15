@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, CloudSnow, Expand, ImageIcon, MoonStar, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, CloudSnow, Expand, ImageIcon, MoonStar, MountainSnow, Play } from "lucide-react";
 import DaySlider from "@/components/DaySlider";
 import { livingLandscapes as app } from "@/data/portfolio";
 import { landscapePage } from "@/data/landscapeFacts";
@@ -77,6 +77,34 @@ function DaylightPreview({ playing, stopFilm }: { playing: boolean; stopFilm: ()
       <DaySlider key={study.key} frames={frames} label={study.label} start={study.start}
         startPaused={study.key === "stars"} suspended={playing} onInteract={stopFilm} />
       <figcaption aria-live="polite">{study.caption} Light for 21 June in London.</figcaption>
+    </figure>
+  );
+}
+
+// An in-page example with bundled renders. There is no account or upload here.
+export function LibraryPreview() {
+  const [photo, includePhoto] = useState(true);
+  const [logo, includeLogo] = useState(false);
+  return (
+    <figure className={styles.library}>
+      <div className={styles.transfer}>
+        <Image src={photo ? preview + "tahoe/1930.webp" : landscapePage + "dunes/1930.webp"}
+          width={1280} height={800} alt={photo ? "Lake Tahoe in evening light" : "Evening light on the Namib dunes"} />
+        {logo && <span aria-hidden="true"><MountainSnow /><b>RIDGE</b></span>}
+      </div>
+      <fieldset>
+        <legend>Try a sample transfer</legend>
+        <div>
+          <label><input type="checkbox" checked={photo} onChange={e => includePhoto(e.target.checked)} />
+            Include photo</label>
+          <label><input type="checkbox" checked={logo} onChange={e => includeLogo(e.target.checked)} />
+            Include logo</label>
+        </div>
+      </fieldset>
+      <figcaption>
+        <strong aria-live="polite" aria-atomic="true">{photo ? "Lake Tahoe transfers" : "The second Mac keeps its dunes"}{logo ? " with the sample logo." : " without the logo."}</strong>
+        This example uses the photos credited above. Nothing is uploaded or saved.
+      </figcaption>
     </figure>
   );
 }

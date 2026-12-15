@@ -26,7 +26,13 @@ export const landscapeEditions = "Both editions use the same app, version and up
 export const landscapeUsage = "Claude/Codex card off by default. Local reads every 15 seconds, providers every five minutes with backoff.";
 export const landscapeSharing = "New accounts start separate. Hand off a reviewed excerpt. Within one tool, sharing history and memory lets you resume. Codex also shares jobs and logs.";
 export const landscapeUpdates = "By default, Sparkle checks for updates at launch, after your Mac wakes and every 30 minutes. You choose when to install.";
-export const landscapePreview = "7.0 is in private testing. Import photos and films, trim silent loops. The Tahiti wave uses recorded footage with a 56-second Full wave option. Anyone can add their own logo without signing in. Only verified work accounts get private presets. The 6.1 download keeps settings local. In development for the private pilot, a Firebase library with optional sync for favourites, motion, sky, up to 20 photos and 5 logos within 100 MB. Google sign-in requests identity and email only. Preview on another Mac with the same account. Videos, location, team art and usage accounts are excluded. Per-display controls, logo shadows, reflections, separate sun, moon and stars on photos, Liquid Glass widget. Up to 120 fps depending on footage and display.";
+export const landscapePreview = [
+  "7.0 is in private testing. Import photos and films, trim silent loops. The Tahiti wave uses recorded footage with a 56-second Full wave option.",
+  "Anyone can add their own logo without signing in. Only verified work accounts get private presets. The 6.1 download keeps settings local.",
+  "Invited 7.0 testers have a Firebase library. Google requests identity and email only. No Drive access. Sync starts off. Save favourites, motion and sky settings. Photos and logos are separate choices. Up to 20 photos and 5 logos within 100 MB, 24 MB each.",
+  "On a new Mac use the same account, Settings → General → My library → Latest setup → Preview. Save or cancel. Videos, location, chats, team art and usage accounts are excluded. The transfer demo only changes sample images in the browser.",
+  "Per-display controls, logo shadows, reflections, separate sun, moon and stars on photos, Liquid Glass widget. Up to 120 fps depending on footage and display.",
+].join(" ");
 export const landscapeFacts = [
   livingLandscapes.origin,
   landscapeEditions, landscapeAvailability, "macOS 13+ on Apple silicon or Intel. No Mac App Store listing.",

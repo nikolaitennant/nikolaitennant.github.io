@@ -37,6 +37,22 @@ async function check(name, origin) {
       const clips = ["lava", "snow", "forest", "savanna", "river", "tahoe", "moon"];
       assert.equal(await root.locator('a[href$=".mp4"]').count(), js ? 1 : clips.length);
       assert.equal(videos.length, 0);
+      const example = root.locator("#sync");
+      const includePhoto = example.getByRole("checkbox", { name: "Include photo" });
+      const includeLogo = example.getByRole("checkbox", { name: "Include logo" });
+      assert.equal(await includePhoto.isVisible(), js);
+      if (js) {
+        assert.equal(await includePhoto.isChecked(), true);
+        assert.equal(await includeLogo.isChecked(), false);
+        await includeLogo.check();
+        await includePhoto.uncheck();
+        await example.getByAltText("Evening light on the Namib dunes").waitFor();
+        assert.match(await example.locator("figcaption").innerText(), /keeps its dunes with the sample logo/);
+        await includePhoto.check();
+        await includeLogo.uncheck();
+        await example.getByAltText("Lake Tahoe in evening light").waitFor();
+        assert.equal(await size(), 0);
+      }
       if (js) {
         const slider = root.locator('input[type="range"]');
         await root.getByRole("button", { name: "Play the day" }).waitFor();

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Download } from "lucide-react";
-import LandscapeShowcase, { WidgetPreview } from "./LandscapeShowcase";
+import LandscapeShowcase, { LibraryPreview, WidgetPreview } from "./LandscapeShowcase";
 import { livingLandscapes as app } from "@/data/portfolio";
 import { landscapeAvailability, landscapePage, landscapeRepository, landscapeRelease as release, landscapeUpdates } from "@/data/landscapeFacts";
 import { livingLandscapesImage, pageMetadata } from "@/lib/pageMetadata";
@@ -21,7 +21,7 @@ export default function LivingLandscapesPage() {
           <p className={styles.kicker}>Mac wallpaper · 7.0 preview</p>
           <h1>Living <br />Landscapes</h1>
           <p className={styles.intro}>What would a photo you took at noon look like at sunset? Drag the slider to see how your desktop follows the daylight where you live.</p>
-          <p className={styles.previewNote}>I’m testing personal photos and films, weather and per-display controls in <a href="#preview">version 7.0</a>.</p>
+          <p className={styles.previewNote}>Try the <a href="#motion">seven short films</a> or see how a <a href="#sync">personal library</a> works in the private 7.0 preview.</p>
           {release ? (
             <div className="hero-actions">
               <a className="hero-primary" href={release.url}><Download size={16} aria-hidden="true" /> Download for Mac · {release.version}</a>
@@ -63,12 +63,22 @@ export default function LivingLandscapesPage() {
         <h2 id="origin">Why I built it</h2>
         <div>
           <p>{app.origin} I made it free so anyone could wake up to a different landscape each morning.</p>
-          <p>In the 7.0 preview, anyone can drag a logo onto a photo and see how it looks in the morning light. You can do that without signing in.</p>
+          <p>I wanted the logo to feel like part of the landscape. That led me to try casting its shadow across the grass and reflecting it in water. In 7.0 you can use your own logo without signing in.</p>
+        </div>
+      </section>
+      <section className={styles.section} id="sync" data-pip-view="landscapes-library" aria-labelledby="sync-heading">
+        <div>
+          <p className={styles.kicker}>7.0 · Private pilot</p>
+          <h2 id="sync-heading" className={styles.libraryHeading}>Moving to a new Mac</h2>
+          <p>Suppose you’ve set up a photo of Lake Tahoe on your laptop. You want the same light and motion on a second Mac, but you’d like to leave the logo behind.</p>
+          <p>In the pilot, Google sign-in gives you a personal library. Choose whether to include photos and logos, then turn on sync to save them alongside your favourites, sky and motion settings.</p>
           <details>
-            <summary>Can I take my setup to another Mac?</summary>
-            <p>I’m testing a personal library for 7.0. You’ll be able to sign in with Google on a new Mac, preview your favourite landscapes, settings, photos and logos, then choose what to use. The current 6.1 download keeps your setup on your Mac.</p>
+            <summary>How do I restore a setup?</summary>
+            <p>Sign in with the same account on the second Mac. Under <strong>Settings → General → My library</strong>, select <strong>Latest setup</strong> or one saved image. Choose <strong>Preview</strong>, then save or cancel. Signing in alone leaves the desktop unchanged.</p>
+            <p>The pilot holds up to 20 photos and five logos within 100 MB. Videos, location, chats, usage accounts and company artwork stay out of the library. {release && <>The public {release.version} download stores your setup locally.</>}</p>
           </details>
         </div>
+        <LibraryPreview />
       </section>
       <section className={styles.section} data-pip-view="landscapes-usage" id="usage" aria-labelledby="usage-heading">
         <div>

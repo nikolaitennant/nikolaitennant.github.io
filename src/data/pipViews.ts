@@ -24,6 +24,8 @@ detail("living-landscapes", "living-landscapes", "Living Landscapes for Mac",
   "How does the light change through the day?");
 detail("landscapes-usage", "living-landscapes", "Living Landscapes · Account usage and updates",
   appDetails, landscapePage + "#usage", "How often does the usage card refresh?");
+detail("landscapes-library", "living-landscapes", "Living Landscapes · Personal library",
+  appDetails, landscapePage + "#sync", "What can I take to a new Mac?");
 
 export type GlobeCell = [number, number, number, string, string, number, string];
 const plantCells = new Map<string, GlobeCell>();

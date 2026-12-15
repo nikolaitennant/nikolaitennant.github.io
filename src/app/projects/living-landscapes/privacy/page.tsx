@@ -6,7 +6,7 @@ import styles from "../landscapes.module.css";
 
 export const metadata = pageMetadata(
   landscapePage + "privacy/", "Living Landscapes privacy policy | Nikolai Tennant",
-  "What Living Landscapes stores on your Mac, when it connects to other services and how to remove a team sign-in.",
+  "What Living Landscapes stores on your Mac, what you can choose to sync in the private 7.0 pilot and how to delete cloud copies.",
   "Privacy in Living Landscapes", livingLandscapesImage,
 );
 
@@ -47,9 +47,9 @@ export default function LandscapePrivacy() {
       <section className={styles.section}>
         <h2>Personal library</h2>
         <div>
-          <p>I’m testing a private library for 7.0. When available to your account, it uses Firebase Authentication with a pseudonymous identifier. Signing in lets you see your library. Sync starts off on each new sign-in.</p>
+          <p>The private 7.0 pilot offers an optional library to invited accounts. The service checks a hash of your verified email against the invitation list. Firebase Authentication identifies your library using a separate identifier derived from your Google account. Sync starts off on each new sign-in.</p>
           <p>Choose <strong>Turn on sync</strong> to save favourites, motion and sky settings as you make changes. You can separately include the current and future photos and custom logos you save in the app. My service transfers these copies to Cloud Storage for Firebase in the eastern United States. Photo copies can include depth data. Settings and the file index are kept in Firestore in London.</p>
-          <p>Videos, location, account usage, chat history, private team artwork and display identifiers are excluded. You can preview a setup on another Mac before applying it. Turning off sync or signing out leaves cloud copies in place.</p>
+          <p>The pilot allows 20 photos and five logos, up to 24 MB per processed image and 100 MB in total. Videos, location, account usage, chat history, private team artwork and display identifiers are excluded. You can preview a setup on another Mac before applying it. Turning off sync or signing out leaves cloud copies in place.</p>
           <p>Use <strong>Delete</strong> to remove a saved image or the latest cloud settings. Choose <strong>Manage → Delete account</strong> to remove your library and account record. Your local wallpaper and original files remain on your Mac.</p>
           <p>The earlier private RC 7 test used an optional hidden Google Drive folder. Its files are separate and aren’t imported. If you used that test, you can remove its hidden data in Google Drive and revoke the old permission in your Google Account.</p>
         </div>

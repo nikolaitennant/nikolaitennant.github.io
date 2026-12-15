@@ -214,11 +214,13 @@ test("Pip retrieves the same Living Landscapes facts on a lookup and on the open
   assert(landscapeFacts.length <= 1350);
   assert.equal(notesForQuestion("How does this Mac wallpaper work?", [])[0].id, "living-landscapes");
   assert.equal(notesForQuestion("Can I hand off a chat between accounts?", [])[0].id, "living-landscapes");
+  assert.equal(notesForQuestion("Can I move my photos and logos to another Mac?", [])[0].id, "living-landscapes");
   assert.equal(notesForQuestion("And can I download it?", [{ role: "ai", text: "", sourceIds: ["living-landscapes"] }])[0].id, "living-landscapes");
   for (const [name, args, scope] of [
     ["lookup_portfolio", { ids: ["living-landscapes"] }, undefined],
     ["read_current_section", {}, "living-landscapes"],
     ["read_current_section", {}, "landscapes-usage"],
+    ["read_current_section", {}, "landscapes-library"],
   ]) {
     const steps = [];
     const reply = await runPipTurn({ question: "How often does the usage card refresh?", page: landscapePage, scope, history: [] }, async step => {
@@ -233,7 +235,7 @@ test("Pip retrieves the same Living Landscapes facts on a lookup and on the open
     assert.match(evidence, /for the team at AlphaX.*my own Mac/);
     assert.match(evidence, /same app, version and updater.*company logo controls/);
     assert.match(evidence, /own logo without signing in.*verified work accounts.*6\.1 download keeps settings local/);
-    assert.match(evidence, /56-second Full wave.*In development.*Firebase library.*identity and email only.*same account.*usage accounts are excluded/);
+    assert.match(evidence, /56-second Full wave.*Invited 7\.0 testers.*Firebase library.*identity and email only.*No Drive access.*Sync starts off.*same account.*Latest setup.*usage accounts are excluded.*sample images/);
     assert.doesNotMatch(evidence, /private Drive app folder|drive\.google\.com|\.lledition|drive\.usercontent/i);
     assert.match(evidence, /15 seconds.*five minutes.*after your Mac wakes.*30 minutes/);
     assert.match(evidence, /New accounts start separate.*reviewed excerpt.*sharing history and memory/);

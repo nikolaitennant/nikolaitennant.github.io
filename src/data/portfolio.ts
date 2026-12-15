@@ -179,8 +179,8 @@ export const flowStudio = {
 export const livingLandscapes = {
   title: "Living Landscapes",
   origin: "I built this wallpaper app for the team at AlphaX, then realised I wanted it on my own Mac too.",
-  description: "Watch the light change on your Mac as the sun moves where you live. Try the 7.0 preview with an imported photo, alpine snowfall and a moonlit desert.",
-  preview: "I wanted a wave filmed off Tahiti to look different at breakfast and at dusk. My renderer relights the footage as it plays, following the sun where you live. I’m now testing the same idea with your own photos and films.",
+  description: "A free Mac wallpaper app with 117 landscapes that follow your local daylight. See an imported photo at sunset and try the 7.0 personal library demo.",
+  preview: "I wrote a Metal renderer that follows the sun where you live. Drag the clock to see the light reach the valley in the Pyrenees. I’m testing personal photos, film loops and an optional library for moving your setup to another Mac.",
   image: "/projects/living-landscapes/dunes/0500.webp",
   imageAlt: "A Namib sand dune at sunrise, its sharp crest casting a long curved shadow across orange sand",
   dayFrames: [

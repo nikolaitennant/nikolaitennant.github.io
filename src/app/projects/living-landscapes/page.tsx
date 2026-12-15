@@ -83,6 +83,7 @@ export default function LivingLandscapesPage() {
           {release && <p>Choose <strong>Download for Mac</strong> above or select <strong>{release.file}</strong> under Assets on <a href={release.notes}>GitHub Releases</a>. Both links give you the same signed, Apple-notarised app.</p>}
           {release && <p>{release.file.endsWith(".zip") ? "Unzip the download, then move Living Landscapes to Applications." : "Open the disk image and drag Living Landscapes into Applications."} Open the app and look for the mountains in the menu bar.</p>}
           <p>{landscapeUpdates}</p>
+          <p className={styles.notes}>Read the <Link href={landscapePage + "privacy/"}>privacy policy</Link> for details on local storage, optional account features and the Google sign-in pilot.</p>
           {release && <details><summary>How do I update an older version?</summary>
             <p>On version 1.1 or later, select the mountains in the menu bar, open the guide with <strong>?</strong> and choose <strong>Check for updates</strong>. On version 1.0, quit the app and install the latest download once to enable future updates.</p>
           </details>}

@@ -72,6 +72,13 @@ async function check(name, origin) {
         await root.getByRole("button", { name: "Play the day" }).click();
         await page.waitForFunction(() => !document.querySelector("video") && Number(document.querySelector('input[type="range"]').value) > 3);
       }
+      const privacy = root.getByRole("link", { name: "privacy policy" });
+      assert.equal(await privacy.getAttribute("href"), "/projects/living-landscapes/privacy/");
+      await page.goto(origin + "/projects/living-landscapes/privacy/");
+      await page.getByRole("heading", { name: "Privacy policy", exact: true }).waitFor();
+      assert.equal(await size(), 0, name + " privacy overflow at " + width);
+      assert.equal(await page.locator('a[href="https://myaccount.google.com/connections"]').count(), 1);
+      assert.match(await page.locator("article").innerText(), /Private pilot only/);
       assert.deepEqual(failures, []);
       console.log(name, width, js ? "interactive" : "static", "OK");
       await page.close();

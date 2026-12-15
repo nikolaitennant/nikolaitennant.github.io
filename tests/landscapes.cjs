@@ -5,6 +5,21 @@ const { join } = require("node:path");
 const { verify } = require("node:crypto");
 const { release } = require("../src/data/landscapesRelease.json");
 
+test("the three daylight studies and sample Settings views have local WebP renders", () => {
+  const base = join(__dirname, "../public/projects/living-landscapes");
+  const check = path => {
+    const bytes = readFileSync(join(base, path));
+    assert.equal(bytes.toString("ascii", 8, 12), "WEBP", path);
+    assert.equal(bytes.readUInt32LE(4) + 8, bytes.length, path);
+  };
+  for (const time of ["0330", "0400", "0430", "0500", "0600", "1200", "1930", "2030", "2100", "2130", "2200", "2300"]) {
+    check(`preview/tahoe/${time}.webp`);
+    check(`preview/alpine/${time}.webp`);
+    check(`${time < "0500" || time > "2100" ? "preview/stars" : "dunes"}/${time}.webp`);
+  }
+  for (const style of ["glass", "light", "dark"]) check(`preview/settings-${style}.webp`);
+});
+
 // Use the same public Ed25519 key as the Mac app. Check the actual bytes, including
 // line endings, before Pages can deploy a new update feed or download button.
 test("the signed Living Landscapes feed agrees with the website and Pip", () => {

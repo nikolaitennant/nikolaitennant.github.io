@@ -178,9 +178,9 @@ export const flowStudio = {
 };
 export const livingLandscapes = {
   title: "Living Landscapes",
-  origin: "I started building a wallpaper app for the team at AlphaX. Somewhere along the way, I realised I wanted it on my own Mac too. So I made a version without the company logo and called it Living Landscapes.",
-  description: "A new landscape on your Mac each morning. The light follows the sun where you are, and small details move throughout the day. Mist drifts across a forest, or a breeze catches the grass.",
-  longDescription: "I built Living Landscapes in Swift and Metal. SegFormer picks out sky, water and vegetation in a photograph. Depth Anything V2 estimates the shape of the terrain. A Metal shader uses those maps to move the shadows and change the light as the sun crosses the sky.",
+  origin: "I built this wallpaper app for the team at AlphaX, then realised I wanted it on my own Mac too.",
+  description: "Watch the light change on your Mac as the sun moves where you live. Try the 7.0 preview with an imported photo, alpine snowfall and a moonlit desert.",
+  preview: "I wanted a wave filmed off Tahiti to look different at breakfast and at dusk. My renderer relights the footage as it plays, following the sun where you live. I’m now testing the same idea with your own photos and films.",
   image: "/projects/living-landscapes/dunes/0500.webp",
   imageAlt: "A Namib sand dune at sunrise, its sharp crest casting a long curved shadow across orange sand",
   dayFrames: [
@@ -291,7 +291,7 @@ export const skillAreas = [
   { area: "Software and infrastructure", tools: ["FastAPI", "React", "Next.js", "SwiftUI", "AppKit", "Metal", "Firebase", "Docker", "AWS", "Google Cloud", "Git", "CI/CD", "Automated testing"], work: [
     { place: "AlphaX", href: "/experience/#naturealpha", text: "Our platform engineer and I built cloud services to run investigations in parallel and benchmark new versions before release." },
     { place: "RAG Scholar", href: "/projects/#rag-scholar", text: "I used Firebase to keep each student’s readings and conversations in sync across the React web app and the SwiftUI apps for iPhone and iPad." },
-    { place: "Living Landscapes", href: "/projects/living-landscapes/", text: "I built the Mac app in Swift with AppKit. A Metal shader adjusts the light and shadows in each photograph as the sun moves." },
+    { place: "Living Landscapes", href: "/projects/living-landscapes/", text: "I built the Mac app in Swift with AppKit and SwiftUI. In the 7.0 preview, Core ML estimates depth from an imported photograph so Metal can cast shadows as the sun moves." },
     { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "I separated data preparation and product ranking into Python classes so the ranking algorithm could run independently of the API." },
   ] },
 ];

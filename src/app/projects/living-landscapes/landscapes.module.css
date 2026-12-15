@@ -13,6 +13,9 @@
 .kicker { font-size: .73rem; letter-spacing: .1em; font-weight: 600; text-transform: uppercase; }
 .page h1 { font-size: clamp(3.25rem, 12.6vw, 5.7rem); letter-spacing: -.071em; line-height: .94; font-weight: 630; margin: .85rem 0 1.5rem; }
 .intro { font-size: clamp(1.05rem, 1.42vw, 1.23rem); line-height: 1.55; text-wrap: pretty; max-width: 37rem; }
+.previewNote { margin-top: 1rem; line-height: 1.58; text-wrap: pretty; }
+.hero .previewNote { color: var(--secondary-text); font-size: .96rem; }
+.hero .previewNote a { text-decoration: underline; text-underline-offset: .18em; }
 .availability { margin-top: 1.4rem; font-size: .92rem; font-weight: 550; max-width: 28rem; }
 .system { font-size: .81rem; margin-top: .85rem; line-height: 1.65; }
 .hero figure { min-width: 0; }
@@ -79,13 +82,19 @@
 .steps figcaption strong { font-size: .92rem; }
 .credits { color: var(--secondary-text); font-size: .77rem; line-height: 1.6; margin-top: 1rem; max-width: 100ch; }
 .credits a { text-underline-offset: .16rem; text-decoration: underline; }
-.example { margin: 1.3rem 0 1.6rem; font-variant-numeric: tabular-nums; background: hsl(var(--foreground) / .03); border: 1px solid hsl(var(--border)); border-radius: .8rem; padding: .8rem 1rem; }
-.example > div { display: flex; gap: .75rem; align-items: center; font-size: .85rem; line-height: 1.5; padding-block: .36rem; }
-.example > div:first-child { justify-content: space-between; padding-bottom: .65rem; border-bottom: 1px solid hsl(var(--border)); margin-bottom: .4rem; }
-.example > div > span:first-child { min-width: 8rem; }
-.example > div > span:last-child { font-size: .76rem; color: var(--secondary-text); }
-.meter { flex: 1; background: hsl(var(--border)); height: .34rem; border-radius: 1rem; overflow: hidden; }
-.meter span { display: block; height: 100%; background: #329e88; border-radius: inherit; }
+.choices { display: flex; gap: .25rem; margin-bottom: .8rem; padding: .24rem; border-radius: .8rem; background: hsl(var(--foreground) / .055); }
+.choices button {
+  display: flex; flex: 1; align-items: center; justify-content: center; gap: .47rem;
+  min-height: 2.5rem; padding: .25rem .16rem; border-radius: .6rem; font-size: .86rem;
+  font-weight: 550; line-height: 1.2; color: var(--secondary-text);
+}
+.choices button:hover { color: inherit; }
+.choices button[aria-pressed="true"] { background: hsl(var(--foreground)); color: hsl(var(--background)); }
+.hero figcaption { min-height: 3.1em; }
+.widget { margin-bottom: 1.4rem; }
+.widget > a { display: block; position: relative; border-radius: .85rem; background: #111722; }
+.widget img { display: block; width: 100%; height: auto; border-radius: inherit; }
+.widget > a svg { position: absolute; top: .4rem; right: .4rem; padding: .4rem; width: 2rem; height: 2rem; color: white; border: 1px solid #ffffff55; background: #0c1019de; border-radius: 50%; }
 @media (min-width: 850px) {
   .week {
     grid-template-areas: "intro player" "scene player";
@@ -96,16 +105,25 @@
   .scene { border-top: 1px solid hsl(var(--border)); padding-top: 1.35rem; }
   .steps { grid-template-columns: repeat(4, minmax(0,1fr)); }
 }
+@media (max-width: 849px) {
+  .hero { gap: 1.45rem; padding-top: .9rem; }
+  .hero h1 { font-size: clamp(2.6rem, 9.6vw, 4.6rem); margin: .65rem 0 1rem; }
+  .hero h1 br { display: none; }
+  .hero .intro { max-width: none; }
+  .hero .previewNote { margin-top: .65rem; }
+}
 @media (max-width: 490px) {
   .page { padding-top: .4rem; }
   .hero { gap: 1.25rem; padding-top: .8rem; }
-  .page h1 { margin: .65rem 0 1rem; }
-  .example > div { flex-wrap: wrap; gap: .25rem .65rem; }
-  .example > div > span:last-child { width: 100%; }
+  .hero h1 { font-size: 11.6vw; }
+  .hero h1 br { display: initial; }
+  .choices { gap: .08rem; }
+  .choices button { font-size: clamp(.72rem, 3.15vw, .84rem); min-height: 2.75rem; }
+  .choices svg { display: none; }
   .stage span { bottom: .72rem; left: .72rem; padding: .44rem .66rem; font-size: .75rem; }
   .stage span.timing { inset-inline-end: .72rem; }
   .days img { aspect-ratio: 1; }
 }
 @media (scripting: none) {
-  .hero :global(.day-slider-controls), .drag, .days, .stepper { display: none; }
+  .hero :global(.day-slider-controls), .choices, .days, .stepper { display: none; }
 }

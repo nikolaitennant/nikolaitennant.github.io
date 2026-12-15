@@ -44,9 +44,9 @@ export default function LandscapePrivacy() {
         </div>
       </section>
       <section className={styles.section}>
-        <h2>Photos and weather</h2>
+        <h2>Photos, video and weather</h2>
         <div>
-          <p>In preview builds, the Mac processes personal photos, depth estimates and custom logos locally. Saving a photo as wallpaper stores a copy on the Mac. Removing it from the app leaves your original intact.</p>
+          <p>In preview builds, your Mac processes personal photos, video, depth estimates and custom logos locally. Saving wallpaper stores a copy on the Mac. For video this is a silent clip and a still frame. Restoring the landscape collection removes the saved copy and leaves your original intact.</p>
           <p>Weather effects work offline. If you save a live forecast, <a href="https://api.met.no/">MET Norway</a> receives the rounded coordinates of the city you chose and your IP address. Choose an offline effect to stop requests and clear the saved forecast.</p>
         </div>
       </section>

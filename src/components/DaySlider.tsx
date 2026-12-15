@@ -10,13 +10,13 @@ const SECONDS_PER_FRAME = 1.7;
 
 // A day at one scene, rendered by the app. It plays through the day while it is on screen;
 // dragging the slider or pressing pause stops it, and reduced motion never starts it.
-export default function DaySlider({ frames, label, start = 0, suspended = false, onInteract }: {
-  frames: Frame[]; label: string; start?: number; suspended?: boolean; onInteract?: () => void;
+export default function DaySlider({ frames, label, start = 0, startPaused = false, suspended = false, onInteract }: {
+  frames: Frame[]; label: string; start?: number; startPaused?: boolean; suspended?: boolean; onInteract?: () => void;
 }) {
   const [position, setPosition] = useState(start);
   const [playing, setPlaying] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
-  const stopped = useRef(false);
+  const stopped = useRef(startPaused);
   const last = frames.length - 1;
 
   useEffect(() => {

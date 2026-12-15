@@ -239,6 +239,8 @@ test("Pip retrieves the same Living Landscapes facts on a lookup and on the open
     assert.match(evidence, /SegFormer.*Depth Anything V2/);
     if (landscapeRelease) assert.match(evidence, /Free download.*Private source.*No account required.*Pyrenees.*Namib day slider.*seven clips/);
     assert.match(evidence, /7\.0 preview only.*Tue alpine lake snowfall.*Thu savanna logo shadows.*Sat imported Lake Tahoe JPEG.*Google team sign-in is in a private pilot/);
+    assert.match(evidence, /7\.0 is in private testing.*Tahiti wave.*Liquid Glass.*120 fps.*footage and display/);
+    assert.match(evidence, /Weather presets or city forecast.*Films get at most clouds/);
     assert.match(evidence, landscapeRelease ? /notarised by Apple/ : /still in preparation/);
     assert.doesNotMatch(evidence, /@|claude-na|98777012|AlphaX Motion/i);
   }

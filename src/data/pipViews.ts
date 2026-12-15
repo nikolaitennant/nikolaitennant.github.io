@@ -1,4 +1,4 @@
-import { landscapeFacts, landscapePage } from "./landscapeFacts";
+import { landscapeFacts, landscapePage, landscapePreview } from "./landscapeFacts";
 import { portfolioNotes, type PortfolioLink } from "./ghostNotes";
 import { mineSites } from "./mineSites";
 import { pipMedia } from "./pipMedia";
@@ -18,11 +18,12 @@ function detail(id: string, noteId: string, label: string, fact: string, href: s
   views.set(id, { noteId, label, fact, link: { label, href }, question });
 }
 
+const appDetails = landscapeFacts + " " + landscapePreview;
 detail("living-landscapes", "living-landscapes", "Living Landscapes for Mac",
-  "A wallpaper that follows the local sun and changes landscape daily. " + landscapeFacts, landscapePage,
+  "A wallpaper that follows the local sun and changes landscape daily. " + appDetails, landscapePage,
   "How does the light change through the day?");
 detail("landscapes-usage", "living-landscapes", "Living Landscapes · Account usage and updates",
-  landscapeFacts, landscapePage + "#usage", "How often does the usage card refresh?");
+  appDetails, landscapePage + "#usage", "How often does the usage card refresh?");
 
 export type GlobeCell = [number, number, number, string, string, number, string];
 const plantCells = new Map<string, GlobeCell>();

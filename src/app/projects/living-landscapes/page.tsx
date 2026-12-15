@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Download } from "lucide-react";
-import LandscapeShowcase from "./LandscapeShowcase";
+import LandscapeShowcase, { WidgetPreview } from "./LandscapeShowcase";
 import { livingLandscapes as app } from "@/data/portfolio";
 import { landscapeAvailability, landscapeEditions, landscapePage, landscapeRepository, landscapeRelease as release, landscapeUpdates } from "@/data/landscapeFacts";
 import { livingLandscapesImage, pageMetadata } from "@/lib/pageMetadata";
@@ -9,7 +9,7 @@ import styles from "./landscapes.module.css";
 
 export const metadata: Metadata = pageMetadata(
   landscapePage, "Living Landscapes for Mac | Nikolai Tennant", app.description,
-  "Living Landscapes, a Mac app by Nikolai Tennant", livingLandscapesImage,
+  "Living Landscapes for Mac · Explore the 7.0 preview", livingLandscapesImage,
 );
 
 export default function LivingLandscapesPage() {
@@ -18,50 +18,62 @@ export default function LivingLandscapesPage() {
       <Link href="/projects/#living-landscapes" className={styles.back}><ArrowLeft size={15} aria-hidden="true" /> Projects</Link>
       <LandscapeShowcase>
         <header>
-          <p className={styles.kicker}>Free wallpaper app for Mac</p>
-          <h1>Living<br />Landscapes</h1>
-          <p className={styles.intro}>Wake up to a new landscape each morning. Watch the light move across the dunes as the sun rises where you live.</p>
+          <p className={styles.kicker}>Mac wallpaper · 7.0 preview</p>
+          <h1>Living <br />Landscapes</h1>
+          <p className={styles.intro}>What would a photo you took at noon look like at sunset? Drag the slider to see how your desktop follows the daylight where you live.</p>
+          <p className={styles.previewNote}>I’m testing personal photos and films, weather and per-display controls in <a href="#preview">version 7.0</a>.</p>
           {release ? (
             <div className="hero-actions">
-              <a className="hero-primary" href={release.url}><Download size={16} aria-hidden="true" /> Download for Mac</a>
+              <a className="hero-primary" href={release.url}><Download size={16} aria-hidden="true" /> Download for Mac · {release.version}</a>
               <a className="hero-secondary" href={release.notes}>Get it on GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
             </div>
           ) : <p className={styles.availability}>{landscapeAvailability}</p>}
           <p className={styles.system}>
-            {release && <>Version {release.version} · {release.size} · No account required<br /></>}
+            {release && <>Free · {release.size} · No account required<br /></>}
             macOS 13 or later · Apple silicon and Intel
           </p>
         </header>
       </LandscapeShowcase>
-      <section className={styles.section} aria-labelledby="library">
-        <h2 id="library">Choose your rotation</h2>
+      <section className={styles.section} id="preview" aria-labelledby="library">
+        <h2 id="library">Inside the 7.0 preview</h2>
         <div>
-          <p>Pick from 117 scenes, including photographs and Apple Aerial films. Open the mountains in the menu bar to see the next seven days, reshuffle the week or keep a favourite on your desktop. You can pause the motion at any time.</p>
+          <p>In the Tahiti scene, the same wave breaks at noon and again at sunset. The surf is recorded footage. I wrote a Metal renderer that changes the light while the film plays.</p>
+          <p>Of the 117 views in the library, 89 have recorded footage. Open <strong>Films</strong> to preview a loop or see what’s available offline. A <strong>Living Photo</strong> starts from a still, with effects such as ripples and moving shadows.</p>
+          <details>
+            <summary>Bring your own photos and films</summary>
+            <p>Import a JPEG or HEIC. The app can use depth recorded by the camera or estimate it on your Mac with Core ML on macOS 14 or later. With MOV, MP4 or M4V footage, trim the clip, crop it and crossfade the ends into a silent loop. The originals stay untouched.</p>
+          </details>
+          <details>
+            <summary>Try a forecast or a clear night sky</summary>
+            <p>Choose mist, rain or snow offline, or follow a city’s forecast. The effect depends on the scene. Playing films get cloud cover at most. Underwater scenes and lava close-ups keep their own lighting.</p>
+            <p>Try the Namib dunes after dark to see a crescent moon and stars. The moon’s phase is approximate. I’m also testing separate controls for the sun, moon and stars wherever a photo has enough open sky. Winter snow settles on the slopes of three alpine and Icelandic views.</p>
+          </details>
+          <details>
+            <summary>Set up more than one display</summary>
+            <p>Pin a favourite on your laptop while the view on your monitor changes each morning, or pair two views of the same place. Switching desktops keeps the scene and light on each display.</p>
+            <p>Automatic playback reduces the frame rate on battery. Manual limits range from 15 to 120 fps. The display and the original recording determine how much motion you see.</p>
+          </details>
+          <details>
+            <summary>Place a logo in the landscape</summary>
+            <p>Drop a PNG, a simple SVG or a single-page PDF into Appearance. Keep its own colours or let a tint follow the daylight. Preview a shadow on the ground or a reflection over open water. You can switch off automatic contrast and the white halo independently.</p>
+          </details>
         </div>
       </section>
       <section className={styles.section} aria-labelledby="origin">
         <h2 id="origin">Why I built it</h2>
         <div>
-          <p>{app.origin}</p>
-          <p>{landscapeEditions}</p>
-          <p>In a private pilot, team members can sign in with Google to unlock company artwork and collections. I use their verified email and Workspace membership to check access. The wallpaper works without signing in.</p>
+          <p>{app.origin} I made it free so anyone could wake up to a different landscape each morning.</p>
+          <p>{landscapeEditions} I’m testing optional Google sign-in for team artwork and collections in a private pilot.</p>
         </div>
       </section>
       <section className={styles.section} data-pip-view="landscapes-usage" id="usage" aria-labelledby="usage-heading">
-        <h2 id="usage-heading">Optional account usage</h2>
         <div>
-          <p>If you use Claude Code or Codex, you can see your remaining allowance and when it resets. The desktop card starts switched off. You can use the wallpaper without either account.</p>
-          <div className={styles.example} aria-label="Example of weekly usage with fictional accounts" role="group">
-            <div><strong>Weekly allowance left</strong><span>Example accounts</span></div>
-            {[["Claude · Studio", 64, "Tue 16:30"], ["Codex · Personal", 38, "Fri 09:00"]].map(([account, amount, reset]) => (
-              <div key={account}>
-                <span>{account}</span>
-                <span className={styles.meter} aria-hidden><span style={{ width: amount + "%" }} /></span>
-                <strong>{amount}%</strong>
-                <span>Resets {reset}</span>
-              </div>
-            ))}
-          </div>
+          <h2 id="usage-heading">Claude Code and Codex</h2>
+          <p className={styles.previewNote}>An optional desktop widget shows your remaining allowance and when it resets. It starts switched off.</p>
+          <p>In 7.0, one Settings window lets you preview the wallpaper and customise the widget. Choose a layout, reorder accounts or hide them during presentations. The glass style uses Liquid Glass on macOS 26 or later and frosted glass on earlier versions.</p>
+        </div>
+        <div>
+          <WidgetPreview />
           <details>
             <summary>Can I continue a chat on another account?</summary>
             <p>Yes. Open the guide, choose Account usage and select Hand off a chat. Open an export or paste an excerpt, remove anything private, then copy the text into a new chat in Claude Code or Codex. The app clears your draft when you close the window. The clipboard and the receiving chat can keep the text.</p>
@@ -80,6 +92,7 @@ export default function LivingLandscapesPage() {
       <section className={styles.section} aria-labelledby="installation">
         <h2 id="installation">{release ? "Install and update" : "App updates"}</h2>
         <div>
+          {release && <p><strong>Version {release.version} is available now.</strong> Choose a favourite, preview the week or let the app pick a new landscape each morning. The features marked 7.0 are still in testing.</p>}
           {release && <p>Choose <strong>Download for Mac</strong> above or select <strong>{release.file}</strong> under Assets on <a href={release.notes}>GitHub Releases</a>. Both links give you the same signed, Apple-notarised app.</p>}
           {release && <p>{release.file.endsWith(".zip") ? "Unzip the download, then move Living Landscapes to Applications." : "Open the disk image and drag Living Landscapes into Applications."} Open the app and look for the mountains in the menu bar.</p>}
           <p>{landscapeUpdates}</p>
@@ -93,7 +106,7 @@ export default function LivingLandscapesPage() {
           {release && <p className={styles.notes}><a href={release.notes}>Release notes for version {release.version}</a></p>}
           <p className={styles.notes}>The <a href={landscapeRepository}>public GitHub repository</a> has the <a href={landscapeRepository + "/blob/main/CHANGELOG.md"}>changelog</a>, <a href={landscapeRepository + "/blob/main/ROADMAP.md"}>roadmap</a> and <a href={landscapeRepository + "/blob/main/LICENSE"}>licence</a>. The source code stays private.</p>
           <div className="hero-actions">
-            {release && <a className="hero-primary" href={release.url}><Download size={16} aria-hidden="true" /> Download for Mac</a>}
+            {release && <a className="hero-primary" href={release.url}><Download size={16} aria-hidden="true" /> Download for Mac · {release.version}</a>}
             <Link className="hero-secondary" href="/contact/">Contact Nikolai for support <ArrowUpRight size={15} aria-hidden="true" /></Link>
           </div>
         </div>

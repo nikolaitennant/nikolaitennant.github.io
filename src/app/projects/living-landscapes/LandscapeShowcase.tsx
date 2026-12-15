@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, CloudSnow, Expand, ImageIcon, MoonStar, Play } from "lucide-react";
 import DaySlider from "@/components/DaySlider";
 import { livingLandscapes as app } from "@/data/portfolio";
 import { landscapePage } from "@/data/landscapeFacts";
@@ -44,6 +44,67 @@ function DuneCredit() {
   return <><a href={app.photoSource}>{app.photoTitle}</a> by {app.photoCredit}, cropped and relit under the <a href={app.photoLicenseUrl}>{app.photoLicense}</a>.</>;
 }
 
+const preview = landscapePage + "preview/";
+const studies = [
+  { key: "tahoe", name: "Lake Tahoe", icon: ImageIcon, start: app.dayStart,
+    label: "An imported photo of Emerald Bay, with changing light across the pines and mountains",
+    caption: <>I imported a single <a href="https://commons.wikimedia.org/wiki/File:Emerald_Bay,_Lake_Tahoe_01.jpg">photo by Blake Everett</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>). My Mac estimated depth to cast the shadows.</> },
+  { key: "stars", name: "Namib dunes", icon: MoonStar, start: app.dayFrames.length - 1,
+    label: app.dayLabel + ", with a crescent moon and stars after dark",
+    caption: <>Try 23:00 for the night sky. <DuneCredit /></> },
+  { key: "alpine", name: "Alpine lake", icon: CloudSnow, start: 5,
+    label: "Snow falling over pine trees and a still alpine lake at twelve times of day",
+    caption: <>I added snow to an illustrated lake. The same snowfall looks different under the midday sun and at twilight.</> },
+];
+
+function DaylightPreview({ playing, stopFilm }: { playing: boolean; stopFilm: () => void }) {
+  const [study, choose] = useState(studies[0]);
+  const frames = app.dayFrames.map(frame => {
+    // The night sky leaves the original daylight frames unchanged.
+    if (study.key === "stars" && frame.time >= "05:00" && frame.time <= "21:00") return frame;
+    return { ...frame, src: preview + study.key + "/" + frame.time.replace(":", "") + ".webp" };
+  });
+  return (
+    <figure>
+      <div className={styles.choices} role="group" aria-label="Choose a landscape for the daylight preview">
+        {studies.map(item => (
+          <button key={item.key} type="button" aria-pressed={study === item}
+            onClick={() => { stopFilm(); choose(item); }}>
+            <item.icon size={16} aria-hidden />{item.name}
+          </button>
+        ))}
+      </div>
+      <DaySlider key={study.key} frames={frames} label={study.label} start={study.start}
+        startPaused={study.key === "stars"} suspended={playing} onInteract={stopFilm} />
+      <figcaption aria-live="polite">{study.caption} Light for 21 June in London.</figcaption>
+    </figure>
+  );
+}
+
+const widgetStyles = [
+  { key: "glass", name: "Liquid Glass" }, { key: "dark", name: "Dark" }, { key: "light", name: "Light" },
+];
+
+export function WidgetPreview() {
+  const [style, choose] = useState(widgetStyles[0]);
+  const src = preview + "settings-" + style.key + ".webp";
+  return (
+    <figure className={styles.widget}>
+      <div className={styles.choices} role="group" aria-label="Preview a widget style">
+        {widgetStyles.map(item => (
+          <button key={item.key} type="button" aria-pressed={style === item} onClick={() => choose(item)}>{item.name}</button>
+        ))}
+      </div>
+      <a href={src} target="_blank" rel="noopener" aria-label={`Open ${style.name} Settings preview at full size in a new tab`}>
+        <Image src={src} width={2112} height={1352}
+          alt={`Living Landscapes 7.0 Settings showing weekly allowances and reset times for four sample accounts in the ${style.name} widget`} />
+        <Expand size={17} aria-hidden />
+      </a>
+      <figcaption>Settings in the 7.0 preview with fictional accounts. Open the image to see it full size.</figcaption>
+    </figure>
+  );
+}
+
 export default function LandscapeShowcase({ children }: { children: ReactNode }) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -59,17 +120,13 @@ export default function LandscapeShowcase({ children }: { children: ReactNode })
     <>
       <div className={styles.hero}>
         {children}
-        <figure>
-          <DaySlider frames={app.dayFrames} label={app.dayLabel} start={app.dayStart}
-            suspended={playing} onInteract={() => setPlaying(false)} />
-          <figcaption>Namib Desert, lit for 21 June in London. <span className={styles.drag}>Drag the slider to change the time. </span><DuneCredit /></figcaption>
-        </figure>
+        <DaylightPreview playing={playing} stopFilm={() => setPlaying(false)} />
       </div>
       <section id="motion" className={styles.showcase} aria-labelledby="motion-heading">
         <div className={styles.week} id="scenes">
           <div className={styles.movieIntro}>
             <h2 id="motion-heading">A week on your Mac</h2>
-            <p>Pick a day to see what I’d put on my desktop. I rendered all seven clips in Living Landscapes. Those marked <strong>7.0 preview</strong> show features I’m still testing.</p>
+            <p>Pick a day to play a clip I rendered in Living Landscapes. Monday and Wednesday show what you can download today. The other five are from the <strong>7.0 preview</strong>.</p>
           </div>
           <div className={styles.scene}>
             <div aria-live="polite" aria-atomic="true">
@@ -118,7 +175,7 @@ export default function LandscapeShowcase({ children }: { children: ReactNode })
         </div>
         <details id="technical" className={styles.process}>
           <summary>How does a photograph cast a moving shadow?</summary>
-          <p>I use Depth Anything V2 to estimate the shape of the land. For each point on the dune, I work out how high the sun needs to rise above the surrounding sand in twelve directions. I prepare those maps in advance so your Mac can move the shadows as the sun crosses the sky.</p>
+          <p>For the Namib dunes, I used SegFormer to separate sky from sand and Depth Anything V2 to estimate the shape of the land. For each point on the dune, I calculated how high the sun needs to rise above the surrounding sand in twelve directions. A Metal shader uses those maps to draw the shadow as the sun moves.</p>
           <div className={styles.steps}>
             {stages.map(([image, name, text, alt], index) => (
               <figure key={image}>
@@ -128,7 +185,7 @@ export default function LandscapeShowcase({ children }: { children: ReactNode })
             ))}
           </div>
         </details>
-        <p className={styles.credits}>Rendered for London on 21 June. Pyrenees by <a href="https://unsplash.com/photos/2GeemxzkzY8">Damien Dufour</a> (<a href={app.photoLicenseUrl}>Unsplash</a>). <a href="https://commons.wikimedia.org/wiki/File:Emerald_Bay,_Lake_Tahoe_01.jpg">Emerald Bay</a> by Blake Everett (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>). Both photographs were cropped and relit in the app.</p>
+        <p className={styles.credits}>Rendered for London on 21 June. <DuneCredit /> Pyrenees by <a href="https://unsplash.com/photos/2GeemxzkzY8">Damien Dufour</a> (<a href={app.photoLicenseUrl}>Unsplash</a>). <a href="https://commons.wikimedia.org/wiki/File:Emerald_Bay,_Lake_Tahoe_01.jpg">Emerald Bay</a> by Blake Everett (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>). I cropped and relit the photographs in the app.</p>
       </section>
     </>
   );

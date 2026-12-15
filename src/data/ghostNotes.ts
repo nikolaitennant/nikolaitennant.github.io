@@ -1,4 +1,4 @@
-import { landscapeFacts, landscapePage } from "./landscapeFacts";
+import { landscapeFacts, landscapePage, landscapePreview } from "./landscapeFacts";
 import { airbnb, brownFellowship, cityStudy, earendil, education, experience, flowStudio, handsetStudy, personalInfo, premierLeague, programmingLanguages, publication, ragScholar, senidResearch, skillAreas } from "./portfolio";
 import { mineSites } from "./mineSites";
 
@@ -124,9 +124,9 @@ const flow: Note = {
 };
 const landscapes: Note = {
   id: "living-landscapes",
-  match: /\b(living landscapes?|wallpapers?|menu[- ]bar app|mac app|metal shader|segformer|depth anything|namib dunes|account usage card|claude and codex|hand off a chat|chat handoffs?|sparkle updates?)\b/i,
+  match: /\b(living landscapes?|wallpapers?|menu[- ]bar app|mac app|metal shader|segformer|depth anything|namib dunes|tahiti (?:wave|reef)|moon and stars|liquid glass|living photos?|account usage (?:card|widget)|claude and codex|hand off a chat|chat handoffs?|sparkle updates?)\b/i,
   reference: { href: landscapePage, label: "Living Landscapes for Mac" },
-  summary: "Living Landscapes is Nikolai’s personal Mac wallpaper app, based on one he built for the team at AlphaX. A new scene appears each day, with local sunlight and subtle movement. It includes an optional account usage card.",
+  summary: "Living Landscapes is Nikolai’s Mac wallpaper app. Each day’s landscape follows local daylight. " + landscapePreview,
   details: landscapeFacts,
 };
 const ghost: Note = {
@@ -166,7 +166,7 @@ const toolkit: Note = {
     "TimeFlies · Nikolai developed the convolutional network. He and Ananya Pavuluri used SHAP to interpret age predictions.",
     "SenID · He tested ResNet50 on human nuclei after training on mouse nuclei.",
     "RAG Scholar · Keyword and vector search with citation checks. The React and SwiftUI clients share data through Firebase.",
-    "Living Landscapes · A Swift and AppKit Mac app with a Metal shader that adjusts light and shadows.",
+    "Living Landscapes · A Swift, AppKit and SwiftUI Mac app with a Metal renderer for photographs and films. The 7.0 preview uses Core ML to estimate depth for imported photos.",
     "Pip · Model tool calls retrieve portfolio evidence and figures.",
   ].join("\n"),
 };

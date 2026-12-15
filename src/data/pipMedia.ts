@@ -1,4 +1,10 @@
 export const pipMedia = [
+  { id: "landscapes-tahoe", topic: "living-landscapes", label: "Living Landscapes · Imported photo of Lake Tahoe", src: "/projects/living-landscapes/preview/tahoe/2030.webp", href: "/projects/living-landscapes/",
+    caption: "In the 7.0 preview Nikolai imported a JPEG of Emerald Bay by Blake Everett. His Mac estimated depth and rendered the photo at 20:30 in London. Use the Lake Tahoe slider to compare times." },
+  { id: "landscapes-glass", topic: "living-landscapes", label: "Living Landscapes · Liquid Glass usage widget in Settings", src: "/projects/living-landscapes/preview/settings-glass.webp", href: "/projects/living-landscapes/#usage",
+    caption: "In the 7.0 preview, Accounts shows the optional Claude Code and Codex widget with four fictional accounts. The site lets visitors compare Liquid Glass, Light and Dark." },
+  { id: "landscapes-night", topic: "living-landscapes", label: "Living Landscapes · Moon and stars over the Namib", src: "/projects/living-landscapes/preview/stars/2300.webp", href: "/projects/living-landscapes/",
+    caption: "The 7.0 preview shows the night sky over Andrew Svk’s Namib dune photograph at 23:00. The moon is decorative. The effect is scene dependent." },
   { id: "landscapes-dawn", topic: "living-landscapes", label: "Living Landscapes · Namib dunes at sunrise", src: "/projects/living-landscapes/dunes/0500.webp", href: "/projects/living-landscapes/",
     caption: "Living Landscapes renders Andrew Svk’s photograph Sculpted dunes with the light at 05:00 on 21 June in London. The time slider lets visitors compare dawn, midday and night on the same dune." },
   { id: "landscapes-lava", topic: "living-landscapes", label: "Living Landscapes · Volcanic valley", src: "/projects/living-landscapes/week/lava.jpg", href: "/projects/living-landscapes/#motion",

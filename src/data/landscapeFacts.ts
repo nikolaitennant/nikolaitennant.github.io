@@ -26,12 +26,13 @@ export const landscapeEditions = "Both editions use the same app, version and up
 export const landscapeUsage = "Claude/Codex card off by default. Local reads every 15 seconds, providers every five minutes with backoff.";
 export const landscapeSharing = "New accounts start separate. Hand off a reviewed excerpt. Within one tool, sharing history and memory lets you resume. Codex also shares jobs and logs.";
 export const landscapeUpdates = "By default, Sparkle checks for updates at launch, after your Mac wakes and every 30 minutes. You choose when to install.";
+export const landscapePreview = "7.0 is in private testing. Import photos or silent video loops, trim and crossfade locally. A Tahiti wave uses real footage relit as it plays. One Settings window covers per-display choices, logo shadows and reflections, and the optional Liquid Glass usage widget. Frame limits up to 120 fps depend on footage and display. Separate sun, moon and star controls for open skies in stills are experimental.";
 export const landscapeFacts = [
   livingLandscapes.origin,
   landscapeEditions, landscapeAvailability, "macOS 13+ on Apple silicon or Intel. No Mac App Store listing.",
-  "117 scenes, photos and Apple Aerial downloads. No account required.",
-  "Swift, AppKit. SegFormer maps sky, water and vegetation. Depth Anything V2 estimates terrain. Metal simulates local sunlight and shadows.",
+  "117 views, 89 with footage. No account required.",
+  "Swift, AppKit, SwiftUI. SegFormer maps sky, water and plants. Depth Anything V2 estimates terrain. Metal renders local light and shadows.",
   landscapeUsage, landscapeSharing, landscapeUpdates,
   "Pyrenees and Namib day sliders, seven clips. Mon lava, Wed Pyrenees.",
-  "7.0 preview only. Tue alpine lake snowfall, Thu savanna logo shadows, Fri rainforest rain, Sat imported Lake Tahoe JPEG with depth, Sun moonlit dunes. Google team sign-in is in a private pilot.",
+  "7.0 preview only. Tue alpine lake snowfall, Thu savanna logo shadows, Fri rainforest rain, Sat imported Lake Tahoe JPEG with depth, Sun moonlit dunes. Weather presets or city forecast. Films get at most clouds. Google team sign-in is in a private pilot.",
 ].join(" ");

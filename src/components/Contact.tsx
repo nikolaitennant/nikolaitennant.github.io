@@ -14,6 +14,7 @@ export default function Contact() {
   const researchProfiles = [
     { name: "ORCID", detail: "Researcher record", href: personalInfo.orcid },
     { name: "Google Scholar", detail: "Research publications", href: personalInfo.scholar },
+    { name: "ResearchGate", detail: "Research profile", href: personalInfo.researchGate },
     { name: "OpenAlex", detail: "Indexed works", href: personalInfo.openAlex },
     { name: "Semantic Scholar", detail: "Papers and citations", href: personalInfo.semanticScholar },
   ];

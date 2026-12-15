@@ -193,10 +193,10 @@ const cv: Note = {
 };
 const contact: Note = {
   id: "contact",
-  match: /\b(contact|reach|email|hire|linkedin|cv|resume|résumé|openalex|semantic scholar)\b/i,
+  match: /\b(contact|reach|email|hire|linkedin|cv|resume|résumé|research\s?gate|openalex|semantic scholar)\b/i,
   reference: { href: "/contact/", label: "Contact Nikolai" },
   summary: "You can email Nikolai at " + personalInfo.email + ". His Contact page links to his CV, GitHub, LinkedIn and research profiles.",
-  details: `ORCID: ${personalInfo.orcid}. Google Scholar: ${personalInfo.scholar}. OpenAlex: ${personalInfo.openAlex}. Semantic Scholar: ${personalInfo.semanticScholar}. LinkedIn: ${personalInfo.linkedin}.`,
+  details: `ORCID: ${personalInfo.orcid}. Google Scholar: ${personalInfo.scholar}. ResearchGate: ${personalInfo.researchGate}. OpenAlex: ${personalInfo.openAlex}. Semantic Scholar: ${personalInfo.semanticScholar}. LinkedIn: ${personalInfo.linkedin}.`,
 };
 
 const scholarProfile: Note = {

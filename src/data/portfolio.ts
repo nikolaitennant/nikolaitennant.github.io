@@ -7,6 +7,7 @@ export const personalInfo = {
   linkedin: "https://www.linkedin.com/in/nikolai-tennant/",
   github: "https://github.com/nikolaitennant",
   scholar: "https://scholar.google.com/citations?user=ZuRMLPEAAAAJ",
+  researchGate: "https://www.researchgate.net/profile/Nikolai-Tennant",
   orcid: "https://orcid.org/0009-0006-0563-2105",
   openAlex: "https://openalex.org/A5114821001",
   semanticScholar: "https://www.semanticscholar.org/author/Nikolai-Tennant/2332751490",

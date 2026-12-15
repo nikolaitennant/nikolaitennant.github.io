@@ -16,7 +16,8 @@
 .hero figure { min-width: 0; }
 .hero :global(.day-slider-stage) { border-radius: .85rem; box-shadow: 0 1.3rem 3rem -2rem #4e2b14aa; }
 .page figcaption { font-size: .78rem; line-height: 1.55; margin-top: .5rem; max-width: 68ch; }
-.page figcaption a { text-decoration: underline; text-underline-offset: .18em; }
+.page figcaption a, .section p a { text-decoration: underline; text-underline-offset: .18em; }
+.notes { margin-top: 1.1rem; font-size: .92rem; }
 .section { border-top: 1px solid hsl(var(--border)); padding-block: clamp(1.8rem, 4vw, 3rem); display: grid; gap: 1rem; scroll-margin-top: 6rem; }
 .section h2 { font-size: clamp(1.68rem, 2.65vw, 2.3rem); letter-spacing: -.045em; line-height: 1.14; font-weight: 600; }
 .section > div { min-width: 0; max-width: 68ch; line-height: 1.7; }

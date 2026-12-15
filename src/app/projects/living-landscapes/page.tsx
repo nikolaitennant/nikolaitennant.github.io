@@ -24,7 +24,7 @@ export default function LivingLandscapesPage() {
           {release ? (
             <div className="hero-actions">
               <a className="hero-primary" href={release.url}><Download size={16} aria-hidden="true" /> Download for Mac</a>
-              <a className="hero-secondary" href={release.notes}>Release notes <ArrowUpRight size={15} aria-hidden="true" /></a>
+              <a className="hero-secondary" href={release.notes}>Get it on GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
             </div>
           ) : <p className={styles.availability}>{landscapeAvailability}</p>}
           <p className={styles.system}>
@@ -75,7 +75,8 @@ export default function LivingLandscapesPage() {
       <section className={styles.section} aria-labelledby="installation">
         <h2 id="installation">{release ? "Install and update" : "App updates"}</h2>
         <div>
-          {release && <p>{release.file.endsWith(".zip") ? "Unzip the download, then move Living Landscapes to Applications." : "Open the disk image and drag Living Landscapes into Applications."} Open the app and look for the mountains in the menu bar. Apple has notarised this Developer ID–signed release.</p>}
+          {release && <p>Choose <strong>Download for Mac</strong> above or select <strong>{release.file}</strong> under Assets on <a href={release.notes}>GitHub Releases</a>. Both links give you the same signed, Apple-notarised app.</p>}
+          {release && <p>{release.file.endsWith(".zip") ? "Unzip the download, then move Living Landscapes to Applications." : "Open the disk image and drag Living Landscapes into Applications."} Open the app and look for the mountains in the menu bar.</p>}
           <p>{landscapeUpdates}</p>
           {release && <details><summary>How do I update an older version?</summary>
             <p>On version 1.1 or later, select the mountains in the menu bar, open the guide with <strong>?</strong> and choose <strong>Check for updates</strong>. On version 1.0, quit the app and install the latest download once to enable future updates.</p>
@@ -83,6 +84,7 @@ export default function LivingLandscapesPage() {
           {release && <details><summary>Verify the download</summary>
             <p>Compare the SHA-256 checksum of {release.file} with this value.</p><code>{release.sha256}</code>
           </details>}
+          {release && <p className={styles.notes}><a href={release.notes}>Release notes for version {release.version}</a></p>}
           <Link className="hero-secondary mt-3" href="/contact/">Contact Nikolai for support <ArrowUpRight size={15} aria-hidden="true" /></Link>
         </div>
       </section>

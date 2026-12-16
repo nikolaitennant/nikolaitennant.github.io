@@ -28,7 +28,7 @@ const senid = entry("SenID · MSc research on cellular senescence", "Jan 2023 �
 const landscape = entry("Living Landscapes · macOS", "Dec 2026 – Present", "https://nikolaitennant.com/projects/living-landscapes/");
 const rag = entry("RAG Scholar · Web and iOS", "Jun 2025 – Present", ragScholar.reader);
 const impact = "Led customer profiling projects that generated over £829,000 in measured business value.";
-const scale = "We processed 600 companies in one weekend. Manual validation alone had taken three weeks for the same volume.";
+const assetSystem = "Built AlphaX’s asset-location system, which processed 600 companies in a single weekend. Manual validation alone had previously taken three weeks for the same number.";
 const hackathon = "Our team placed second at Brown’s deep learning hackathon, which drew over 225 participants.";
 const ragResult = "I tested the app on 12 held-out questions about MIT course readings. It gave 10 correct, cited answers and flagged both unanswerable questions.";
 const course = education[0].coursework.join(", ");
@@ -50,25 +50,25 @@ const fellowship = "<b>Data Science Fellow (2021)</b> &nbsp; Developed a computi
 
 const ai = [
   header,
-  intro("At AlphaX, I build AI agents that map mines and factories for investors. At Brown, I developed TimeFlies, a neural network that predicts a fruit fly’s age group from gene expression in a single nucleus."),
+  intro("At AlphaX, I build the multi-agent orchestration layer that helps investors map companies’ physical operations. Previously, I was a Research Engineer at dunnhumby. At Brown, I developed the neural network behind TimeFlies."),
   heading("Work Experience"),
   alphaX,
   bullets(
-    "Designed and built a production multi-agent system that reads company filings, links subsidiaries to parent companies through probabilistic entity resolution and verifies site locations against satellite imagery.",
-    "Built cloud services with our platform engineer to run investigations in parallel. Analysts use the review platform to check the evidence, and we use it to benchmark new versions before release.",
-    scale,
-    "Help process monthly files in BigQuery on Google Cloud and deliver the data to financial institutions.",
+    assetSystem,
+    "Developed the multi-agent orchestration layer and tools for company profiling, site extraction, probabilistic entity resolution, asset classification, geocoding and deduplication.",
+    "Built geospatial tools to validate sites against satellite imagery and coverage tools to flag missing sites.",
+    "Co-developed the review and delivery platform. Help prepare monthly data deliveries across AlphaX’s products.",
   ),
   dh,
   bullets(
-    "Maintained PySpark pipelines and CI/CD jobs. Built reusable validation checks for pandas and PySpark.",
-    "Wrote and tested rules that helped large language models (LLMs) explain changes in retail sales.",
+    "Built a validation framework for pandas and PySpark. Maintained PySpark pipelines and CI/CD jobs.",
+    "Wrote and tested rules for an LLM reporting system to quantify how average item prices affected sales.",
   ),
   associate,
   bullets(
-    "Adapted grocery assortment models to help Tesco Mobile choose which handsets to stock in each shop. Used embeddings from an autoencoder trained on data from five million customers.",
+    "Rebuilt grocery assortment logic for Tesco Mobile. Restructured data from five million customers and used an autoencoder to generate embeddings, a key new input to the composite handset substitution score.",
     impact,
-    "Co-wrote and tested a Python package to predict how changes to a product range affect sales and profit.",
+    "Co-developed and tested a Python package to predict how product range changes affect sales and profit.",
   ),
   heading("Publications &amp; Research"),
   lab,
@@ -84,7 +84,7 @@ const ai = [
   brown, masters, ba, detail(fellowship),
   heading("Projects"),
   landscape,
-  bullets("Released a Swift app that follows local daylight across 109 landscapes. Its Metal renderer uses Core ML depth maps to cast moving shadows across a single photograph."),
+  bullets("Built and released a Swift app that relights 109 landscapes and users’ own photos and films. Wrote a Metal renderer that uses Core ML depth estimates to cast moving shadows from a single photograph."),
   rag,
   bullets("Built a React and SwiftUI app with keyword and vector search and automated quotation checks. On 12 held-out questions about MIT readings, it gave 10 correct, cited answers and flagged both unanswerable questions."),
   heading("Technical Skills"),
@@ -113,29 +113,31 @@ const microscopy = [
 const engineering = [
   alphaX,
   bullets(
-    "Designed and built a production system of AI agents that find mines, factories and other sites operated by companies in investment portfolios. Wrote the orchestration code that assigns tasks and sends agents back to investigate gaps in coverage.",
-    "Developed tools to search filings, link subsidiaries to parent companies through probabilistic entity resolution and verify locations against satellite imagery.",
-    "Our platform engineer and I built cloud services to run investigations in parallel, review evidence and benchmark releases. " + scale,
-    "Help process monthly files in BigQuery on Google Cloud and deliver the data to financial institutions.",
+    assetSystem,
+    "Developed multi-agent orchestration to map companies’ physical operations, with tools for company profiling, extraction, probabilistic entity resolution, classification, geocoding and deduplication.",
+    "Built geospatial tools to verify locations against map data and satellite imagery, cross-source checks for site status and coverage tools to flag missing sites by region and asset type.",
+    "Co-developed the review and delivery platform with our platform engineer.",
+    "Use BigQuery to help prepare monthly data deliveries across AlphaX’s products for financial institutions.",
   ),
   dh,
   bullets(
     "Promoted after rotations in applied data science and data engineering. Maintained PySpark pipelines and CI/CD jobs on the Data Science Engineering team and trained colleagues in Python and PySpark.",
     "Built a validation framework for pandas and PySpark. Each module could add its own rules to standard checks for missing values, duplicates and row counts.",
-    "Wrote and tested rules for a reporting tool that uses large language models (LLMs) to explain changes in sales. One rule measured how much of a decline came from a lower average price per item.",
+    "Developed and tested sales analysis rules for a system combining a rules engine and large language models (LLMs). One rule quantified the impact of a lower average price per item on sales.",
   ),
   associate,
   bullets(
-    "Adapted grocery assortment models to help Tesco Mobile decide which handsets to stock in each shop. Repeat purchases were rare, so I used customer embeddings from an autoencoder trained on data from five million customers.",
+    "Rebuilt grocery assortment logic to select handsets for Tesco Mobile shops. With years between purchases, we had little evidence of which phones shoppers would buy in place of one another.",
+    "Restructured data from five million customers and used an autoencoder to derive customer embeddings. I rebuilt the composite handset substitution score with these embeddings as a key new input.",
     impact,
-    "Restructured research code and co-developed a Python package to estimate how changes in a product range affect sales and profit. Worked on data processing, impact calculations and automated testing.",
+    "Co-developed a Python package to estimate how changes to a product range affect sales and profit. Wrote automated tests for the full workflow.",
     "Moved a product ranking algorithm out of an API into a Python module and became its main maintainer.",
   ),
 ];
 const ongoing = "Several genes that helped TimeFlies predict age also showed altered activity in neurons from fly models of Alzheimer’s disease. We are testing whether the model assigns these cells to an older or younger age group than the fly’s actual age.";
 const research = [
   header,
-  intro("I build and evaluate AI agents at AlphaX. At Brown, I developed TimeFlies to study how ageing differs between male and female fruit flies. I still maintain the Python package."),
+  intro("I designed the multi-agent orchestration behind AlphaX’s asset-location system. I was previously a Research Engineer at dunnhumby. At Brown, I developed TimeFlies to study how ageing differs between male and female fruit flies. I still maintain the Python package."),
   heading("Research Experience"),
   ...timeflies,
   ...microscopy,
@@ -156,7 +158,7 @@ const research = [
     ragResult,
   ),
   landscape,
-  bullets("Released a Swift app that follows local daylight across 109 landscapes. The Metal renderer uses Core ML depth maps to cast moving shadows on photos."),
+  bullets("Built a Swift app that relights 109 landscapes. For the Namib dunes, I used SegFormer to isolate the sky, Depth Anything V2 to estimate terrain and a Metal shader to cast moving shadows."),
   heading("Technical Skills"),
   list(skills),
 ];
@@ -192,11 +194,11 @@ const academic = [
   detail(link("https://nikolaitennant.com/reports/airbnb/")),
   heading("Industry Experience"),
   alphaX,
-  detail("Built a multi-agent system to identify operating sites from company filings and verify their locations against satellite imagery. Our platform engineer and I developed tools for analysts to review evidence and benchmark new versions."),
+  detail("Built AlphaX’s asset-location system to map companies’ physical operations. Developed the multi-agent orchestration layer and tools for probabilistic entity resolution, classification, geocoding and deduplication. My geospatial tools verify sites against satellite imagery. Coverage checks guide further searches."),
   dh,
-  detail("Developed data quality checks for retail analytics and tested rules for explaining sales changes with large language models. Trained colleagues in Python and PySpark."),
+  detail("Built a validation framework for pandas and PySpark. Developed and tested rules to quantify the effect of price changes on sales for a reporting system that used large language models."),
   associate,
-  detail("Adapted grocery assortment models for Tesco Mobile. Used embeddings from an autoencoder trained on data from five million customers to help select handsets for each shop."),
+  detail("Rebuilt grocery assortment logic for Tesco Mobile, where repeat handset purchases were rare. I restructured data from five million customers and used an autoencoder to derive embeddings as a key input to the new composite handset substitution score."),
   heading("Methods and Software"),
   list([
     ["Methods", "Statistical learning, computer vision, convolutional neural networks, SHAP, LIME"],

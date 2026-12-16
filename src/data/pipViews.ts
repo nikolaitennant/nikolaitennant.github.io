@@ -2,7 +2,7 @@ import { landscapeFacts, landscapePage, landscapePreview } from "./landscapeFact
 import { portfolioNotes, type PortfolioLink } from "./ghostNotes";
 import { mineSites } from "./mineSites";
 import { pipMedia } from "./pipMedia";
-import { brownFellowship, education, experience, publication, senidResearch } from "./portfolio";
+import { brownFellowship, dataFluency, education, experience, publication, senidResearch } from "./portfolio";
 import { projectReports } from "./reports";
 import { demoClasses, demoImage, demoScreenInfo, demoScreens, demoViewId, type DemoClass } from "./ragScholarDemo";
 
@@ -43,7 +43,7 @@ for (const role of experience) {
   const note = role.id === "naturealpha" ? "alphax" : role.id === "singh-lab" ? "timeflies" : "dunnhumby";
   const description = "study" in role && role.study
     ? ["Applied data science rotation.", role.description, role.study.problem, role.study.method, role.profiling, "Data engineering rotation.", ...role.highlights.map(item => item.text)].join(" ")
-    : role.description;
+    : role.story ? [role.description, ...role.story].join(" ") : role.description;
   detail(role.id, note, role.title + " at " + role.company, role.period + ". " + role.company + " " + role.companyContext + " " + description, "/experience/#" + role.id);
 }
 for (const report of projectReports) {
@@ -61,7 +61,7 @@ education.forEach((degree, i) => {
   const id = i === 0 ? "brown-masters" : "brown-history";
   const facts = [degree.period + ".", "Degree awarded in " + degree.awarded + ".", degree.academicRecord + ".", "Coursework included " + degree.coursework.join(", ") + "."];
   if (i === 0) facts.push("During his MSc at Brown, Nikolai developed the image classifiers for SenID.", senidResearch.credits);
-  else facts.push("His History concentration focused on the Russian Revolution and the emergence of the Soviet Union.", brownFellowship.selection, brownFellowship.contribution);
+  else facts.push("His History concentration focused on the Russian Revolution and the emergence of the Soviet Union.", "Brown offers certificates in place of minors.", dataFluency.requirements, brownFellowship.selection, brownFellowship.contribution);
   detail(id, "education", degree.degree + " at Brown", facts.join(" "), "/experience/#" + id);
 });
 for (const site of mineSites) {

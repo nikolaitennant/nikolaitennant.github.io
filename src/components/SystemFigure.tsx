@@ -1,5 +1,5 @@
-const label = "Very simplified view of the system. A company goes to extraction agents, then to validation agents, then to analyst approval and delivery. Validation can send a company back to extraction.";
-const steps = ["Company", "Extraction agents", "Validation agents", "Approval and delivery"];
+const label = "Very simplified view of the system. A company goes to extraction agents, then to validation agents, then to delivery. Gaps in coverage trigger further searches by extraction agents.";
+const steps = ["Company", "Extraction agents", "Validation agents", "Delivery"];
 
 export default function SystemFigure() {
   const across = [[116, 34], [144, 34], [116, 55], [144, 55]];
@@ -21,7 +21,7 @@ export default function SystemFigure() {
           <path d="M127 22l3 4 3-4" />
         </g>
         <g fill="currentColor" fontSize="9.4" textAnchor="middle">
-          <text x="177.5" y="9" fontSize="8">sent back</text>
+          <text x="177.5" y="9" fontSize="8">coverage gaps</text>
           {[40, 130, 225, 316].map((x, i) => <text key={x} x={x} y="80">{steps[i]}</text>)}
         </g>
       </svg>
@@ -40,7 +40,7 @@ export default function SystemFigure() {
           <path d="M22 92l-5 .5M22 92l-1.3 4.8" />
         </g>
         <g fill="currentColor" fontSize="9.4">
-          <text x="7" y="123" fontSize="8" textAnchor="middle" transform="rotate(-90 7 123)">sent back</text>
+          <text x="7" y="123" fontSize="8" textAnchor="middle" transform="rotate(-90 7 123)">coverage gaps</text>
           {[27, 91, 155, 219].map((y, i) => <text key={y} x="70" y={y}>{steps[i]}</text>)}
         </g>
       </svg>

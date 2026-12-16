@@ -41,7 +41,38 @@ test("Pip distinguishes Brown fellowship selection from the Data Fluency certifi
   assert.equal(entry.id, "education");
   assert.match(entry.summary, /applied separately.*Data Science Fellows.*2021/);
   assert.match(entry.details, /Dr Karianne Bergen/);
+  assert.match(entry.details, /certificates in place of minors/);
+  assert.match(entry.details, /computing, data science and data ethics/);
+  assert.match(pipView("brown-history").fact, /certificates in place of minors/);
   assert.match(pipView("brown-history").fact, /independent of his Undergraduate Certificate in Data Fluency/);
+});
+
+test("Pip attributes AlphaX validation to agents", () => {
+  const { notesForQuestion } = require(join(compiled, "src/data/ghostNotes.js"));
+  const [role] = notesForQuestion("How does AlphaX validate assets?", []);
+  assert.equal(role.id, "alphax");
+  assert.match(role.summary, /multi-agent orchestration/);
+  assert.match(role.summary, /Validation agents check the results.*geospatial tools.*satellite imagery/);
+  assert.match(role.summary, /Coverage tools.*region and asset type/);
+  assert.match(role.summary, /several AlphaX products for monthly delivery/);
+  assert.doesNotMatch(role.summary + role.details, /built the databases/i);
+  assert.doesNotMatch(role.summary + role.details, /\banalysts?\b/i);
+});
+
+test("Pip keeps the AlphaX result and its manual validation baseline in both lookup paths", async () => {
+  for (const [name, args] of [["lookup_portfolio", { ids: ["alphax"] }], ["read_current_section", {}]]) {
+    const steps = [];
+    await runPipTurn({
+      question: "How many companies did the AlphaX system process in one weekend?",
+      page: "/experience/", scope: "naturealpha", history: [],
+    }, async step => {
+      steps.push(step);
+      return steps.length === 1 ? { text: "", calls: [{ name, arguments: JSON.stringify(args) }] } : { text: "Model output", calls: [] };
+    });
+    const [evidence] = JSON.parse(steps[1].input.split("\nPublished tool results\n")[1]);
+    const facts = evidence.facts ?? evidence.summary + " " + evidence.details;
+    assert.match(facts, /600 companies in a single weekend\. Manual validation alone .*three weeks/, name);
+  }
 });
 
 test("Pip can look up the handset research separately from profiling and impact prediction", async () => {
@@ -70,7 +101,7 @@ test("Pip can look up the handset research separately from profiling and impact 
     if (steps.length === 1) return { text: "", calls: [{ name: "lookup_portfolio", arguments: JSON.stringify({ ids: ["tesco-mobile"] }) }] };
     return { text: "The model used customer embeddings.", calls: [] };
   });
-  for (const fact of [/limited space/, /repeat purchases/, /grocery assortment/, /five million customers/, /one input/])
+  for (const fact of [/limited space/, /repeat purchases/, /rebuilt the grocery assortment logic/, /composite substitution score/, /five million customers/, /one input/])
     assert.match(steps[1].input, fact);
   assert.equal(reply.references[0].href, "/experience/#dunnhumby-associate");
 });

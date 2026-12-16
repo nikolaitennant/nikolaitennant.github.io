@@ -1743,6 +1743,15 @@ html:not(.dark) .ghost-guide { --guide-ink: #4e4c36; --guide-bubble: #e7dfcc; --
 .cv-citation { margin-block: .7rem; }
 .cv-evidence { display: inline-block; margin-top: .6rem; font-size: .87rem; }
 @media (min-width: 700px) { .cv-entry { grid-template-columns: 11rem minmax(0,1fr); } }
+.web-cv .cv-job { row-gap: .65rem; padding-block: 1rem; }
+.web-cv .cv-job + .cv-job { border-top: 1px solid hsl(var(--border)); }
+.web-cv .cv-job ul { margin-top: .65rem; }
+.web-cv .cv-job li + li { margin-top: .55rem; }
+.web-cv .cv-job .cv-stages { list-style: circle; padding-left: 1.1rem; margin-top: .45rem; }
+.web-cv .cv-stages strong { font-weight: 620; margin-right: .35em; }
+@media (min-width: 700px) {
+  .web-cv .cv-job { grid-template-columns: clamp(12rem, 22vw, 14rem) minmax(0, 1fr); }
+}
 @media print {
   .companion-position { display: none; }
   body:has(.web-cv) { background: white; color: #111; }

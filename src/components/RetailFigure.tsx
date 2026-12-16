@@ -2,7 +2,7 @@ export default function RetailFigure() {
   const inputs = [17, 27, 37, 47, 57], hidden = [24, 37, 50];
   return (
     <figure className="retail-figure" data-pip-view="tesco-mobile">
-      <svg viewBox="-8 0 408 90" role="img" aria-label="An autoencoder learned embeddings from five million customers’ data. With few repeat purchases to learn from, the assortment model used those embeddings as one input to help select a range of phones for limited shop space.">
+      <svg viewBox="-8 0 408 90" role="img" aria-label="An autoencoder learned embeddings from five million customers’ data. Those embeddings were one input to the composite substitution score used to select a range of phones for each shop.">
         <g fill="none" stroke="currentColor" strokeWidth="1.1">
           {[19, 29, 39, 49].map(y => <path key={y} d={`M12 ${y}h38m4 0h13`} />)}
           <path d="M76 37h23m-4-3 4 3-4 3M207 37h23m-4-3 4 3-4 3M286 37h23m-4-3 4 3-4 3" />
@@ -12,7 +12,7 @@ export default function RetailFigure() {
           <path d="M252 37h12M258 31v12" opacity=".48" />
           {[323, 347, 371].map((x,i) => <g key={x}><rect x={x} y={18+i*2} width={18+i} height={35-i*2} rx="2.2" /><path d={`M${x+6} ${22+i*2}h6`}/></g>)}
         </g>
-        <g fill="currentColor" fontSize="9.4" textAnchor="middle"><text x="39" y="77">Customer data (5M)</text><text x="155" y="77">Autoencoder embeddings</text><text x="258" y="77">Assortment logic</text><text x="356" y="77">Handset range</text></g>
+        <g fill="currentColor" fontSize="9.4" textAnchor="middle"><text x="39" y="77">Customer data (5M)</text><text x="155" y="77">Autoencoder embeddings</text><text x="258" y="77">Substitution score</text><text x="356" y="77">Handset range</text></g>
       </svg>
     </figure>
   );

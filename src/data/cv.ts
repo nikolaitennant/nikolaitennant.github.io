@@ -1,7 +1,7 @@
 import { landscapePage } from "./landscapeFacts";
 import { education, experience, livingLandscapes, personalInfo, programmingLanguages, publication, ragScholar, researchProfileLinks, senidResearch, skillAreas } from "./portfolio";
 
-export const cvProfile = "I build AI agents at AlphaX to help investors find the mines, factories and other sites that companies operate. At Brown, I developed the neural network behind TimeFlies. Ananya Pavuluri and I are co-first authors of the study, published in Scientific Reports.";
+export const cvProfile = "At AlphaX, I build the multi-agent orchestration layer that helps investors map companies’ physical operations. Previously, I was a Research Engineer on dunnhumby’s Data Science Engineering team. At Brown, I developed the neural network behind TimeFlies. Ananya Pavuluri and I are co-first authors of the study in Scientific Reports.";
 
 export const cvLinkGroups = [
   {
@@ -14,32 +14,50 @@ export const cvLinkGroups = [
   { label: "Research profiles", links: researchProfileLinks },
 ];
 
-const responsibilities: Record<string, string[]> = {
-  naturealpha: [
-    "Designed and built the multi-agent system that maps where companies operate. I wrote the code that divides the work among agents and sends them back to look for sites they may have missed.",
-    "Built tools to search company filings, link local subsidiaries to parent companies using probabilistic entity resolution and check site locations against satellite imagery.",
-    "Our platform engineer and I built the cloud services that run investigations in parallel. Analysts use the review platform to check the evidence, and we use it to benchmark new versions before release.",
-    "We processed 600 companies in a weekend. Manual validation alone had taken a team three weeks for the same number.",
-    "Help process monthly files in BigQuery on Google Cloud, deliver data to financial institutions and work on individual client requests.",
-  ],
-  dunnhumby: [
-    "Promoted to Research Engineer in March 2025 after rotations in applied data science and data engineering.",
-    "Maintained PySpark pipelines and CI/CD jobs for retail analytics on the Data Science Engineering team within Customer Decision Sciences.",
-    "Built a reusable framework to validate outputs across retail analytics modules. It combined shared checks with rules specific to each module and supported pandas and PySpark DataFrames.",
-    "Wrote and tested rules for a reporting system that uses large language models (LLMs) to explain changes in sales. One rule measured how much of a decline came from a fall in the average price per item.",
-    "Built modules for cost modelling and product ranking. Trained new colleagues in Python and PySpark.",
-  ],
-  "dunnhumby-associate": [
-    "Adapted grocery assortment models to help Tesco Mobile decide which handsets to stock in each shop. Space was limited and few customers bought a second phone. I used embeddings from an autoencoder trained on data from five million customers.",
-    "Led customer profiling projects that generated over £829,000 in measured business value.",
-    "Restructured research code and co-developed a reusable Python package to predict how adding or removing products would affect sales and profit. Contributed to data processing, impact calculations and automated testing.",
-    "Moved a product ranking algorithm from an API into a Python module and became its main maintainer.",
-  ],
+export type CVBullet = string | {
+  text: string;
+  stages: { name: string; description: string }[];
+};
+
+const responsibilities: Record<string, { lead: string; bullets: CVBullet[] }> = {
+  naturealpha: {
+    lead: "I built AlphaX’s asset-location system, which processed 600 companies in a single weekend. Manual validation alone had previously taken three weeks for the same number.",
+    bullets: [
+      {
+        text: "Developed the multi-agent orchestration architecture and specialised tools for three stages of investigation.",
+        stages: [
+          { name: "Discovery and extraction", description: "Company and subsidiary profiling, web and filings research, probabilistic entity resolution, asset classification, geocoding and deduplication." },
+          { name: "Validation", description: "Geospatial analysis, satellite imagery and cross-source verification." },
+          { name: "Coverage", description: "Identifying gaps by region and asset type and directing further searches for missing sites." },
+        ],
+      },
+      "Co-developed the review and delivery platform with our platform engineer.",
+      "Use BigQuery on Google Cloud to help prepare data from several AlphaX products for monthly delivery to financial institutions.",
+    ],
+  },
+  dunnhumby: {
+    lead: "After rotations in applied data science and data engineering, I was promoted to Research Engineer. In Customer Decision Sciences, I built software for cost modelling, product ranking and sales analysis.",
+    bullets: [
+      "Built a validation framework for pandas and PySpark DataFrames. Teams could add their own rules alongside shared checks for missing values, duplicate records and row counts.",
+      "Developed and tested sales analysis rules for our team’s reporting system, which combined a rules engine with large language models (LLMs). One rule quantified how much of a sales decline came from a lower average price per item.",
+      "Maintained PySpark pipelines, updated CI/CD templates across retail analytics modules and trained new colleagues in Python and PySpark.",
+    ],
+  },
+  "dunnhumby-associate": {
+    lead: "I rebuilt dunnhumby’s grocery assortment logic to help Tesco Mobile choose which phones to stock in each shop. Customers can go years between phones, so we had few repeat purchases to work from.",
+    bullets: [
+      "Restructured data from five million customers and used an autoencoder to derive customer embeddings.",
+      "Redesigned the composite handset substitution score with these embeddings as a key new input. We could then use broader patterns in customer behaviour to estimate which phones shoppers might buy in place of one another.",
+      "Led separate customer profiling projects that generated over £829,000 in measured business value.",
+      "Co-developed a Python package to predict how adding or removing products affects sales and profit. I restructured the research code, contributed to the impact calculations and wrote automated tests for the full workflow.",
+      "Moved the product ranking algorithm out of an API into a standalone Python module and became its main maintainer.",
+    ],
+  },
 };
 
 export const cvExperience = experience
   .filter(role => role.id in responsibilities)
-  .map(role => ({ ...role, bullets: responsibilities[role.id] }));
+  .map(role => ({ ...role, ...responsibilities[role.id] }));
 
 const labAppointment = experience.find(role => role.id === "singh-lab")!;
 export const cvResearch = {
@@ -80,11 +98,11 @@ export const cvProjects = [
     description: "macOS wallpaper app",
     credit: "December 2026 – Present",
     bullets: [
-      "Built and released a Swift app that adjusts wallpaper lighting to local daylight. Users can choose from 109 landscapes or import their own photos and films.",
-      "Wrote a Metal renderer that uses depth maps generated by Core ML to cast moving shadows across a single photograph as the sun changes position.",
+      "Built and released a native macOS app in Swift that relights 109 landscapes and users’ own photos and films to match local daylight. Core ML can estimate depth from a single photo on the Mac.",
+      "Wrote a Metal renderer that casts moving shadows across a photograph. For the Namib dunes, I used SegFormer to separate sky from sand and Depth Anything V2 to estimate the terrain. The shader uses horizon angles I calculated in 12 directions to determine when sunlight reaches each point on the dunes.",
     ],
     href: landscapePage,
-    linkLabel: "Explore Living Landscapes",
+    linkLabel: "Try the daylight preview",
     address: "nikolaitennant.com/projects/living-landscapes/",
   },
   {

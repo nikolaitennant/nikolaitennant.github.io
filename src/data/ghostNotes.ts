@@ -1,5 +1,5 @@
 import { landscapeFacts, landscapePage, landscapePreview } from "./landscapeFacts";
-import { airbnb, brownFellowship, cityStudy, earendil, education, experience, flowStudio, handsetStudy, personalInfo, premierLeague, programmingLanguages, publication, ragScholar, senidResearch, skillAreas } from "./portfolio";
+import { airbnb, alphaXResult, brownFellowship, cityStudy, dataFluency, earendil, education, experience, flowStudio, handsetStudy, personalInfo, premierLeague, programmingLanguages, publication, ragScholar, senidResearch, skillAreas } from "./portfolio";
 import { mineSites } from "./mineSites";
 
 export type PortfolioLink = { href: string; label: string };
@@ -24,16 +24,16 @@ export const alphaMethodology = { href: "https://alphax.ai/asset-location-data.h
 const publicMethod = "AlphaX’s public methodology starts with the corporate group, combines sector registries with web research, adds location and asset information, checks coverage and verifies coordinates. The company describes both statistical deduplication and spatial plausibility checks.";
 const currentRole: Note = {
   id: "alphax",
-  match: /\b(alpha\s?x|nature\s?alpha|ald|geospatial|asset(?:s| intelligence)?|hedge funds?|financial institutions?|institutional investors?|current role|facilit(?:y|ies)|entity (?:resolution|matching)|(?:statistical|probabilistic) (?:record )?matching|web scraping)\b/i,
+  match: /\b(alpha\s?x|nature\s?alpha|ald|geospatial|coverage gaps|satellite imagery|asset(?:s| intelligence)?|hedge funds?|financial institutions?|institutional investors?|current role|facilit(?:y|ies)|entity (?:resolution|matching)|(?:statistical|probabilistic) (?:record )?matching|web scraping)\b/i,
   reference: { href: "/experience/#naturealpha", label: "My role at AlphaX (NatureAlpha)" },
-  summary: "Nikolai is an AI engineer with a research background. His current focus at AlphaX is asset-location data (ALD), one part of the company’s wider nature, climate and geopolitical risk platform for investors. He designed and built the multi-agent system that extracts and validates that data. Its agents work with tools he wrote to profile a company and its subsidiaries, research its websites and filings, match what they find against registries and map databases, classify and geocode each asset and remove duplicates. A second set of agents validates every file before an analyst sees it. With the platform engineer he built the review and delivery platform and cloud services that run many companies in parallel. Financial institutions use the resulting data to link holdings to operating sites.",
+  summary: "Nikolai is an AI Engineer at AlphaX (NatureAlpha). His current focus is asset-location data (ALD), part of the company’s wider nature, climate and geopolitical risk work for investors. He built the asset-location system and wrote the multi-agent orchestration code. " + alphaXResult + " He developed tools for company and subsidiary profiling, web and filings research, probabilistic entity resolution, classification, geocoding and deduplication. Validation agents check the results with geospatial tools, map data, satellite imagery and cross-source verification. Coverage tools flag gaps by region and asset type and trigger further searches for missing sites. He co-developed the review and delivery platform with the platform engineer. He also uses BigQuery on Google Cloud to help prepare data from several AlphaX products for monthly delivery to financial institutions.",
   details: roleFacts(experience[0]) + " " + publicMethod,
 };
 const tescoMobile: Note = {
   id: "tesco-mobile",
-  match: /\b(tesco|handsets?|auto[- ]?encoders?|grocery|groceries|repeat purchases?|assortment(?! impact)|in-store phones?|phone range)\b/i,
+  match: /\b(tesco|handsets?|substitution score|auto[- ]?encoders?|grocery|groceries|repeat purchases?|assortment(?! impact)|in-store phones?|phone range)\b/i,
   reference: { href: "/experience/#dunnhumby-associate", label: "Tesco Mobile handset assortment at dunnhumby" },
-  summary: "Nikolai’s main project during his applied data science rotation at dunnhumby was adapting grocery assortment models for Tesco Mobile. Each shop had limited space. Customers could go years between phones, so there were few repeat purchases to learn from. Autoencoder embeddings learned from data on five million customers were one input to the handset selection model.",
+  summary: "Nikolai rebuilt the grocery assortment logic for Tesco Mobile. Each shop had limited space, and repeat purchases were rare. He reconstructed the composite substitution score for handsets. Customer embeddings from an autoencoder trained on data from five million customers were one input to that score.",
   details: [handsetStudy.problem, handsetStudy.method].join(" "),
 };
 const retailRoles = experience.filter(role => role.company === "dunnhumby").map(roleFacts).join("\n");
@@ -43,7 +43,7 @@ const pastRoles: Note = {
   id: "dunnhumby",
   match: /\b(dunnhumby|829k|829,?000|5m|rotations?|promotion|promoted|reporting|customer profiling|product ranking|range planning|impact prediction|assortment impact|previous role|module outputs?|validation framework|pandas|pyspark)\b/i,
   reference: { href: "/experience/#dunnhumby", label: "The dunnhumby roles" },
-  summary: "Nikolai was a Research Engineer on dunnhumby’s Data Science Engineering team within Customer Decision Sciences from March 2025 to January 2026. He joined as an Associate Research Engineer in September 2023 and was promoted in March 2025. He completed rotations in applied data science and data engineering. His main applied data science project was adapting grocery assortment models for Tesco Mobile. Separate customer profiling projects he led generated over £829,000 in measured business value. In data engineering, he restructured the original research code and co-developed a reusable Python package with a colleague. He worked on data processing, calculations of how adding or removing products affected sales and profit, and automated tests of the full workflow. As a Research Engineer, he built a reusable framework for validating module outputs, including pandas and PySpark DataFrames.",
+  summary: "Nikolai was a Research Engineer on dunnhumby’s Data Science Engineering team within Customer Decision Sciences from March 2025 to January 2026. He joined as an Associate Research Engineer in September 2023 and was promoted in March 2025. He completed rotations in applied data science and data engineering. His main applied data science project was rebuilding the grocery assortment logic for Tesco Mobile. Separate customer profiling projects he led generated over £829,000 in measured business value. In data engineering, he restructured the original research code and co-developed a reusable Python package with a colleague. He worked on data processing, calculations of how adding or removing products affected sales and profit, and automated tests of the full workflow. As a Research Engineer, he built a reusable framework for validating module outputs, including pandas and PySpark DataFrames.",
   details: [retailRoles, ...retailExamples.map(item => item.text)].join("\n"),
 };
 const research: Note = {
@@ -138,10 +138,10 @@ const ghost: Note = {
 };
 const background: Note = {
   id: "education",
-  match: /\b(education|degrees?|gpa|school|brown|university|studied|graduate|history|msc|data fluency|data science fellows?|fellowships?|karianne bergen)\b/i,
+  match: /\b(education|degrees?|gpa|school|brown|university|studied|graduate|history|msc|data fluency|certificates?|minors?|data science fellows?|fellowships?|karianne bergen)\b/i,
   reference: { href: "/experience/#education", label: "Education at Brown" },
   summary: "Nikolai earned an MSc in Data Science at Brown University (" + education[0].academicRecord + ") after a BA in History and an Undergraduate Certificate in Data Fluency. His history degree focused on the Russian Revolution and the emergence of the Soviet Union. " + brownFellowship.selection,
-  details: [brownFellowship.contribution, senid.summary, ...education.map(e => [e.degree, e.school, e.academicRecord, "Awarded " + e.awarded, e.period, ...e.coursework, ...e.achievements].join(", "))].join("\n"),
+  details: ["Brown offers certificates in place of minors. " + dataFluency.requirements, brownFellowship.contribution, senid.summary, ...education.map(e => [e.degree, e.school, e.academicRecord, "Awarded " + e.awarded, e.period, ...e.coursework, ...e.achievements].join(", "))].join("\n"),
 };
 const methods: Note = {
   id: "orchestration",
@@ -156,8 +156,8 @@ const toolkit: Note = {
   reference: { href: "/experience/#skills", label: "Technical toolkit" },
   summary: [
     "Nikolai’s programming languages include " + programmingLanguages.join(", ") + ".",
-    "At AlphaX he built the multi-agent system that maps company sites, wrote its tools and helps process monthly files in BigQuery on Google Cloud.",
-    "At dunnhumby he maintained PySpark pipelines and CI/CD jobs, built reusable data validation for retail modules and used autoencoder embeddings in Tesco Mobile’s handset assortment model.",
+    "At AlphaX he built the multi-agent system that maps company sites and developed tools for discovery, validation and coverage. He also uses BigQuery on Google Cloud for monthly data deliveries across AlphaX’s products.",
+    "At dunnhumby he maintained PySpark pipelines and CI/CD jobs, built reusable data validation for retail modules and rebuilt Tesco Mobile’s handset substitution score using autoencoder embeddings as one input.",
     "At Brown he used neural networks to study ageing through gene expression and microscopy.",
   ].join(" "),
   // Keep every area in the lookup budget. The project notes hold the longer case studies.

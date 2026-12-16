@@ -1,18 +1,31 @@
 import Link from "next/link";
 import { Download } from "lucide-react";
-import { cvEducation, cvExperience, cvLinkGroups, cvProfile, cvProjects, cvResearch, cvSenID, cvSkills } from "@/data/cv";
+import { type CVBullet, cvEducation, cvExperience, cvLinkGroups, cvProfile, cvProjects, cvResearch, cvSenID, cvSkills } from "@/data/cv";
 import { personalInfo } from "@/data/portfolio";
 import { pageMetadata } from "@/lib/pageMetadata";
 
 export const metadata = pageMetadata(
   "/cv/",
   "CV · Nikolai Tennant | AI Engineer",
-  "Read Nikolai Tennant’s CV or download the AI engineering, research engineering or academic PDF. His work includes AI agents at AlphaX and research on ageing at Brown University.",
+  "Read Nikolai Tennant’s CV or download the AI engineering, research engineering or academic PDF. His work includes multi-agent orchestration at AlphaX and research on ageing at Brown University.",
   "Nikolai Tennant’s CV",
 );
 
-function Bullets({ items }: { items: string[] }) {
-  return <ul>{items.map(item => <li key={item}>{item}</li>)}</ul>;
+function Bullets({ items }: { items: CVBullet[] }) {
+  return (
+    <ul>
+      {items.map(item => typeof item === "string" ? <li key={item}>{item}</li> : (
+        <li key={item.text}>
+          {item.text}
+          <ul className="cv-stages">
+            {item.stages.map(stage => (
+              <li key={stage.name}><strong>{stage.name}</strong> {stage.description}</li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 function CVEntry({ entry }: { entry: (typeof cvProjects)[number] }) {
@@ -63,10 +76,14 @@ export default function CVPage() {
       <section aria-labelledby="cv-experience">
         <h2 id="cv-experience">Professional experience</h2>
         {cvExperience.map(role => (
-          <div className="cv-entry" key={role.id} data-pip-view={role.id}>
-            <p className="cv-date">{role.period}</p>
+          <div className="cv-entry cv-job" key={role.id} data-pip-view={role.id}>
             <div>
-              <h3>{role.title} · {role.company}</h3>
+              <h3>{role.title}</h3>
+              <p>{role.company}</p>
+              <p className="cv-date">{role.period}</p>
+            </div>
+            <div>
+              <p>{role.lead}</p>
               <Bullets items={role.bullets} />
               {role.product && <a className="cv-evidence" href={role.product.href}>{role.product.name}</a>}
             </div>

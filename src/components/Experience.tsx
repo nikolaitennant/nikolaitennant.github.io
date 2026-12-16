@@ -169,7 +169,7 @@ export default function Experience() {
   return <section data-pip-view="career" className="career-path mx-auto max-w-6xl px-5 sm:px-8" id="experience" aria-labelledby="path-heading">
     <header className="path-intro">
       <div className="path-title"><p>Providence <span aria-hidden="true">⟶</span> London</p><h1 id="path-heading">Experience</h1></div>
-      <div className="path-preface"><p>I studied history at Brown University. Since then I’ve built an ageing clock with biologists, adapted grocery models to help Tesco Mobile choose its handset range and built AI that finds where companies operate.</p>
+      <div className="path-preface"><p>I studied history at Brown University. Since then I’ve built an ageing clock with biologists, rebuilt the assortment logic for Tesco Mobile’s handset range and designed a multi-agent system that maps companies’ physical operations.</p>
         <a className="work-link" href="#naturealpha" onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); choose(current, true); }}>My current role at AlphaX <ArrowDown size={15} aria-hidden="true" /></a>
       </div>
       <svg className="path-tide" aria-hidden="true" viewBox="0 0 360 96" preserveAspectRatio="none">

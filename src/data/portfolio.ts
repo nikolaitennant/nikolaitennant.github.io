@@ -11,7 +11,7 @@ export const personalInfo = {
   orcid: "https://orcid.org/0009-0006-0563-2105",
   openAlex: "https://openalex.org/A5114821001",
   semanticScholar: "https://www.semanticscholar.org/author/Nikolai-Tennant/2332751490",
-  bio: "Nikolai is an AI engineer in London. At AlphaX he designed and built the multi-agent system that finds and validates where companies operate, and built the review and delivery platform with the company’s platform engineer. Previously, he was a Research Engineer on dunnhumby’s Data Science Engineering team. His work at dunnhumby included adapting grocery assortment models for Tesco Mobile. He uses machine learning to study the biology of ageing. At Brown he developed SenID’s image classifiers and the neural network behind TimeFlies. He still maintains the research software with the Singh Lab. He and Ananya Pavuluri are co-first authors of the TimeFlies study in Scientific Reports. He also built RAG Scholar, a study app for web, iPhone and iPad, and Living Landscapes, a macOS wallpaper app.",
+  bio: "Nikolai is an AI engineer in London. At AlphaX he designed and built the multi-agent system that maps companies’ physical operations. He and the platform engineer built the infrastructure for running investigations in parallel and benchmarking releases. Previously, he was a Research Engineer on dunnhumby’s Data Science Engineering team. At dunnhumby he rebuilt the grocery assortment logic for Tesco Mobile’s handset range. He uses machine learning to study the biology of ageing. At Brown he developed SenID’s image classifiers and the neural network behind TimeFlies. He still maintains the research software with the Singh Lab. He and Ananya Pavuluri are co-first authors of the TimeFlies study in Scientific Reports. He also built RAG Scholar, a study app for web, iPhone and iPad, and Living Landscapes, a macOS wallpaper app.",
   citizenship: "Dual US/UK citizen",
 };
 
@@ -20,6 +20,12 @@ export const researchProfileLinks = [
   { label: "ORCID", href: personalInfo.orcid },
   { label: "ResearchGate", href: personalInfo.researchGate },
 ];
+
+export const dataFluency = {
+  programme: "https://dsi.brown.edu/academics/undergraduate-programs/certificate-data-fluency",
+  certificates: "https://admission.brown.edu/ask/about-brown",
+  requirements: "The Data Fluency programme combines computing, data science and data ethics with an advanced elective. Students also apply those skills through research, teaching, an internship or work in their main field.",
+};
 
 export const brownFellowship = {
   programme: "https://dsi.brown.edu/academics/undergraduate-programs/data-science-fellows",
@@ -38,9 +44,11 @@ const dunnhumby = {
 };
 
 export const handsetStudy = {
-  problem: "Each shop had space for only a limited range. Our grocery assortment models could learn from what customers bought week after week. Phone purchases can be years apart, so we had very little repeat purchasing to learn from.",
-  method: "I researched how to adapt those models to handset selection. Using an autoencoder trained on data from five million customers, I derived an embedding for each customer. I used those embeddings as one input to the model that helped Tesco Mobile choose its in-store range.",
+  problem: "Each shop had limited space. In grocery, repeat purchases give us clues about which products shoppers would buy in place of one another. Customers can go years between phones, so the inputs we used for groceries told us very little about which handsets were substitutes.",
+  method: "I rebuilt the assortment logic for handsets. That meant redesigning the inputs to the composite substitution score, which estimates how readily a shopper would choose one phone in place of another. Using an autoencoder trained on data from five million customers, I derived an embedding for each customer. These embeddings were one of the main inputs.",
 };
+
+export const alphaXResult = "The system processed 600 companies in a single weekend. Manual validation alone had previously taken three weeks for the same number.";
 
 export const experience = [
   {
@@ -48,16 +56,18 @@ export const experience = [
     title: "AI Engineer",
     company: "AlphaX (NatureAlpha)",
     companyUrl: "https://alphax.ai/about.html",
-    companyContext: "provides nature, climate and geopolitical risk data for investment portfolios through its platform, API and data feeds. The company reports 3.2 million asset locations linked to securities across its platform.",
+    companyContext: "provides asset-level intelligence to institutional investors, helping them assess nature, climate and geopolitical risks across their portfolios. Its platform covers more than 12,000 companies and over eight million geolocated facilities, including 3.2 million locations linked to securities.",
     period: "Jan 2026 – Present",
-    mapSummary: "Built the AI agents that map where companies operate and the tools analysts use to check their findings.",
+    mapSummary: "Multi-agent orchestration and the infrastructure behind AlphaX’s asset-location data.",
     description:
-      "I designed and built the multi-agent system that maps the mines, factories and other sites operated by companies in an investor’s portfolio. It verifies each location and links the site to the right company.",
+      "At AlphaX, I build AI systems that turn fragmented data from multiple sources into structured data products for investors. My current focus is Asset Location Data (ALD), where I designed and built the multi-agent system that discovers, maps and validates companies’ physical operations.",
     story: [
-      "For instance, a fund might hold shares in a mining group while a public registry lists one of its mines under a local subsidiary’s name. The agents check the evidence connecting the subsidiary to the group, classify the mine and locate it on a map. The fund can then see whether the mine is in an area facing water stress.",
-      "I wrote the orchestration code that decides how agents divide an investigation, which tools they use and when to look for missing sites. The system removes duplicate records, and a separate set of agents checks the whole file before an analyst sees it.",
-      "Our platform engineer and I then built the review and delivery system. Analysts use it to check the agents’ findings before the data goes to clients. We also built the cloud services that run investigations in parallel and let us benchmark new versions before release. We processed 600 companies in a weekend. Manual validation alone had taken a team three weeks for the same number.",
-      "I also help process monthly data files in BigQuery on Google Cloud and deliver the results to financial institutions.",
+      "I wrote the orchestration code that determines how agents divide an investigation, which tools they use and when to investigate gaps in coverage. I developed tools for company and subsidiary profiling, web and filings research, probabilistic entity resolution, asset classification, geocoding and deduplication.",
+      "Validation agents use geospatial tools to check locations against map data and satellite imagery. They cross-check sources to verify who operates each site and whether it is still active. Coverage tools flag gaps by region and asset type and direct further searches for missing sites.",
+      "For instance, a fund might hold shares in a mining group while a public registry lists one of its mines under a local subsidiary’s name. Linking the two allows the fund to assess whether its investment is exposed to water stress at that mine.",
+      alphaXResult,
+      "Our platform engineer and I developed the review and delivery platform and the cloud services that run investigations in parallel. We use the platform to benchmark new versions before release.",
+      "I also use BigQuery on Google Cloud to help prepare data from several AlphaX products for monthly delivery to financial institutions.",
     ],
     product: { name: "Read AlphaX’s published methodology", href: "https://alphax.ai/asset-location-data.html#process" },
     technologies: ["Python", "Multi-agent orchestration", "Statistical modelling", "Geospatial validation", "BigQuery", "Google Cloud"],
@@ -82,7 +92,7 @@ export const experience = [
     title: "Associate Research Engineer",
     ...dunnhumby,
     period: "Sep 2023 – Mar 2025",
-    mapSummary: "Adapted grocery assortment models to help Tesco Mobile choose its in-store handset range.",
+    mapSummary: "Rebuilt the assortment logic behind Tesco Mobile’s in-store handset selection.",
     description:
       "My main project was helping Tesco Mobile decide which handsets to stock in each shop.",
     study: handsetStudy,
@@ -91,7 +101,7 @@ export const experience = [
       { label: "Impact prediction", text: "If a shop stops selling a product, how much will shoppers spend on alternatives? I restructured the research code behind that model and then worked with a colleague to turn it into a reusable Python package. I helped develop the code that processed proposed range changes and estimated their impact on sales and profit, then wrote automated tests for the full workflow." },
       { label: "Product ranking", text: "I moved a product ranking algorithm out of an API and into a Python module. I separated data preparation from ranking, became the main maintainer and released new features." },
     ],
-    technologies: ["Python", "SQL", "PySpark", "Autoencoders", "Assortment modelling", "Data pipelines"],
+    technologies: ["Python", "SQL", "PySpark", "Autoencoders", "Assortment logic", "Data pipelines"],
   },
   {
     id: "singh-lab",
@@ -290,19 +300,19 @@ export const programmingLanguages = ["Python", "SQL", "TypeScript", "Swift", "R"
 
 export const skillAreas = [
   { area: "AI systems and retrieval", tools: ["Multi-agent orchestration", "Tool calling", "Agent evaluation", "Retrieval-augmented generation (RAG)", "Model Context Protocol (MCP)", "LangGraph", "LangChain", "FAISS"], work: [
-    { place: "AlphaX", href: "/experience/#naturealpha", text: "I built the tools agents use to locate and verify company sites. I also wrote the orchestration code that sends agents back to investigate gaps in coverage." },
+    { place: "AlphaX", href: "/experience/#naturealpha", text: "I wrote the orchestration code that assigns tasks to extraction and validation agents and sends them back to investigate gaps in coverage." },
     { place: "RAG Scholar", href: "/projects/#rag-scholar", text: "I combined keyword and vector search to find relevant passages, then built checks to verify each quotation against the original text." },
     { place: "Pip", href: "/#pip", text: "The bird on this site uses model tool calls to look up evidence, choose a research figure and guide a visitor through the relevant pages." },
     { place: "dunnhumby", href: "/experience/#dunnhumby", text: "Our team combined a rules engine with large language models to explain changes in retail sales. I wrote and tested rules that identified what drove those changes." },
   ] },
   { area: "Machine learning and evaluation", tools: ["Statistical modelling", "Deep learning", "Computer vision", "Entity resolution", "Geospatial validation", "scikit-learn", "PyTorch", "TensorFlow", "SHAP"], work: [
     { place: "AlphaX", href: "/experience/#naturealpha", text: "I use probabilistic entity resolution to link local operators to corporate groups and geospatial checks to verify site locations." },
-    { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "I used customer embeddings from an autoencoder as one input to Tesco Mobile’s handset assortment model." },
+    { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "For Tesco Mobile, I rebuilt the composite score for handset substitution. Customer embeddings from an autoencoder were one input to that score." },
     { place: "TimeFlies", href: "/research/#contribution", text: "I developed a convolutional neural network to predict a fruit fly’s age group. Ananya Pavuluri and I used SHAP to identify which genes influenced its predictions." },
     { place: "SenID", href: "/research/#senid-results", text: "I trained ResNet50 on images of mouse nuclei and tested whether it could recognise senescence in human cells." },
   ] },
   { area: "Data engineering", tools: ["PySpark", "pandas", "BigQuery", "Databricks", "PostgreSQL", "DuckDB", "Data validation", "Database configuration", "Data lake ingestion", "Catalogue loading"], work: [
-    { place: "AlphaX", href: "/experience/#naturealpha", text: "I built the databases that link each site to its operator and supporting evidence. I also help process the monthly files in BigQuery on Google Cloud." },
+    { place: "AlphaX", href: "/experience/#naturealpha", text: "I use BigQuery on Google Cloud to help prepare data from several AlphaX products for monthly delivery to financial institutions." },
     { place: "dunnhumby", href: "/experience/#dunnhumby", text: "I maintained PySpark pipelines and CI/CD jobs for retail analytics. I built a shared framework so teams could reuse data quality checks across modules and add rules specific to each one." },
     { place: "Singh Lab", href: "/research/#contribution", text: "The TimeFlies pipeline prepares gene-expression data and sets aside the same nuclei for testing each model." },
   ] },

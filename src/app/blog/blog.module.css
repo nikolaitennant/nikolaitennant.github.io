@@ -130,3 +130,5 @@
   .preview { grid-template-columns: 1fr; gap: 1.15rem; }
   .details { font-size: .77rem; column-gap: .65rem; }
 }
+
+.copy pre { overflow-x: auto; background: hsl(var(--muted)); padding: 1rem; margin-block: 1rem; font-size: .86rem; line-height: 1.55; border-radius: .5rem; }

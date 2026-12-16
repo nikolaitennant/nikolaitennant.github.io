@@ -18,9 +18,9 @@ const week = [
   { id: "forest", day: "Wednesday", title: "Dawn in the Pyrenees", duration: 20, timing: "04:00 – 07:00",
     alt: "Sunlight catching the mist between forested slopes in the French Pyrenees.",
     description: "The upper slopes catch the first light while the valley is still in shade. Twenty seconds cover three hours of morning light." },
-  { id: "mara", day: "Thursday", title: "A shadow on the track", duration: 24, timing: "06:00 – 20:00",
-    alt: "The AlphaX logo casting a shadow on a dirt track beside an acacia in the Maasai Mara.",
-    description: "I placed the AlphaX logo on a track in Kenya’s Maasai Mara. Watch its shadow shorten towards noon and stretch out the other way in the afternoon." },
+  { id: "skye", day: "Thursday", title: "A reflection off the Isle of Skye", duration: 24, timing: "18:00 – 21:30",
+    alt: "The blue AlphaX logo centred over the sea beside Neist Point lighthouse on the Isle of Skye.",
+    description: "I centred the AlphaX logo over the water at Neist Point. Watch the reflection ripple just below the letters as the light fades." },
   { id: "acadia", day: "Friday", title: "Evening on the Maine coast", duration: 20, timing: "19:30 – 21:45",
     alt: "Waves breaking against pink granite below a line of pines in Acadia National Park.",
     description: "Watch the last warm light leave the granite at Otter Cliff. The app animates a single photograph of the Maine coast." },
@@ -134,6 +134,13 @@ export function WidgetPreview() {
 export default function LandscapeShowcase({ children }: { children: ReactNode }) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
+  // A link from the download guide or Pip should open the right poster
+  // without fetching either video until the visitor presses Play.
+  useEffect(() => {
+    const day = new URLSearchParams(window.location.search).get("day")?.toLowerCase();
+    const linked = week.findIndex(item => item.day.toLowerCase() === day);
+    if (linked >= 0) setIndex(linked);
+  }, []);
   // Sample the display once. Choose a file on play so a change of refresh
   // rate cannot restart a running clip or fetch a second movie in advance.
   const canPlay120 = useRef(false);
@@ -163,7 +170,13 @@ export default function LandscapeShowcase({ children }: { children: ReactNode })
   const url = media + scene.id + ".mp4";
   function select(day: number) {
     setPlaying(false);
-    setIndex((day + week.length) % week.length);
+    const next = (day + week.length) % week.length;
+    setIndex(next);
+    const address = new URL(window.location.href);
+    if (address.searchParams.has("day")) {
+      address.searchParams.set("day", week[next].day.toLowerCase());
+      window.history.replaceState(window.history.state, "", address);
+    }
   }
   return (
     <>
@@ -250,7 +263,7 @@ export default function LandscapeShowcase({ children }: { children: ReactNode })
             <li><a href="https://commons.wikimedia.org/wiki/File:Tuscan_sunrise_-_Flickr_-_Salvatore_Gerace.jpg">Tuscan sunrise</a> by Salvatore Gerace (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>).</li>
             <li><a href="https://commons.wikimedia.org/wiki/File:View_on_Landmannalaugar_area_from_Laugavegur_2012_panoramic_2.jpg">Landmannalaugar</a> by Borvan53. The original and the relit photograph are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
             <li><a href="https://unsplash.com/photos/2GeemxzkzY8">Pyrenees</a> by Damien Dufour (<a href={app.photoLicenseUrl}>Unsplash License</a>).</li>
-            <li><a href="https://commons.wikimedia.org/wiki/File:Masai_Mara_landscape.jpg">Masai Mara landscape</a> by Byrdyak. The original and the relit landscape are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Isle_of_Skye_-_Neist_Point_Lighthouse_at_sunset_(50666980882).jpg">Neist Point</a> by Sanshiro Kubota (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>).</li>
             <li><a href="https://commons.wikimedia.org/wiki/File:Acadia_National_Park,_Otter_Cliff.jpg">Otter Cliff, Acadia National Park</a> by Matthew Lambert, National Park Service (public domain).</li>
             <li><a href="https://commons.wikimedia.org/wiki/File:Emerald_Bay,_Lake_Tahoe_01.jpg">Emerald Bay</a> by Blake Everett (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>).</li>
             <li><DuneCredit /></li>

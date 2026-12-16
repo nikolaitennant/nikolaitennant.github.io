@@ -20,11 +20,11 @@ function publishedRelease(release: Release | null) {
 
 export const landscapeRelease = publishedRelease(publication.release);
 export const landscapeAvailability = landscapeRelease
-  ? `Free download v${landscapeRelease.version} on the website and GitHub Releases. Developer ID signed, notarised by Apple. Private source.`
+  ? `Free download v${landscapeRelease.version} via site or GitHub Releases. Developer ID signed, notarised by Apple. Private source.`
   : "The interactive preview is available now. The first public Mac download is still in preparation.";
-export const landscapeEditions = "Everyone downloads the same app and updater. Anyone can import their own logo. Verified company accounts also load private artwork and collections.";
+export const landscapeEditions = "Everyone gets the same app and updater. Anyone can import their own logo. Verified company accounts load private artwork and collections.";
 export const landscapeUsage = "Claude/Codex card off by default. Local reads every 15 seconds, providers every five minutes with backoff.";
-export const landscapeSharing = "New accounts start separate. Hand off a reviewed excerpt. Within one tool, sharing history and memory lets you resume. Codex also shares jobs and logs.";
+export const landscapeSharing = "New accounts start separate. Hand off a reviewed excerpt. Resume in the same tool by sharing history and memory. Codex also shares jobs and logs.";
 export const landscapeUpdates = "By default, Sparkle checks for updates at launch, after your Mac wakes and every 30 minutes. You choose when to install.";
 export const landscapePreview = [
   "Import photos and films, trim silent loops. The Tahiti wave uses recorded footage with a 56-second Full wave option.",
@@ -41,5 +41,5 @@ export const landscapeFacts = [
   "Swift, AppKit, SwiftUI. SegFormer maps sky, water and plants. Depth Anything V2 estimates terrain. Metal renders local light and shadows.",
   landscapeUsage, landscapeSharing, landscapeUpdates,
   "Pyrenees slider on Projects. Lake Tahoe, Namib dunes and Isle of Skye day sliders.",
-  "A week on your Mac, seven clips of 20–24s. Mon Tuscany, Tue Iceland sunset, Wed Pyrenees, Thu AlphaX logo shadow in Maasai Mara, Fri Acadia cliffs, Sat imported Lake Tahoe JPEG with depth, Sun moonlit Namib. Weather presets or city forecast. Films get at most clouds.",
+  "A week on your Mac, seven clips (20–24s). Mon Tuscany, Tue Iceland sunset, Wed Pyrenees, Thu centred AlphaX logo and water reflection at Neist Point on Skye, Fri Acadia cliffs, Sat imported Lake Tahoe JPEG with depth, Sun moonlit Namib. Weather presets or city forecast. Films get at most clouds.",
 ].join(" ");

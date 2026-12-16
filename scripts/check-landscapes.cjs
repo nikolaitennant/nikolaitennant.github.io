@@ -36,7 +36,7 @@ async function check(name, origin) {
         assert.doesNotMatch(await root.innerText(), /private pilot|7\.0 preview|still in testing/i);
         assert(links.every(link => link.endsWith("/v" + release.version + "/" + release.file)));
       }
-      const clips = ["tuscany", "iceland", "forest", "mara", "acadia", "tahoe", "namib"];
+      const clips = ["tuscany", "iceland", "forest", "skye", "acadia", "tahoe", "namib"];
       assert.equal(await root.locator('a[href$=".mp4"]').count(), js ? 1 : clips.length);
       assert.equal(videos.length, 0);
       const example = root.locator("#sync");
@@ -130,6 +130,17 @@ async function check(name, origin) {
       // Let local Next prefetches settle before navigating away. WebKit otherwise
       // reports aborted requests from the previous document as access failures.
       await page.waitForLoadState("networkidle");
+      if (js && width === 390) {
+        const before = videos.length;
+        await page.goto(origin + "/projects/living-landscapes/?day=thursday#motion");
+        await root.locator('a[href$="/skye.mp4"]').waitFor();
+        assert.match(await root.locator("#scenes [aria-live]").innerText(), /Thursday.*Isle of Skye/is);
+        await root.getByRole("button", { name: "Next day" }).click();
+        await root.locator('a[href$="/acadia.mp4"]').waitFor();
+        assert.equal(new URL(page.url()).searchParams.get("day"), "friday");
+        assert.equal(videos.length, before, "A day link should load only the poster");
+        await page.waitForLoadState("networkidle");
+      }
       await page.goto(origin + "/projects/living-landscapes/privacy/");
       await page.getByRole("heading", { name: "Privacy policy", exact: true }).waitFor();
       assert.equal(await size(), 0, name + " privacy overflow at " + width);

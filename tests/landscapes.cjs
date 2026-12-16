@@ -19,12 +19,13 @@ test("the three daylight studies and sample Settings views have local WebP rende
   for (const time of ["0330", "0400", "0430", "0500", "0900", "1200", "1500", "2105", "2115", "2130", "2200", "2300"]) {
     check(`dunes/${time}.webp`);
   }
+  for (const scene of ["tahoe", "dunes"]) check(`preview/${scene}-alphax.webp`);
   for (const style of ["glass", "light", "dark"]) check(`preview/settings-${style}.webp`);
 });
 
 test("each day has a poster, thumbnail and complete 60 and 120 fps films", () => {
   const week = join(__dirname, "../public/projects/living-landscapes/week");
-  for (const id of ["tuscany", "iceland", "forest", "mara", "acadia", "tahoe", "namib"]) {
+  for (const id of ["tuscany", "iceland", "forest", "skye", "acadia", "tahoe", "namib"]) {
     for (const name of [id + ".jpg", id + "-small.jpg"]) {
       assert.equal(readFileSync(join(week, name)).readUInt16BE(), 0xffd8, name);
     }
@@ -40,7 +41,7 @@ test("each day has a poster, thumbnail and complete 60 and 120 fps films", () =>
       const stts = clip.indexOf("stts");
       assert(stts > 0 && clip.readUInt32BE(stts + 8) === 1, name);
       const seconds = clip.readUInt32BE(stts + 12) * clip.readUInt32BE(stts + 16) / clip.readUInt32BE(mdhd + 16);
-      assert.equal(seconds, ["mara", "tahoe"].includes(id) ? 24 : 20, name);
+      assert.equal(seconds, ["skye", "tahoe"].includes(id) ? 24 : 20, name);
       assert.equal(clip.readUInt32BE(stsz + 12), seconds * fps, name);
     }
   }

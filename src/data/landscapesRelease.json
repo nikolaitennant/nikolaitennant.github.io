@@ -1,9 +1,9 @@
 {
   "release": {
-    "version": "7.0",
-    "build": 78,
+    "version": "7.1",
+    "build": 79,
     "file": "Living-Landscapes.zip",
-    "bytes": 192978262,
-    "sha256": "84355f9f427be64d2bbb904d5c1cb89cccc6ab88901dec99f9ba727baaa94bb2"
+    "bytes": 193007836,
+    "sha256": "48ec8bf029994ae68854b241d7ce4a2e383d80f850807fb2453ccd6e83351e21"
   }
 }

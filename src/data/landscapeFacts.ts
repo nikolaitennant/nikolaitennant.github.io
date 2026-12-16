@@ -27,7 +27,7 @@ export const landscapeUsage = "Claude/Codex card off by default. Local reads eve
 export const landscapeSharing = "New accounts start separate. Hand off a reviewed excerpt. Resume in the same tool by sharing history and memory. Codex also shares jobs and logs.";
 export const landscapeUpdates = "By default, Sparkle checks for updates at launch, after your Mac wakes and every 30 minutes. You choose when to install.";
 export const landscapePreview = [
-  "Import photos and films, trim silent loops. The Tahiti wave uses recorded footage with a 56-second Full wave option.",
+  "Import photos and films, trim silent loops. The Tahiti wave has a 56-second Full wave option. Settings → Landscapes → Recorded videos shows offline clips. For Patagonian Peaks use Download video or Get 72s video. 23 aerial glides turn slowly. 38 forward shots hold after a minute.",
   "Use the app locally without an account. For sync, a Cloudflare Worker checks Google sign-in and mediates the private library. Firestore in London holds account records and saved settings. Firebase Storage in the eastern US holds selected images.",
   "Google requests identity and email only. No Drive access. Sync starts off. Save favourites, motion and sky settings. Photos and logos are separate choices. Up to 20 photos and 5 logos within 100 MB, 24 MB each.",
   "On a new Mac use the same account, Settings → General → My library → Latest setup → Preview. Save or cancel. Videos, location, chats, team art and usage accounts are excluded. The transfer demo only changes sample images in the browser.",
@@ -37,7 +37,7 @@ export const landscapePreview = [
 export const landscapeFacts = [
   livingLandscapes.origin,
   landscapeEditions, landscapeAvailability, "macOS 13+ on Apple silicon or Intel. No Mac App Store listing.",
-  "117 views, 89 with footage. No account required.",
+  "109 views, 89 with footage. No account required.",
   "Swift, AppKit, SwiftUI. SegFormer maps sky, water and plants. Depth Anything V2 estimates terrain. Metal renders local light and shadows.",
   landscapeUsage, landscapeSharing, landscapeUpdates,
   "Pyrenees slider on Projects. Lake Tahoe, Namib dunes and Isle of Skye day sliders.",

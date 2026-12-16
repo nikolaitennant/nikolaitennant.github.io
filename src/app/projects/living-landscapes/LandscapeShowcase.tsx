@@ -123,7 +123,7 @@ export function WidgetPreview() {
       </div>
       <a href={src} target="_blank" rel="noopener" aria-label={`Open ${style.name} Settings preview at full size in a new tab`}>
         <Image src={src} width={2112} height={1352}
-          alt={`Living Landscapes 7.0 Settings showing weekly allowances and reset times for four sample accounts in the ${style.name} widget`} />
+          alt={`Living Landscapes Settings showing weekly allowances and reset times for four sample accounts in the ${style.name} widget`} />
         <Expand size={17} aria-hidden />
       </a>
       <figcaption>Living Landscapes settings with fictional accounts. Open the image to see it full size.</figcaption>

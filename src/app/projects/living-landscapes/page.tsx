@@ -38,7 +38,12 @@ export default function LivingLandscapesPage() {
         <h2 id="library">Photos and films</h2>
         <div>
           <p>In a <strong>recorded video</strong>, the movement comes from the camera. In the 56-second Tahiti clip, you can watch a wave curl overhead and break into foam. My Metal renderer changes the light as the footage plays.</p>
-          <p>An <strong>animated photo</strong> starts with a single image. The app adds effects such as ripples, drifting snow and moving shadows. Of the 117 views, 89 also have recorded footage. Open <strong>Films</strong> to preview it and see what’s available offline.</p>
+          <p>An <strong>animated photo</strong> starts with a single image. The app adds effects such as ripples, drifting snow and moving shadows. Of the 109 views, 89 also have recorded footage. Open <strong>Settings → Landscapes → Recorded videos</strong> to see what’s available offline.</p>
+          <details>
+            <summary>Try the 72-second flight over Patagonia</summary>
+            <p>Choose <strong>Patagonian Peaks</strong>, then <strong>Download video</strong>. If you have the old short clip, select <strong>Get 72s video</strong>. You can keep watching the original while the app prepares the longer recording.</p>
+            <p>On 23 aerial views, the camera slows into each turn and retraces its path. For 38 shots of wildlife, coastlines and surf, I kept the footage moving forwards. After a minute the picture settles and the daylight keeps changing.</p>
+          </details>
           <details>
             <summary>Bring your own photos and films</summary>
             <p>Import a JPEG or HEIC. The app can use depth recorded by the camera or estimate it on your Mac with Core ML on macOS 14 or later. With MOV, MP4 or M4V footage, trim the clip, crop it and crossfade the ends into a silent loop. The originals stay untouched.</p>
@@ -90,7 +95,7 @@ export default function LivingLandscapesPage() {
           <WidgetPreview />
           <details>
             <summary>Can I continue a chat on another account?</summary>
-            <p>Yes. Open the guide, choose Account usage and select Hand off a chat. Open an export or paste an excerpt, remove anything private, then copy the text into a new chat in Claude Code or Codex. The app clears your draft when you close the window. The clipboard and the receiving chat can keep the text.</p>
+            <p>Yes. Open Settings, choose Account usage and select Hand off a chat. Open an export or paste an excerpt, remove anything private, then copy the text into a new chat in Claude Code or Codex. The app clears your draft when you close the window. The clipboard and the receiving chat can keep the text.</p>
             <p>New accounts start with separate histories and memories. To resume the original chat on the same Mac, choose Share history &amp; memory when adding a second account in the same tool. Only do this if both accounts can read and change all past and future chats. Codex also shares local data such as jobs and logs.</p>
           </details>
           <details>
@@ -108,11 +113,12 @@ export default function LivingLandscapesPage() {
         <div>
           {release && <p><strong>Version {release.version} is available now.</strong> Choose a favourite, preview the week or let the app pick a new landscape each morning.</p>}
           {release && <p>Choose <strong>Download for Mac</strong> above or select <strong>{release.file}</strong> under Assets on <a href={release.notes}>GitHub Releases</a>. Both links give you the same signed, Apple-notarised app.</p>}
-          {release && <p>{release.file.endsWith(".zip") ? "Unzip the download, then move Living Landscapes to Applications." : "Open the disk image and drag Living Landscapes into Applications."} Open the app and look for the mountains in the menu bar.</p>}
+          {release && <p>{release.file.endsWith(".zip") ? "Unzip the download, then move Living Landscapes to Applications." : "Open the disk image and drag Living Landscapes into Applications."} Open the app from Applications, then choose Living Landscapes in the menu bar.</p>}
           <p>{landscapeUpdates}</p>
           <p className={styles.notes}>Read the <Link href={landscapePage + "privacy/"}>privacy policy</Link> for details on local storage, optional account features and Google sign-in.</p>
           {release && <details><summary>How do I update an older version?</summary>
-            <p>On version 1.1 or later, open Living Landscapes in the menu bar and choose <strong>Check for Updates</strong>. In older versions, look under <strong>?</strong>. When the update is ready, choose <strong>Install and Relaunch</strong>. On version 1.0, quit the app and install the latest download once to enable future updates.</p>
+            <p>From the menu bar, open <strong>Settings → General → Updates</strong>. Choose <strong>Check for Updates…</strong> or <strong>Update now</strong>, then follow the prompts to install and relaunch. Both editions use the same update.</p>
+            <p>If your version has a <strong>?</strong> button, look there for the update check. If there’s no updater, quit the app and install the current download once.</p>
           </details>}
           {release && <details><summary>Verify the download</summary>
             <p>Compare the SHA-256 checksum of {release.file} with this value.</p><code>{release.sha256}</code>

@@ -23,7 +23,7 @@ export default function LandscapePrivacy() {
       <section className={styles.section}>
         <h2>Downloads and updates</h2>
         <div>
-          <p>The app downloads Aerial films from Apple as needed. Sparkle checks this website for updates and downloads signed releases from GitHub. You can switch off automatic checks in the app’s guide.</p>
+          <p>The app downloads Aerial films from Apple as needed. Sparkle checks this website for updates and downloads signed releases from GitHub. You can switch off automatic checks in Settings → General → Updates.</p>
           <p>When the app connects to an online service, that service and its hosting providers can see network information such as your IP address.</p>
         </div>
       </section>

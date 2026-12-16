@@ -212,6 +212,7 @@ test("Pip retrieves the same Living Landscapes facts on a lookup and on the open
   const { landscapeFacts, landscapePage, landscapeRelease } = require(join(compiled, "src/data/landscapeFacts.js"));
   const { livingLandscapes } = require(join(compiled, "src/data/portfolio.js"));
   assert(landscapeFacts.length <= 1350);
+  assert.equal(notesForQuestion("How can I get the longer Patagonian Peaks clip?", [])[0].id, "living-landscapes");
   assert.equal(notesForQuestion("How does this Mac wallpaper work?", [])[0].id, "living-landscapes");
   assert.equal(notesForQuestion("Can I hand off a chat between accounts?", [])[0].id, "living-landscapes");
   assert.equal(notesForQuestion("Can I move my photos and logos to another Mac?", [])[0].id, "living-landscapes");
@@ -231,6 +232,8 @@ test("Pip retrieves the same Living Landscapes facts on a lookup and on the open
     assert(reply.references[0].href.startsWith(landscapePage));
     const evidence = steps[1].input;
     assert(evidence.includes(landscapeFacts));
+    assert.match(evidence, /109 views, 89 with footage/);
+    assert.match(evidence, /Recorded videos.*Patagonian Peaks.*Get 72s video.*23 aerial glides.*38 forward shots/);
     assert(evidence.includes(livingLandscapes.origin));
     assert.match(evidence, /for the team at AlphaX.*my own Mac/);
     assert.match(evidence, /same app and updater.*import their own logo.*Verified company accounts.*private artwork and collections/);

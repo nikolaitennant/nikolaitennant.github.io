@@ -1,114 +1,41 @@
 <!doctype html>
-<!--
-  The source of public/resume.pdf. To rebuild the PDF after an edit, from the repository:
-
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer \
-    --print-to-pdf=public/resume.pdf scripts/cv/resume.html
-
-  It must stay on one US Letter page. The same facts are on the site's CV page (src/data/cv.ts), in fuller sentences.
--->
-<html lang="en">
+<!-- Print template for all three editions. Run npm run cv from the repository root. -->
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<title>Nikolai Tennant · CV</title>
+<title>Nikolai Tennant | {{title}}</title>
 <style>
-  @page { size: 8.5in 11in; margin: 0.3in 0.75in 0.28in; }
+  @page { size: {{paper}}; margin: {{margin}}; }
   * { box-sizing: border-box; }
-  html { font: 10.5pt/1.16 "Times New Roman", Times, serif; color: #000; }
-  body { margin: 0; }
-  a { color: #2b5f91; }
-  h1 { margin: 0 0 1pt; font-size: 17pt; font-weight: 400; text-align: center; }
-  .contact { margin: 0; text-align: center; }
-  .contact span { padding: 0 .35em; }
-  h2 { margin: 4.5pt 0 2pt; padding-bottom: .5pt; border-bottom: .75pt solid #000; font-size: 10.5pt; font-weight: 700; text-transform: uppercase; }
-  .row { display: flex; justify-content: space-between; gap: 1em; margin: 0; }
-  .row > :last-child { flex: none; text-align: right; }
-  .org { font-weight: 700; margin-top: 4pt; }
-  h2 + .org { margin-top: 0; }
-  .role { font-style: italic; }
-  .role > :last-child { font-style: normal; }
-  .role.next { margin-top: 3pt; }
-  ul { margin: 0; padding: 0 0 0 .95em; }
+  body { margin: 0; font: 10.75pt/1.13 "Times New Roman", Times, serif; color: #141c26; }
+  h1, h2, p, ul { margin: 0; }
+  header { text-align: center; }
+  h1 { font-size: 21pt; font-weight: 600; line-height: 1.06; margin-bottom: 3pt; }
+  h2 { color: #183c58; font-size: 12pt; border-bottom: .65pt solid #7b94a7; padding-bottom: 1pt; margin: 6pt 0 3pt; }
+  a { color: #194e73; text-decoration: none; white-space: nowrap; }
+  header p { font-size: 10.5pt; }
+  header span { color: #778594; margin: 0 4pt; }
+  .profile { margin-top: 5pt; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 6pt; }
+  .date { flex: none; color: #303e4e; font-weight: normal; }
+  .entry { margin-top: 4pt; }
+  h2 + .entry { margin-top: 0; }
+  .link { margin-left: 6pt; font-size: 10.25pt; }
+  ul { padding-left: 13pt; margin-top: 1pt; }
   li::marker { content: "•  "; }
-  p { margin: 0; }
-  b { font-weight: 700; }
-  .gap { padding-left: .7em; }
-  .skills b { padding-right: .7em; }
+  .long { font-size: 11.25pt; line-height: 1.21; }
+  .long h1 { font-size: 24pt; margin-bottom: 5pt; }
+  .long h2 { font-size: 14pt; margin: 12pt 0 5pt; padding-bottom: 2pt; }
+  .identifiers { font-size: 10.5pt; text-align: center; }
+  .long header span { margin: 0 1pt; }
+  .long .link { font-size: 10.75pt; }
+  .long .profile, .long .entry { margin-top: 9pt; }
+  .long h2 + .entry { margin-top: 0; }
+  .long li, .long .detail { margin-top: 2.5pt; }
+  .continuation { break-before: page; font-size: 11pt; color: #344d65; }
 </style>
 </head>
-<body>
-<h1>Nikolai Tennant</h1>
-<p class="contact">London, UK <span>|</span> <a href="mailto:nikolaitennant@gmail.com">nikolaitennant@gmail.com</a> <span>|</span> <a href="https://nikolaitennant.com">nikolaitennant.com</a></p>
-<p class="contact"><a href="https://github.com/nikolaitennant">github.com/nikolaitennant</a> <span>|</span> <a href="https://www.linkedin.com/in/nikolai-tennant/">linkedin.com/in/nikolai-tennant</a> <span>|</span> <a href="https://scholar.google.com/citations?user=ZuRMLPEAAAAJ">scholar.google.com/citations?user=ZuRMLPEAAAAJ</a></p>
-
-<h2>Work experience</h2>
-<p class="row org"><span>AlphaX (NatureAlpha)</span><span>London, England</span></p>
-<p class="row role"><span>AI Engineer</span><span>January 2026 – Present</span></p>
-<ul>
-  <li>Designed and built AlphaX’s multi-agent system for locating and verifying companies’ operating sites, with tools for filings research, probabilistic entity resolution, geocoding and validation against satellite imagery.</li>
-  <li>Built the review and delivery platform with our platform engineer. We processed 600 companies in a weekend. Manual validation alone had taken a team three weeks for the same number.</li>
-  <li>Support monthly file processing in BigQuery on Google Cloud and deliver data to large financial institutions.</li>
-</ul>
-<p class="row org"><span>dunnhumby</span><span>London, England</span></p>
-<p class="row role"><span>Research Engineer, Customer Decision Sciences</span><span>March 2025 – January 2026</span></p>
-<ul>
-  <li>Promoted to Research Engineer after rotations in applied data science and data engineering.</li>
-  <li>Maintained PySpark pipelines and CI/CD jobs for retail analytics on the Data Science Engineering team.</li>
-  <li>Built a configurable framework to validate outputs across modules, including pandas and PySpark DataFrames.</li>
-  <li>Co-developed a reporting system that combined business rules and LLMs to explain changes in retail sales.</li>
-</ul>
-<p class="row role next"><span>Associate Research Engineer, Customer Decision Sciences</span><span>September 2023 – March 2025</span></p>
-<ul>
-  <li>Adapted grocery assortment models to help Tesco Mobile select handsets despite space constraints and few repeat purchases. Used customer embeddings from an autoencoder trained on data from five million customers.</li>
-  <li>Led customer profiling projects that generated over £829,000 in measured business value.</li>
-  <li>Restructured research code and co-developed a Python package to predict how changes to a product range affect sales and profit. Worked on data processing, impact calculations and automated testing.</li>
-  <li>Moved a product ranking algorithm from an API into a Python module and became its main maintainer.</li>
-</ul>
-<p class="row org"><span>Singh Lab, Brown University · NSF-funded IISAGE initiative</span><span>Remote</span></p>
-<p class="row role"><span>Postgraduate Research Assistant</span><span>2023 – 2025</span></p>
-<ul>
-  <li>Developed the TimeFlies convolutional neural network and Python package to study sex differences in ageing.</li>
-  <li>Joined the lab during my MSc and continued part-time alongside my work at dunnhumby. I still maintain TimeFlies.</li>
-</ul>
-
-<h2>Publications</h2>
-<p><b>Tennant, N.*</b>, Pavuluri, A.*, Singh, G., Cortez, K., O’Connor-Giles, K., Larschan, E., &amp; Singh, R.</p>
-<p>An snRNA-seq aging clock for the fruit fly head sheds light on sex-biased aging. <i>Scientific Reports</i> 16, 17434 (2026).</p>
-<p>*Co-first authors. <span class="gap"><a href="https://doi.org/10.1038/s41598-026-48613-0">doi.org/10.1038/s41598-026-48613-0</a></span> <span class="gap"><a href="https://orcid.org/0009-0006-0563-2105">ORCID iD 0009-0006-0563-2105</a></span></p>
-<ul>
-  <li>Classified four donor-age groups from gene expression in fly head nuclei with 94.6% test accuracy (F1 0.945).</li>
-  <li>Used SHAP with Pavuluri to identify genes that influenced age predictions. Gunjan Singh and Pavuluri found that reducing CLAMP in adult neurons shortened lifespan in both sexes, with a larger effect in males.</li>
-</ul>
-
-<h2>Education and fellowship</h2>
-<p class="row org"><span>Brown University</span><span>Providence, RI</span></p>
-<p class="row role"><span>MSc Data Science, 4.0/4.0</span><span>2022 – 2023</span></p>
-<p><b>Selected coursework</b> <span class="gap">Statistical Learning, Deep Learning, Data Engineering</span></p>
-<p class="row role"><span>BA History, Undergraduate Certificate in Data Fluency</span><span>2018 – 2022</span></p>
-<ul>
-  <li>Studied the Russian Revolution and the early Soviet Union. Led a team in Brown’s Data Science Club.</li>
-</ul>
-<p><b>Data Science Fellow (2021)</b> <span class="gap">Selected to develop a computing and sustainability module with Dr Karianne Bergen.</span></p>
-
-<h2>Additional projects</h2>
-<p class="row"><span><b>RAG Scholar · Web and iOS app</b> <span class="gap"><a href="https://ragscholar.nikolaitennant.com">ragscholar.nikolaitennant.com</a></span></span><span>June 2025 – Present</span></p>
-<ul>
-  <li>Built a RAG study app in React and SwiftUI with keyword and vector search over class readings stored in Firebase.</li>
-  <li>In a held-out test on MIT course notes, it gave 10 correct, cited answers and declined 2 unanswerable questions.</li>
-</ul>
-<p class="row"><span><b>SenID · Cellular senescence</b> <span class="gap"><a href="https://github.com/nikolaitennant/SenID">github.com/nikolaitennant/SenID</a></span></span><span>January 2023 – May 2023</span></p>
-<ul>
-  <li>During my MSc, built SenID’s classifiers from Anthony Agudelo’s fluorescence micrographs of cell nuclei.</li>
-  <li>Our mouse-trained ResNet50 distinguished senescent from cycling human cells (ROC AUC 0.848). Our team placed second at Brown’s deep learning hackathon, which drew over 225 participants.</li>
-</ul>
-
-<h2>Technical skills</h2>
-<div class="skills">
-  <p><b>Languages</b> Python, SQL, TypeScript, Swift, R, Rust</p>
-  <p><b>AI systems</b> Agent orchestration and evaluation, tool calling, retrieval-augmented generation (RAG), LangGraph</p>
-  <p><b>Machine learning</b> Statistical modelling, deep learning, computer vision, scikit-learn, PyTorch, TensorFlow, SHAP</p>
-  <p><b>Data engineering</b> PySpark, pandas, BigQuery, Databricks, PostgreSQL, DuckDB, data ingestion and validation</p>
-  <p><b>Software and cloud</b> FastAPI, React, Next.js, SwiftUI, Docker, AWS, Google Cloud, CI/CD, automated testing</p>
-</div>
+<body class="{{edition}}">
+{{content}}
 </body>
 </html>

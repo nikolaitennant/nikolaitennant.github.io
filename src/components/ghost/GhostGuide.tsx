@@ -176,7 +176,7 @@ export default function GhostGuide({ dock = false, mine, homeBird = false }: { d
                 <p role="status">{error}</p>
                 <div className="pip-error-links">
                   <Link href="/research/">Research and figures</Link>
-                  <a href="/resume.pdf" download="Nikolai-Tennant-CV.pdf">Download CV</a>
+                  <a href="/resume.pdf" download="Nikolai-Tennant-AI-Engineer.pdf">Download CV</a>
                   {lastQuestion && <button type="button" onClick={() => void send(lastQuestion.text, true)}>Try again</button>}
                 </div>
               </div>

@@ -1,18 +1,31 @@
 import Link from "next/link";
 import { Download } from "lucide-react";
-import { cvEducation, cvExperience, cvLinkGroups, cvProfile, cvProjects, cvResearch, cvSkills } from "@/data/cv";
+import { cvEducation, cvExperience, cvLinkGroups, cvProfile, cvProjects, cvResearch, cvSenID, cvSkills } from "@/data/cv";
 import { personalInfo } from "@/data/portfolio";
 import { pageMetadata } from "@/lib/pageMetadata";
 
 export const metadata = pageMetadata(
   "/cv/",
   "CV · Nikolai Tennant | AI Engineer",
-  "Read or download Nikolai Tennant’s CV, covering AI engineering at AlphaX, retail data science at dunnhumby and research on ageing published in Scientific Reports.",
+  "Read Nikolai Tennant’s CV or download the AI engineering, research engineering or academic PDF. His work includes AI agents at AlphaX and research on ageing at Brown University.",
   "Nikolai Tennant’s CV",
 );
 
 function Bullets({ items }: { items: string[] }) {
   return <ul>{items.map(item => <li key={item}>{item}</li>)}</ul>;
+}
+
+function CVEntry({ entry }: { entry: (typeof cvProjects)[number] }) {
+  return (
+    <div className="cv-entry" data-pip-view={entry.id}>
+      <p className="cv-date">{entry.credit}</p>
+      <div>
+        <h3>{entry.title} · {entry.description}</h3>
+        <Bullets items={entry.bullets} />
+        <a href={entry.href} className="cv-evidence">{entry.linkLabel}</a>
+      </div>
+    </div>
+  );
 }
 
 export default function CVPage() {
@@ -24,9 +37,16 @@ export default function CVPage() {
           <h1>{personalInfo.name}</h1>
           <p className="cv-role">{personalInfo.title} · {personalInfo.location}</p>
         </div>
-        <a className="hero-primary cv-download" href="/resume.pdf" download="Nikolai-Tennant-CV.pdf">
-          <Download size={16} aria-hidden="true" /> Download CV (PDF)
-        </a>
+        <div className="cv-download" role="group" aria-label="Download a CV">
+          <a className="hero-primary" href="/resume.pdf" download="Nikolai-Tennant-AI-Engineer.pdf">
+            <Download size={16} aria-hidden="true" /> AI Engineer CV · 1 page (PDF)
+          </a>
+          <p>Two-page PDFs</p>
+          <div>
+            <a href="/research-engineer.pdf" download="Nikolai-Tennant-Research-Engineer.pdf">Research Engineer</a>
+            <a href="/academic-cv.pdf" download="Nikolai-Tennant-Academic-CV.pdf">Academic CV</a>
+          </div>
+        </div>
       </header>
       <p className="cv-profile">{cvProfile}</p>
       <div className="cv-links">
@@ -54,14 +74,14 @@ export default function CVPage() {
         ))}
       </section>
 
-      <section aria-labelledby="cv-research" data-pip-view="timeflies">
-        <h2 id="cv-research">Research and publication</h2>
-        <div className="cv-entry">
+      <section aria-labelledby="cv-research">
+        <h2 id="cv-research">Publications &amp; Research</h2>
+        <div className="cv-entry" data-pip-view="timeflies">
           <p className="cv-date">{cvResearch.dates}</p>
           <div>
             <h3>{cvResearch.role} · {cvResearch.lab}</h3>
             <p>{cvResearch.affiliation}</p>
-            <p className="cv-citation">{cvResearch.authors} <a href={cvResearch.doi}>{cvResearch.title}</a>. {cvResearch.reference}</p>
+            <p className="cv-citation"><strong>Co-first author with Ananya Pavuluri.</strong><br />{cvResearch.authors} <a href={cvResearch.doi}>{cvResearch.title}</a>. {cvResearch.reference}</p>
             <Bullets items={cvResearch.bullets} />
             <div className="flex flex-wrap gap-x-5">
               <a className="cv-evidence" href={cvResearch.repository}>TimeFlies source code</a>
@@ -69,6 +89,7 @@ export default function CVPage() {
             </div>
           </div>
         </div>
+        <CVEntry entry={cvSenID} />
       </section>
 
       <section aria-labelledby="cv-education" data-pip-view="education">
@@ -86,16 +107,9 @@ export default function CVPage() {
       </section>
 
       <section aria-labelledby="cv-projects">
-        <h2 id="cv-projects">Selected projects</h2>
+        <h2 id="cv-projects">Projects</h2>
         {cvProjects.map(project => (
-          <div className="cv-entry" key={project.id} data-pip-view={project.id}>
-            <p className="cv-date">{project.credit}</p>
-            <div>
-              <h3>{project.title} · {project.description}</h3>
-              <Bullets items={project.bullets} />
-              <a href={project.href} className="cv-evidence">{project.linkLabel}</a>
-            </div>
-          </div>
+          <CVEntry key={project.id} entry={project} />
         ))}
       </section>
 

@@ -11,7 +11,7 @@ export const personalInfo = {
   orcid: "https://orcid.org/0009-0006-0563-2105",
   openAlex: "https://openalex.org/A5114821001",
   semanticScholar: "https://www.semanticscholar.org/author/Nikolai-Tennant/2332751490",
-  bio: "Nikolai is an AI engineer in London. At AlphaX he designed and built the multi-agent system that finds and validates where companies operate, and built the review and delivery platform with the company’s platform engineer. Previously, he was a Research Engineer on dunnhumby’s Data Science Engineering team. His work at dunnhumby included adapting grocery assortment models for Tesco Mobile. He uses machine learning to study the biology of ageing. At Brown he developed SenID’s image classifiers and the neural network behind TimeFlies. He still maintains the research software with the Singh Lab. His independent work includes RAG Scholar, a study app for web, iPhone and iPad.",
+  bio: "Nikolai is an AI engineer in London. At AlphaX he designed and built the multi-agent system that finds and validates where companies operate, and built the review and delivery platform with the company’s platform engineer. Previously, he was a Research Engineer on dunnhumby’s Data Science Engineering team. His work at dunnhumby included adapting grocery assortment models for Tesco Mobile. He uses machine learning to study the biology of ageing. At Brown he developed SenID’s image classifiers and the neural network behind TimeFlies. He still maintains the research software with the Singh Lab. He and Ananya Pavuluri are co-first authors of the TimeFlies study in Scientific Reports. He also built RAG Scholar, a study app for web, iPhone and iPad, and Living Landscapes, a macOS wallpaper app.",
   citizenship: "Dual US/UK citizen",
 };
 
@@ -50,7 +50,7 @@ export const experience = [
     companyUrl: "https://alphax.ai/about.html",
     companyContext: "provides nature, climate and geopolitical risk data for investment portfolios through its platform, API and data feeds. The company reports 3.2 million asset locations linked to securities across its platform.",
     period: "Jan 2026 – Present",
-    mapSummary: "Multi-agent orchestration and the infrastructure behind AlphaX’s asset-location data.",
+    mapSummary: "Built the AI agents that map where companies operate and the tools analysts use to check their findings.",
     description:
       "I designed and built the multi-agent system that maps the mines, factories and other sites operated by companies in an investor’s portfolio. It verifies each location and links the site to the right company.",
     story: [

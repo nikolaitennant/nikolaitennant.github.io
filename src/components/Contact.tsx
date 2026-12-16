@@ -9,7 +9,7 @@ export default function Contact() {
   const professionalLinks = [
     { name: "LinkedIn", detail: "Connect professionally", href: personalInfo.linkedin },
     { name: "GitHub", detail: "Explore my code", href: personalInfo.github },
-    { name: "Download my CV", detail: "PDF", href: "/resume.pdf" },
+    { name: "Download my CV", detail: "AI Engineer · PDF", href: "/resume.pdf" },
   ];
   const researchProfiles = [
     { name: "ORCID", detail: "Researcher record", href: personalInfo.orcid },
@@ -33,7 +33,7 @@ export default function Contact() {
       </div>
       <div className="contact-directory">
         <p className="contact-signature"><strong>Nikolai Tennant</strong><span>AI engineer · London, UK</span></p>
-        {professionalLinks.map(link => <a key={link.href} href={link.href} download={link.href === "/resume.pdf" || undefined}><strong>{link.name}</strong><span>{link.detail}</span><ArrowUpRight size={16} aria-hidden="true" /></a>)}
+        {professionalLinks.map(link => <a key={link.href} href={link.href} download={link.href === "/resume.pdf" ? "Nikolai-Tennant-AI-Engineer.pdf" : undefined}><strong>{link.name}</strong><span>{link.detail}</span><ArrowUpRight size={16} aria-hidden="true" /></a>)}
         <h2 id="research-profiles" tabIndex={-1}>Research profiles</h2>
         {researchProfiles.map(link => <a key={link.href} href={link.href} rel="me"><strong>{link.name}</strong><span>{link.detail}</span><ArrowUpRight size={16} aria-hidden="true" /></a>)}
       </div>

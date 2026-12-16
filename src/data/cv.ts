@@ -1,6 +1,7 @@
-import { education, experience, personalInfo, programmingLanguages, publication, ragScholar, researchProfileLinks, senidResearch, skillAreas } from "./portfolio";
+import { landscapePage } from "./landscapeFacts";
+import { education, experience, livingLandscapes, personalInfo, programmingLanguages, publication, ragScholar, researchProfileLinks, senidResearch, skillAreas } from "./portfolio";
 
-export const cvProfile = "At AlphaX, I help investors identify the mines, factories and other sites that companies in their portfolios operate. Previously, I was a Research Engineer on dunnhumby’s Data Science Engineering team. At Brown, I used machine learning to study the biology of ageing. Ananya Pavuluri and I are co-first authors of the TimeFlies study in Scientific Reports.";
+export const cvProfile = "I build AI agents at AlphaX to help investors find the mines, factories and other sites that companies operate. At Brown, I developed the neural network behind TimeFlies. Ananya Pavuluri and I are co-first authors of the study, published in Scientific Reports.";
 
 export const cvLinkGroups = [
   {
@@ -15,19 +16,21 @@ export const cvLinkGroups = [
 
 const responsibilities: Record<string, string[]> = {
   naturealpha: [
-    "Designed and built the multi-agent extraction and validation system behind AlphaX’s asset-location data. Its agents work with tools I wrote for company and subsidiary profiling, web and filings research, probabilistic entity resolution and deduplication, asset classification, geocoding, and geospatial validation against satellite imagery and map data.",
-    "Built the review and delivery platform with our platform engineer. It lets us run production batches at scale, compare versions of the system against benchmarks and release new ones. We have run 600 companies in a weekend, where validating that many by hand took three weeks.",
-    "Help process monthly data files in BigQuery on Google Cloud, deliver data to financial institutions and run one-off client projects.",
+    "Designed and built the multi-agent system that maps where companies operate. I wrote the code that divides the work among agents and sends them back to look for sites they may have missed.",
+    "Built tools to search company filings, link local subsidiaries to parent companies using probabilistic entity resolution and check site locations against satellite imagery.",
+    "Our platform engineer and I built the cloud services that run investigations in parallel. Analysts use the review platform to check the evidence, and we use it to benchmark new versions before release.",
+    "We processed 600 companies in a weekend. Manual validation alone had taken a team three weeks for the same number.",
+    "Help process monthly files in BigQuery on Google Cloud, deliver data to financial institutions and work on individual client requests.",
   ],
   dunnhumby: [
     "Promoted to Research Engineer in March 2025 after rotations in applied data science and data engineering.",
     "Maintained PySpark pipelines and CI/CD jobs for retail analytics on the Data Science Engineering team within Customer Decision Sciences.",
     "Built a reusable framework to validate outputs across retail analytics modules. It combined shared checks with rules specific to each module and supported pandas and PySpark DataFrames.",
-    "Developed and tested sales analysis rules for our team’s reporting system, which combined a rules engine with large language models to explain changes in retail performance.",
-    "Built cost modelling and product ranking modules. Trained new colleagues in Python and PySpark.",
+    "Wrote and tested rules for a reporting system that uses large language models (LLMs) to explain changes in sales. One rule measured how much of a decline came from a fall in the average price per item.",
+    "Built modules for cost modelling and product ranking. Trained new colleagues in Python and PySpark.",
   ],
   "dunnhumby-associate": [
-    "Focused on handset selection for Tesco Mobile during my applied data science rotation. I adapted grocery assortment models to each shop’s space constraints and the scarcity of repeat phone purchases, using autoencoder embeddings from five million customers as one input.",
+    "Adapted grocery assortment models to help Tesco Mobile decide which handsets to stock in each shop. Space was limited and few customers bought a second phone. I used embeddings from an autoencoder trained on data from five million customers.",
     "Led customer profiling projects that generated over £829,000 in measured business value.",
     "Restructured research code and co-developed a reusable Python package to predict how adding or removing products would affect sales and profit. Contributed to data processing, impact calculations and automated testing.",
     "Moved a product ranking algorithm from an API into a Python module and became its main maintainer.",
@@ -44,37 +47,53 @@ export const cvResearch = {
   role: labAppointment.title,
   dates: labAppointment.period,
   affiliation: "In Ritambhara Singh’s lab at Brown University, we studied how gene expression changes with age in male and female fruit flies. I joined during my MSc and continued part-time alongside my work at dunnhumby. My appointment ended in 2025, and I still maintain the TimeFlies software.",
-  authors: "Tennant N, Pavuluri A, et al.",
+  authors: publication.authors,
   title: publication.title,
-  reference: "Scientific Reports 16, 17434 (2026). Co-first author with Ananya Pavuluri.",
+  reference: "Scientific Reports 16, 17434 (2026).",
   doi: publication.doi,
   repository: publication.repository,
   bullets: [
-    "Developed the computational method, convolutional neural network and software for TimeFlies. Using gene expression from individual nuclei in fly heads, the model distinguished four age groups with 94.6% test accuracy (F1 0.945).",
+    "Developed the convolutional neural network and Python package for TimeFlies. From gene expression in a single nucleus, the model predicted a fruit fly’s age group with 94.6% test accuracy across four age groups (F1 0.945).",
     "Used SHAP with Pavuluri to identify genes that influenced age predictions. In follow-up experiments, Gunjan Singh and Pavuluri found that reducing CLAMP in adult neurons shortened lifespan in both sexes, with a larger effect in males.",
   ],
 };
 
+export const cvSenID = {
+  id: "senid",
+  title: "SenID",
+  description: "Cellular senescence from nuclear microscopy",
+  credit: "MSc research with Anthony Agudelo and Matt Murakami · 2023",
+  bullets: [
+    "Developed image classifiers to distinguish senescent from cycling cells by nuclear shape. Anthony cultured and imaged the cells, producing a dataset of roughly 40,000 cycling and 2,000 senescent cells.",
+    "Compared a custom convolutional network with ResNet50. On human cells, ResNet50 achieved a ROC AUC of 0.848 when trained on mouse nuclei and 0.947 when trained on human nuclei.",
+    "Our team placed second at Brown’s deep learning hackathon, which drew over 225 participants.",
+  ],
+  href: senidResearch.github,
+  linkLabel: "SenID source code",
+  address: "github.com/nikolaitennant/SenID",
+};
+
 export const cvProjects = [
   {
-    id: "senid",
-    title: "SenID",
-    description: "Cellular senescence from nuclear microscopy",
-    credit: "MSc research with Anthony Agudelo and Matt Murakami · 2023",
+    id: "living-landscapes",
+    title: livingLandscapes.title,
+    description: "macOS wallpaper app",
+    credit: "December 2026 – Present",
     bullets: [
-      "Developed image classifiers to distinguish senescent from cycling cells by nuclear shape. Anthony cultured and imaged the cells, producing a dataset of roughly 40,000 cycling and 2,000 senescent cells.",
-      "Compared a custom convolutional network with ResNet50. Trained on mouse nuclei and tested on human nuclei, ResNet50 achieved a ROC AUC of 0.848. Our team placed second at a hackathon with over 225 participants.",
+      "Built and released a Swift app that adjusts wallpaper lighting to local daylight. Users can choose from 109 landscapes or import their own photos and films.",
+      "Wrote a Metal renderer that uses depth maps generated by Core ML to cast moving shadows across a single photograph as the sun changes position.",
     ],
-    href: senidResearch.github,
-    linkLabel: "SenID source code",
-    address: "github.com/nikolaitennant/SenID",
-  }, {
+    href: landscapePage,
+    linkLabel: "Explore Living Landscapes",
+    address: "nikolaitennant.com/projects/living-landscapes/",
+  },
+  {
     id: "rag-scholar",
     title: "RAG Scholar",
     description: "Retrieval-augmented generation for students",
-    credit: "Independent software project",
+    credit: "June 2025 – Present",
     bullets: [
-      "Built a RAG study app in React and SwiftUI with keyword and vector search across private class libraries in Firebase.",
+      "Built a study app in React and SwiftUI. It combines keyword and vector search, checks each quotation against the original reading and links the answer to the page it came from. Firebase keeps class libraries in sync across devices.",
       "Tested it on 12 held-out questions using MIT OpenCourseWare readings. It gave 10 correct answers with supporting pages and flagged the two questions the readings couldn’t answer.",
     ],
     href: ragScholar.reader,

@@ -187,8 +187,8 @@ const career: Note = {
 const cv: Note = {
   id: "cv",
   match: /\b(?:cv|résumé|resume|curriculum vitae|qualifications)\b/i,
-  reference: { href: "/cv/", label: "Nikolai’s CV and PDF" },
-  summary: "Nikolai is an AI engineer in London with an MSc in Data Science from Brown (" + education[0].academicRecord + "). His CV covers production AI at AlphaX (NatureAlpha), more than two years at dunnhumby and a co-first-author paper in Scientific Reports.",
+  reference: { href: "/cv/", label: "Nikolai’s CV and PDF downloads" },
+  summary: "Nikolai is an AI engineer in London with an MSc in Data Science from Brown (" + education[0].academicRecord + "). His CV covers production AI at AlphaX (NatureAlpha), more than two years at dunnhumby and a co-first-author paper in Scientific Reports. The main PDF is his one-page AI engineering CV. The CV page also has two-page research engineering and academic versions.",
   details: [currentRole.summary, pastRoles.summary, research.summary, background.summary, rag.summary, senid.summary].join(" "),
 };
 const contact: Note = {

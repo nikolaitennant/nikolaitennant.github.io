@@ -23,3 +23,9 @@ npm run dev
 Open [localhost:3000](http://localhost:3000). Run `npm test` for the automated checks, `npm run typecheck` for TypeScript, and `npm run build` to create the static site in `out/`. GitHub Pages serves the site on the custom domain.
 
 With Playwright and its browsers installed, run `node scripts/check-landscapes.cjs` after building to check the [weekly gallery](https://nikolaitennant.com/projects/living-landscapes/#motion). The check covers the Projects slider, keyboard controls, video loading, direct links without JavaScript and the privacy page in Chromium and WebKit.
+
+## CV downloads
+
+The main download is the one-page AI engineering CV at `/resume.pdf`. The [CV page](src/app/cv/page.tsx) also offers `/research-engineer.pdf` and `/academic-cv.pdf`, each two pages. The longer web CV lives in [src/data/cv.ts](src/data/cv.ts).
+
+Run `npm run cv` with Node 24+, Chrome and Poppler installed to regenerate all three PDFs. Set `CHROME_PATH` if Chrome is in a nonstandard location. The [print script](scripts/cv/build.mjs) uses the portfolio data and [print template](scripts/cv/resume.html). It checks the page counts, section headings and visible addresses with Poppler’s `pdftotext` before replacing the files in `public/`. Review the pages and extracted text after changing the copy or fonts.

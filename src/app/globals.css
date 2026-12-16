@@ -1720,7 +1720,15 @@ html:not(.dark) .ghost-guide { --guide-ink: #4e4c36; --guide-bubble: #e7dfcc; --
 .web-cv h1 { margin-top: .5rem; }
 .cv-role { margin-top: .7rem; font-size: 1.18rem; }
 .cv-profile { max-width: 63ch; margin-top: 1.45rem; line-height: 1.6; }
-.cv-download { flex: none; }
+.cv-download { max-width: 100%; font-size: .88rem; }
+.cv-download .hero-primary { width: 100%; justify-content: center; }
+.cv-download p { margin-top: .8rem; color: hsl(var(--muted-foreground)); font-size: .81rem; }
+.cv-download > div { display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; }
+.cv-download > div a { display: inline-flex; align-items: center; min-height: 2rem; }
+@media(max-width: 699px) {
+  .cv-download { width: 100%; }
+  .cv-download > div a { min-height: 2.6rem; }
+}
 .cv-links, .cv-links ul { display: flex; flex-wrap: wrap; gap: .5rem clamp(.85rem, 2.5vw, 1.2rem); }
 .cv-links { padding-block: 1.5rem; font-size: .9rem; line-height: 1.5rem; overflow-wrap: anywhere; }
 .cv-links a { display: inline-block; }

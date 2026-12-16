@@ -3,6 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "scripts": {
+    "cv": "node scripts/cv/build.mjs",
     "dev": "next dev",
     "dev:local-ai": "node scripts/dev-pip.mjs",
     "build": "next build",

@@ -41,5 +41,5 @@ export const landscapeFacts = [
   "Swift, AppKit, SwiftUI. SegFormer maps sky, water and plants. Depth Anything V2 estimates terrain. Metal renders local light and shadows.",
   landscapeUsage, landscapeSharing, landscapeUpdates,
   "Pyrenees slider on Projects. Lake Tahoe, Namib dunes and Isle of Skye day sliders.",
-  "A week on your Mac, seven clips of 20–24s. Mon Tuscany, Tue Iceland snow, Wed Pyrenees, Thu logo shadow in Maasai Mara, Fri Acadia cliffs, Sat imported Lake Tahoe JPEG with depth, Sun moonlit Namib. Weather presets or city forecast. Films get at most clouds.",
+  "A week on your Mac, seven clips of 20–24s. Mon Tuscany, Tue Iceland sunset, Wed Pyrenees, Thu AlphaX logo shadow in Maasai Mara, Fri Acadia cliffs, Sat imported Lake Tahoe JPEG with depth, Sun moonlit Namib. Weather presets or city forecast. Films get at most clouds.",
 ].join(" ");

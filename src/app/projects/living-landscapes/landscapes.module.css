@@ -36,8 +36,6 @@
 .library { min-width: 0; }
 .transfer { isolation: isolate; position: relative; border-radius: .85rem; overflow: hidden; }
 .transfer img { display: block; width: 100%; aspect-ratio: 16/9; height: auto; object-fit: cover; }
-.transfer span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: .5em; color: white; font-size: clamp(1.15rem, 2.5vw, 2rem); letter-spacing: .2em; filter: drop-shadow(0 .08em .16em #0009); }
-.transfer svg { width: 1.45em; height: 1.45em; }
 .library fieldset { min-width: 0; margin-top: .95rem; }
 .library legend { font-weight: 580; font-size: .96rem; }
 .library fieldset > div { display: flex; flex-wrap: wrap; gap: 0 1.3rem; }

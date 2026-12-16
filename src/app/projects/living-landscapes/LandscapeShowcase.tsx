@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, Expand, ImageIcon, MoonStar, MountainSnow, Play, Waves } from "lucide-react";
+import { ArrowLeft, ArrowRight, Expand, ImageIcon, MoonStar, Play, Waves } from "lucide-react";
 import DaySlider from "@/components/DaySlider";
 import { livingLandscapes as app } from "@/data/portfolio";
 import { landscapePage } from "@/data/landscapeFacts";
@@ -12,15 +12,15 @@ const week = [
   { id: "tuscany", day: "Monday", title: "First light in Tuscany", duration: 20, timing: "03:45 – 06:45",
     alt: "Low sunlight picking out layers of mist between the hills of Val d’Orcia.",
     description: "The hills start out in silhouette. As the sky brightens, you can pick out the mist between them and a row of cypresses on the ridge." },
-  { id: "iceland", day: "Tuesday", title: "Snow in the Icelandic Highlands", duration: 20, timing: "19:45 – 21:45",
-    alt: "Snowflakes drifting over the golden slopes of Landmannalaugar in Iceland.",
-    description: "I added falling snow to a photograph of Landmannalaugar. You can choose the weather yourself or follow the forecast for a city." },
+  { id: "iceland", day: "Tuesday", title: "Golden hour in Iceland", duration: 20, timing: "19:45 – 21:45",
+    alt: "The gold and ochre ridges of Landmannalaugar in the evening light.",
+    description: "As the sun drops, shadows stretch across the gullies of Landmannalaugar. Watch the last patch of light on the ridge fade into dusk." },
   { id: "forest", day: "Wednesday", title: "Dawn in the Pyrenees", duration: 20, timing: "04:00 – 07:00",
     alt: "Sunlight catching the mist between forested slopes in the French Pyrenees.",
     description: "The upper slopes catch the first light while the valley is still in shade. Twenty seconds cover three hours of morning light." },
   { id: "mara", day: "Thursday", title: "A shadow on the track", duration: 24, timing: "06:00 – 20:00",
-    alt: "A mountain logo casting a shadow on a dirt track beside an acacia in the Maasai Mara.",
-    description: "I put a sample logo on a track in Kenya’s Maasai Mara. Watch its shadow shorten towards noon and stretch out the other way in the afternoon." },
+    alt: "The AlphaX logo casting a shadow on a dirt track beside an acacia in the Maasai Mara.",
+    description: "I placed the AlphaX logo on a track in Kenya’s Maasai Mara. Watch its shadow shorten towards noon and stretch out the other way in the afternoon." },
   { id: "acadia", day: "Friday", title: "Evening on the Maine coast", duration: 20, timing: "19:30 – 21:45",
     alt: "Waves breaking against pink granite below a line of pines in Acadia National Park.",
     description: "Watch the last warm light leave the granite at Otter Cliff. The app animates a single photograph of the Maine coast." },
@@ -86,9 +86,9 @@ export function LibraryPreview() {
   return (
     <figure className={styles.library}>
       <div className={styles.transfer}>
-        <Image src={photo ? preview + "tahoe/1930.webp" : landscapePage + "dunes/2105.webp"}
+        <Image src={logo ? preview + (photo ? "tahoe-alphax.webp" : "dunes-alphax.webp")
+          : photo ? preview + "tahoe/1930.webp" : landscapePage + "dunes/2105.webp"}
           width={1280} height={800} alt={photo ? "Lake Tahoe in evening light" : "Evening light on the Namib dunes"} />
-        {logo && <span aria-hidden="true"><MountainSnow /><b>RIDGE</b></span>}
       </div>
       <fieldset>
         <legend>Try a sample transfer</legend>
@@ -100,7 +100,7 @@ export function LibraryPreview() {
         </div>
       </fieldset>
       <figcaption>
-        <strong aria-live="polite" aria-atomic="true">{photo ? "Lake Tahoe transfers" : "The second Mac keeps its dunes"}{logo ? " with the sample logo." : " without the logo."}</strong>
+        <strong aria-live="polite" aria-atomic="true">{photo ? "Lake Tahoe transfers" : "The second Mac keeps its dunes"}{logo ? " with the AlphaX logo." : " without the logo."}</strong>
         This example uses the photos credited above. Nothing is uploaded or saved.
       </figcaption>
     </figure>
@@ -245,12 +245,12 @@ export default function LandscapeShowcase({ children }: { children: ReactNode })
         </details>
         <details className={styles.credits}>
           <summary>Photography and film credits</summary>
-          <p>I cropped and relit these scenes in Living Landscapes using London daylight on 21 June.</p>
+          <p>I cropped and relit these scenes in Living Landscapes using London daylight on 21 June. The AlphaX logo appears separately in the examples.</p>
           <ul>
             <li><a href="https://commons.wikimedia.org/wiki/File:Tuscan_sunrise_-_Flickr_-_Salvatore_Gerace.jpg">Tuscan sunrise</a> by Salvatore Gerace (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>).</li>
-            <li><a href="https://commons.wikimedia.org/wiki/File:View_on_Landmannalaugar_area_from_Laugavegur_2012_panoramic_2.jpg">Landmannalaugar</a> by Borvan53. The original and the adaptation with snow are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:View_on_Landmannalaugar_area_from_Laugavegur_2012_panoramic_2.jpg">Landmannalaugar</a> by Borvan53. The original and the relit photograph are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
             <li><a href="https://unsplash.com/photos/2GeemxzkzY8">Pyrenees</a> by Damien Dufour (<a href={app.photoLicenseUrl}>Unsplash License</a>).</li>
-            <li><a href="https://commons.wikimedia.org/wiki/File:Masai_Mara_landscape.jpg">Masai Mara landscape</a> by Byrdyak. The original and the adaptation with a sample logo are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Masai_Mara_landscape.jpg">Masai Mara landscape</a> by Byrdyak. The original and the relit landscape are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
             <li><a href="https://commons.wikimedia.org/wiki/File:Acadia_National_Park,_Otter_Cliff.jpg">Otter Cliff, Acadia National Park</a> by Matthew Lambert, National Park Service (public domain).</li>
             <li><a href="https://commons.wikimedia.org/wiki/File:Emerald_Bay,_Lake_Tahoe_01.jpg">Emerald Bay</a> by Blake Everett (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>).</li>
             <li><DuneCredit /></li>

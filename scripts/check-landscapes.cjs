@@ -47,9 +47,11 @@ async function check(name, origin) {
         assert.equal(await includePhoto.isChecked(), true);
         assert.equal(await includeLogo.isChecked(), false);
         await includeLogo.check();
+        await page.waitForFunction(() => document.querySelector('img[src$="/tahoe-alphax.webp"]')?.naturalWidth === 1280);
         await includePhoto.uncheck();
         await example.getByAltText("Evening light on the Namib dunes").waitFor();
-        assert.match(await example.locator("figcaption").innerText(), /keeps its dunes with the sample logo/);
+        assert.match(await example.locator("figcaption").innerText(), /keeps its dunes with the AlphaX logo/);
+        await page.waitForFunction(() => document.querySelector('img[src$="/dunes-alphax.webp"]')?.naturalWidth === 1280);
         await includePhoto.check();
         await includeLogo.uncheck();
         await example.getByAltText("Lake Tahoe in evening light").waitFor();

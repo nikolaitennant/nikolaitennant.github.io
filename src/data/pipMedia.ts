@@ -10,7 +10,7 @@ export const pipMedia = [
   { id: "landscapes-tuscany", topic: "living-landscapes", label: "Living Landscapes · First light in Tuscany", src: "/projects/living-landscapes/week/tuscany.jpg", href: "/projects/living-landscapes/#motion",
     caption: "Monday in the weekly gallery. The light reveals mist between the hills in Salvatore Gerace’s photograph of Val d’Orcia (CC0)." },
   { id: "landscapes-logo", topic: "living-landscapes", label: "Living Landscapes · A logo in the Maasai Mara", src: "/projects/living-landscapes/week/mara.jpg", href: "/projects/living-landscapes/#motion",
-    caption: "Thursday in the weekly gallery. A sample logo casts a moving shadow on the track. Adapted from Masai Mara landscape by Byrdyak (CC BY-SA 4.0). Anyone can add a logo without signing in." },
+    caption: "Thursday in the weekly gallery. The AlphaX logo casts a moving shadow on the track. Adapted from Masai Mara landscape by Byrdyak (CC BY-SA 4.0). Anyone can add a logo without signing in." },
   { id: "landscapes-acadia", topic: "living-landscapes", label: "Living Landscapes · Acadia shoreline", src: "/projects/living-landscapes/week/acadia.jpg", href: "/projects/living-landscapes/#motion",
     caption: "Friday’s clip animates a single photograph of Otter Cliff by Matthew Lambert, National Park Service. Watch the light fade on the granite." },
   { id: "rag-desktop", topic: "rag-scholar", label: "RAG Scholar · Desktop reader", src: "/projects/rag-scholar/desktop-citation.webp", href: "/projects/#rag-scholar",

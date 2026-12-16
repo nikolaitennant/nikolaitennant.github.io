@@ -129,7 +129,8 @@ async function check(name, origin) {
       assert.equal(await privacy.getAttribute("href"), "/projects/living-landscapes/privacy/");
       // Let local Next prefetches settle before navigating away. WebKit otherwise
       // reports aborted requests from the previous document as access failures.
-      await page.waitForLoadState("networkidle");
+      // Chromium can keep a cancelled media range open after the player unmounts.
+      if (name === "webkit") await page.waitForLoadState("networkidle");
       if (js && width === 390) {
         const before = videos.length;
         await page.goto(origin + "/projects/living-landscapes/?day=thursday#motion");
@@ -147,13 +148,38 @@ async function check(name, origin) {
       assert.equal(await page.locator('a[href="https://myaccount.google.com/connections"]').count(), 1);
       assert.match(await page.locator("article").innerText(), /Sign-in is optional/i);
       await page.waitForLoadState("networkidle");
+      const beforePreview = videos.length;
       await page.goto(origin + "/projects/#living-landscapes");
       const project = page.locator("#living-landscapes");
       await project.scrollIntoViewIfNeeded();
-      await page.waitForFunction(() => {
-        const images = [...document.querySelectorAll("#living-landscapes .day-slider-stage img")];
-        return images.length === 12 && images.every(img => img.src.includes("/week/forest/") && img.naturalWidth === 960);
-      });
+      if (js) {
+        const choose = name => project.getByRole("button", { name, exact: true }).click();
+        const clock = project.getByRole("slider", { name: "Time of day" });
+        await project.locator("canvas").waitFor({ state: "visible" });
+        assert.equal(videos.length, beforePreview, "Reduced motion should load only the still");
+        await clock.press("End");
+        assert.equal(await clock.getAttribute("aria-valuetext"), "23:59");
+        if (width === 1380 || width === 390) {
+          await choose("Play video");
+          await page.waitForFunction(() => document.querySelector("#living-landscapes video").currentTime > 0.25);
+          assert.equal(await clock.inputValue(), "1439", "Film playback must leave a fixed clock alone");
+          await choose("Pause video");
+          await choose("Redwood River");
+          await project.locator("canvas").waitFor({ state: "visible" });
+          await choose("Play video");
+          await page.waitForFunction(() => document.querySelector("#living-landscapes video").currentTime > 0.25);
+        }
+        await choose("Living Photo");
+        await project.locator("canvas").waitFor({ state: "visible" });
+        assert.equal(await clock.inputValue(), "1439");
+        await choose("Pyrenees");
+        await page.waitForFunction(() => {
+          const images = [...document.querySelectorAll("#living-landscapes .day-slider-stage img")];
+          return images.length === 12 && images.every(img => img.src.includes("/week/forest/") && img.naturalWidth === 960);
+        });
+      } else {
+        assert(await project.locator(".landscape-poster").isVisible());
+      }
       assert.equal(await size(), 0, name + " project index overflow at " + width);
       if (process.env.REVIEW_DIR && (width === 1380 || width === 390)) {
         await project.screenshot({ path: resolve(process.env.REVIEW_DIR, name + "-projects-" + width + ".png") });

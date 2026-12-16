@@ -1,0 +1,282 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { Film, ImageIcon, Pause, Play, RotateCcw } from "lucide-react";
+import { livingLandscapes as app } from "@/data/portfolio";
+import { landscapePage } from "@/data/landscapeFacts";
+import { filmLight } from "./filmLight";
+import DaySlider from "./DaySlider";
+
+const base = landscapePage + "preview/clock/";
+const scenes = [
+  { name: "Painted Canyon", film: "canyon", horizon: .15, photo: "painted-canyon", alt: "Sunlight on the red sandstone pillars of Coal Mine Canyon, Arizona" },
+  { name: "Redwood River", film: "river", horizon: .2625, photo: "redwood", alt: "A flight down a river between wooded banks in Northern California" },
+  { name: "Isle of Skye", film: "skye", horizon: .4437, photo: "point", alt: "The lantern at Neist Point above the AlphaX logo reflected in the water" },
+];
+const forest = app.dayFrames.map(frame => ({
+  ...frame, src: landscapePage + "week/forest/" + frame.time.replace(":", "") + ".jpg",
+}));
+
+const photoLight = [0,258,300,360,440,540,720,900,1080,1200,1260,1308,1440].map((time,i) => [time,i%12]);
+
+function drawPhoto(canvas: HTMLCanvasElement, source: HTMLImageElement, minute: number) {
+  const ctx = canvas.getContext("2d", { alpha: false });
+  if (!ctx) return;
+  const frames = photoLight;
+  const next = frames.findIndex(([time]) => time > minute);
+  const [from, a] = frames[next - 1], [to, b] = frames[next];
+  const columns = 4;
+  const tile = (n: number) => ctx.drawImage(source, n % columns * 640, Math.floor(n / columns) * 400, 640, 400, 0, 0, 640, 400);
+  tile(a);
+  if (a === b) return;
+  const t = (minute - from) / (to - from);
+  ctx.globalAlpha = t * t * (3 - 2 * t);
+  tile(b);
+  ctx.globalAlpha = 1;
+}
+
+const timeLabel = (minute: number) => [Math.floor(minute / 60), minute % 60].map(n => String(n).padStart(2,"0")).join(":");
+
+export default function LandscapePreview() {
+  const [scene, setScene] = useState(0);
+  const [film, setFilm] = useState(true);
+  const [minute, setMinute] = useState(0);
+  const [visible, setVisible] = useState(false);
+  const [running, setRunning] = useState(true);
+  const [moving, setMoving] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [ended, setEnded] = useState(false);
+  const [native, setNative] = useState(false);
+  const renderer = useRef<ReturnType<typeof filmLight>>(null);
+  const clock = useRef(300);
+  const position = useRef(0);
+  const reduced = useRef(false);
+  const [compatibility, setCompatibility] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const figure = useRef<HTMLElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
+  const item = scenes[scene];
+  const key = item && (film ? item.film : item.photo);
+  const automatic = film && running;
+  const poster = item && base + item.film + (automatic ? "-night.jpg" : "-start.jpg");
+  const clip = key + (automatic ? "-lit" : "-120") + (compatibility ? "-avc.mp4" : ".mp4");
+
+  useEffect(() => {
+    const codec = 'video/mp4; codecs="hvc1.1.6.L156.B0"';
+    if (!document.createElement("video").canPlayType(codec)) setCompatibility(true);
+    if (new URLSearchParams(window.location.search).get("scene") === "skye") setScene(2);
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const preference = () => {
+      reduced.current = motion.matches;
+      setRunning(!motion.matches);
+      setMoving(!motion.matches);
+      if (motion.matches) setMinute(clock.current);
+      else { clock.current = 0; setMinute(0); }
+    };
+    preference();
+    let onScreen = false;
+    const update = () => setVisible(onScreen && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => {
+      onScreen = entry.intersectionRatio >= 0.35;
+      update();
+    }, { threshold: 0.35 });
+    observer.observe(figure.current!);
+    document.addEventListener("visibilitychange", update);
+    motion.addEventListener("change", preference);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", update);
+      motion.removeEventListener("change", preference);
+    };
+  }, []);
+
+  function changeTime(value: number) {
+    clock.current = value;
+    setMinute(value);
+  }
+
+  const paintStill = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    if (automatic) return;
+    const target = canvas.current;
+    if (!target || !item) return;
+    const image = new Image();
+    if (film) {
+      const width = Math.min(3456, Math.ceil(target.clientWidth * devicePixelRatio / 16) * 16);
+      target.width = Math.max(640, width);
+      target.height = target.width * 10 / 16;
+      renderer.current = filmLight(target, item.horizon, item.film === "skye");
+      setNative(!renderer.current);
+    }
+    image.onload = () => {
+      if (film && (video.current?.readyState ?? 0) >= 2) return;
+      if (film) renderer.current?.paint(image, clock.current);
+      else drawPhoto(target, image, clock.current);
+      setReady(true);
+    };
+    image.onerror = () => setFailed(true);
+    image.src = base + (film ? item.film + "-start" : item.photo) + ".jpg";
+    const redraw = () => {
+      if (film && video.current && video.current.readyState >= 2) {
+        renderer.current?.paint(video.current, clock.current);
+      } else if (image.naturalWidth) {
+        if (film) renderer.current?.paint(image, clock.current);
+        else drawPhoto(target, image, clock.current);
+      }
+    };
+    paintStill.current = redraw;
+    return () => {
+      image.onload = image.onerror = null;
+      renderer.current?.close();
+      renderer.current = null;
+      paintStill.current = null;
+    };
+  }, [item, film, automatic]);
+  useEffect(() => {
+    if (!film || !moving || ended || (video.current?.readyState ?? 0) < 2) paintStill.current?.();
+  }, [minute, moving, film, ended]);
+
+  useEffect(() => {
+    if (film || !visible || !running || !item || !ready) return;
+    const timer = window.setInterval(() => {
+      changeTime(Math.min(1439, clock.current + 4));
+      if (clock.current === 1439) setRunning(false);
+    }, 1000 / 24);
+    return () => window.clearInterval(timer);
+  }, [film, visible, running, item, ready]);
+
+  useEffect(() => {
+    const player = video.current;
+    if (!player || !visible || !moving || ended) return;
+    player.muted = true;
+    let active = true, frame = 0;
+    function paint() {
+      if (!active || !player) return;
+      renderer.current?.paint(player, clock.current);
+      frame = player.requestVideoFrameCallback(paint);
+    }
+    // Let the browser present the full-rate Metal export directly. Only a
+    // manually held hour needs to light the original frames in the browser.
+    const timer = automatic ? window.setInterval(() => {
+      if (player.readyState >= 2) changeTime(Math.min(1439, Math.floor(player.currentTime * 96)));
+    }, 60) : undefined;
+    let fallback: number | undefined;
+    if (!automatic) {
+      if (typeof player.requestVideoFrameCallback === "function") frame = player.requestVideoFrameCallback(paint);
+      else fallback = window.setInterval(() => {
+        if (player.readyState >= 2) renderer.current?.paint(player, clock.current);
+      }, 1000 / 60);
+    }
+    const play = () => player.play().catch(error => {
+      if (active && error.name !== "NotSupportedError") setMoving(false);
+    });
+    if (automatic && player.readyState < HTMLMediaElement.HAVE_FUTURE_DATA) {
+      player.addEventListener("canplay", play, { once: true });
+      player.preload = "auto";
+    } else play();
+    return () => {
+      active = false;
+      player.removeEventListener("canplay", play);
+      window.clearInterval(timer);
+      window.clearInterval(fallback);
+      if (frame) player.cancelVideoFrameCallback(frame);
+      player.pause();
+    };
+  }, [clip, visible, moving, ended, automatic]);
+
+  function choose(index: number, recorded: boolean) {
+    if (index === scene && recorded === film) return;
+    const autoplay = !reduced.current && (moving || ended);
+    if (ended || (index !== scene && running)) {
+      changeTime(autoplay ? 0 : 300);
+      setRunning(autoplay);
+    }
+    position.current = index === scene && running && !ended ? clock.current / 96 : 0;
+    setEnded(false);
+    setMoving(autoplay);
+    setReady(false);
+    setFailed(false);
+    setScene(index);
+    setFilm(recorded);
+  }
+
+  function replay() {
+    position.current = 0;
+    if (video.current) video.current.currentTime = 0;
+    changeTime(0);
+    setEnded(false);
+    setMoving(true);
+    setRunning(true);
+  }
+
+  function hold(value: number) {
+    if (automatic) position.current = Math.min(14.98, video.current?.currentTime ?? 0);
+    changeTime(value);
+    setRunning(false);
+  }
+
+  function toggleClock() {
+    if (ended || minute === 1439) { replay(); return; }
+    if (running) { hold(clock.current); return; }
+    position.current = clock.current / 96;
+    setRunning(true);
+    if (film) setMoving(true);
+  }
+
+  const dayPlaying = running && !ended && (!film || moving);
+  const playerLabel = ended ? "Replay day" : moving ? "Pause video" : "Play video";
+  return (
+    <figure ref={figure}>
+      <div className="landscape-tabs" role="group" aria-label="Choose a landscape">
+        {[...scenes.map(view => view.name), "Pyrenees"].map((name,i) =>
+          <button key={name} type="button" aria-pressed={scene === i} onClick={() => choose(i, i < scenes.length && (!item || film))}>{name}</button>
+        )}
+      </div>
+      {item ? <>
+        <div className="day-slider-stage landscape-stage">
+          {film && <video key={clip} ref={video} muted playsInline preload={position.current > 0 ? "auto" : "none"} aria-hidden={!automatic && !native}
+            src={base + clip} poster={poster} aria-label={item.alt}
+            onLoadedMetadata={event => {
+              if (position.current > 0) event.currentTarget.currentTime = position.current;
+            }}
+            onSeeked={() => { if (!moving) paintStill.current?.(); }}
+            style={automatic || native ? { width: "100%", height: "100%", opacity: 1, objectFit: "cover", filter: automatic ? undefined : "brightness(" + (0.18 + 0.82 * Math.max(0, Math.min(1, (minute-210)/130, (1350-minute)/130))) + ")" } : undefined}
+            onLoadedData={() => { paintStill.current?.(); setReady(true); }} onError={() => {
+              if (!compatibility) setCompatibility(true);
+              else { setFailed(true); setMoving(false); }
+            }}
+            onEnded={() => { if (automatic) changeTime(1439); setEnded(true); setMoving(false); }} />}
+          <canvas key={"canvas-" + key} ref={canvas} width="640" height="400" role="img" aria-label={item.alt}
+            style={{ visibility: ready && !automatic && !(native && film) ? "visible" : "hidden" }} />
+          {!ready && <div className="landscape-poster" style={{ backgroundImage: "url(" + poster + ")" }} />}
+          {film && <button className={ended ? "landscape-pause landscape-replay" : "landscape-pause"} type="button" title={playerLabel} aria-label={playerLabel}
+            onClick={() => ended ? replay() : setMoving(!moving)}>
+            {ended ? <><RotateCcw size={15} /> Replay day</> : moving ? <Pause size={15} /> : <Play size={15} />}
+          </button>}
+        </div>
+        <div className="day-slider-controls">
+          <button type="button" title={dayPlaying ? "Pause the clock" : "Play the day"} aria-label={dayPlaying ? "Pause the day" : "Play the day"}
+            onClick={() => automatic && !moving && !ended ? setMoving(true) : toggleClock()}>
+            {dayPlaying ? <Pause size={14} /> : <Play size={14} />}
+          </button>
+          <input type="range" aria-label="Time of day" min="0" max="1439" value={minute} aria-valuetext={timeLabel(minute)}
+            onChange={event => hold(Number(event.target.value))} />
+          <output aria-hidden="true"><span>{timeLabel(minute)}</span> London</output>
+        </div>
+        <div className="landscape-tabs landscape-mode" role="group" aria-label="Preview mode">
+          <button type="button" aria-pressed={film} onClick={() => choose(scene,true)}><Film size={15} /> Recorded video</button>
+          <button type="button" aria-pressed={!film} onClick={() => choose(scene,false)}><ImageIcon size={15} /> Living Photo</button>
+        </div>
+        <figcaption>
+          {failed && <span role="alert">Preview unavailable. Try another scene. </span>}
+          {["Coal Mine Canyon, Arizona", "Redwood Narrows, California", "Neist Point, Isle of Skye"][scene]}. Apple Aerial imagery. Lit for 21 June in London.
+          {scene === 2 && film && " The light in the tower is a preview effect."}
+        </figcaption>
+      </> : <>
+        <DaySlider frames={forest} start={app.dayStart} label="Morning light, midday and night on forested slopes in the French Pyrenees" />
+        <figcaption>The Pyrenees, lit for 21 June in London. Photograph by <a href="https://unsplash.com/photos/2GeemxzkzY8">Damien Dufour</a>, cropped and relit under the <a href={app.photoLicenseUrl}>Unsplash License</a>.</figcaption>
+      </>}
+    </figure>
+  );
+}

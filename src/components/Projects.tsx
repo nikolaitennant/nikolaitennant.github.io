@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
 import { airbnb, cityStudy, earendil, flowStudio, livingLandscapes, premierLeague, ragScholar } from "@/data/portfolio";
 import Orchestration from "./Orchestration";
 import RagScholarFigure from "./RagScholarFigure";
-import DaySlider from "./DaySlider";
+import LandscapePreview from "./LandscapePreview";
 import { landscapePage, landscapeRelease } from "@/data/landscapeFacts";
 
 const projectIndex = [
@@ -87,12 +87,7 @@ export default function Projects() {
             </Link>
           </div>
         </div>
-        <figure>
-          <DaySlider frames={livingLandscapes.dayFrames.map(frame => ({
-            ...frame, src: landscapePage + "week/forest/" + frame.time.replace(":", "") + ".jpg",
-          }))} start={livingLandscapes.dayStart} label="Morning light, midday and night on forested slopes in the French Pyrenees" />
-          <figcaption>The Pyrenees, lit for 21 June in London. Photograph by <a href="https://unsplash.com/photos/2GeemxzkzY8">Damien Dufour</a>, cropped and relit under the <a href={livingLandscapes.photoLicenseUrl}>Unsplash License</a>.</figcaption>
-        </figure>
+        <LandscapePreview />
       </article>
       <article data-pip-view="earendil" id="earendil" aria-labelledby="earendil-heading" className="city-project">
         <div><p className="work-credit">Work in progress · Built with a friend</p><h2 id="earendil-heading">{earendil.title}</h2></div>

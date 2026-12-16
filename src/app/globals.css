@@ -1601,6 +1601,22 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
 .football-project { display: grid; gap: 1.5rem clamp(2rem, 6vw, 6rem); align-items: center; margin-top: clamp(2.1rem, 5vw, 4rem); border-top: 1px solid hsl(var(--border)); padding-top: clamp(1.6rem, 4vw, 3rem); scroll-margin-top: 7rem; }
 .football-project figure { width: min(100%, 21rem); }
 .landscapes-project figure { width: 100%; min-width: 0; max-width: 34rem; }
+.landscape-tabs { display: flex; gap: .15rem; margin-bottom: .65rem; padding: .2rem; border-radius: .7rem; background: hsl(var(--foreground) / .055); }
+.landscape-tabs button { flex: auto; display: flex; justify-content: center; align-items: center; gap: .4rem; min-height: 2.3rem; padding: 0 .2rem; border-radius: .53rem; font-size: clamp(.74rem, 3.2vw, .86rem); font-weight: 550; color: hsl(var(--muted-foreground)); }
+.landscape-tabs button:hover { color: hsl(var(--foreground)); }
+.landscape-tabs button[aria-pressed="true"] { color: hsl(var(--background)); background: hsl(var(--foreground)); }
+@media (max-width: 485px), (min-width: 700px) and (max-width: 930px) {
+  .landscape-tabs:first-child { display: grid; grid-template-columns: 1fr 1fr; }
+}
+.landscape-mode { margin: .6rem 0 0; }
+.landscape-mode button { flex: 1; }
+.landscape-stage video { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.landscape-stage canvas, .landscape-poster { width: 100%; height: 100%; position: absolute; inset: 0; background-size: cover; }
+.landscape-pause { position: absolute; right: .65rem; bottom: .65rem; height: 2.15rem; width: 2.15rem; display: grid; place-items: center; border: 1px solid #ffffff70; color: white; border-radius: 50%; background: #09142299; backdrop-filter: blur(8px); }
+.landscape-replay { display: flex; gap: .4rem; padding: 0 .85rem; width: auto; font-size: .8rem; border-radius: 1.2rem; }
+.landscape-stage + .day-slider-controls output { min-width: auto; }
+.landscape-tabs button:focus-visible, .landscape-pause:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+@media(max-width: 370px) { .landscape-tabs svg { display: none; } }
 .landscapes-project .hero-actions { column-gap: 0.75rem; }
 .day-slider-stage { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 0.45rem; background: #0b0e14; }
 .day-slider-stage img { object-fit: cover; }

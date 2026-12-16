@@ -176,6 +176,18 @@ export const flowStudio = {
   title: "Flow Studio",
   description: "A prototype for planning a timed Vinyasa class. An instructor can lock a sequence they like, change the time available and regenerate the other sections. The planner uses a graph of poses and transitions and keeps a history of edits.",
 };
+const firstLight = [
+  { time: "03:30", label: "Night" },
+  { time: "04:00", label: "First light" },
+  { time: "04:30", label: "Dawn" },
+  { time: "05:00", label: "Sunrise" },
+];
+const lastLight = [
+  { time: "21:30", label: "Dusk" },
+  { time: "22:00", label: "Twilight" },
+  { time: "23:00", label: "Night" },
+];
+
 export const livingLandscapes = {
   title: "Living Landscapes",
   origin: "I built this wallpaper app for the team at AlphaX, then realised I wanted it on my own Mac too.",
@@ -184,18 +196,24 @@ export const livingLandscapes = {
   image: "/projects/living-landscapes/dunes/0500.webp",
   imageAlt: "A Namib sand dune at sunrise, its sharp crest casting a long curved shadow across orange sand",
   dayFrames: [
-    { src: "/projects/living-landscapes/dunes/0330.webp", time: "03:30", label: "Night" },
-    { src: "/projects/living-landscapes/dunes/0400.webp", time: "04:00", label: "First light" },
-    { src: "/projects/living-landscapes/dunes/0430.webp", time: "04:30", label: "Dawn" },
-    { src: "/projects/living-landscapes/dunes/0500.webp", time: "05:00", label: "Sunrise" },
-    { src: "/projects/living-landscapes/dunes/0600.webp", time: "06:00", label: "Early morning" },
-    { src: "/projects/living-landscapes/dunes/1200.webp", time: "12:00", label: "Midday" },
-    { src: "/projects/living-landscapes/dunes/1930.webp", time: "19:30", label: "Evening" },
-    { src: "/projects/living-landscapes/dunes/2030.webp", time: "20:30", label: "Golden hour" },
-    { src: "/projects/living-landscapes/dunes/2100.webp", time: "21:00", label: "Sunset" },
-    { src: "/projects/living-landscapes/dunes/2130.webp", time: "21:30", label: "Dusk" },
-    { src: "/projects/living-landscapes/dunes/2200.webp", time: "22:00", label: "Twilight" },
-    { src: "/projects/living-landscapes/dunes/2300.webp", time: "23:00", label: "Night" },
+    ...firstLight,
+    { time: "06:00", label: "Early morning" },
+    { time: "12:00", label: "Midday" },
+    { time: "19:30", label: "Evening" },
+    { time: "20:30", label: "Golden hour" },
+    { time: "21:00", label: "Sunset" },
+    ...lastLight,
+  ],
+  // The low sun accentuates noise in this photograph’s estimated terrain.
+  // Use the released renderer’s actual frames on either side of that interval.
+  namibFrames: [
+    ...firstLight,
+    { time: "09:00", label: "Morning" },
+    { time: "12:00", label: "Midday" },
+    { time: "15:00", label: "Afternoon" },
+    { time: "21:05", label: "Golden hour" },
+    { time: "21:15", label: "Sunset" },
+    ...lastLight,
   ],
   dayStart: 3,
   dayLabel: "A Namib sand dune as Living Landscapes lights it through a day, from night through dawn, sunrise, midday, golden hour and dusk",

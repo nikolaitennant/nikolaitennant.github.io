@@ -241,8 +241,10 @@ test("Pip retrieves the same Living Landscapes facts on a lookup and on the open
     assert.match(evidence, /New accounts start separate.*reviewed excerpt.*sharing history and memory/);
     assert.doesNotMatch(evidence, /every six hours/);
     assert.match(evidence, /SegFormer.*Depth Anything V2/);
-    if (landscapeRelease) assert.match(evidence, /Free download.*Private source.*No account required.*Pyrenees.*Namib day slider.*seven clips/);
-    assert.match(evidence, /Tue alpine lake snowfall.*Thu savanna logo shadows.*Sat imported Lake Tahoe JPEG/);
+    if (landscapeRelease) assert.match(evidence, /Free download.*Private source.*No account required.*Pyrenees.*Lake Tahoe, Namib dunes and Isle of Skye day sliders.*seven clips/);
+    assert.match(evidence, /Mon Tuscany.*Tue Iceland snow.*Wed Pyrenees.*Thu logo shadow.*Maasai Mara.*Fri Acadia cliffs.*Sat imported Lake Tahoe JPEG.*Sun moonlit Namib/);
+    assert.match(evidence, /Neist Point lighthouse.*Sunday.*slider.*Namib photograph/);
+    assert.doesNotMatch(evidence, /alpine lake snowfall|Mon lava|rainforest rain/i);
     assert.match(evidence, /Tahiti wave.*Liquid Glass.*120 fps.*footage and display/);
     assert.doesNotMatch(evidence, /private testing|private pilot|invited 7\.0|6\.1 download|7\.0 preview/i);
     assert.match(evidence, /Weather presets or city forecast.*Films get at most clouds/);

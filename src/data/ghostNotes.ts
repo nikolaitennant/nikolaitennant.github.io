@@ -124,7 +124,7 @@ const flow: Note = {
 };
 const landscapes: Note = {
   id: "living-landscapes",
-  match: /\b(living landscapes?|wallpapers?|menu[- ]bar app|mac app|metal shader|segformer|depth anything|namib dunes|tahiti (?:wave|reef)|moon and stars|liquid glass|living photos?|account usage (?:card|widget)|claude and codex|hand off a chat|chat handoffs?|sparkle updates?|sample transfer|firebase library|(?:transfer|move|restore|sync)\b.{0,45}\b(?:new mac|second mac|another mac|photos? and logos?))\b/i,
+  match: /\b(living landscapes?|wallpapers?|menu[- ]bar app|mac app|metal shader|segformer|depth anything|namib dunes|a week on your mac|neist point|landmannalaugar|acadia shoreline|maasai mara|tahiti (?:wave|reef)|moon and stars|liquid glass|living photos?|account usage (?:card|widget)|claude and codex|hand off a chat|chat handoffs?|sparkle updates?|sample transfer|firebase library|(?:transfer|move|restore|sync)\b.{0,45}\b(?:new mac|second mac|another mac|photos? and logos?))\b/i,
   reference: { href: landscapePage, label: "Living Landscapes for Mac" },
   summary: "Living Landscapes is Nikolai’s Mac wallpaper app. Each day’s landscape follows local daylight. " + landscapePreview,
   details: landscapeFacts,

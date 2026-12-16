@@ -37,8 +37,8 @@ export default function LivingLandscapesPage() {
       <section className={styles.section} id="preview" aria-labelledby="library">
         <h2 id="library">Photos and films</h2>
         <div>
-          <p>In Tahiti, watch a wave curl overhead and disappear into the foam. The 56-second loop uses recorded footage. I wrote a Metal renderer that changes the light while the film plays.</p>
-          <p>Of the 117 views in the library, 89 have recorded footage. Open <strong>Films</strong> to preview a loop or see what’s available offline. A <strong>Living Photo</strong> starts from a still, with effects such as ripples and moving shadows.</p>
+          <p>In a <strong>recorded video</strong>, the movement comes from the camera. In the 56-second Tahiti clip, you can watch a wave curl overhead and break into foam. My Metal renderer changes the light as the footage plays.</p>
+          <p>An <strong>animated photo</strong> starts with a single image. The app adds effects such as ripples, drifting snow and moving shadows. Of the 117 views, 89 also have recorded footage. Open <strong>Films</strong> to preview it and see what’s available offline.</p>
           <details>
             <summary>Bring your own photos and films</summary>
             <p>Import a JPEG or HEIC. The app can use depth recorded by the camera or estimate it on your Mac with Core ML on macOS 14 or later. With MOV, MP4 or M4V footage, trim the clip, crop it and crossfade the ends into a silent loop. The originals stay untouched.</p>

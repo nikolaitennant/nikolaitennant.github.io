@@ -36,7 +36,7 @@ async function check(name, origin) {
         assert.doesNotMatch(await root.innerText(), /private pilot|7\.0 preview|still in testing/i);
         assert(links.every(link => link.endsWith("/v" + release.version + "/" + release.file)));
       }
-      const clips = ["lava", "snow", "forest", "savanna", "river", "tahoe", "moon"];
+      const clips = ["tuscany", "iceland", "forest", "mara", "acadia", "tahoe", "namib"];
       assert.equal(await root.locator('a[href$=".mp4"]').count(), js ? 1 : clips.length);
       assert.equal(videos.length, 0);
       const example = root.locator("#sync");
@@ -68,6 +68,20 @@ async function check(name, origin) {
         await slider.press("ArrowRight");
         await slider.press("ArrowRight");
         await slider.press("ArrowRight");
+        for (const [label, folder] of [["Namib dunes", "dunes"], ["Isle of Skye", "preview/skye"], ["Lake Tahoe", "preview/tahoe"]]) {
+          const tab = root.getByRole("button", { name: label, exact: true });
+          await tab.click();
+          assert.equal(await tab.getAttribute("aria-pressed"), "true");
+          await page.waitForFunction(folder => {
+            const frames = [...document.querySelectorAll("article .day-slider-stage img")];
+            return frames.length === 12 && frames.every(img => img.src.includes("/" + folder + "/") && img.naturalWidth > 0);
+          }, folder);
+          assert.equal(await size(), 0);
+          if (folder !== "preview/tahoe") {
+            await slider.press("End");
+            assert.match(await slider.getAttribute("aria-valuetext"), /23:00/);
+          }
+        }
       }
       await root.locator("#technical summary").press("Enter");
       await root.locator("#technical[open]").waitFor();
@@ -83,9 +97,9 @@ async function check(name, origin) {
         const days = root.getByRole("group", { name: "Choose a day" }).getByRole("button");
         assert.equal(await days.count(), clips.length);
         await root.getByRole("button", { name: "Previous day" }).click();
-        await root.locator('a[href$="moon.mp4"]').waitFor();
+        await root.locator('a[href$="namib.mp4"]').waitFor();
         await root.getByRole("button", { name: "Next day" }).click();
-        await root.locator('a[href$="lava.mp4"]').waitFor();
+        await root.locator('a[href$="tuscany.mp4"]').waitFor();
         assert.equal(videos.length, 0, "Switching days should not fetch a movie");
         for (const [i, id] of clips.entries()) {
           await days.nth(i).click();
@@ -101,7 +115,7 @@ async function check(name, origin) {
             await play.press("Enter");
             await page.waitForFunction(file => {
               const v = document.querySelector("#motion video");
-              return v?.src.endsWith(file) && v.videoWidth === 1280 && v.currentTime > 0;
+              return v && (v.src.endsWith(file) || v.src.endsWith(file.replace(".mp4", "-120.mp4"))) && v.videoWidth === 1280 && v.currentTime > 0;
             }, file);
             assert.equal(await root.locator("video").count(), 1);
           }

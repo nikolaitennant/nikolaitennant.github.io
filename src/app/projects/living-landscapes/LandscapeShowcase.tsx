@@ -1,35 +1,35 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, CloudSnow, Expand, ImageIcon, MoonStar, MountainSnow, Play } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowLeft, ArrowRight, Expand, ImageIcon, MoonStar, MountainSnow, Play, Waves } from "lucide-react";
 import DaySlider from "@/components/DaySlider";
 import { livingLandscapes as app } from "@/data/portfolio";
 import { landscapePage } from "@/data/landscapeFacts";
 import styles from "./landscapes.module.css";
 
 const week = [
-  { id: "lava", day: "Monday", title: "Volcanic valley", duration: 7, timing: "19:45 – 22:30",
-    alt: "Orange lava winding across a dark volcanic valley beneath a plume of steam.",
-    description: "Watch the last daylight leave the valley. As the rock darkens, the river of lava is still glowing." },
-  { id: "snow", day: "Tuesday", title: "Snow on the lake", duration: 6, timing: "Real time",
-    alt: "Snow falling over a mountain lake with reflections of a white pine forest.",
-    description: "Snow drifts across the pines as ripples break up their reflection. I picked snow for this scene, but you can also use the forecast for a city you choose." },
-  { id: "forest", day: "Wednesday", title: "Dawn in the Pyrenees", duration: 7, timing: "04:00 – 07:00",
+  { id: "tuscany", day: "Monday", title: "First light in Tuscany", duration: 20, timing: "03:45 – 06:45",
+    alt: "Low sunlight picking out layers of mist between the hills of Val d’Orcia.",
+    description: "The hills start out in silhouette. As the sky brightens, you can pick out the mist between them and a row of cypresses on the ridge." },
+  { id: "iceland", day: "Tuesday", title: "Snow in the Icelandic Highlands", duration: 20, timing: "19:45 – 21:45",
+    alt: "Snowflakes drifting over the golden slopes of Landmannalaugar in Iceland.",
+    description: "I added falling snow to a photograph of Landmannalaugar. You can choose the weather yourself or follow the forecast for a city." },
+  { id: "forest", day: "Wednesday", title: "Dawn in the Pyrenees", duration: 20, timing: "04:00 – 07:00",
     alt: "Sunlight catching the mist between forested slopes in the French Pyrenees.",
-    description: "The upper slopes catch the first light while the valley is still in shade. Three hours of a London morning pass in seven seconds." },
-  { id: "savanna", day: "Thursday", title: "A logo in the grass", duration: 8, timing: "06:00 – 20:00",
-    alt: "A small mountain logo standing in golden grass, with a shadow stretching to the right.",
-    description: "I placed a sample logo in the grass. Watch its shadow shorten towards noon, then stretch out in the opposite direction." },
-  { id: "river", day: "Friday", title: "A tropical downpour", duration: 6, timing: "Real time",
-    alt: "A rain shower over a green river surrounded by dense tropical forest.",
-    description: "Look across the river at the far bank. Rain softens the tree line while the current keeps moving in the foreground." },
-  { id: "tahoe", day: "Saturday", title: "One photo of Lake Tahoe", duration: 8, timing: "05:00 – 21:45",
+    description: "The upper slopes catch the first light while the valley is still in shade. Twenty seconds cover three hours of morning light." },
+  { id: "mara", day: "Thursday", title: "A shadow on the track", duration: 24, timing: "06:00 – 20:00",
+    alt: "A mountain logo casting a shadow on a dirt track beside an acacia in the Maasai Mara.",
+    description: "I put a sample logo on a track in Kenya’s Maasai Mara. Watch its shadow shorten towards noon and stretch out the other way in the afternoon." },
+  { id: "acadia", day: "Friday", title: "Evening on the Maine coast", duration: 20, timing: "19:30 – 21:45",
+    alt: "Waves breaking against pink granite below a line of pines in Acadia National Park.",
+    description: "Watch the last warm light leave the granite at Otter Cliff. The app animates a single photograph of the Maine coast." },
+  { id: "tahoe", day: "Saturday", title: "One photo of Lake Tahoe", duration: 24, timing: "05:00 – 21:45",
     alt: "Pine trees framing Emerald Bay and the mountains on the opposite shore.",
     description: "I imported a single JPEG. The app estimated the depth of the scene on my Mac, then used it to move shadows across the trees and hills." },
-  { id: "moon", day: "Sunday", title: "Dunes after dark", duration: 7, timing: "20:30 – 23:00",
-    alt: "A crescent moon and stars above a ridge of blue sand at night.",
-    description: "As the last strip of sunlight leaves the ridge, a crescent moon and stars appear. You can switch the night sky on for selected dunes." },
+  { id: "namib", day: "Sunday", title: "Night falls over the Namib", duration: 20, timing: "21:05 – 23:00",
+    alt: "A crescent moon and stars above the curved ridge of a dune in Namibia.",
+    description: "This is the same dune you can explore with the slider above. As the ridge fades into silhouette, the moon and stars appear." },
 ];
 const media = landscapePage + "week/";
 
@@ -37,7 +37,7 @@ const stages = [
   ["source.jpg", "Photograph", "The camera captured one moment, complete with the original shadows.", "Orange dunes in bright light under a blue sky"],
   ["mask.png", "Sky mask", "SegFormer separates the sky, shown in red, from the sand.", "Red sky above the black outline of the dune"],
   ["horizon.png", "Terrain", "Brighter areas need a higher sun to clear the ridge from this direction.", "A pale band where the ridge blocks the sun"],
-  ["dunes/0600.webp", "Morning light", "At 06:00, Metal draws the shadow using the sun’s height and direction.", "The same dune relit for six in the morning"],
+  ["dunes/0500.webp", "Morning light", "At 05:00, Metal uses the sun’s height and direction to shade the ridge.", "The same dune at sunrise"],
 ];
 
 function DuneCredit() {
@@ -46,24 +46,22 @@ function DuneCredit() {
 
 const preview = landscapePage + "preview/";
 const studies = [
-  { key: "tahoe", name: "Lake Tahoe", icon: ImageIcon, start: app.dayStart,
+  { key: "tahoe", name: "Lake Tahoe", icon: ImageIcon, folder: preview + "tahoe/", times: app.dayFrames, start: app.dayStart,
     label: "An imported photo of Emerald Bay, with changing light across the pines and mountains",
     caption: <>I imported a single <a href="https://commons.wikimedia.org/wiki/File:Emerald_Bay,_Lake_Tahoe_01.jpg">photo by Blake Everett</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>). My Mac estimated depth to cast the shadows.</> },
-  { key: "stars", name: "Namib dunes", icon: MoonStar, start: app.dayFrames.length - 1,
+  { key: "namib", name: "Namib dunes", icon: MoonStar, folder: landscapePage + "dunes/", times: app.namibFrames, start: app.dayStart,
     label: app.dayLabel + ", with a crescent moon and stars after dark",
-    caption: <>Try 23:00 for the night sky. <DuneCredit /></> },
-  { key: "alpine", name: "Alpine lake", icon: CloudSnow, start: 5,
-    label: "Snow falling over pine trees and a still alpine lake at twelve times of day",
-    caption: <>I added snow to an illustrated lake. The same snowfall looks different under the midday sun and at twilight.</> },
+    caption: <>Drag to 23:00 to see the night sky. <DuneCredit /></> },
+  { key: "skye", name: "Isle of Skye", icon: Waves, folder: preview + "skye/", times: app.dayFrames, start: 7,
+    label: "Neist Point on the Isle of Skye from dawn to night, with the lighthouse lit after sunset",
+    caption: <>Watch the lighthouse come on at dusk. <a href="https://commons.wikimedia.org/wiki/File:Isle_of_Skye_-_Neist_Point_Lighthouse_at_sunset_(50666980882).jpg">Neist Point</a> by Sanshiro Kubota, cropped and relit under <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</> },
 ];
 
 function DaylightPreview({ playing, stopFilm }: { playing: boolean; stopFilm: () => void }) {
   const [study, choose] = useState(studies[0]);
-  const frames = app.dayFrames.map(frame => {
-    // The night sky leaves the original daylight frames unchanged.
-    if (study.key === "stars" && frame.time >= "05:00" && frame.time <= "21:00") return frame;
-    return { ...frame, src: preview + study.key + "/" + frame.time.replace(":", "") + ".webp" };
-  });
+  const frames = study.times.map(frame => ({
+    ...frame, src: study.folder + frame.time.replace(":", "") + ".webp",
+  }));
   return (
     <figure>
       <div className={styles.choices} role="group" aria-label="Choose a landscape for the daylight preview">
@@ -75,7 +73,7 @@ function DaylightPreview({ playing, stopFilm }: { playing: boolean; stopFilm: ()
         ))}
       </div>
       <DaySlider key={study.key} frames={frames} label={study.label} start={study.start}
-        startPaused={study.key === "stars"} suspended={playing} onInteract={stopFilm} />
+        suspended={playing} onInteract={stopFilm} />
       <figcaption aria-live="polite">{study.caption} Light for 21 June in London.</figcaption>
     </figure>
   );
@@ -88,7 +86,7 @@ export function LibraryPreview() {
   return (
     <figure className={styles.library}>
       <div className={styles.transfer}>
-        <Image src={photo ? preview + "tahoe/1930.webp" : landscapePage + "dunes/1930.webp"}
+        <Image src={photo ? preview + "tahoe/1930.webp" : landscapePage + "dunes/2105.webp"}
           width={1280} height={800} alt={photo ? "Lake Tahoe in evening light" : "Evening light on the Namib dunes"} />
         {logo && <span aria-hidden="true"><MountainSnow /><b>RIDGE</b></span>}
       </div>
@@ -136,6 +134,29 @@ export function WidgetPreview() {
 export default function LandscapeShowcase({ children }: { children: ReactNode }) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
+  // Sample the display once. Choose a file on play so a change of refresh
+  // rate cannot restart a running clip or fetch a second movie in advance.
+  const canPlay120 = useRef(false);
+  const [highRate, setHighRate] = useState(false);
+  useEffect(() => {
+    if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+      || !navigator.mediaCapabilities?.decodingInfo) return;
+    let start = 0, frames = 0, request = 0, cancelled = false;
+    function sample(now: number) {
+      if (!start) start = now;
+      else frames++;
+      if (frames < 10) {
+        request = requestAnimationFrame(sample);
+      } else if (now - start <= 100) {
+        navigator.mediaCapabilities.decodingInfo({
+          type: "file",
+          video: { contentType: 'video/mp4; codecs="avc1.64002a"', width: 1280, height: 800, bitrate: 13_000_000, framerate: 120 },
+        }).then(info => { if (!cancelled) canPlay120.current = info.supported && info.smooth; }).catch(() => {});
+      }
+    }
+    request = requestAnimationFrame(sample);
+    return () => { cancelled = true; cancelAnimationFrame(request); };
+  }, []);
   const [failed, setFailed] = useState<string | null>(null);
   const scene = week[index];
   const poster = media + scene.id + ".jpg";
@@ -170,16 +191,25 @@ export default function LandscapeShowcase({ children }: { children: ReactNode })
           </div>
           <div className={styles.player}>
             {playing ? (
-              <video key={scene.id} className={styles.stage} src={url} poster={poster}
+              <video key={scene.id + highRate} className={styles.stage} src={highRate ? media + scene.id + "-120.mp4" : url} poster={poster}
                 controls autoPlay muted playsInline aria-label={scene.title} aria-describedby="scene-description"
                 ref={node => { if (node) node.focus({ preventScroll: true }); }}
-                onError={() => { setFailed(scene.id); setPlaying(false); }} />
+                onError={() => {
+                  if (highRate) {
+                    canPlay120.current = false;
+                    setHighRate(false);
+                  } else {
+                    setFailed(scene.id);
+                    setPlaying(false);
+                  }
+                }} />
             ) : (
               <a className={styles.stage} href={url} aria-label={`${failed === scene.id ? "Open" : "Play"} ${scene.title}, ${scene.duration} seconds, ${scene.timing}`}
                 aria-describedby="scene-description"
                 onClick={event => {
                   if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || failed === scene.id) return;
                   event.preventDefault();
+                  setHighRate(canPlay120.current);
                   setPlaying(true);
                 }}>
                 <Image key={scene.id} src={poster} width={1280} height={800} alt={scene.alt} />
@@ -213,7 +243,19 @@ export default function LandscapeShowcase({ children }: { children: ReactNode })
             ))}
           </div>
         </details>
-        <p className={styles.credits}>Rendered for London on 21 June. <DuneCredit /> Pyrenees by <a href="https://unsplash.com/photos/2GeemxzkzY8">Damien Dufour</a> (<a href={app.photoLicenseUrl}>Unsplash</a>). <a href="https://commons.wikimedia.org/wiki/File:Emerald_Bay,_Lake_Tahoe_01.jpg">Emerald Bay</a> by Blake Everett (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>). I cropped and relit the photographs in the app.</p>
+        <details className={styles.credits}>
+          <summary>Photography and film credits</summary>
+          <p>I cropped and relit these scenes in Living Landscapes using London daylight on 21 June.</p>
+          <ul>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Tuscan_sunrise_-_Flickr_-_Salvatore_Gerace.jpg">Tuscan sunrise</a> by Salvatore Gerace (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>).</li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:View_on_Landmannalaugar_area_from_Laugavegur_2012_panoramic_2.jpg">Landmannalaugar</a> by Borvan53. The original and the adaptation with snow are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+            <li><a href="https://unsplash.com/photos/2GeemxzkzY8">Pyrenees</a> by Damien Dufour (<a href={app.photoLicenseUrl}>Unsplash License</a>).</li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Masai_Mara_landscape.jpg">Masai Mara landscape</a> by Byrdyak. The original and the adaptation with a sample logo are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Acadia_National_Park,_Otter_Cliff.jpg">Otter Cliff, Acadia National Park</a> by Matthew Lambert, National Park Service (public domain).</li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Emerald_Bay,_Lake_Tahoe_01.jpg">Emerald Bay</a> by Blake Everett (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>).</li>
+            <li><DuneCredit /></li>
+          </ul>
+        </details>
       </section>
     </>
   );

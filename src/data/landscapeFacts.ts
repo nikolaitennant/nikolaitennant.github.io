@@ -32,6 +32,7 @@ export const landscapePreview = [
   "Google requests identity and email only. No Drive access. Sync starts off. Save favourites, motion and sky settings. Photos and logos are separate choices. Up to 20 photos and 5 logos within 100 MB, 24 MB each.",
   "On a new Mac use the same account, Settings → General → My library → Latest setup → Preview. Save or cancel. Videos, location, chats, team art and usage accounts are excluded. The transfer demo only changes sample images in the browser.",
   "Per-display controls, logo shadows, reflections, separate sun, moon and stars on photos, Liquid Glass widget. Up to 120 fps depending on footage and display.",
+  "Neist Point lighthouse lights up at dusk. Sunday and the slider use Andrew Svk’s same Namib photograph.",
 ].join(" ");
 export const landscapeFacts = [
   livingLandscapes.origin,
@@ -39,6 +40,6 @@ export const landscapeFacts = [
   "117 views, 89 with footage. No account required.",
   "Swift, AppKit, SwiftUI. SegFormer maps sky, water and plants. Depth Anything V2 estimates terrain. Metal renders local light and shadows.",
   landscapeUsage, landscapeSharing, landscapeUpdates,
-  "Pyrenees and Namib day sliders, seven clips. Mon lava, Wed Pyrenees.",
-  "Tue alpine lake snowfall, Thu savanna logo shadows, Fri rainforest rain, Sat imported Lake Tahoe JPEG with depth, Sun moonlit dunes. Weather presets or city forecast. Films get at most clouds.",
+  "Pyrenees slider on Projects. Lake Tahoe, Namib dunes and Isle of Skye day sliders.",
+  "A week on your Mac, seven clips of 20–24s. Mon Tuscany, Tue Iceland snow, Wed Pyrenees, Thu logo shadow in Maasai Mara, Fri Acadia cliffs, Sat imported Lake Tahoe JPEG with depth, Sun moonlit Namib. Weather presets or city forecast. Films get at most clouds.",
 ].join(" ");

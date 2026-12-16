@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import type { ChatMessage } from "@/data/ghostNotes";
 import type { ModelStep, PipReply, Turn } from "@/lib/pipAgent";
 
-const proxy = process.env.NEXT_PUBLIC_GHOST_PROXY_URL ?? "https://ghost-ai-proxy.nikolaitennant.workers.dev";
+const proxy = process.env.NEXT_PUBLIC_GHOST_PROXY_URL ?? "https://pip.nikolaitennant.workers.dev";
 const endpoint = proxy.replace(/\/+$/, "") + "/api/chat";
 const local = /^http:\/\/(?:127\.0\.0\.1|localhost):/.test(proxy);
 

@@ -32,6 +32,8 @@ async function check(name, origin) {
       if (release) {
         const links = await root.locator('a[download], a[href$=".zip"]').evaluateAll(nodes => nodes.map(n => n.href));
         assert.equal(links.length, 2);
+        assert.equal(await page.locator('meta[property="og:title"]').getAttribute("content"), "Living Landscapes " + release.version + " · Download for Mac");
+        assert.doesNotMatch(await root.innerText(), /private pilot|7\.0 preview|still in testing/i);
         assert(links.every(link => link.endsWith("/v" + release.version + "/" + release.file)));
       }
       const clips = ["lava", "snow", "forest", "savanna", "river", "tahoe", "moon"];

@@ -9,7 +9,7 @@ import styles from "./landscapes.module.css";
 
 export const metadata: Metadata = pageMetadata(
   landscapePage, "Living Landscapes for Mac | Nikolai Tennant", app.description,
-  "Living Landscapes for Mac · Download for Mac", livingLandscapesImage,
+  release ? `Living Landscapes ${release.version} · Download for Mac` : "Living Landscapes for Mac", livingLandscapesImage,
 );
 
 export default function LivingLandscapesPage() {
@@ -63,7 +63,7 @@ export default function LivingLandscapesPage() {
         <h2 id="origin">Why I built it</h2>
         <div>
           <p>{app.origin} I made it free so anyone could wake up to a different landscape each morning.</p>
-          <p>I wanted the logo to feel like part of the landscape. That led me to try casting its shadow across the grass and reflecting it in water. You can use your own logo without signing in.</p>
+          <p>I wanted the logo to feel like part of the landscape. That led me to try casting its shadow across the grass and reflecting it in water. Anyone can add a logo without signing in. My colleagues use the same download and sign in with their work account to load our artwork and collections.</p>
         </div>
       </section>
       <section className={styles.section} id="sync" data-pip-view="landscapes-library" aria-labelledby="sync-heading">
@@ -71,7 +71,7 @@ export default function LivingLandscapesPage() {
           <p className={styles.kicker}>Optional sync</p>
           <h2 id="sync-heading" className={styles.libraryHeading}>Moving to a new Mac</h2>
           <p>Suppose you’ve set up a photo of Lake Tahoe on your laptop. You want the same light and motion on a second Mac, but you’d like to leave the logo behind.</p>
-          <p>You can use the app without an account. To take your setup to another Mac, sign in with Google and turn on sync. You can save your favourites, sky and motion settings and choose separately whether to include photos and logos.</p>
+          <p>Sign in with Google and turn on sync to save your favourites, sky and motion settings. You decide whether to include photos and logos. There’s no need to connect Google Drive.</p>
           <details>
             <summary>How do I restore a setup?</summary>
             <p>Sign in with the same account on the second Mac. Under <strong>Settings → General → My library</strong>, select <strong>Latest setup</strong> or one saved image. Choose <strong>Preview</strong>, then save or cancel. Signing in alone leaves the desktop unchanged.</p>
@@ -112,7 +112,7 @@ export default function LivingLandscapesPage() {
           <p>{landscapeUpdates}</p>
           <p className={styles.notes}>Read the <Link href={landscapePage + "privacy/"}>privacy policy</Link> for details on local storage, optional account features and Google sign-in.</p>
           {release && <details><summary>How do I update an older version?</summary>
-            <p>On version 1.1 or later, select the mountains in the menu bar, open the guide with <strong>?</strong> and choose <strong>Check for updates</strong>. On version 1.0, quit the app and install the latest download once to enable future updates.</p>
+            <p>On version 1.1 or later, open Living Landscapes in the menu bar and choose <strong>Check for Updates</strong>. In older versions, look under <strong>?</strong>. When the update is ready, choose <strong>Install and Relaunch</strong>. On version 1.0, quit the app and install the latest download once to enable future updates.</p>
           </details>}
           {release && <details><summary>Verify the download</summary>
             <p>Compare the SHA-256 checksum of {release.file} with this value.</p><code>{release.sha256}</code>

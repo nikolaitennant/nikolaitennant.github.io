@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
+import PlaybackSpeed, { type SpeedProps } from "./PlaybackSpeed";
 
 type Frame = { src: string; time: string; label: string };
 
@@ -10,7 +11,7 @@ const SECONDS_PER_FRAME = 1.7;
 
 // A day at one scene, rendered by the app. It plays through the day while it is on screen;
 // dragging the slider or pressing pause stops it, and reduced motion never starts it.
-export default function DaySlider({ frames, label, start = 0, startPaused = false, suspended = false, onInteract }: {
+export default function DaySlider({ frames, label, start = 0, startPaused = false, suspended = false, onInteract, speed, onSpeed }: SpeedProps & {
   frames: Frame[]; label: string; start?: number; startPaused?: boolean; suspended?: boolean; onInteract?: () => void;
 }) {
   const [position, setPosition] = useState(start);
@@ -42,14 +43,14 @@ export default function DaySlider({ frames, label, start = 0, startPaused = fals
     let request = 0;
     let previous = performance.now();
     const tick = (now: number) => {
-      const step = Math.min(0.1, (now - previous) / 1000) / SECONDS_PER_FRAME;
+      const step = Math.min(0.1, (now - previous) / 1000) * speed / SECONDS_PER_FRAME;
       previous = now;
       if (!document.hidden) setPosition((value) => (value + step >= last ? 0 : value + step));
       request = requestAnimationFrame(tick);
     };
     request = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(request);
-  }, [playing, last]);
+  }, [playing, last, speed]);
 
   const index = Math.min(Math.floor(position), last);
   const fraction = position - index;
@@ -86,6 +87,7 @@ export default function DaySlider({ frames, label, start = 0, startPaused = fals
             scrub(forward ? Math.floor(position) + 1 : Math.ceil(position) - 1);
           }}
           onChange={(event) => scrub(Number(event.target.value))} />
+        <PlaybackSpeed speed={speed} onSpeed={onSpeed} />
         <output aria-hidden="true"><span>{shown.time}</span> {shown.label}</output>
       </div>
     </div>

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Expand, ImageIcon, MoonStar, Play, Waves } from "lucide-react";
+import PlaybackSpeed, { type SpeedProps } from "@/components/PlaybackSpeed";
 import DaySlider from "@/components/DaySlider";
 import { livingLandscapes as app } from "@/data/portfolio";
 import { landscapePage } from "@/data/landscapeFacts";
@@ -57,7 +58,7 @@ const studies = [
     caption: <>Watch the lighthouse come on at dusk. <a href="https://commons.wikimedia.org/wiki/File:Isle_of_Skye_-_Neist_Point_Lighthouse_at_sunset_(50666980882).jpg">Neist Point</a> by Sanshiro Kubota, cropped and relit under <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</> },
 ];
 
-function DaylightPreview({ playing, stopFilm }: { playing: boolean; stopFilm: () => void }) {
+function DaylightPreview({ playing, stopFilm, speed, onSpeed }: SpeedProps & { playing: boolean; stopFilm: () => void }) {
   const [study, choose] = useState(studies[0]);
   const frames = study.times.map(frame => ({
     ...frame, src: study.folder + frame.time.replace(":", "") + ".webp",
@@ -73,7 +74,7 @@ function DaylightPreview({ playing, stopFilm }: { playing: boolean; stopFilm: ()
         ))}
       </div>
       <DaySlider key={study.key} frames={frames} label={study.label} start={study.start}
-        suspended={playing} onInteract={stopFilm} />
+        speed={speed} onSpeed={onSpeed} suspended={playing} onInteract={stopFilm} />
       <figcaption aria-live="polite">{study.caption} Light for 21 June in London.</figcaption>
     </figure>
   );
@@ -132,6 +133,11 @@ export function WidgetPreview() {
 }
 
 export default function LandscapeShowcase({ children }: { children: ReactNode }) {
+  const [speed, setSpeed] = useState(1);
+  const video = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    if (video.current) video.current.playbackRate = speed;
+  }, [speed]);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   // A link from the download guide or Pip should open the right poster
@@ -182,7 +188,7 @@ export default function LandscapeShowcase({ children }: { children: ReactNode })
     <>
       <div className={styles.hero}>
         {children}
-        <DaylightPreview playing={playing} stopFilm={() => setPlaying(false)} />
+        <DaylightPreview speed={speed} onSpeed={setSpeed} playing={playing} stopFilm={() => setPlaying(false)} />
       </div>
       <section id="motion" className={styles.showcase} aria-labelledby="motion-heading">
         <div className={styles.week} id="scenes">
@@ -200,13 +206,21 @@ export default function LandscapeShowcase({ children }: { children: ReactNode })
               <button type="button" aria-label="Previous day" onClick={() => select(index - 1)}><ArrowLeft size={18} aria-hidden /></button>
               <span>{index + 1} / {week.length}</span>
               <button type="button" aria-label="Next day" onClick={() => select(index + 1)}><ArrowRight size={18} aria-hidden /></button>
+              <PlaybackSpeed speed={speed} onSpeed={setSpeed} />
             </div>
           </div>
           <div className={styles.player}>
             {playing ? (
               <video key={scene.id + highRate} className={styles.stage} src={highRate ? media + scene.id + "-120.mp4" : url} poster={poster}
                 controls autoPlay muted playsInline aria-label={scene.title} aria-describedby="scene-description"
-                ref={node => { if (node) node.focus({ preventScroll: true }); }}
+                ref={video}
+                onRateChange={event => {
+                  if (event.currentTarget.readyState > 0) setSpeed(event.currentTarget.playbackRate);
+                }}
+                onLoadedMetadata={event => {
+                  event.currentTarget.playbackRate = speed;
+                  event.currentTarget.focus({ preventScroll: true });
+                }}
                 onError={() => {
                   if (highRate) {
                     canPlay120.current = false;

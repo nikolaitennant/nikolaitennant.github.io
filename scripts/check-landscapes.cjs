@@ -60,6 +60,9 @@ async function check(name, origin) {
       if (js) {
         const slider = root.locator('input[type="range"]');
         await root.getByRole("button", { name: "Play the day" }).waitFor();
+        const speed = root.locator(".day-slider-controls select");
+        assert.equal(await speed.inputValue(), "1");
+        await speed.selectOption("0.5");
         assert.equal(await slider.inputValue(), "3");
         await slider.press("ArrowRight");
         await page.waitForFunction(() => document.querySelector(".day-slider-controls output").textContent.includes("06:00"));
@@ -98,6 +101,9 @@ async function check(name, origin) {
       if (js) {
         const days = root.getByRole("group", { name: "Choose a day" }).getByRole("button");
         assert.equal(await days.count(), clips.length);
+        const movieSpeed = root.locator("#motion select");
+        assert.equal(await movieSpeed.inputValue(), "0.5");
+        await movieSpeed.selectOption("1.5");
         await root.getByRole("button", { name: "Previous day" }).click();
         await root.locator('a[href$="namib.mp4"]').waitFor();
         await root.getByRole("button", { name: "Next day" }).click();
@@ -120,6 +126,7 @@ async function check(name, origin) {
               return v && (v.src.endsWith(file) || v.src.endsWith(file.replace(".mp4", "-120.mp4"))) && v.videoWidth === 1280 && v.currentTime > 0;
             }, file);
             assert.equal(await root.locator("video").count(), 1);
+            assert.equal(await root.locator("video").evaluate(v => v.playbackRate), 1.5);
           }
         }
         await root.getByRole("button", { name: "Play the day" }).click();
@@ -157,11 +164,16 @@ async function check(name, origin) {
         const clock = project.getByRole("slider", { name: "Time of day" });
         await project.locator("canvas").waitFor({ state: "visible" });
         assert.equal(videos.length, beforePreview, "Reduced motion should load only the still");
+        const multiplier = project.getByRole("combobox", { name: "Playback speed" });
+        await multiplier.selectOption("0.5");
         await clock.press("End");
         assert.equal(await clock.getAttribute("aria-valuetext"), "23:59");
         if (width === 1380 || width === 390) {
           await choose("Play video");
           await page.waitForFunction(() => document.querySelector("#living-landscapes video").currentTime > 0.25);
+          assert.equal(await project.locator("video").evaluate(v => v.playbackRate), 0.5);
+          await multiplier.selectOption("2");
+          await page.waitForFunction(() => document.querySelector("#living-landscapes video").playbackRate === 2);
           assert.equal(await clock.inputValue(), "1439", "Film playback must leave a fixed clock alone");
           await choose("Pause video");
           await choose("Redwood River");
@@ -172,7 +184,15 @@ async function check(name, origin) {
         await choose("Living Photo");
         await project.locator("canvas").waitFor({ state: "visible" });
         assert.equal(await clock.inputValue(), "1439");
+        await multiplier.selectOption("0.25");
+        await choose("Play the day");
+        await page.waitForFunction(() => {
+          const t = Number(document.querySelector("#living-landscapes input").value);
+          return t > 1 && t < 1439;
+        });
+        await choose("Pause the day");
         await choose("Pyrenees");
+        assert.equal(await multiplier.inputValue(), "0.25");
         await page.waitForFunction(() => {
           const images = [...document.querySelectorAll("#living-landscapes .day-slider-stage img")];
           return images.length === 12 && images.every(img => img.src.includes("/week/forest/") && img.naturalWidth === 960);

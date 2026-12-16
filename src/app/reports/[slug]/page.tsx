@@ -25,11 +25,9 @@ export async function generateMetadata(props: Props) {
 
 export default async function ReportPage(props: Props) {
   const report = await getReport(props);
-  // Native fragment navigation reveals the report inside the closed Previous work disclosure.
-  const BackLink = report.view === "city-study" ? "a" : Link;
   return (
     <article className="project-report" data-pip-view={"report-" + report.slug}>
-      <BackLink className="report-back" href={report.back}><ArrowLeft size={16} aria-hidden="true" /> {report.backLabel}</BackLink>
+      <Link className="report-back" href={report.back}><ArrowLeft size={16} aria-hidden="true" /> {report.backLabel}</Link>
       <header>
         <p className="work-credit">{report.subject}</p>
         <h1>{report.title}</h1>
@@ -63,7 +61,7 @@ export default async function ReportPage(props: Props) {
               </table>}
             </section>
           ))}
-          <BackLink className="report-back" href={report.back}><ArrowLeft size={16} aria-hidden="true" /> Back to {report.backLabel}</BackLink>
+          <Link className="report-back" href={report.back}><ArrowLeft size={16} aria-hidden="true" /> Back to {report.backLabel}</Link>
         </div>
       </div>
     </article>

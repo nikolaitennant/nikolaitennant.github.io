@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import GhostArtwork from "./GhostArtwork";
+import { attachBranch, findBranch } from "./branchPlacement";
 import PaperBranch from "./PaperBranch";
 import { between, nextBranch, nextChapterFlight, type BranchShape } from "./flightChoices";
 
@@ -38,11 +39,13 @@ export default function PipPerch({ arrive = true }: { arrive?: boolean }) {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const button = el.closest("button");
     let animation: Animation | undefined;
+    let watch = 0;
     let idle: number, landing: number, leaving: number, scrollPause: number;
     let lastMove = 0, lastScroll = window.scrollY;
 
     function clearFlight() {
       clearTimeout(landing); clearTimeout(leaving);
+      cancelAnimationFrame(watch);
       animation?.cancel();
       delete el.dataset.motion;
       delete nest.dataset.rest;
@@ -94,11 +97,9 @@ export default function PipPerch({ arrive = true }: { arrive?: boolean }) {
       const box = nest.getBoundingClientRect();
       const kind = nextChapterFlight(first ? "branch" : undefined);
       if (kind === "peek") { arriveOrPeek(false); return; }
-      const left = Math.random() < (lastRestOnLeft ? .2 : .82);
+      let left = Math.random() < (lastRestOnLeft ? .2 : .82);
       lastRestOnLeft = left;
-      const margin = Math.min(56, innerWidth * between(.035, .09));
-      let toX = (left ? margin : innerWidth - box.width - margin) - box.left;
-      let toY = innerHeight * between(.29, .72) - box.top;
+      let toX: number, toY: number;
       const reach = Math.min(innerWidth * between(.22, .48), 430);
       const lift = Math.min(innerHeight * between(.08, .18), 120);
       // All control points stay inside the viewport, including on narrow screens.
@@ -106,16 +107,6 @@ export default function PipPerch({ arrive = true }: { arrive?: boolean }) {
         const px = Math.max(6 - box.left, Math.min(innerWidth - box.right - 6, x));
         const py = Math.max(72 - box.top, Math.min(innerHeight - box.bottom - 6, y));
         return px.toFixed(1) + " " + py.toFixed(1);
-      }
-      if (kind === "ledge") {
-        const ledges = Array.from(document.querySelectorAll<HTMLElement>("main figure img, main .cv-entry, main .skill-examples > section, main .map-station + .map-station, main .work-index, main hr"))
-          .map(item => item.getBoundingClientRect())
-          .filter(r => r.width >= box.width + 24 && r.top > 90 + box.height && r.top < innerHeight * .84 && r.right > 70 && r.left < innerWidth - 70);
-        const ledge = ledges[Math.floor(Math.random() * ledges.length)];
-        if (ledge) {
-          toX = Math.max(8, Math.min(innerWidth - box.width - 8, ledge.left + ledge.width * between(.15, .82) - box.width / 2)) - box.left;
-          toY = ledge.top - box.height * .8 - box.top;
-        } else { flyPast("sweep"); return; }
       }
       function flyPast(route: "circle" | "sweep") {
         const high = innerHeight * between(.27, .48) - box.top;
@@ -129,11 +120,39 @@ export default function PipPerch({ arrive = true }: { arrive?: boolean }) {
         play(route, frames, between(3200, 4600));
       }
       if (kind === "sweep" || kind === "circle") { flyPast(kind); return; }
-      if (kind === "branch") setBranch(nextBranch());
+      if (kind === "ledge") {
+        const ledges = Array.from(document.querySelectorAll<HTMLElement>("main figure img, main .cv-entry, main .skill-examples > section, main .map-station + .map-station, main .work-index, main hr"))
+          .map(item => item.getBoundingClientRect())
+          .filter(r => r.width >= box.width + 24 && r.top > 90 + box.height && r.top < innerHeight * .84 && r.right > 70 && r.left < innerWidth - 70);
+        const ledge = ledges[Math.floor(Math.random() * ledges.length)];
+        if (ledge) {
+          toX = Math.max(8, Math.min(innerWidth - box.width - 8, ledge.left + ledge.width * between(.15, .82) - box.width / 2)) - box.left;
+          toY = ledge.top - box.height * .8 - box.top;
+        } else { flyPast("sweep"); return; }
+      } else {
+        const anchor = findBranch(box.width, left);
+        if (!anchor) { flyPast("sweep"); return; }
+        const { root, top, right, photo } = anchor;
+        left = right;
+        toX = attachBranch(nest, root, top, box.width, right) - box.left;
+        toY = top - box.top;
+        setBranch(nextBranch());
+        const initial = photo?.getBoundingClientRect();
+        function checkAnchor() {
+          const current = nest.getBoundingClientRect();
+          const image = photo?.getBoundingClientRect();
+          if (current.left !== box.left || current.top !== box.top || current.width !== box.width ||
+              (initial && image && (initial.left !== image.left || initial.right !== image.right ||
+                initial.top !== image.top || initial.bottom !== image.bottom))) {
+            clearFlight();
+            return;
+          }
+          watch = requestAnimationFrame(checkAnchor);
+        }
+        watch = requestAnimationFrame(checkAnchor);
+      }
       nest.dataset.destination = kind;
       const duration = between(5700, 8000);
-      nest.style.setProperty("--rest-x", toX + "px");
-      nest.style.setProperty("--rest-y", toY + "px");
       nest.dataset.rest = "approaching";
       const destination = point(toX, toY);
       const inbound = alongCurve("M0 0 C" + point(-reach, -lift) + " " + point(toX + (left ? reach * .3 : -reach), toY - lift) + " " + destination, 0, .38);
@@ -162,7 +181,7 @@ export default function PipPerch({ arrive = true }: { arrive?: boolean }) {
       el.style.setProperty("--look-y", Math.tanh((event.clientY - r.top - r.height / 2) / 85) * 2.2 + "px");
     }
     function scrolled() {
-      if (nest.dataset.destination === "ledge") clearFlight();
+      if (nest.dataset.destination) clearFlight();
       clearTimeout(scrollPause);
       scrollPause = window.setTimeout(() => {
         if (!button || el.dataset.motion || Math.abs(scrollY - lastScroll) < innerHeight * .7 || performance.now() - lastMove < 24000) return;

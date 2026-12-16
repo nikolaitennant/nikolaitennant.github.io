@@ -79,7 +79,7 @@ export const projectReports: ProjectReport[] = [
     title: "How did homicide rates change across US cities?",
     subject: "Urban data · Collaborative analysis", authors: "Brown University project team",
     intro: "Our team compared three snapshots of major US cities. In 1995 the highest observed rate was almost 75 homicides per 100,000 residents. By 2014 the sample had its lowest average rate of the three years.",
-    back: "/projects/#previous-work", backLabel: "Previous work", pdf: "/reports/originals/city-homicide-rates.pdf",
+    back: "/projects/", backLabel: "Projects", pdf: "/reports/originals/city-homicide-rates.pdf",
     pdfLabel: "Original report (PDF)", code: cityStudy.github,
     sections: [
       { title: "Three years on the map", paragraphs: [

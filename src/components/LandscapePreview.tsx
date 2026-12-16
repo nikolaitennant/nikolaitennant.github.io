@@ -5,6 +5,7 @@ import { Film, ImageIcon, Pause, Play, RotateCcw } from "lucide-react";
 import { livingLandscapes as app } from "@/data/portfolio";
 import { landscapePage } from "@/data/landscapeFacts";
 import { filmLight } from "./filmLight";
+import PlaybackSpeed from "./PlaybackSpeed";
 import DaySlider from "./DaySlider";
 
 const base = landscapePage + "preview/clock/";
@@ -38,6 +39,7 @@ function drawPhoto(canvas: HTMLCanvasElement, source: HTMLImageElement, minute: 
 const timeLabel = (minute: number) => [Math.floor(minute / 60), minute % 60].map(n => String(n).padStart(2,"0")).join(":");
 
 export default function LandscapePreview() {
+  const [speed, setSpeed] = useState(1);
   const [scene, setScene] = useState(0);
   const [film, setFilm] = useState(true);
   const [minute, setMinute] = useState(0);
@@ -139,12 +141,24 @@ export default function LandscapePreview() {
 
   useEffect(() => {
     if (film || !visible || !running || !item || !ready) return;
-    const timer = window.setInterval(() => {
-      changeTime(Math.min(1439, clock.current + 4));
-      if (clock.current === 1439) setRunning(false);
-    }, 1000 / 24);
-    return () => window.clearInterval(timer);
-  }, [film, visible, running, item, ready]);
+    let frame = 0;
+    let previous = performance.now();
+    let current = clock.current;
+    const tick = (now: number) => {
+      current += Math.max(0, now - previous) * .096 * speed;
+      previous = now;
+      const next = Math.min(1439, Math.floor(current));
+      if (next !== clock.current) changeTime(next);
+      if (next === 1439) setRunning(false);
+      else frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [film, visible, running, item, ready, speed]);
+
+  useEffect(() => {
+    if (video.current) video.current.playbackRate = speed;
+  }, [speed, clip]);
 
   useEffect(() => {
     const player = video.current;
@@ -238,6 +252,7 @@ export default function LandscapePreview() {
           {film && <video key={clip} ref={video} muted playsInline preload={position.current > 0 ? "auto" : "none"} aria-hidden={!automatic && !native}
             src={base + clip} poster={poster} aria-label={item.alt}
             onLoadedMetadata={event => {
+              event.currentTarget.playbackRate = speed;
               if (position.current > 0) event.currentTarget.currentTime = position.current;
             }}
             onSeeked={() => { if (!moving) paintStill.current?.(); }}
@@ -262,6 +277,7 @@ export default function LandscapePreview() {
           </button>
           <input type="range" aria-label="Time of day" min="0" max="1439" value={minute} aria-valuetext={timeLabel(minute)}
             onChange={event => hold(Number(event.target.value))} />
+          <PlaybackSpeed speed={speed} onSpeed={setSpeed} />
           <output aria-hidden="true"><span>{timeLabel(minute)}</span> London</output>
         </div>
         <div className="landscape-tabs landscape-mode" role="group" aria-label="Preview mode">
@@ -274,7 +290,7 @@ export default function LandscapePreview() {
           {scene === 2 && film && " The light in the tower is a preview effect."}
         </figcaption>
       </> : <>
-        <DaySlider frames={forest} start={app.dayStart} label="Morning light, midday and night on forested slopes in the French Pyrenees" />
+        <DaySlider speed={speed} onSpeed={setSpeed} frames={forest} start={app.dayStart} label="Morning light, midday and night on forested slopes in the French Pyrenees" />
         <figcaption>The Pyrenees, lit for 21 June in London. Photograph by <a href="https://unsplash.com/photos/2GeemxzkzY8">Damien Dufour</a>, cropped and relit under the <a href={app.photoLicenseUrl}>Unsplash License</a>.</figcaption>
       </>}
     </figure>

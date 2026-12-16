@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useSpring, useTransform, useVelocity } from "framer-motion";
 
 import GhostArtwork from "./GhostArtwork";
+import { attachBranch, homeBranch } from "./branchPlacement";
 import PaperBranch from "./PaperBranch";
 import { between, nextBranch, nextHomeFlight, type BranchShape } from "./flightChoices";
 
@@ -94,12 +95,14 @@ export default function GhostFlight({ compact, flip = false, chirps = false, onG
 
     function roam(bounds: DOMRect, first: boolean) {
       cancelFlight();
-      const kind = nextHomeFlight(first ? "branch" : undefined);
+      const choice = nextHomeFlight(first ? "branch" : undefined);
+      const anchor = choice === "branch" ? homeBranch(bounds, body) : null;
+      const kind = choice === "branch" && !anchor ? "hover" : choice;
       surface.dataset.flight = kind;
       const width = Math.max(0, (bounds.width - body.offsetWidth) / 2 - 8);
       const height = Math.max(0, (bounds.height - body.offsetHeight) / 2 - 6);
-      const span = width * between(.56, .93) * (Math.random() < .5 ? -1 : 1);
-      const rise = height * between(.55, .91);
+      let span = width * between(.56, .93) * (Math.random() < .5 ? -1 : 1);
+      const rise = Math.max(1, height * between(.55, .91));
       const pace = between(.93, 1.21);
       // Spring targets let Pip bank through a turn and respond to the pointer mid-flight.
       function waypoint(at: number, horizontal: number, vertical: number, beat = false) {
@@ -111,16 +114,17 @@ export default function GhostFlight({ compact, flip = false, chirps = false, onG
         }, at * pace));
       }
       let finish = 3200;
-      if (kind === "branch") {
+      if (anchor) {
         setBranch(nextBranch());
-        const level = between(.12, .8);
-        const foot = body.offsetWidth * (span > 0 ? .08 : -.08);
-        surface.style.setProperty("--landing-x", (span + foot - body.offsetWidth * .13) + "px");
-        surface.style.setProperty("--landing-y", (rise * level + body.offsetWidth * .21) + "px");
+        const { edge, top: birdTop } = anchor;
+        const level = (birdTop - bounds.top - (bounds.height - body.offsetHeight) / 2) / rise;
+        span = attachBranch(surface, edge, birdTop, body.offsetWidth, edge === 0)
+          - bounds.left - (bounds.width - body.offsetWidth) / 2;
         waypoint(0, -.28, -.55, true);
         waypoint(600, .55, -.85);
         waypoint(1130, 1, level, true);
         maneuvers.push(window.setTimeout(() => { surface.dataset.perched = "landing"; }, 1060 * pace));
+        maneuvers.push(window.setTimeout(() => { body.dataset.facing = edge === 0 ? "right" : "left"; }, 1660 * pace));
         finish = 4700;
       } else if (kind === "circle") {
         waypoint(0, .35, -.76, true); waypoint(530, .93, -.32);
@@ -238,6 +242,9 @@ export default function GhostFlight({ compact, flip = false, chirps = false, onG
       reset();
     });
     resize.observe(surface);
+    const stopBranch = () => { if (surface.dataset.flight === "branch") settle(true); };
+    window.addEventListener("resize", stopBranch);
+    window.addEventListener("scroll", stopBranch, { passive: true });
     scheduleGlide(true);
     world.addEventListener("pointermove", follow, { passive: true });
     world.addEventListener("pointerleave", returnHome);
@@ -254,6 +261,8 @@ export default function GhostFlight({ compact, flip = false, chirps = false, onG
       document.removeEventListener("visibilitychange", reset);
       window.clearTimeout(idleTimer);
       resize.disconnect();
+      window.removeEventListener("resize", stopBranch);
+      window.removeEventListener("scroll", stopBranch);
       settle(true);
     };
   }, [compact, flip, x, y]);

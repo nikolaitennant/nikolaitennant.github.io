@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
-import { airbnb, cityStudy, earendil, flowStudio, livingLandscapes, premierLeague, ragScholar } from "@/data/portfolio";
+import { airbnb, earendil, flowStudio, livingLandscapes, premierLeague, ragScholar } from "@/data/portfolio";
 import Orchestration from "./Orchestration";
 import RagScholarFigure from "./RagScholarFigure";
 import LandscapePreview from "./LandscapePreview";
@@ -97,13 +97,6 @@ export default function Projects() {
         <div><p className="work-credit">Private prototype · Class planning</p><h2 id="flow-heading">{flowStudio.title}</h2></div>
         <p className="work-description">{flowStudio.description}</p>
       </article>
-      <details className="previous-projects">
-        <summary>Previous work</summary>
-        <p id="previous-work" data-pip-view="city-study">
-          <Link id="city-study" href={cityStudy.report}>{cityStudy.title} <ArrowRight size={14} aria-hidden="true" /></Link>
-          <span>Three snapshots of reported rates, mapped in Tableau.</span>
-        </p>
-      </details>
     </section>
   );
 }

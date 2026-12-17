@@ -17,7 +17,8 @@ export default function ArticleTools({ slug, guide }: { slug: string; guide: Gui
   const [rate, setRate] = useState(1);
   const last = guide.steps.length;
   const item = guide.steps[step - 1];
-  const url = "/blog/audio/" + slug + ".mp3?v=eleven-v4";
+  const version = slug === "bert" ? "eleven-v4-399b75b1" : "eleven-v4";
+  const url = "/blog/audio/" + slug + ".mp3?v=" + version;
 
   useEffect(() => {
     const audio = player.current;

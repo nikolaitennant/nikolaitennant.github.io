@@ -107,7 +107,7 @@ export const experience = [
     id: "singh-lab",
     title: "Postgraduate Research Assistant",
     company: "Singh Lab",
-    companyUrl: "https://rsinghlab.org/#lab-members:~:text=Nikolai",
+    companyUrl: "https://rsinghlab.org/121-2/#:~:text=TimeFlies",
     companyContext: "develops machine-learning methods to combine biological datasets and interpret a model’s predictions.",
     period: "2023 – 2025",
     mapSummary: "Developed TimeFlies’ neural network. Co-first author in Scientific Reports.",

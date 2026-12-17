@@ -21,7 +21,7 @@ export function GET() {
   const feed = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Nikolai Tennant’s blog</title>
+    <title>Writing by Nikolai Tennant</title>
     <link>${new URL("/blog/", siteOrigin)}</link>
     <atom:link href="${new URL(feedPath, siteOrigin)}" rel="self" type="application/rss+xml"/>
     <description>${xml(blogDescription)}</description>

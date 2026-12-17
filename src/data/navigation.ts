@@ -4,6 +4,6 @@ export const chapters = [
   { label: "Experience", href: "/experience/" },
   { label: "Research", href: "/research/" },
   { label: "Projects", href: "/projects/" },
-  { label: "Blog", href: "/blog/" },
+  { label: "Writing", href: "/blog/" },
   { label: "Contact", href: "/contact/" },
 ];

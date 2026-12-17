@@ -39,7 +39,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 export default async function Article(props: Props) {
   const post = await getPost(props);
-  const next = posts[(posts.indexOf(post) + 1) % posts.length];
+  const section = posts.filter(item => item.note === post.note);
+  const next = section[(section.indexOf(post) + 1) % section.length];
   const { title, path, slug, project, description, date, dateLabel, minutes, image, caption, intro, body } = post;
   const article = {
     "@context": "https://schema.org",
@@ -49,13 +50,15 @@ export default async function Article(props: Props) {
     mainEntityOfPage: new URL(path, siteOrigin).href,
     datePublished: date,
     inLanguage: "en-GB",
-    image: new URL(image.url, siteOrigin).href,
+    image: image && new URL(image.url, siteOrigin).href,
     author: { "@type": "Person", "@id": authorUrl + "#nikolai-tennant", name: personalInfo.name, url: authorUrl },
   };
   return (
     <div className={styles.reader} data-pip-view={slug}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(article).replace(/</g, "\\u003c") }} />
-      <Link href="/blog/" className="work-link"><ArrowLeft size={16} aria-hidden="true" /> All posts</Link>
+      <Link href={post.note ? "/blog/#notes" : "/blog/#articles"} className="work-link">
+        <ArrowLeft size={16} aria-hidden="true" /> Writing · {post.note ? "Notes" : "Articles"}
+      </Link>
       <article>
         <header className={styles.headline}>
           <p className="work-credit">{project}</p>
@@ -67,13 +70,13 @@ export default async function Article(props: Props) {
           {guides[slug] && <ArticleTools key={slug} slug={slug} guide={guides[slug]} />}
         </header>
         <div className={styles.copy} dangerouslySetInnerHTML={{ __html: await marked.parse(intro) }} />
-        <figure className={styles.figure}>
+        {image && <figure className={styles.figure}>
           <Image src={image.url} width={image.width} height={image.height} alt={image.alt} />
           <figcaption>{slug === "bert" && <strong>01 · </strong>}{caption}</figcaption>
-        </figure>
-        {slug === "bert" ? <BertBody body={body} /> : (
+        </figure>}
+        {body && (slug === "bert" ? <BertBody body={body} /> : (
           <div className={styles.copy} dangerouslySetInnerHTML={{ __html: await marked.parse(body) }} />
-        )}
+        ))}
       </article>
       {next !== post && (
         <aside className={styles.next}>

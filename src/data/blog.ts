@@ -1,5 +1,5 @@
 export const feedPath = "/blog/feed.xml";
-export const blogDescription = "Notes on machine learning from my research on ageing and the software I build.";
+export const blogDescription = "I write about machine learning, my research on ageing and the software I build.";
 
 // Author these posts locally. Their Markdown is rendered on the server at build time.
 export const posts = [
@@ -38,6 +38,7 @@ export const posts = [
   },
   {
     slug: "retrieval-ranking",
+    note: true,
     project: "RAG Scholar",
     title: "The 14 questions my search got worse at",
     description: "A small experiment on paper titles and a much bigger improvement that cost 14 questions.",
@@ -60,6 +61,7 @@ export const posts = [
   },
   {
     slug: "senid",
+    note: true,
     project: "SenID",
     title: "What survives a 224-pixel crop?",
     description: "A model trained on mouse cells picked out signs of senescence in human cells. I’d like another look at the pixels we cut away.",

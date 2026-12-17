@@ -5,9 +5,69 @@
   gap: 1rem;
 }
 
-.posts {
-  margin-top: clamp(1.6rem, 4vw, 2.6rem);
-  border-bottom: 1px solid hsl(var(--border));
+.section {
+  scroll-margin-top: 7rem;
+  margin-top: clamp(2rem, 4.6vw, 3.8rem);
+}
+
+.section h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  font-weight: 620;
+  letter-spacing: -.045em;
+  line-height: 1.15;
+}
+
+.section li { border-top: 1px solid hsl(var(--border)); }
+
+.note, .report {
+  display: grid;
+  gap: .35rem clamp(1rem, 3vw, 2.25rem);
+  align-items: center;
+  padding-block: 1.35rem;
+}
+
+.note { grid-template-columns: 10rem 1fr auto; }
+.report { grid-template-columns: 4rem 1fr 15rem auto; }
+.note time, .report time, .report span {
+  font-size: .87rem;
+  color: hsl(var(--muted-foreground));
+  font-variant-numeric: tabular-nums;
+}
+.note time { align-self: start; padding-top: .24rem; }
+.note h3, .report h3 {
+  font-size: clamp(1.06rem, 1.8vw, 1.3rem);
+  font-weight: 580;
+  text-wrap: balance;
+  letter-spacing: -.025em;
+  line-height: 1.3;
+}
+.note p {
+  margin-top: .4rem;
+  color: hsl(var(--muted-foreground));
+  font-size: .96rem;
+  line-height: 1.55;
+  max-width: 66ch;
+}
+:is(.note, .report):is(:hover, :focus-visible) h3, .paper:hover {
+  text-decoration: underline;
+  text-underline-offset: .21em;
+}
+.paper { margin-top: 1rem; }
+
+@media (max-width: 760px) {
+  .note, .report { grid-template-columns: 1fr auto; gap: .35rem 1rem; }
+  .note time { padding: 0; }
+  .note svg, .report svg { grid-column: 2; grid-row: 1 / 3; }
+  .report { grid-template-columns: auto 1fr auto; }
+  .report h3 { grid-column: 1 / 3; grid-row: 2; }
+  .report svg { grid-column: 3; }
+  .note time, .report time, .report span { font-size: .8rem; }
+}
+
+@media (max-width: 599px) {
+  header nav.contents { display: flex; justify-content: space-between; gap: .3rem; padding-block: .2rem; }
+  header nav.contents strong { font-size: clamp(.78rem, 3.6vw, .91rem); gap: .12rem; }
 }
 
 .preview {
@@ -16,7 +76,6 @@
   align-items: center;
   gap: clamp(1.5rem, 4vw, 3.5rem);
   padding-block: clamp(1.7rem, 3.5vw, 2.75rem);
-  border-top: 1px solid hsl(var(--border));
 }
 
 .preview img, .figure img {
@@ -26,14 +85,14 @@
   border: 1px solid hsl(var(--border));
 }
 
-.preview h2, .headline h1, .copy h2 {
+.preview h3, .headline h1, .copy h2 {
   line-height: 1.1;
   font-weight: 650;
   letter-spacing: -.045em;
   text-wrap: balance;
 }
 
-.preview h2 {
+.preview h3 {
   margin-top: .7rem;
   font-size: clamp(1.65rem, 3vw, 2.4rem);
 }

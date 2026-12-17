@@ -70,8 +70,18 @@ export default function GhostVisit() {
     };
     setDismissed(false);
     sync();
+    const ask = () => {
+      if (guidePage) return;
+      focusOnOpen.current = true;
+      setDismissed(false);
+      setChatOpen(true);
+    };
     window.addEventListener("hashchange", sync);
-    return () => window.removeEventListener("hashchange", sync);
+    window.addEventListener("pip:ask", ask);
+    return () => {
+      window.removeEventListener("hashchange", sync);
+      window.removeEventListener("pip:ask", ask);
+    };
   }, [pathname, guidePage]);
 
   if (!visit || !stop || !here) {

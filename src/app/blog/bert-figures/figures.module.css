@@ -36,6 +36,7 @@
   font-variant-numeric: tabular-nums;
 }
 .sheet h3 {
+  scroll-margin-top: 8rem;
   display: flex;
   align-items: baseline;
   gap: .8em;

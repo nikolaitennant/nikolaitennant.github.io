@@ -1,3 +1,4 @@
+import { articleFacts, articleForPage } from "./pipArticles";
 import { alphaMethodology, portfolioNotes, type ChatMessage, type PortfolioLink } from "../data/ghostNotes";
 import { mediaById, pipMedia, type PipMedia } from "../data/pipMedia";
 import { asksAboutView, pipView } from "../data/pipViews";
@@ -31,15 +32,16 @@ const firstStep = voice + " For factual questions, use the read-only tools to ch
 const finalStep = voice + " Compose the answer using the tool results below. Any displayed figure or guided visit has already been opened by the tool. Describe the result directly. The interface displays the links. Preserve scope, dates and units. If a fact is absent, say so briefly.";
 
 export async function runPipTurn(turn: Turn, generate: Generate): Promise<PipReply> {
-  const view = pipView(turn.scope);
-  const input = JSON.stringify({ page: turn.page, visibleSection: view?.label, conversation: turn.history, latestQuestion: turn.question });
+  const article = articleForPage(turn.page);
+  const view = article ? undefined : pipView(turn.scope);
+  const input = JSON.stringify({ page: turn.page, visibleSection: article?.title ?? view?.label, openArticle: article?.description, conversation: turn.history, latestQuestion: turn.question });
   const reply: PipReply = { text: "", references: [], sourceIds: [], stops: [] };
   const greeting = /^(?:[a-z]|hi+|hey+|hello|hiya|howdy|yo|good (?:morning|evening)|thanks?|thank you)(?:[, ]+pip)?[!.?\s]*$/i.test(turn.question.trim());
   const wantsImage = /\b(?:show|see|display|open|pull up|bring up)\b/i.test(turn.question) && /\b(?:diagrams?|figures?|images?|photos?|screenshots?|pictures?|plots?|charts?|paintings?|watercolou?rs?|drawing|artwork|microscopy)\b/i.test(turn.question);
   const wantsVisit = /\b(?:show me around|(?:take|give) me (?:to|a tour)|tour (?:the|this)|guide me|go to|open the .+ page)\b/i.test(turn.question);
   const decision = greeting
     ? await generate({ instructions: "Greet this visitor to a professional portfolio in a few everyday words. A single stray letter can be a tentative hello. Use normal sentence case. Skip personal questions, introductions and wordplay.", input: turn.question, max_output_tokens: 100 })
-    : await generate({ instructions: firstStep, input, tools, tool_choice: wantsImage ? { type: "function", name: "show_figure" } : wantsVisit ? { type: "function", name: "guide_visit" } : "required", max_output_tokens: 350 });
+    : await generate({ instructions: article ? firstStep + " Use read_current_section for the open article, its examples, diagrams and follow-up questions." : firstStep, input, tools, tool_choice: wantsImage ? { type: "function", name: "show_figure" } : wantsVisit ? { type: "function", name: "guide_visit" } : "required", max_output_tokens: 350 });
   if (!decision.calls.length) {
     reply.text = usableAnswer(decision.text);
     if (!reply.text) throw new Error("Empty model answer");
@@ -56,7 +58,15 @@ export async function runPipTurn(turn: Turn, generate: Generate): Promise<PipRep
   }
   let readSection = false;
   function includeSection() {
-    if (!view || readSection) return;
+    if (readSection) return;
+    if (article) {
+      readSection = true;
+      source("article-" + article.slug);
+      cite({ href: article.path, label: article.title });
+      evidence.push({ article: article.title, facts: articleFacts(article, turn.question) });
+      return;
+    }
+    if (!view) return;
     readSection = true;
     source(view.noteId); cite(view.link);
     evidence.push({ section: view.label, facts: view.fact });
@@ -65,6 +75,8 @@ export async function runPipTurn(turn: Turn, generate: Generate): Promise<PipRep
   // A report carries its own results table. A general lookup on the same
   // project should still ground the answer in the edition the visitor opened.
   const inReport = view?.link?.href.startsWith("/reports/");
+  if (article && decision.calls.some(call => call.name === "read_current_section" ||
+    (call.name === "lookup_portfolio" && /\b(article|post|passage|example|here|this)\b/i.test(turn.question)))) includeSection();
   if (inReport && asksAboutView(turn.question)) includeSection();
   for (const call of decision.calls.slice(0, 4)) {
     let args;
@@ -84,7 +96,7 @@ export async function runPipTurn(turn: Turn, generate: Generate): Promise<PipRep
         if (id === "alphax") cite(alphaMethodology);
         evidence.push({ source: note.reference.label, summary: note.summary, details: note.details.slice(0, 1350) });
       }
-    } else if (call.name === "read_current_section" && view) {
+    } else if (call.name === "read_current_section") {
       includeSection();
     } else if (call.name === "show_figure" && !reply.mediaId) {
       const item = mediaById(args.id);
@@ -107,9 +119,12 @@ export async function runPipTurn(turn: Turn, generate: Generate): Promise<PipRep
       evidence.push({ destinations: reply.stops.map(stop => stop.label) });
     }
   }
-  const instructions = image
-    ? finalStep + " The visitor can see this image. Give one concrete observation supported by the figure and its caption. Use the published caption for fine labels and measurements. Leave out guesses about colours, locations or clusters."
+  const answer = article && readSection
+    ? finalStep + " Use the open article as the primary source for its examples. Keep illustrative numbers separate from research findings."
     : finalStep;
+  const instructions = image
+    ? answer + " The visitor can see this image. Give one concrete observation supported by the figure and its caption. Use the published caption for fine labels and measurements. Leave out guesses about colours, locations or clusters."
+    : answer;
   const result = await generate({ instructions, input: input + "\nPublished tool results\n" + JSON.stringify(evidence).slice(0, 6600), imageId: image?.id, max_output_tokens: 420 });
   reply.text = usableAnswer(result.text);
   if (!reply.text) throw new Error("Empty model answer");

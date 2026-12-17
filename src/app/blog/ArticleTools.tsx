@@ -17,7 +17,7 @@ export default function ArticleTools({ slug, guide }: { slug: string; guide: Gui
   const [rate, setRate] = useState(1);
   const last = guide.steps.length;
   const item = guide.steps[step - 1];
-  const url = "/blog/audio/" + slug + ".mp3";
+  const url = "/blog/audio/" + slug + ".mp3?v=eleven-v4";
 
   useEffect(() => {
     const audio = player.current;
@@ -64,20 +64,29 @@ export default function ArticleTools({ slug, guide }: { slug: string; guide: Gui
             {[...new Set([0.75, 1, 1.25, 1.5, 1.75, 2, rate])].sort((a,b) => a-b).map(r => <option key={r} value={r}>{r}×</option>)}
           </select>
         </div>
-        {failed ? <p role="status">Audio unavailable. <a href={url}>Open the MP3</a></p> : <p>AI narration · Kokoro · British English</p>}
+        {failed ? <p role="status">Audio unavailable. <a href={url}>Open the MP3</a></p> : <p>AI narration · Adam Stone · ElevenLabs v4</p>}
       </div>
       <div hidden={step < 0} id={id + "guide"} className={styles.guide} onKeyDown={e => {
         if (e.key === "Escape") { setStep(-1); pip.current?.focus(); }
       }}>
         <div className={styles.row}>
-          <span className="work-credit">Pip’s guide {step > 0 && " · " + step + " of " + last}</span>
+          <span className="work-credit">{step > 0 ? "Pip’s guide · " + step + " of " + last : "Pip’s summary"}</span>
           <button type="button" aria-label="Close Pip’s guide" onClick={() => { setStep(-1); pip.current?.focus(); }}><X size={17} /></button>
         </div>
         <div aria-live="polite" aria-atomic="true">
-          {item && <h2>{item[0]}</h2>}
+          <h2>{item?.[0] ?? guide.takeaway}</h2>
           <p>{item?.[1] ?? guide.summary}</p>
+          {item?.[2] && (
+            <a className={styles.evidence} href={item[2][1]}>
+              {item[2][0]} <ArrowRight size={15} aria-hidden="true" />
+            </a>
+          )}
         </div>
         <div className={styles.row}>
+          {step === 0 && <button type="button" onClick={() => {
+            setStep(-1);
+            window.dispatchEvent(new Event("pip:ask"));
+          }}>Ask Pip</button>}
           {step > 0 && <button type="button" onClick={() => setStep(step - 1)}><ArrowLeft size={15} />{step === 1 ? "Summary" : "Back"}</button>}
           <button type="button" onClick={() => setStep(step === last ? 0 : step + 1)}>
             {step === last ? "Back to summary" : step > 0 ? "Next" : "Walk me through it"}<ArrowRight size={15} />

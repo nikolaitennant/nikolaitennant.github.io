@@ -300,3 +300,30 @@ test("Pip can show the published Living Landscapes render and guide visitors to 
     else assert.equal(reply.stops[0].href, page);
   }
 });
+
+test("Pip reads the published article even when a lookup selects adjacent research", async () => {
+  const { posts } = require(join(compiled, "src/data/blog.js"));
+  const { articleForPage } = require(join(compiled, "src/lib/pipArticles.js"));
+  assert.equal(articleForPage("/blog/unknown/"), undefined);
+  assert.equal(articleForPage("/blog/bert/other/"), undefined);
+  for (const post of posts) {
+    assert.equal(articleForPage(post.path.slice(0, -1)), post);
+    for (const name of ["read_current_section", "lookup_portfolio"]) {
+      const steps = [];
+      const reply = await runPipTurn({
+        question: "In this article, why isn’t 50 the number of flies?",
+        page: post.path + "#figure", scope: "timeflies", history: [],
+      }, async step => {
+        steps.push(step);
+        return steps.length === 1 ? { text: "", calls: [{ name, arguments: '{"ids":["timeflies"]}' }] }
+          : { text: "Model output", calls: [] };
+      });
+      assert.equal(reply.references[0].href, post.path);
+      assert.equal(JSON.parse(steps[0].input).visibleSection, post.title);
+      const [entry] = JSON.parse(steps[1].input.split("\nPublished tool results\n")[1]);
+      assert.equal(entry.article, post.title);
+      assert.ok(Buffer.byteLength(JSON.stringify(steps[1])) < limits.inputBytes - 200);
+      if (post.slug === "bert") assert.match(entry.facts, /Several samples could come from one fly/);
+    }
+  }
+});

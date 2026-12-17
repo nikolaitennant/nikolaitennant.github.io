@@ -81,6 +81,38 @@ function DaylightPreview({ playing, stopFilm, speed, onSpeed }: SpeedProps & { p
 }
 
 // An in-page example with bundled renders. There is no account or upload here.
+export function MoonlightPreview() {
+  const [state, setState] = useState<"ready" | "playing" | "replay" | "failed">("ready");
+  const url = "/projects/living-landscapes/preview/acadia-moon.mp4";
+  const poster = "/projects/living-landscapes/preview/acadia-moon.webp";
+  const label = state === "failed" ? "Open video" : state === "replay" ? "Replay" : "Play";
+  const action = useRef<HTMLAnchorElement>(null);
+  const player = useRef<HTMLVideoElement>(null);
+
+  if (state === "playing") {
+    return <video className={styles.stage} ref={player} controls autoPlay muted playsInline src={url} poster={poster}
+      aria-label="Moonlight glints on waves between the rocks at Acadia. Silent preview."
+      onLoadedMetadata={event => event.currentTarget.focus({ preventScroll: true })}
+      onError={() => setState("failed")}
+      onEnded={() => {
+        const returnFocus = document.activeElement === player.current;
+        setState("replay");
+        if (returnFocus) requestAnimationFrame(() => action.current?.focus({ preventScroll: true }));
+      }} />;
+  }
+  return (
+    <a ref={action} href={url} className={styles.stage} aria-label={label + " moonlight on the waves at Acadia"}
+      onClick={event => {
+        if (state === "failed" || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+        event.preventDefault();
+        setState("playing");
+      }}>
+      <Image src={poster} width={1280} height={720} alt="Moonlight on the waves below the pine trees of Acadia." />
+      <span className={styles.timing}><Play size={14} fill="currentColor" aria-hidden /> {label}</span>
+    </a>
+  );
+}
+
 export function LibraryPreview() {
   const [photo, includePhoto] = useState(true);
   const [logo, includeLogo] = useState(false);

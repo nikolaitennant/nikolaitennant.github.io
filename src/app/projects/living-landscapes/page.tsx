@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Download } from "lucide-react";
-import LandscapeShowcase, { LibraryPreview, WidgetPreview } from "./LandscapeShowcase";
+import LandscapeShowcase, { LibraryPreview, MoonlightPreview, WidgetPreview } from "./LandscapeShowcase";
 import { livingLandscapes as app } from "@/data/portfolio";
 import { landscapeAvailability, landscapePage, landscapeRepository, landscapeRelease as release, landscapeUpdates } from "@/data/landscapeFacts";
 import { livingLandscapesImage, pageMetadata } from "@/lib/pageMetadata";
@@ -35,21 +35,33 @@ export default function LivingLandscapesPage() {
         </header>
       </LandscapeShowcase>
       <section className={styles.section} id="preview" aria-labelledby="library">
-        <h2 id="library">Photos and films</h2>
+        <div className={styles.moonlight} id="moonlight">
+          <h2 id="library">Photos and films</h2>
+          <figure>
+            <MoonlightPreview />
+            <figcaption>
+              I used the waves in the recording to shape the moon’s reflection. Rendered in Living Landscapes from <a href="https://npgallery.nps.gov/AssetDetail/6fc09aec-7fc2-47ed-b8cc-e1b10861dd3e">National Park Service footage of Acadia</a>.
+            </figcaption>
+          </figure>
+        </div>
         <div>
           <p>In a <strong>recorded video</strong>, the movement comes from the camera. In the 56-second Tahiti clip, you can watch a wave curl overhead and break into foam. My Metal renderer changes the light as the footage plays.</p>
           <p>An <strong>animated photo</strong> starts with a single image. The app adds effects such as ripples, drifting snow and moving shadows. Of the 109 views, 89 also have recorded footage. Open <strong>Settings → Landscapes → Recorded videos</strong> and tick <strong>Offline videos</strong> to see which films are ready to play.</p>
           <p>Choose <strong>Preview</strong> in the menu bar to try a scene in Settings. On a downloaded video, <strong>Play a day</strong> shows a full day of light in 15 seconds. Try Neist Point and watch the lighthouse come on at dusk. Drag the clock to linger at sunset.</p>
           <details>
             <summary>Make a video loop with Smart Loop</summary>
-            <p>A wave can look convincing right up to the moment it jumps back to the start. I use Apple Vision to compare the movement near both ends of a clip. When the frames line up, the app can trim the ends, correct a small camera shift and blend the transition. It does this on your Mac.</p>
+            <p>A wave can look convincing right up to the moment it jumps back to the start. I use Apple Vision to compare the movement at both ends of a clip in both directions. If the camera drifts, the app can adjust the alignment as the frames blend and try a shorter transition. The analysis runs on your Mac.</p>
             <p>Choose <strong>Smart Loop</strong> under a downloaded landscape, or open <strong>Edit loop</strong> on your own video. Select <strong>Preview loop</strong>, then <strong>Watch join</strong> to see the transition again. Setting the wallpaper saves a silent personal copy and pauses rotation. The original stays intact.</p>
             <p>Some shots already loop well. Others travel so far that the last few frames have little in common with the first. In either case the app leaves the clip alone.</p>
           </details>
           <details>
-            <summary>Try the moving skies in Patagonia and Sandstone Pillars</summary>
-            <p>Choose <strong>Patagonian Peaks</strong>, then <strong>Download video</strong>. If you have the old short clip, select <strong>Get 72s video</strong>. You can keep watching the original while the app prepares the longer recording.</p>
-            <p>In <strong>Weather</strong>, switch on the moon and stars and choose <strong>Preview midnight</strong>. I tracked the mountain ridge so the sky follows the camera. Try the full <strong>Sandstone Pillars</strong> video too. The nearer rocks pass in front of the moon.</p>
+            <summary>See the moon reflected in the water</summary>
+            <p>Choose <strong>Acadia shoreline</strong> or <strong>Scottish loch</strong>. In <strong>Weather</strong>, turn on the moon and stars and select <strong>Preview midnight</strong>. On a clear night, look for moonlight on the waves. Near sunrise and sunset, try switching on the sun.</p>
+            <p>On <strong>Neist Point lighthouse</strong>, the tower sweeps across the frame much faster than the distant cliffs. I tracked them separately so the beacon stays on the tower and the moon can slip behind a cloud.</p>
+            <p>Try the full <strong>Sandstone Pillars</strong> video to see the nearer spires hide the moon. For <strong>Patagonian Peaks</strong>, choose <strong>Download video</strong> or <strong>Get 72s video</strong>. The sky follows the mountain ridge as the camera turns.</p>
+          </details>
+          <details>
+            <summary>How the longer shots end</summary>
             <p>On 23 aerial views, the camera slows into each turn and retraces its path. For 38 shots of wildlife, coastlines and surf, I kept the footage moving forwards. After a minute the picture settles and the daylight keeps changing.</p>
           </details>
           <details>

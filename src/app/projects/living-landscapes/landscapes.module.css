@@ -33,6 +33,9 @@
 .section details p { color: var(--secondary-text); margin-block: .65rem; }
 .section code { font-size: .82rem; overflow-wrap: anywhere; }
 .section .libraryHeading { margin: .45rem 0 1.15rem; text-wrap: balance; }
+.moonlight { scroll-margin-top: 6rem; }
+.moonlight figure { margin: 1.2rem 0 0; }
+.moonlight .stage { aspect-ratio: 16 / 9; }
 .library { min-width: 0; }
 .transfer { isolation: isolate; position: relative; border-radius: .85rem; overflow: hidden; }
 .transfer img { display: block; width: 100%; aspect-ratio: 16/9; height: auto; object-fit: cover; }

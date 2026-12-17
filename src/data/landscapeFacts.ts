@@ -27,12 +27,14 @@ export const landscapeUsage = "Claude/Codex card off by default. Local reads eve
 export const landscapeSharing = "New accounts start separate. Hand off a reviewed excerpt. Resume in the same tool by sharing history and memory. Codex also shares jobs and logs.";
 export const landscapeUpdates = "By default, Sparkle checks for updates at launch, after your Mac wakes and every 30 minutes. You choose when to install.";
 export const landscapePreview = [
-  "Menu bar → Preview opens Settings on Landscapes, or Motion for your own media. Keep schedule leaves the scene choice alone. General holds Google sign-in. Usage widget handles Claude and Codex. Check for Updates… is on the menu bar panel and under General.",
+  "Menu bar → Preview opens Settings on Landscapes, or Motion for your own media. General holds Google sign-in. Usage widget handles Claude and Codex. Check for Updates… is on the menu bar panel and under General.",
+  "Selecting a scene defaults to Use for today. Save changes applies it now and the schedule resumes tomorrow. Keep this view pins the scene. Keep schedule saves other edits only. Display pins override the schedule.",
   "Import photos and films, trim silent loops. The Tahiti wave has a 56-second Full wave option. Settings → Landscapes → Recorded videos shows offline clips. For Patagonian Peaks use Download video or Get 72s video. 23 aerial glides turn slowly. 38 forward shots hold after a minute.",
   "Use the app locally without an account. For sync, a Cloudflare Worker checks Google sign-in and mediates the private library. Firestore in London holds account records and saved settings. Firebase Storage in the eastern US holds selected images.",
   "Google requests identity and email only. No Drive access. Sync starts off. Save favourites, motion and sky settings. Photos and logos are separate choices. Up to 20 photos and 5 logos within 100 MB, 24 MB each.",
   "On a new Mac use the same account, Settings → General → My library → Latest setup → Preview. Save or cancel. Videos, location, chats, team art and usage accounts are excluded. The transfer demo only changes sample images in the browser.",
   "Play a day previews 24 hours in one 15-second shot on downloaded videos at least 15s long. Drag the clock to hold light. The Neist Point lighthouse lights up at dusk. Weather → Open sky has sun, moon and stars on open photos and five videos. Full Patagonian Peaks flight, Sandstone Pillars, Acadia shoreline, Scottish loch and Neist Point lighthouse. Sky tracks separately from the tower.",
+  "Weather presets or city forecast. Conditions shows each view’s options. Mist, rain and falling snow track the same five full videos. Other clips use clouds. Try Animate photo. Dunes stay dry, warm views skip snow, underwater and lava keep their lighting. Snow on slopes adds seasonal snow to two Icelandic highland photos.",
   "Preview midnight on Acadia for moonlight on water. Low sun, moon and logo reflections follow recorded ripples or the photo’s simulated swell. Cloud, land, lunar phase and crop affect visibility.",
   "Smart Loop under a downloaded video or Edit loop on an import uses Apple Vision locally to check both directions, align changing camera motion and adjust the blend length. No generation or upload. Clean loops and poor matches stay unchanged. Preview loop → Watch join. Set wallpaper saves a personal copy and pauses rotation.",
   "Offline videos filters the current collection. Motion → Smoothness adjusts drawing separately from speed. Automatic aims for 60 fps video or 30 photos on power and 15 on battery. Manual limits 15/30/60/120. Recording and screen limit playback.",
@@ -47,5 +49,5 @@ export const landscapeFacts = [
   "Swift, AppKit, SwiftUI. SegFormer maps sky, water and plants. Depth Anything V2 estimates terrain. Metal renders local light and shadows.",
   landscapeUsage, landscapeSharing, landscapeUpdates,
   "Pyrenees slider on Projects. Lake Tahoe, Namib dunes and Isle of Skye day sliders.",
-  "A week on your Mac, seven clips (20–24s). Mon Tuscany, Tue Iceland sunset, Wed Pyrenees, Thu centred AlphaX logo and water reflection at Neist Point on Skye, Fri Acadia cliffs, Sat imported Lake Tahoe JPEG with depth, Sun moonlit Namib. Weather presets or city forecast. Films get at most clouds.",
+  "A week on your Mac, seven clips (20–24s). Mon Tuscany, Tue Iceland sunset, Wed Pyrenees, Thu centred AlphaX logo and water reflection at Neist Point on Skye, Fri Acadia cliffs, Sat imported Lake Tahoe JPEG with depth, Sun moonlit Namib.",
 ].join(" ");

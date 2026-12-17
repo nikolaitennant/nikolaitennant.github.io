@@ -5,22 +5,22 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <title>Living Landscapes</title>
     <link>https://nikolaitennant.com/projects/living-landscapes/</link>
     <item>
-      <title>Living Landscapes 7.5.1</title>
-      <pubDate>Thu, 17 Dec 2026 14:35:11 GMT</pubDate>
-      <description sparkle:format="plain-text">Living Landscapes 7.5.1
+      <title>Living Landscapes 7.6</title>
+      <pubDate>Thu, 17 Dec 2026 15:09:22 GMT</pubDate>
+      <description sparkle:format="plain-text">Living Landscapes 7.6
 
-• Settings adapts to the size of your window. The time slider, display menu and widget preview fit smaller Mac screens. Help uses the available width.
-• Mission Control could keep showing an old night scene in daylight. Living Landscapes now gives macOS a fresh picture when the scene or light changes. Visit each desktop once to refresh its still.
-
-Both editions keep your settings, artwork and schedule.</description>
-      <sparkle:version>84</sparkle:version>
-      <sparkle:shortVersionString>7.5.1</sparkle:shortVersionString>
+• Select a landscape and choose Save changes to see it today. Your usual schedule resumes tomorrow. Choose Keep this view to pin it or Keep schedule to save other changes.
+• Try mist, rain and falling snow on the full videos of Patagonian Peaks, Sandstone pillars, Acadia shoreline, Scottish loch and Neist Point lighthouse. Weather explains what the current view supports.
+• Snow on slopes sits under Conditions on the two Icelandic highland photos. Preview January to see snow on the ground, even under clear skies.
+• Settings columns resize gradually. The menu bar shows your daylight location without a permanent save message.</description>
+      <sparkle:version>85</sparkle:version>
+      <sparkle:shortVersionString>7.6</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-      <sparkle:fullReleaseNotesLink>https://github.com/nikolaitennant/living-landscapes-releases/releases/tag/v7.5.1</sparkle:fullReleaseNotesLink>
-      <enclosure url="https://github.com/nikolaitennant/living-landscapes-releases/releases/download/v7.5.1/Living-Landscapes.zip" length="193551034" type="application/octet-stream" sparkle:edSignature="fT8gN8glwqFJ7J/cc07NtcPHsA/Ow+aXKA6LYYqci4Xww3MtIeAqhF4Ex/Q95tC3O9LS8hrllpHcJCzZaA75AA=="></enclosure>
+      <sparkle:fullReleaseNotesLink>https://github.com/nikolaitennant/living-landscapes-releases/releases/tag/v7.6</sparkle:fullReleaseNotesLink>
+      <enclosure url="https://github.com/nikolaitennant/living-landscapes-releases/releases/download/v7.6/Living-Landscapes.zip" length="193570488" type="application/octet-stream" sparkle:edSignature="veUgEo5Bk0cntmcfPmMhsyfjvpgCDeknS/LmJCtZFtVNyAgJwZlooXtVzSWoSCTkWVqqK11LPw2q1op1Jww+Cw=="></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: t/23PHdTJb0Ab+ySv/NG207LqISuCAV/j8o7a8JFeAZlwTZM8l93+470QvT1qWjTGKkBfzZuQyxV0jFA5V1AAg==
-length: 1777
+edSignature: GYAyC9RAZrRH6xuyrTsq31qPW1jMqNFr9w35pcrn+E3a7fmjJilPLfI9omFHdeudBxkx6hYiAOHmJ0oXy3QjDg==
+length: 1996
 -->

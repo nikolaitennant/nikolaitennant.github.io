@@ -282,7 +282,7 @@ export default function LandscapePreview() {
         </div>
         <div className="landscape-tabs landscape-mode" role="group" aria-label="Preview mode">
           <button type="button" aria-pressed={film} onClick={() => choose(scene,true)}><Film size={15} /> Recorded video</button>
-          <button type="button" aria-pressed={!film} onClick={() => choose(scene,false)}><ImageIcon size={15} /> Living Photo</button>
+          <button type="button" aria-pressed={!film} onClick={() => choose(scene,false)}><ImageIcon size={15} /> Animated photo</button>
         </div>
         <figcaption>
           {failed && <span role="alert">Preview unavailable. Try another scene. </span>}

@@ -37,7 +37,11 @@ async function check(name, origin) {
         assert(links.every(link => link.endsWith("/v" + release.version + "/" + release.file)));
       }
       const clips = ["tuscany", "iceland", "forest", "skye", "acadia", "tahoe", "namib"];
-      assert.equal(await root.locator('a[href$=".mp4"]').count(), js ? 1 : clips.length);
+      assert.equal(await root.locator('#motion a[href$=".mp4"]').count(), js ? 1 : clips.length);
+      const moonlight = root.locator('#moonlight a[href$="/acadia-moon.mp4"]');
+      assert.equal(await moonlight.count(), 1);
+      assert.match(await root.locator("#preview").textContent(), /Save changes.*schedule resumes tomorrow/s);
+      assert.match(await root.locator("#preview").textContent(), /falling snow.*Patagonian Peaks.*Snow on slopes/s);
       assert.equal(videos.length, 0);
       const example = root.locator("#sync");
       const includePhoto = example.getByRole("checkbox", { name: "Include photo" });
@@ -131,6 +135,14 @@ async function check(name, origin) {
         }
         await root.getByRole("button", { name: "Play the day" }).click();
         await page.waitForFunction(() => !document.querySelector("#motion video") && Number(document.querySelector('.day-slider-controls input').value) > 3);
+        if (width === 390 || width === 1380) {
+          await moonlight.press("Enter");
+          await page.waitForFunction(() => {
+            const v = document.querySelector("#moonlight video");
+            return v && v.videoWidth === 1280 && v.currentTime > 0;
+          });
+          assert.equal(await size(), 0);
+        }
       }
       const privacy = root.getByRole("link", { name: "privacy policy" });
       assert.equal(await privacy.getAttribute("href"), "/projects/living-landscapes/privacy/");
@@ -181,7 +193,7 @@ async function check(name, origin) {
           await choose("Play video");
           await page.waitForFunction(() => document.querySelector("#living-landscapes video").currentTime > 0.25);
         }
-        await choose("Living Photo");
+        await choose("Animated photo");
         await project.locator("canvas").waitFor({ state: "visible" });
         assert.equal(await clock.inputValue(), "1439");
         await multiplier.selectOption("0.25");

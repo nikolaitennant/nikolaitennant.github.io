@@ -47,7 +47,8 @@ export default function LivingLandscapesPage() {
         <div>
           <p>In a <strong>recorded video</strong>, the movement comes from the camera. In the 56-second Tahiti clip, you can watch a wave curl overhead and break into foam. My Metal renderer changes the light as the footage plays.</p>
           <p>An <strong>animated photo</strong> starts with a single image. The app adds effects such as ripples, drifting snow and moving shadows. Of the 109 views, 89 also have recorded footage. Open <strong>Settings → Landscapes → Recorded videos</strong> and tick <strong>Offline videos</strong> to see which films are ready to play.</p>
-          <p>Choose <strong>Preview</strong> in the menu bar to try a scene in Settings. On a downloaded video, <strong>Play a day</strong> shows a full day of light in 15 seconds. Try Neist Point and watch the lighthouse come on at dusk. Drag the clock to linger at sunset.</p>
+          <p>Choose <strong>Preview</strong> in the menu bar and try Neist Point. Download the video, then choose <strong>Play a day</strong> to watch the lighthouse come on at dusk. The day takes 15 seconds. Drag the clock to linger at sunset.</p>
+          <p>Click a landscape and choose <strong>Save changes</strong> to use it today. Your usual schedule resumes tomorrow. Choose <strong>Keep this view</strong> to make it permanent or <strong>Keep schedule</strong> to save only your other changes.</p>
           <details>
             <summary>Make a video loop with Smart Loop</summary>
             <p>A wave can look convincing right up to the moment it jumps back to the start. I use Apple Vision to compare the movement at both ends of a clip in both directions. If the camera drifts, the app can adjust the alignment as the frames blend and try a shorter transition. The analysis runs on your Mac.</p>
@@ -76,8 +77,9 @@ export default function LivingLandscapesPage() {
           </details>
           <details>
             <summary>Try a forecast or a clear night sky</summary>
-            <p>Choose mist, rain or snow offline, or follow a city’s forecast. The effect depends on the scene. Playing films get cloud cover at most. Underwater scenes and lava close-ups keep their own lighting.</p>
-            <p>Try the Namib dunes after dark to see a crescent moon and stars. The moon’s phase is approximate. On photos with enough open sky, you can switch the sun, moon and stars on individually. Winter snow settles on the slopes of three alpine and Icelandic views.</p>
+            <p>Open <strong>Weather → Conditions</strong> to see what works on your landscape. Choose a preset offline or follow a city’s forecast. Mist, rain and falling snow follow the camera in five full videos, including Patagonian Peaks, Sandstone Pillars, Acadia shoreline, Scottish loch and Neist Point lighthouse.</p>
+            <p>Other clips use cloud cover for those effects. Try <strong>Animate photo</strong> for more options. Deserts stay dry, warmer views skip snow, and underwater scenes and lava keep their own lighting.</p>
+            <p>On the two Icelandic highland photos, turn on <strong>Snow on slopes</strong> and compare January with July. Snow can cover the ground even on a clear day. After dark, try the moon and stars over the Namib dunes.</p>
           </details>
           <details>
             <summary>Use multiple displays and desktops</summary>

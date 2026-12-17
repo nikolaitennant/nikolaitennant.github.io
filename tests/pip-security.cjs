@@ -293,7 +293,9 @@ test("Pip retrieves the same Living Landscapes facts on a lookup and on the open
     assert.doesNotMatch(evidence, /alpine lake snowfall|Mon lava|rainforest rain/i);
     assert.match(evidence, /Tahiti wave.*Liquid Glass.*120 fps.*footage and display/);
     assert.doesNotMatch(evidence, /private testing|private pilot|invited 7\.0|6\.1 download|7\.0 preview/i);
-    assert.match(evidence, /Weather presets or city forecast.*Films get at most clouds/);
+    assert.match(evidence, /Use for today.*Save changes.*tomorrow.*Keep this view.*Keep schedule/);
+    assert.match(evidence, /Weather presets or city forecast.*falling snow.*five full videos.*Other clips use clouds.*Snow on slopes/);
+    assert.doesNotMatch(evidence, /Films get at most clouds/);
     assert.match(evidence, landscapeRelease ? /notarised by Apple/ : /still in preparation/);
     assert.doesNotMatch(evidence, /@|claude-na|98777012|AlphaX Motion/i);
   }

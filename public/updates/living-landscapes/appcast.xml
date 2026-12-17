@@ -5,27 +5,29 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <title>Living Landscapes</title>
     <link>https://nikolaitennant.com/projects/living-landscapes/</link>
     <item>
-      <title>Living Landscapes 7.1</title>
-      <pubDate>Wed, 16 Dec 2026 01:08:46 GMT</pubDate>
-      <description sparkle:format="plain-text">Living Landscapes 7.1
+      <title>Living Landscapes 7.2</title>
+      <pubDate>Thu, 17 Dec 2026 12:05:38 GMT</pubDate>
+      <description sparkle:format="plain-text">Living Landscapes 7.2
 
-Open Settings → Landscapes and try Patagonian Peaks. Choose Download video, or Get 72s video if you already have the short recording. Your existing video stays available while the longer one is prepared.
+Open Settings → Landscapes, select a downloaded video of at least 15 seconds and choose Play a day. Watch the light change from midnight to midnight in one forward shot. Drag the clock to hold a favourite hour, or replay the day. Your desktop keeps its usual schedule.
 
-• Watch the camera slow into each turn on 23 aerial views. Each glide lasts 72 seconds.
-• Surf and wildlife clips play forwards for a minute, then settle into a still scene with changing daylight. Two Tahiti reef views follow a full 56-second wave.
-• Choose Animated photos or Recorded videos and see which videos are available offline.
-• Browse 109 landscapes by terrain. Thursday takes you to Neist Point on the Isle of Skye. Existing favourites, fixed scenes and display pins still work.
-• Snowflakes vary in depth, softness and speed. Low sunlight no longer draws a second outline above mountain ridges.
+• Watch the lighthouse come on at dusk during the Neist Point flight. Try the sun, moon and stars on the full Patagonian Peaks video.
+• Choose Compact, Balanced or Original video quality. See estimated download and storage sizes separately, follow processing progress and set an optional storage limit.
+• Keep the same film in sync on two displays. Check the actual frame rate in Displays, choose a motion profile or use Repair wallpaper to refresh a stale view.
+• Blend between landscapes and let the daily rotation favour the time of day and avoid recent repeats.
+• Adjust logo contrast to the scenery behind it. Check why an account reading is delayed and when it will refresh.
 
-Both editions use this update. Your settings and team artwork carry over.</description>
-      <sparkle:version>79</sparkle:version>
-      <sparkle:shortVersionString>7.1</sparkle:shortVersionString>
+With the app active, press Shift-Command-N for the next landscape, Shift-Command-P to pause or resume and Shift-Command-U to hide or show account usage. Command-comma opens Settings.
+
+Both editions use this update. Your settings and existing team artwork carry over.</description>
+      <sparkle:version>80</sparkle:version>
+      <sparkle:shortVersionString>7.2</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-      <sparkle:fullReleaseNotesLink>https://github.com/nikolaitennant/living-landscapes-releases/releases/tag/v7.1</sparkle:fullReleaseNotesLink>
-      <enclosure url="https://github.com/nikolaitennant/living-landscapes-releases/releases/download/v7.1/Living-Landscapes.zip" length="193007836" type="application/octet-stream" sparkle:edSignature="MI7czGFqfvKFZbATJlrnshRTSl89Vb7gbp5EiAuNYAKnXXwu5mzJGiTOVsnngt0qO4BJVqHGvWE2PC/y3CtGAA=="></enclosure>
+      <sparkle:fullReleaseNotesLink>https://github.com/nikolaitennant/living-landscapes-releases/releases/tag/v7.2</sparkle:fullReleaseNotesLink>
+      <enclosure url="https://github.com/nikolaitennant/living-landscapes-releases/releases/download/v7.2/Living-Landscapes.zip" length="193302699" type="application/octet-stream" sparkle:edSignature="cheUHzB+kxjhYTZNow7pWMWBGM4N5OPTxUMQLC+cC+bKRjgVSJ4D1ytfE5q2ddeLA/B6Y4of4f3hhZRpc5bbCA=="></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: Lbhcprp9HQ9+yJzXIA8EjWAmnxh8mf6edGs0n0+Au6qjvJ5vkVQd7Ep3TXrz/mO5GL1IzMPZWcANqz68pRdUAQ==
-length: 2257
+edSignature: J4ufHXx328n5jDNMXLzTnY+m5ktAukBf96yWkINZzU254K9r9z0mcnYZYnvVjz3dE5GND0keS0oWhXr7dEG4BA==
+length: 2588
 -->

@@ -31,8 +31,9 @@ export const landscapePreview = [
   "Use the app locally without an account. For sync, a Cloudflare Worker checks Google sign-in and mediates the private library. Firestore in London holds account records and saved settings. Firebase Storage in the eastern US holds selected images.",
   "Google requests identity and email only. No Drive access. Sync starts off. Save favourites, motion and sky settings. Photos and logos are separate choices. Up to 20 photos and 5 logos within 100 MB, 24 MB each.",
   "On a new Mac use the same account, Settings → General → My library → Latest setup → Preview. Save or cancel. Videos, location, chats, team art and usage accounts are excluded. The transfer demo only changes sample images in the browser.",
-  "Per-display controls, logo shadows, reflections, separate sun, moon and stars on photos, Liquid Glass widget. Up to 120 fps depending on footage and display.",
-  "Neist Point lighthouse lights up at dusk. Sunday and the slider use Andrew Svk’s same Namib photograph.",
+  "Play a day previews 24 hours in one 15-second shot on downloaded videos at least 15s long. Drag the clock to hold light. The Neist Point lighthouse lights up at dusk as the camera moves. Sun, moon and stars on photos and the full Patagonian Peaks flight.",
+  "Compact 1080p, Balanced 4K/60, Original up to 4K/120. A smaller saved file can use the same download. Downloads has optional storage limits. Matching displays share playback. Displays shows actual fps and limits. Repair wallpaper preserves settings.",
+  "Logo contrast adapts locally. Shadows, reflections and a Liquid Glass widget. Up to 120 fps depending on footage and display. Sunday and the slider use Andrew Svk’s same Namib photograph.",
 ].join(" ");
 export const landscapeFacts = [
   livingLandscapes.origin,

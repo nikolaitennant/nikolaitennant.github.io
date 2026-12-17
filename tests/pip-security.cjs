@@ -265,6 +265,8 @@ test("Pip retrieves the same Living Landscapes facts on a lookup and on the open
     assert(evidence.includes(landscapeFacts));
     assert.match(evidence, /109 views, 89 with footage/);
     assert.match(evidence, /Recorded videos.*Patagonian Peaks.*Get 72s video.*23 aerial glides.*38 forward shots/);
+    assert.match(evidence, /Play a day.*15-second shot.*Neist Point.*Patagonian Peaks flight/);
+    assert.match(evidence, /Compact 1080p.*Balanced 4K\/60.*Repair wallpaper preserves settings/);
     assert(evidence.includes(livingLandscapes.origin));
     assert.match(evidence, /for the team at AlphaX.*my own Mac/);
     assert.match(evidence, /same app and updater.*import their own logo.*Verified company accounts.*private artwork and collections/);

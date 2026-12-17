@@ -39,11 +39,11 @@ export default function LivingLandscapesPage() {
         <div>
           <p>In a <strong>recorded video</strong>, the movement comes from the camera. In the 56-second Tahiti clip, you can watch a wave curl overhead and break into foam. My Metal renderer changes the light as the footage plays.</p>
           <p>An <strong>animated photo</strong> starts with a single image. The app adds effects such as ripples, drifting snow and moving shadows. Of the 109 views, 89 also have recorded footage. Open <strong>Settings → Landscapes → Recorded videos</strong> to see what’s available offline.</p>
-          <p>To see a whole day in 15 seconds, open a downloaded video and choose <strong>Play a day</strong>. Try Neist Point and watch the lighthouse come on at dusk. Drag the clock to hold the light at sunset while the camera keeps moving.</p>
+          <p>Choose <strong>Preview</strong> in the menu bar to try a scene in Settings. On a downloaded video, <strong>Play a day</strong> shows a full day of light in 15 seconds. Try Neist Point and watch the lighthouse come on at dusk. Drag the clock to linger at sunset.</p>
           <details>
-            <summary>Try the 72-second flight over Patagonia</summary>
+            <summary>Try the moving skies in Patagonia and Sandstone Pillars</summary>
             <p>Choose <strong>Patagonian Peaks</strong>, then <strong>Download video</strong>. If you have the old short clip, select <strong>Get 72s video</strong>. You can keep watching the original while the app prepares the longer recording.</p>
-            <p>On the full flight, switch on the moon and stars in Weather. I tracked the mountain ridge so the sky follows the camera as it moves.</p>
+            <p>In <strong>Weather</strong>, switch on the moon and stars and choose <strong>Preview midnight</strong>. I tracked the mountain ridge so the sky follows the camera. Try the full <strong>Sandstone Pillars</strong> video too. The nearer rocks pass in front of the moon.</p>
             <p>On 23 aerial views, the camera slows into each turn and retraces its path. For 38 shots of wildlife, coastlines and surf, I kept the footage moving forwards. After a minute the picture settles and the daylight keeps changing.</p>
           </details>
           <details>
@@ -63,7 +63,7 @@ export default function LivingLandscapesPage() {
           <details>
             <summary>Set up more than one display</summary>
             <p>Pin a favourite on your laptop while the view on your monitor changes each morning, or pair two views of the same place. Switching desktops keeps the scene and light on each display.</p>
-            <p>When two displays show the same film, they share a playback clock. Open <strong>Displays</strong> to see the actual frame rate on each screen and what’s limiting it. Use <strong>Repair wallpaper</strong> to refresh a stale view without losing your settings.</p>
+            <p>When two displays show the same film, they share a playback clock. Open <strong>Displays → Live playback</strong> to see the actual frame rate on each screen and what’s limiting it. Use <strong>Repair wallpaper</strong> to refresh a stale view without losing your settings.</p>
             <p>Balanced lowers the frame rate on battery. Manual limits range from 15 to 120 fps. The display and the original recording determine how much motion you see.</p>
           </details>
           <details>
@@ -97,13 +97,13 @@ export default function LivingLandscapesPage() {
         <div>
           <h2 id="usage-heading">Claude Code and Codex</h2>
           <p className={styles.previewNote}>An optional desktop widget shows your remaining allowance and when it resets. It starts switched off.</p>
-          <p>One Settings window lets you preview the wallpaper and customise the widget. Choose a layout, reorder accounts or hide them during presentations. The glass style uses Liquid Glass on macOS 26 or later and frosted glass on earlier versions.</p>
+          <p>Open <strong>Settings → Usage widget</strong> to preview a layout, reorder accounts or hide the widget during presentations. The glass style uses Liquid Glass on macOS 26 or later and frosted glass on earlier versions.</p>
         </div>
         <div>
           <WidgetPreview />
           <details>
             <summary>Can I continue a chat on another account?</summary>
-            <p>Yes. Open Settings, choose Account usage and select Hand off a chat. Open an export or paste an excerpt, remove anything private, then copy the text into a new chat in Claude Code or Codex. The app clears your draft when you close the window. The clipboard and the receiving chat can keep the text.</p>
+            <p>Yes. Open <strong>Settings → Usage widget → Hand off a chat</strong>. Open an export or paste an excerpt, remove anything private, then copy the text into a new chat in Claude Code or Codex. The app clears your draft when you close the window. The clipboard and the receiving chat can keep the text.</p>
             <p>New accounts start with separate histories and memories. To resume the original chat on the same Mac, choose Share history &amp; memory when adding a second account in the same tool. Only do this if both accounts can read and change all past and future chats. Codex also shares local data such as jobs and logs.</p>
           </details>
           <details>
@@ -119,13 +119,13 @@ export default function LivingLandscapesPage() {
       <section className={styles.section} aria-labelledby="installation">
         <h2 id="installation">{release ? "Install and update" : "App updates"}</h2>
         <div>
-          {release && <p><strong>Version {release.version} is available now.</strong> Choose a favourite, preview the week or let the app pick a new landscape each morning.</p>}
+          {release && <p><strong>Version {release.version} is available now.</strong> You can also choose <strong>Check for Updates…</strong> in the menu bar panel.</p>}
           {release && <p>Choose <strong>Download for Mac</strong> above or select <strong>{release.file}</strong> under Assets on <a href={release.notes}>GitHub Releases</a>. Both links give you the same signed, Apple-notarised app.</p>}
           {release && <p>{release.file.endsWith(".zip") ? "Unzip the download, then move Living Landscapes to Applications." : "Open the disk image and drag Living Landscapes into Applications."} Open the app from Applications, then choose Living Landscapes in the menu bar.</p>}
           <p>{landscapeUpdates}</p>
           <p className={styles.notes}>Read the <Link href={landscapePage + "privacy/"}>privacy policy</Link> for details on local storage, optional account features and Google sign-in.</p>
           {release && <details><summary>How do I update an older version?</summary>
-            <p>From the menu bar, open <strong>Settings → General → Updates</strong>. Choose <strong>Check for Updates…</strong> or <strong>Update now</strong>, then follow the prompts to install and relaunch. Both editions use the same update.</p>
+            <p>If the menu bar panel has no update button, open <strong>Settings → General → Updates</strong>. Choose <strong>Check for Updates…</strong> or <strong>Update now</strong>, then follow the prompts to install and relaunch. Both editions use the same update.</p>
             <p>If your version has a <strong>?</strong> button, look there for the update check. If there’s no updater, quit the app and install the current download once.</p>
           </details>}
           {release && <details><summary>Verify the download</summary>

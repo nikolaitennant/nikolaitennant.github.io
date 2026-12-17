@@ -5,29 +5,26 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <title>Living Landscapes</title>
     <link>https://nikolaitennant.com/projects/living-landscapes/</link>
     <item>
-      <title>Living Landscapes 7.2</title>
-      <pubDate>Thu, 17 Dec 2026 12:05:38 GMT</pubDate>
-      <description sparkle:format="plain-text">Living Landscapes 7.2
+      <title>Living Landscapes 7.3</title>
+      <pubDate>Thu, 17 Dec 2026 12:25:45 GMT</pubDate>
+      <description sparkle:format="plain-text">Living Landscapes 7.3
 
-Open Settings → Landscapes, select a downloaded video of at least 15 seconds and choose Play a day. Watch the light change from midnight to midnight in one forward shot. Drag the clock to hold a favourite hour, or replay the day. Your desktop keeps its usual schedule.
+Choose Preview in the menu bar to see your wallpaper inside Settings. Try a different time of day, watch a video or explore another scene. Your desktop stays as it is until you save.
 
-• Watch the lighthouse come on at dusk during the Neist Point flight. Try the sun, moon and stars on the full Patagonian Peaks video.
-• Choose Compact, Balanced or Original video quality. See estimated download and storage sizes separately, follow processing progress and set an optional storage limit.
-• Keep the same film in sync on two displays. Check the actual frame rate in Displays, choose a motion profile or use Repair wallpaper to refresh a stale view.
-• Blend between landscapes and let the daily rotation favour the time of day and avoid recent repeats.
-• Adjust logo contrast to the scenery behind it. Check why an account reading is delayed and when it will refresh.
+• Find wallpaper controls together in the sidebar. General holds startup, updates and optional Google sign-in. Usage widget is where you manage Claude and Codex.
+• See how a landscape will be used when you save. Open Motion to adjust speed and frame rate, or Displays to pin a view and check live playback.
+• Try the sun, moon and stars on the full Sandstone Pillars video. Watch the moon disappear behind the rock as the camera moves.
+• Check for Updates… is always available in the menu bar panel, even when automatic checks are off.
 
-With the app active, press Shift-Command-N for the next landscape, Shift-Command-P to pause or resume and Shift-Command-U to hide or show account usage. Command-comma opens Settings.
-
-Both editions use this update. Your settings and existing team artwork carry over.</description>
-      <sparkle:version>80</sparkle:version>
-      <sparkle:shortVersionString>7.2</sparkle:shortVersionString>
+The same update works with personal and team artwork. Your existing settings carry over.</description>
+      <sparkle:version>81</sparkle:version>
+      <sparkle:shortVersionString>7.3</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-      <sparkle:fullReleaseNotesLink>https://github.com/nikolaitennant/living-landscapes-releases/releases/tag/v7.2</sparkle:fullReleaseNotesLink>
-      <enclosure url="https://github.com/nikolaitennant/living-landscapes-releases/releases/download/v7.2/Living-Landscapes.zip" length="193302699" type="application/octet-stream" sparkle:edSignature="cheUHzB+kxjhYTZNow7pWMWBGM4N5OPTxUMQLC+cC+bKRjgVSJ4D1ytfE5q2ddeLA/B6Y4of4f3hhZRpc5bbCA=="></enclosure>
+      <sparkle:fullReleaseNotesLink>https://github.com/nikolaitennant/living-landscapes-releases/releases/tag/v7.3</sparkle:fullReleaseNotesLink>
+      <enclosure url="https://github.com/nikolaitennant/living-landscapes-releases/releases/download/v7.3/Living-Landscapes.zip" length="193339614" type="application/octet-stream" sparkle:edSignature="6QW5tEfMa17xX/io+eb2g9Iad0WsopE5xeQG34NlYiaMNcMlIpQc+G54xjVN4rbY3EDVPUbYyKefIoXgN/l8BQ=="></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: J4ufHXx328n5jDNMXLzTnY+m5ktAukBf96yWkINZzU254K9r9z0mcnYZYnvVjz3dE5GND0keS0oWhXr7dEG4BA==
-length: 2588
+edSignature: luzEf/DCZoCh1UsWWxZyBTl//hZ5d02oWwWOvjcg8XzE1/oMJ87Kdf14qhtStYKhJ5vaJpDQHveRynIZAjwTDg==
+length: 2177
 -->

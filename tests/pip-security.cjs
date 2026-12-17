@@ -244,6 +244,7 @@ test("Pip retrieves the same Living Landscapes facts on a lookup and on the open
   const { livingLandscapes } = require(join(compiled, "src/data/portfolio.js"));
   assert(landscapeFacts.length <= 1350);
   assert.equal(notesForQuestion("How can I get the longer Patagonian Peaks clip?", [])[0].id, "living-landscapes");
+  assert.equal(notesForQuestion("How does the moon move in Sandstone Pillars?", [])[0].id, "living-landscapes");
   assert.equal(notesForQuestion("How does this Mac wallpaper work?", [])[0].id, "living-landscapes");
   assert.equal(notesForQuestion("Can I hand off a chat between accounts?", [])[0].id, "living-landscapes");
   assert.equal(notesForQuestion("Can I move my photos and logos to another Mac?", [])[0].id, "living-landscapes");
@@ -265,7 +266,8 @@ test("Pip retrieves the same Living Landscapes facts on a lookup and on the open
     assert(evidence.includes(landscapeFacts));
     assert.match(evidence, /109 views, 89 with footage/);
     assert.match(evidence, /Recorded videos.*Patagonian Peaks.*Get 72s video.*23 aerial glides.*38 forward shots/);
-    assert.match(evidence, /Play a day.*15-second shot.*Neist Point.*Patagonian Peaks flight/);
+    assert.match(evidence, /Menu bar → Preview opens Settings.*Usage widget.*Check for Updates/);
+    assert.match(evidence, /Play a day.*15-second shot.*Neist Point.*Patagonian Peaks flight.*Sandstone Pillars/);
     assert.match(evidence, /Compact 1080p.*Balanced 4K\/60.*Repair wallpaper preserves settings/);
     assert(evidence.includes(livingLandscapes.origin));
     assert.match(evidence, /for the team at AlphaX.*my own Mac/);

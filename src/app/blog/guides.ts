@@ -4,8 +4,8 @@ export type Guide = { takeaway: string; summary: string; steps: Step[] };
 
 export const guides: Record<string, Guide> = {
   bert: {
-    takeaway: "BERT reads the question and passage together, then scores where the answer starts and ends.",
-    summary: "Ask how old the flies were and the answer spans two words, “30 days”. Ask how many samples were collected and it’s just “50”. Changing the question changes how BERT’s attention layers represent those same numbers. Ask how many flies there were and neither number works. Several samples could come from one fly. In the SQuAD 2.0 version, BERT can signal that the passage doesn’t say.",
+    takeaway: "BERT is a language model that uses the text on both sides of a word to work out what it means.",
+    summary: "In “time flies” and “fruit flies”, BERT starts with the same set of numbers for “flies”. The surrounding words change those numbers. For question answering, BERT reads the question and passage together and learns to mark where the answer starts and ends. In this example, we know the flies were 30 days old and 50 samples were collected. How many flies were there? We can’t tell. Several samples could come from one fly.",
     steps: [
       ["How does BERT tell the two uses of “flies” apart?", "Both start with the same vocabulary entry. One appears in the question at position 5, the other in the passage at position 9. BERT adds vectors for the position and the part of the input each word belongs to. The two representations already differ before the first layer.", ["Compare the embeddings", "#bert-03"]],
       ["What does attention actually add up?", "Each token gets a weight and a vector of values. In the example, “days” gets 66.5% of the weight and “samples” gets 9%. Multiply by their first values, 1 and 10. Now “samples” contributes 0.9, more than the 0.665 from “days”. A picture of the weights alone would hide that.", ["Try the three calculations", "#bert-04"]],

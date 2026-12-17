@@ -36,7 +36,8 @@ export const landscapePreview = [
   "Preview midnight on Acadia for moonlight on water. Low sun, moon and logo reflections follow recorded ripples or the photo’s simulated swell. Cloud, land, lunar phase and crop affect visibility.",
   "Smart Loop under a downloaded video or Edit loop on an import uses Apple Vision locally to check both directions, align changing camera motion and adjust the blend length. No generation or upload. Clean loops and poor matches stay unchanged. Preview loop → Watch join. Set wallpaper saves a personal copy and pauses rotation.",
   "Offline videos filters the current collection. Motion → Smoothness adjusts drawing separately from speed. Automatic aims for 60 fps video or 30 photos on power and 15 on battery. Manual limits 15/30/60/120. Recording and screen limit playback.",
-  "Compact 1080p, Balanced 4K/60, Highest up to 4K/120. A smaller saved file can use the same download. Downloads has optional storage limits. Matching displays share playback. Displays → Live playback shows actual fps and limits. Repair wallpaper preserves settings.",
+  "Compact 1080p, Balanced 4K/60, Highest up to 4K/120. A smaller saved file can use the same download. Downloads has optional storage limits. Matching displays share playback. Displays → Live playback shows actual fps and limits.",
+  "macOS caches a still for each Space. If Mission Control shows an old night scene, visit each desktop for a few seconds to refresh the still. Settings → Displays → Repair wallpaper preserves settings.",
   "Logo contrast adapts locally. Shadows, reflections and a Liquid Glass widget. Up to 120 fps depending on footage and display. Sunday and the slider use Andrew Svk’s same Namib photograph.",
 ].join(" ");
 export const landscapeFacts = [

@@ -80,9 +80,9 @@ export default function LivingLandscapesPage() {
             <p>Try the Namib dunes after dark to see a crescent moon and stars. The moon’s phase is approximate. On photos with enough open sky, you can switch the sun, moon and stars on individually. Winter snow settles on the slopes of three alpine and Icelandic views.</p>
           </details>
           <details>
-            <summary>Set up more than one display</summary>
-            <p>Pin a favourite on your laptop while the view on your monitor changes each morning, or pair two views of the same place. Switching desktops keeps the scene and light on each display.</p>
-            <p>When two displays show the same film, they share a playback clock. Open <strong>Displays → Live playback</strong> to see the actual frame rate on each screen and what’s limiting it. Use <strong>Repair wallpaper</strong> to refresh a stale view without losing your settings.</p>
+            <summary>Use multiple displays and desktops</summary>
+            <p>Pin a favourite on your laptop while the view on your monitor changes each morning, or pair two views of the same place. When two displays show the same film, they share a playback clock. Open <strong>Displays → Live playback</strong> to see the frame rate on each screen and what’s limiting it.</p>
+            <p>If Mission Control shows last night’s picture, visit each desktop and give it a few seconds to refresh. If one still looks wrong, open <strong>Settings → Displays → Repair wallpaper</strong> on that desktop. Your settings stay in place.</p>
           </details>
           <details>
             <summary>Place a logo in the landscape</summary>

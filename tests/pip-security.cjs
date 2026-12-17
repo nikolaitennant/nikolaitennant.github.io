@@ -276,6 +276,7 @@ test("Pip retrieves the same Living Landscapes facts on a lookup and on the open
     assert.match(evidence, /Smart Loop.*Apple Vision locally.*Watch join.*pauses rotation/);
     assert.match(evidence, /Smoothness.*Automatic.*15 on battery.*Recording and screen limit playback/);
     assert.match(evidence, /Compact 1080p.*Balanced 4K\/60.*Repair wallpaper preserves settings/);
+    assert.match(evidence, /Mission Control.*visit each desktop for a few seconds/);
     assert(evidence.includes(livingLandscapes.origin));
     assert.match(evidence, /for the team at AlphaX.*my own Mac/);
     assert.match(evidence, /same app and updater.*import their own logo.*Verified company accounts.*private artwork and collections/);

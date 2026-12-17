@@ -7,6 +7,8 @@ import { marked } from "marked";
 import { feedPath, posts } from "@/data/blog";
 import { personalInfo } from "@/data/portfolio";
 import { pageMetadata, siteOrigin } from "@/lib/pageMetadata";
+import ArticleTools from "../ArticleTools";
+import { guides } from "../guides";
 import styles from "../blog.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -61,6 +63,7 @@ export default async function Article(props: Props) {
             <Link href="/about/" rel="author">{personalInfo.name}</Link>
             <time dateTime={date}>{dateLabel}</time><span>{minutes} min read</span>
           </p>
+          {guides[slug] && <ArticleTools key={slug} slug={slug} guide={guides[slug]} />}
         </header>
         <div className={styles.copy} dangerouslySetInnerHTML={{ __html: await marked.parse(intro) }} />
         <figure className={styles.figure}>

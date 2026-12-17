@@ -33,7 +33,9 @@ export const landscapePreview = [
   "Google requests identity and email only. No Drive access. Sync starts off. Save favourites, motion and sky settings. Photos and logos are separate choices. Up to 20 photos and 5 logos within 100 MB, 24 MB each.",
   "On a new Mac use the same account, Settings → General → My library → Latest setup → Preview. Save or cancel. Videos, location, chats, team art and usage accounts are excluded. The transfer demo only changes sample images in the browser.",
   "Play a day previews 24 hours in one 15-second shot on downloaded videos at least 15s long. Drag the clock to hold light. The Neist Point lighthouse lights up at dusk as the camera moves. Sun, moon and stars on photos and the full Patagonian Peaks flight and Sandstone Pillars video. The nearer rock hides the moon.",
-  "Compact 1080p, Balanced 4K/60, Original up to 4K/120. A smaller saved file can use the same download. Downloads has optional storage limits. Matching displays share playback. Displays → Live playback shows actual fps and limits. Repair wallpaper preserves settings.",
+  "Smart Loop under a downloaded video or Edit loop on an import uses Apple Vision locally to match motion, trim, align and blend recorded frames. No generation or upload. Existing good loops and incompatible shots stay unchanged. Preview loop → Watch join. Set wallpaper saves a personal copy and pauses rotation.",
+  "Offline videos filters the current collection. Motion → Smoothness adjusts drawing separately from speed. Automatic aims for 60 fps video or 30 photos on power and 15 on battery. Manual limits 15/30/60/120. Recording and screen limit playback.",
+  "Compact 1080p, Balanced 4K/60, Highest up to 4K/120. A smaller saved file can use the same download. Downloads has optional storage limits. Matching displays share playback. Displays → Live playback shows actual fps and limits. Repair wallpaper preserves settings.",
   "Logo contrast adapts locally. Shadows, reflections and a Liquid Glass widget. Up to 120 fps depending on footage and display. Sunday and the slider use Andrew Svk’s same Namib photograph.",
 ].join(" ");
 export const landscapeFacts = [

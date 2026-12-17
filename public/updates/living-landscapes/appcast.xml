@@ -5,26 +5,26 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <title>Living Landscapes</title>
     <link>https://nikolaitennant.com/projects/living-landscapes/</link>
     <item>
-      <title>Living Landscapes 7.3</title>
-      <pubDate>Thu, 17 Dec 2026 12:25:45 GMT</pubDate>
-      <description sparkle:format="plain-text">Living Landscapes 7.3
+      <title>Living Landscapes 7.4</title>
+      <pubDate>Thu, 17 Dec 2026 12:56:01 GMT</pubDate>
+      <description sparkle:format="plain-text">Living Landscapes 7.4
 
-Choose Preview in the menu bar to see your wallpaper inside Settings. Try a different time of day, watch a video or explore another scene. Your desktop stays as it is until you save.
+Smart Loop looks for moments where the end of a video can meet the beginning. It compares motion on your Mac, corrects small camera shifts and blends the join. If the ends already line up or there’s no close match, it leaves the clip alone.
 
-• Find wallpaper controls together in the sidebar. General holds startup, updates and optional Google sign-in. Usage widget is where you manage Claude and Codex.
-• See how a landscape will be used when you save. Open Motion to adjust speed and frame rate, or Displays to pin a view and check live playback.
-• Try the sun, moon and stars on the full Sandstone Pillars video. Watch the moon disappear behind the rock as the camera moves.
-• Check for Updates… is always available in the menu bar panel, even when automatic checks are off.
+• Choose Edit loop… on your own video or Smart Loop… on a downloaded landscape. Preview a silent copy and choose Watch join to see the transition again. Your original stays unchanged.
+• Open Motion to set video speed and smoothness separately. Automatic adjusts to power and battery. Manual limits from 15 to 120 fps are still available.
+• Search by name and place in any order, show only offline videos and see all four schedule choices together before saving.
+• Videos use a lower drawing limit when windows cover almost all of a display. Uncover the desktop to return to your chosen setting.
 
-The same update works with personal and team artwork. Your existing settings carry over.</description>
-      <sparkle:version>81</sparkle:version>
-      <sparkle:shortVersionString>7.3</sparkle:shortVersionString>
+Both editions receive the same update. Your settings and artwork carry over.</description>
+      <sparkle:version>82</sparkle:version>
+      <sparkle:shortVersionString>7.4</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-      <sparkle:fullReleaseNotesLink>https://github.com/nikolaitennant/living-landscapes-releases/releases/tag/v7.3</sparkle:fullReleaseNotesLink>
-      <enclosure url="https://github.com/nikolaitennant/living-landscapes-releases/releases/download/v7.3/Living-Landscapes.zip" length="193339614" type="application/octet-stream" sparkle:edSignature="6QW5tEfMa17xX/io+eb2g9Iad0WsopE5xeQG34NlYiaMNcMlIpQc+G54xjVN4rbY3EDVPUbYyKefIoXgN/l8BQ=="></enclosure>
+      <sparkle:fullReleaseNotesLink>https://github.com/nikolaitennant/living-landscapes-releases/releases/tag/v7.4</sparkle:fullReleaseNotesLink>
+      <enclosure url="https://github.com/nikolaitennant/living-landscapes-releases/releases/download/v7.4/Living-Landscapes.zip" length="193464497" type="application/octet-stream" sparkle:edSignature="sV5xZmaD4XmdESIgtzYm9vfrJm8rTd9GlMKFME1jkzifFqwiLm6UDcyYPS4lqZFTEYUwPiNGwlfWvA0UgXJtCg=="></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: luzEf/DCZoCh1UsWWxZyBTl//hZ5d02oWwWOvjcg8XzE1/oMJ87Kdf14qhtStYKhJ5vaJpDQHveRynIZAjwTDg==
-length: 2177
+edSignature: S3uTWqlro/CcsNFqXcnBK4+mGtzmG4uocOK236fVJfOtsbuVOu5AmZju7nc/n38oBI4miC0x3QCgbBgc8n+UAA==
+length: 2286
 -->

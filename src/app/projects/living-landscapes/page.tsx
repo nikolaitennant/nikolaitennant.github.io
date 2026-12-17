@@ -38,8 +38,14 @@ export default function LivingLandscapesPage() {
         <h2 id="library">Photos and films</h2>
         <div>
           <p>In a <strong>recorded video</strong>, the movement comes from the camera. In the 56-second Tahiti clip, you can watch a wave curl overhead and break into foam. My Metal renderer changes the light as the footage plays.</p>
-          <p>An <strong>animated photo</strong> starts with a single image. The app adds effects such as ripples, drifting snow and moving shadows. Of the 109 views, 89 also have recorded footage. Open <strong>Settings → Landscapes → Recorded videos</strong> to see what’s available offline.</p>
+          <p>An <strong>animated photo</strong> starts with a single image. The app adds effects such as ripples, drifting snow and moving shadows. Of the 109 views, 89 also have recorded footage. Open <strong>Settings → Landscapes → Recorded videos</strong> and tick <strong>Offline videos</strong> to see which films are ready to play.</p>
           <p>Choose <strong>Preview</strong> in the menu bar to try a scene in Settings. On a downloaded video, <strong>Play a day</strong> shows a full day of light in 15 seconds. Try Neist Point and watch the lighthouse come on at dusk. Drag the clock to linger at sunset.</p>
+          <details>
+            <summary>Make a video loop with Smart Loop</summary>
+            <p>A wave can look convincing right up to the moment it jumps back to the start. I use Apple Vision to compare the movement near both ends of a clip. When the frames line up, the app can trim the ends, correct a small camera shift and blend the transition. It does this on your Mac.</p>
+            <p>Choose <strong>Smart Loop</strong> under a downloaded landscape, or open <strong>Edit loop</strong> on your own video. Select <strong>Preview loop</strong>, then <strong>Watch join</strong> to see the transition again. Setting the wallpaper saves a silent personal copy and pauses rotation. The original stays intact.</p>
+            <p>Some shots already loop well. Others travel so far that the last few frames have little in common with the first. In either case the app leaves the clip alone.</p>
+          </details>
           <details>
             <summary>Try the moving skies in Patagonia and Sandstone Pillars</summary>
             <p>Choose <strong>Patagonian Peaks</strong>, then <strong>Download video</strong>. If you have the old short clip, select <strong>Get 72s video</strong>. You can keep watching the original while the app prepares the longer recording.</p>
@@ -47,8 +53,9 @@ export default function LivingLandscapesPage() {
             <p>On 23 aerial views, the camera slows into each turn and retraces its path. For 38 shots of wildlife, coastlines and surf, I kept the footage moving forwards. After a minute the picture settles and the daylight keeps changing.</p>
           </details>
           <details>
-            <summary>Choose video quality and manage downloads</summary>
-            <p>Compact saves space at 1080p. Balanced offers up to 4K at 60 fps. Original keeps up to 120 fps when the footage supports it. The app estimates the download and the space the finished video will take on your Mac separately.</p>
+            <summary>Choose playback smoothness and download quality</summary>
+            <p>In <strong>Motion</strong>, speed controls how fast the scene moves. Leave <strong>Smoothness</strong> on <strong>Automatic</strong> to save power on battery. A higher frame rate can make motion look smoother when the recording and display support it.</p>
+            <p>For downloads, Compact saves space at 1080p. Balanced offers up to 4K at 60 fps. Highest keeps up to 120 fps when the footage supports it. The app estimates the download and the space the finished video will take on your Mac separately.</p>
             <p>Watch the download and processing stages in Settings. Open <strong>Downloads</strong> to remove individual films or set a storage limit. Personal photos and videos stay outside that limit.</p>
           </details>
           <details>
@@ -64,7 +71,6 @@ export default function LivingLandscapesPage() {
             <summary>Set up more than one display</summary>
             <p>Pin a favourite on your laptop while the view on your monitor changes each morning, or pair two views of the same place. Switching desktops keeps the scene and light on each display.</p>
             <p>When two displays show the same film, they share a playback clock. Open <strong>Displays → Live playback</strong> to see the actual frame rate on each screen and what’s limiting it. Use <strong>Repair wallpaper</strong> to refresh a stale view without losing your settings.</p>
-            <p>Balanced lowers the frame rate on battery. Manual limits range from 15 to 120 fps. The display and the original recording determine how much motion you see.</p>
           </details>
           <details>
             <summary>Place a logo in the landscape</summary>

@@ -6,6 +6,13 @@ import GhostArtwork from "@/components/ghost/GhostArtwork";
 import type { Guide } from "./guides";
 import styles from "./ArticleTools.module.css";
 
+const recordings: Record<string, string> = {
+  "bert": "399b75b1",
+  "rag-scholar": "e4132f7a",
+  "senid": "2394e749",
+  "timeflies": "600d265f",
+};
+
 export default function ArticleTools({ slug, guide }: { slug: string; guide: Guide }) {
   const player = useRef<HTMLAudioElement>(null);
   const listen = useRef<HTMLButtonElement>(null);
@@ -17,7 +24,7 @@ export default function ArticleTools({ slug, guide }: { slug: string; guide: Gui
   const [rate, setRate] = useState(1);
   const last = guide.steps.length;
   const item = guide.steps[step - 1];
-  const version = slug === "bert" ? "eleven-v4-399b75b1" : "eleven-v4";
+  const version = recordings[slug] ? "eleven-v4-" + recordings[slug] : "eleven-v4";
   const url = "/blog/audio/" + slug + ".mp3?v=" + version;
 
   useEffect(() => {

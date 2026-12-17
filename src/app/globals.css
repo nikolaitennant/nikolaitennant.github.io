@@ -1991,8 +1991,8 @@ html:not(.dark) .ghost-guide { --guide-ink: #4e4c36; --guide-bubble: #e7dfcc; --
    & .pip-body { transform-origin:70px 103px; animation:pip-rest-shift var(--pip-idle-cycle,7.4s) ease-in-out infinite; }
    & .pip-wing { animation:pip-rest-wing var(--pip-idle-cycle,7.4s) ease-in-out infinite; }
    & .pip-far-wing { animation:pip-rest-wing var(--pip-idle-cycle,7.4s) 65ms ease-in-out infinite; }
-   & .pip-tail { transform-origin:89px 76px; animation:pip-tail-flick 8.3s ease-in-out infinite; }
-   & .pip-head { transform-origin:48px 65px; animation:pip-glance 9.7s ease-in-out infinite; }
+   & .pip-tail { transform-origin:89px 76px; animation:pip-tail-flick 15s ease-in-out infinite; }
+   & .pip-head { transform-origin:48px 65px; animation:pip-glance 13s ease-in-out infinite; }
    & .guide-ghost-eyes { animation:pip-blink 6.4s ease-in-out infinite; }
  }
  .pip-perch:is([data-motion="sweep"],[data-motion="circle"]) :is(.pip-wing,.pip-far-wing) { animation:pip-cruise 1.4s ease-in-out infinite; }
@@ -2001,9 +2001,9 @@ html:not(.dark) .ghost-guide { --guide-ink: #4e4c36; --guide-bubble: #e7dfcc; --
  .pip-flight-space[data-rest="leaving"] .pip-far-wing { animation:pip-far-beat 250ms 25ms ease-in-out 3; }
  @keyframes pip-rest-wing {
    0%,14%,23%,31%,69%,83%,100% { transform:none; }
-   18% { transform:rotate(10deg) scaleY(.62); }
-   26% { transform:rotate(6deg) scaleY(.8); }
-   76% { transform:rotate(-8deg) scaleY(1.06); }
+   18% { transform:rotate(5deg) scaleY(.84); }
+   26% { transform:rotate(3deg) scaleY(.91); }
+   76% { transform:rotate(-4deg) scaleY(1.03); }
  }
  @keyframes pip-rest-shift { 0%,18%,53%,100% { transform:none; } 11% { transform:translateY(.8px) rotate(.9deg); } 38% { transform:rotate(-1.8deg); } 72% { transform:translateY(-.85px) rotate(.5deg); } }
  @keyframes pip-tail-flick { 0%,40%,48%,55%,100% { transform:none; } 44% { transform:rotate(-9deg); } 51% { transform:rotate(-4deg); } }

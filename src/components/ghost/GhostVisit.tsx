@@ -33,6 +33,7 @@ export default function GhostVisit() {
   const focusOnOpen = useRef(false);
   const [dismissed, setDismissed] = useState(false);
   const [pastHero, setPastHero] = useState(false);
+  const reading = ["/blog/", "/reports/", "/research/", "/cv/"].some(path => pathname.startsWith(path));
   const guidePage = pathname === "/" || pathname === "/guide/" || pathname === "/projects/ghost/";
   const arrived = useRef("");
   const stop = visit?.stops[visit.index];
@@ -106,7 +107,7 @@ export default function GhostVisit() {
             setChatOpen(true);
           }}>
             <span className="pip-call-label">{messages.length ? "Continue with Pip" : "Ask Pip"}</span>
-            <PipPerch key={pathname} arrive={closedOn !== pathname} />
+            <PipPerch key={pathname} reading={reading} arrive={closedOn !== pathname} />
           </button>
         </div>}
       </aside>

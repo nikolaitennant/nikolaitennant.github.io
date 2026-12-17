@@ -24,7 +24,7 @@ export default function HomeHighlights() {
             <p>AI Engineer</p>
           </div>
           <div className="work-lead-copy">
-            <h3>Where does a company actually operate?</h3>
+            <h3>Mapping companies’ physical operations</h3>
             <p className="work-description">
               A mining group can be headquartered in London and depend on water half a world away. I build the software that finds its mines, checks their locations and links them to their operators, so an investor can see which sites face water stress. AlphaX uses those locations in the nature, climate and geopolitical risk data it provides to investors.
             </p>
@@ -40,7 +40,7 @@ export default function HomeHighlights() {
       <div className="work-stories mx-auto max-w-6xl px-5 sm:px-8">
         <article data-pip-view="tesco-mobile">
           <p className="work-credit">dunnhumby <span>·</span> 2023–2026</p>
-          <h3>Which phones should a shop stock?</h3>
+          <h3>Rethinking handset assortment at Tesco Mobile</h3>
           <p className="work-description">
             Tesco Mobile shops have limited space, and customers can go years between phones. I rebuilt the grocery assortment logic for handsets, including the score that estimates which phones customers might buy in place of one another. Customer embeddings from an autoencoder trained on data from five million customers were one input to that score.
           </p>

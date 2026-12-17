@@ -75,8 +75,9 @@ export default function GhostFlight({ compact, flip = false, chirps = false, onG
     if (!field.current || !figure.current) return;
     const surface = field.current;
     const body = figure.current;
-    body.style.setProperty("--pip-idle-cycle", between(6.7, 8.6) + "s");
+    body.style.setProperty("--pip-idle-cycle", between(11, 16) + "s");
     const world = surface.closest<HTMLElement>("[data-ghost-world]") ?? surface;
+    const interaction = world.id === "hero" ? surface : world;
     const eyes = body.querySelector(".guide-ghost-eyes");
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const clamp = (v: number, limit: number) => Math.max(-limit, Math.min(limit, v));
@@ -101,8 +102,8 @@ export default function GhostFlight({ compact, flip = false, chirps = false, onG
       surface.dataset.flight = kind;
       const width = Math.max(0, (bounds.width - body.offsetWidth) / 2 - 8);
       const height = Math.max(0, (bounds.height - body.offsetHeight) / 2 - 6);
-      let span = width * between(.56, .93) * (Math.random() < .5 ? -1 : 1);
-      const rise = Math.max(1, height * between(.55, .91));
+      let span = width * between(.4, .72) * (Math.random() < .5 ? -1 : 1);
+      const rise = Math.max(1, height * between(.4, .75));
       const pace = between(.93, 1.21);
       // Spring targets let Pip bank through a turn and respond to the pointer mid-flight.
       function waypoint(at: number, horizontal: number, vertical: number, beat = false) {
@@ -151,12 +152,12 @@ export default function GhostFlight({ compact, flip = false, chirps = false, onG
       if (compact || preference.matches || document.hidden) return;
       idleTimer = window.setTimeout(() => {
         const bounds = surface.getBoundingClientRect();
-        if (bounds.bottom > 0 && bounds.top < innerHeight && performance.now() - lastAttention > 3200
+        if (bounds.bottom > 0 && bounds.top < innerHeight && performance.now() - lastAttention > 8000
           && !world.querySelector("input:focus, textarea:focus") && !document.querySelector("dialog[open]")) {
           roam(bounds, first);
         }
         scheduleGlide();
-      }, first ? between(2800, 4100) : between(11500, 23000));
+      }, first ? between(20000, 28000) : between(45000, 75000));
     }
 
     function fly() {
@@ -246,16 +247,16 @@ export default function GhostFlight({ compact, flip = false, chirps = false, onG
     window.addEventListener("resize", stopBranch);
     window.addEventListener("scroll", stopBranch, { passive: true });
     scheduleGlide(true);
-    world.addEventListener("pointermove", follow, { passive: true });
-    world.addEventListener("pointerleave", returnHome);
-    world.addEventListener("focusin", attend);
+    interaction.addEventListener("pointermove", follow, { passive: true });
+    interaction.addEventListener("pointerleave", returnHome);
+    interaction.addEventListener("focusin", attend);
     surface.addEventListener("click", beckon);
     preference.addEventListener("change", reset);
     document.addEventListener("visibilitychange", reset);
     return () => {
-      world.removeEventListener("pointermove", follow);
-      world.removeEventListener("pointerleave", returnHome);
-      world.removeEventListener("focusin", attend);
+      interaction.removeEventListener("pointermove", follow);
+      interaction.removeEventListener("pointerleave", returnHome);
+      interaction.removeEventListener("focusin", attend);
       surface.removeEventListener("click", beckon);
       preference.removeEventListener("change", reset);
       document.removeEventListener("visibilitychange", reset);

@@ -1,7 +1,7 @@
 import { landscapePage } from "./landscapeFacts";
 import { education, experience, livingLandscapes, personalInfo, programmingLanguages, publication, ragScholar, researchProfileLinks, senidResearch, skillAreas } from "./portfolio";
 
-export const cvProfile = "At AlphaX, I build the multi-agent orchestration layer that helps investors map companies’ physical operations. Previously, I was a Research Engineer on dunnhumby’s Data Science Engineering team. At Brown, I developed the neural network behind TimeFlies. Ananya Pavuluri and I are co-first authors of the study in Scientific Reports.";
+export const cvProfile = "At AlphaX, I build the multi-agent orchestration layer that helps investors map companies’ physical operations. Previously, I was a Research Engineer on dunnhumby’s Data Science Engineering team. At Brown, I developed the neural network behind TimeFlies.";
 
 export const cvLinkGroups = [
   {

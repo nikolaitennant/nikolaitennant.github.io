@@ -42,7 +42,7 @@ export function ResearchHighlight() {
           <p className="work-credit">Singh Lab, Brown University</p>
           <h2 id="home-research-title">Can one cell tell us the age of a fly?</h2>
           <p className="work-description">At Brown I developed TimeFlies’ neural network. Given gene expression from one nucleus, it identified the donor fly’s age group with 94.6% test accuracy. The genes behind those predictions led my co-authors to a protein they could test in living flies.</p>
-          <Link href="/research/" className="work-link">TimeFlies in Scientific Reports <ArrowRight size={16} aria-hidden="true" /></Link>
+          <Link href="/research/" className="work-link">Explore the study and code <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
         <figure data-pip-view="timeflies-ages">
           <Link href="/research/#model-heading"><Image src={timefliesImage.url} alt={timefliesImage.alt} width={timefliesImage.width} height={timefliesImage.height} sizes="(max-width: 700px) 94vw, 32rem" /></Link>
@@ -92,7 +92,7 @@ export default function Publications() {
     </header>
     <article data-pip-view="timeflies" id="publications" aria-labelledby="timeflies-title" className="paper-page mx-auto max-w-6xl px-5 sm:px-8">
       <header id="timeflies" className="paper-header">
-        <p className="paper-journal"><a href="https://www.nature.com/srep/"><i>Scientific Reports</i> · Nature Portfolio</a><time dateTime="2026-04-14">14 April 2026</time></p>
+        <p className="paper-journal"><a href="https://www.nature.com/srep/about"><i>Scientific Reports</i>, a Nature Portfolio journal</a><time dateTime="2026-04-14">14 April 2026</time></p>
         <h2 id="timeflies-title">TimeFlies</h2>
         <p className="paper-title">{publication.title}</p>
         <p className="paper-byline"><a href={personalInfo.orcid} rel="me" aria-label="Nikolai Tennant’s ORCID record"><strong>Nikolai Tennant</strong></a> and <strong>Ananya Pavuluri</strong> contributed equally as co-first authors.</p>

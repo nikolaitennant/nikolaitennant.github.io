@@ -28,20 +28,21 @@ function alongCurve(path: string, start: number, end: number): Keyframe[] {
   });
 }
 
-export default function PipPerch({ arrive = true }: { arrive?: boolean }) {
+export default function PipPerch({ arrive = true, reading = false }: { arrive?: boolean; reading?: boolean }) {
   const anchor = useRef<HTMLSpanElement>(null);
   const bird = useRef<HTMLSpanElement>(null);
   const [branch, setBranch] = useState<BranchShape>("sprig");
 
   useEffect(() => {
     const nest = anchor.current!, el = bird.current!;
-    el.style.setProperty("--pip-idle-cycle", between(6.2, 8.8) + "s");
+    el.style.setProperty("--pip-idle-cycle", between(11, 16) + "s");
+    if (reading) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const button = el.closest("button");
     let animation: Animation | undefined;
     let watch = 0;
-    let idle: number, landing: number, leaving: number, scrollPause: number;
-    let lastMove = 0, lastScroll = window.scrollY;
+    let idle: number, landing: number, leaving: number;
+    let lastMove = 0;
 
     function clearFlight() {
       clearTimeout(landing); clearTimeout(leaving);
@@ -172,7 +173,7 @@ export default function PipPerch({ arrive = true }: { arrive?: boolean }) {
           explore(first);
         }
         schedule();
-      }, first ? between(8500, 12900) : between(21000, 42000));
+      }, first ? between(25000, 35000) : between(50000, 80000));
     }
     function look(event: PointerEvent) {
       if (event.pointerType === "touch" || reduced.matches) return;
@@ -182,14 +183,9 @@ export default function PipPerch({ arrive = true }: { arrive?: boolean }) {
     }
     function scrolled() {
       if (nest.dataset.destination) clearFlight();
-      clearTimeout(scrollPause);
-      scrollPause = window.setTimeout(() => {
-        if (!button || el.dataset.motion || Math.abs(scrollY - lastScroll) < innerHeight * .7 || performance.now() - lastMove < 24000) return;
-        lastScroll = scrollY;
-        if (available() && !button.matches(":hover, :focus-visible")) explore(false);
-      }, 900);
+      lastMove = performance.now();
     }
-    function reset() { clearFlight(); clearTimeout(scrollPause); schedule(true); }
+    function reset() { clearFlight(); schedule(true); }
     if (arrive) arriveOrPeek(true);
     schedule(true);
     window.addEventListener("scroll", scrolled, { passive:true });
@@ -198,14 +194,14 @@ export default function PipPerch({ arrive = true }: { arrive?: boolean }) {
     document.addEventListener("visibilitychange", reset);
     reduced.addEventListener("change", reset);
     return () => {
-      clearFlight(); clearTimeout(idle); clearTimeout(scrollPause);
+      clearFlight(); clearTimeout(idle);
       window.removeEventListener("scroll", scrolled);
       window.removeEventListener("pointermove", look);
       window.removeEventListener("resize", reset);
       document.removeEventListener("visibilitychange", reset);
       reduced.removeEventListener("change", reset);
     };
-  }, [arrive]);
+  }, [arrive, reading]);
 
   return <span ref={anchor} aria-hidden="true" className="pip-flight-space">
     <span className="pip-landing-site"><PaperBranch className="pip-twig" shape={branch} /></span>

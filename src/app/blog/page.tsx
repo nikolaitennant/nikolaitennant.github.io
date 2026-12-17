@@ -97,7 +97,7 @@ export default function Writing() {
           ))}
         </ul>
         <Link href="/research/#timeflies" className={styles.paper + " work-link"}>
-          TimeFlies in <i>Scientific Reports</i> <ArrowRight size={15} aria-hidden="true" />
+          TimeFlies paper and code <ArrowRight size={15} aria-hidden="true" />
         </Link>
       </section>
     </div>

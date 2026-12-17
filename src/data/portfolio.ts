@@ -110,12 +110,12 @@ export const experience = [
     companyUrl: "https://rsinghlab.org/121-2/#:~:text=TimeFlies",
     companyContext: "develops machine-learning methods to combine biological datasets and interpret a model’s predictions.",
     period: "2023 – 2025",
-    mapSummary: "Developed TimeFlies’ neural network. Co-first author in Scientific Reports.",
+    mapSummary: "Built the neural network behind TimeFlies to study ageing in fruit flies.",
     description:
       "In Ritambhara Singh’s lab at Brown, we studied how gene expression changes with age in male and female fruit flies. I joined in summer 2023 and developed the neural network and software behind TimeFlies. I continued the research part-time when I joined dunnhumby that September. My appointment ended in 2025. I worked with the team through publication in April 2026 and still help maintain TimeFlies.",
     highlights: [
-      { label: "TimeFlies", text: "From gene expression in a single nucleus, our model identified the donor fly’s age group with 94.6% test accuracy. Ananya Pavuluri and I published the work as co-first authors in Scientific Reports in 2026." },
-      { label: "Interpreting the model", text: "Ananya and I used SHAP to identify which genes contributed to an age prediction. She and Gunjan Singh then tested one of those leads in living flies." },
+      { label: "TimeFlies", text: "From gene expression in a single nucleus, our model identified the donor fly’s age group with 94.6% test accuracy." },
+      { label: "Interpreting the model", text: "Ananya Pavuluri and I used SHAP to identify which genes contributed to an age prediction. She and Gunjan Singh then tested one of those leads in living flies." },
       { label: "Ongoing research", text: "Testing whether TimeFlies assigns cells from Alzheimer’s-model flies an older or younger age than the fly’s known age." },
     ],
     technologies: ["Python", "Deep Learning", "CNN", "Genomics", "Single-cell Analysis"],

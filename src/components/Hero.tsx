@@ -47,7 +47,7 @@ const WavyCanvas: React.FC = () => {
       ctx.fillStyle = pageColour;
       ctx.globalAlpha = 0.4;
       ctx.fillRect(0, 0, w, h);
-      nt += 0.0008;
+      nt += 0.0005;
 
       for (let i = 0; i < 5; i++) {
         ctx.beginPath();
@@ -90,7 +90,7 @@ const WavyCanvas: React.FC = () => {
     };
   }, []);
 
-  return <canvas ref={canvasRef} className="absolute inset-0 z-0 h-full w-full opacity-60" aria-hidden="true" />;
+  return <canvas ref={canvasRef} className="absolute inset-0 z-0 h-full w-full opacity-45" aria-hidden="true" />;
 };
 
 // ── Layer 2: Interactive Particle Field ──────────────────────────
@@ -108,11 +108,12 @@ const ParticleField: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const particlesRef = useRef<Particle[]>([]);
+  const readingAreas = useRef<DOMRect[]>([]);
   const mouseRef = useRef({ x: -1000, y: -1000, isActive: false });
   const frameIdRef = useRef<number>(0);
 
   const initParticles = useCallback((width: number, height: number) => {
-    const count = Math.floor(width * height * 0.00015);
+    const count = Math.floor(width * height * 0.00006);
     const particles: Particle[] = [];
     for (let i = 0; i < count; i++) {
       const x = Math.random() * width;
@@ -133,9 +134,13 @@ const ParticleField: React.FC = () => {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    // Clear backing pixels even when browser zoom puts the pixel ratio below one.
+    ctx.save();
+    ctx.resetTransform();
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.restore();
     const mouse = mouseRef.current;
-    const time = Date.now() * 0.0003;
+    const time = Date.now() * 0.0002;
     const dark = document.documentElement.classList.contains("dark");
     ctx.fillStyle = dark ? "rgba(255, 255, 255, 0.3)" : "rgba(0, 0, 0, 0.15)";
 
@@ -163,6 +168,7 @@ const ParticleField: React.FC = () => {
       p.x += p.vx;
       p.y += p.vy;
 
+      if (readingAreas.current.some(r => p.x >= r.left && p.x <= r.right && p.y >= r.top && p.y <= r.bottom)) continue;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
       ctx.fill();
@@ -172,21 +178,42 @@ const ParticleField: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    const resize = () => {
-      if (!containerRef.current || !canvasRef.current) return;
-      const { width, height } = containerRef.current.getBoundingClientRect();
+    const container = containerRef.current;
+    const canvas = canvasRef.current;
+    const hero = container?.closest("#hero");
+    if (!container || !canvas || !hero) return;
+
+    // Measure at layout changes, never in the animation loop.
+    const measure = () => {
+      const { width, height, left, top } = container.getBoundingClientRect();
       const dpr = window.devicePixelRatio || 1;
-      canvasRef.current.width = width * dpr;
-      canvasRef.current.height = height * dpr;
-      canvasRef.current.style.width = `${width}px`;
-      canvasRef.current.style.height = `${height}px`;
-      const ctx = canvasRef.current.getContext("2d");
-      if (ctx) ctx.scale(dpr, dpr);
-      initParticles(width, height);
+      const w = Math.round(width * dpr), h = Math.round(height * dpr);
+      if (canvas.width !== w || canvas.height !== h || !particlesRef.current.length) {
+        canvas.width = w;
+        canvas.height = h;
+        canvas.getContext("2d")?.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initParticles(width, height);
+      }
+      const selector = hero.querySelector('[data-thread="true"]')
+        ? ".hero-intro, .ghost-guide"
+        : ".hero-intro, .ghost-guide-controls, .ghost-flight-hint, .pip-sound-switch";
+      readingAreas.current = Array.from(hero.querySelectorAll(selector), el => {
+        const r = el.getBoundingClientRect();
+        return new DOMRect(r.left - left - 12, r.top - top - 12, r.width + 24, r.height + 24);
+      });
     };
-    window.addEventListener("resize", resize);
-    resize();
-    return () => window.removeEventListener("resize", resize);
+    const layout = new ResizeObserver(measure);
+    layout.observe(container);
+    hero.querySelectorAll(".hero-intro, .ghost-guide, .ghost-guide-controls").forEach(el => layout.observe(el));
+    const conversation = new MutationObserver(measure);
+    conversation.observe(hero, { subtree: true, attributeFilter: ["data-thread"] });
+    window.addEventListener("resize", measure);
+    measure();
+    return () => {
+      layout.disconnect();
+      conversation.disconnect();
+      window.removeEventListener("resize", measure);
+    };
   }, [initParticles]);
 
   useEffect(() => {
@@ -201,7 +228,13 @@ const ParticleField: React.FC = () => {
         frameIdRef.current = requestAnimationFrame(animate);
       } else if (visible) {
         const canvas = canvasRef.current;
-        canvas?.getContext("2d")?.clearRect(0, 0, canvas.width, canvas.height);
+        const ctx = canvas?.getContext("2d");
+        if (canvas && ctx) {
+          ctx.save();
+          ctx.resetTransform();
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.restore();
+        }
       }
     }
 
@@ -338,7 +371,7 @@ export default function Hero() {
           <GlitchText text={personalInfo.name.replace(" ", "\n").toUpperCase()} className="hero-name" delay={105} />
           <p className="hero-specialty">{personalInfo.subtitle}</p>
           <p className="hero-bio">I like taking a question from the first experiment to working software. At AlphaX, I built a multi-agent system that helps investors map where companies operate. In my research at Brown, I’ve used machine learning to explore what a single cell can tell us about ageing.</p>
-          <div className="hero-credentials"><Link className="hero-paper" href="/research/">Co-first author in <i>Scientific Reports</i><span> · Nature Portfolio</span> <ArrowRight size={15} aria-hidden="true" /></Link>
+          <div className="hero-credentials"><Link className="hero-paper" href="/research/">Co-first author · <i>Scientific Reports</i> (2026) <ArrowRight size={15} aria-hidden="true" /></Link>
             <Link className="hero-degree" href="/experience/#brown-masters">MSc in Data Science, Brown University <ArrowRight size={13} aria-hidden="true" /></Link></div>
 
           <div className="hero-actions">

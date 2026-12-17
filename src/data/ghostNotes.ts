@@ -50,7 +50,7 @@ const research: Note = {
   id: "timeflies",
   match: /\b(time\s?flies|scientific reports|fruit fl(?:y|ies)|ageing|aging|singh lab|iisage|snrna-seq|roX[12]|CLAMP|Gunjan Singh|Ananya Pavuluri)\b/i,
   reference: { href: "/research/", label: "TimeFlies research and paper" },
-  summary: "Nikolai uses machine learning to study the biology of ageing. In Brown’s Singh Lab, he developed the neural network behind TimeFlies to study sex differences in ageing. It predicts a fruit fly’s age group from gene expression in a single nucleus with 94.6% held-out accuracy. Nikolai and Ananya Pavuluri are co-first authors of the paper in Scientific Reports, a Nature Portfolio journal.",
+  summary: "Nikolai uses machine learning to study the biology of ageing. In Brown’s Singh Lab, he developed the neural network behind TimeFlies to study sex differences in ageing. It predicts a fruit fly’s age group from gene expression in a single nucleus with 94.6% held-out accuracy. Nikolai and Ananya Pavuluri are co-first authors of the paper in Scientific Reports.",
   details: [roleFacts(experience.find(role => role.id === "singh-lab")!), publication.title, publication.status, publication.contribution, publication.software, "The study classified four donor ages with an F1 score of 0.945. Two long noncoding RNAs, roX1 and roX2, helped distinguish ages across cell types. Both help regulate X-chromosome dosage compensation. Gunjan Singh and Ananya Pavuluri performed the survival experiment. Adult flies with reduced neuronal CLAMP, a protein regulating both RNAs, had shorter lifespans than controls. Kaitlyn Cortez, Ananya Pavuluri and Gunjan Singh analysed the experimental results."].join(" "),
 };
 const alzheimers: Note = {

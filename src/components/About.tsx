@@ -22,7 +22,7 @@ export default function About() {
         <div className="about-story">
           <p>During my MSc in Data Science, I worked on <Link href="/research/#senid">SenID</Link> with Anthony Agudelo and Matt Murakami. I trained neural networks to recognise senescent cells from images of their nuclei.</p>
           <p>In summer 2023, after finishing my MSc coursework, I joined Brown’s Singh Lab to study how ageing differs between male and female fruit flies. I developed the neural network behind <Link href="/research/#timeflies">TimeFlies</Link>, which predicts a fly’s age group from gene expression in a single nucleus.</p>
-          <p>After graduating with a 4.0, I continued the research part-time alongside my work at <Link href="/experience/#dunnhumby-associate">dunnhumby</Link>. Ananya Pavuluri and I are co-first authors of the study, published in <i>Scientific Reports</i> in 2026.</p>
+          <p>After graduating with a 4.0, I continued the research part-time alongside my work at <Link href="/experience/#dunnhumby-associate">dunnhumby</Link>. I still help maintain the TimeFlies software.</p>
           <p data-pip-view="alphax">Today I build multi-agent systems at <Link href="/experience/#naturealpha">AlphaX (NatureAlpha)</Link>. The full story is on the <Link href="/experience/">Experience page</Link>.</p>
         </div>
       </>} outside={<>

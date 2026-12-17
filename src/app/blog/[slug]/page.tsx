@@ -7,6 +7,7 @@ import { marked } from "marked";
 import { feedPath, posts } from "@/data/blog";
 import { personalInfo } from "@/data/portfolio";
 import { pageMetadata, siteOrigin } from "@/lib/pageMetadata";
+import BertBody from "../bert-figures/BertBody";
 import ArticleTools from "../ArticleTools";
 import { guides } from "../guides";
 import styles from "../blog.module.css";
@@ -68,9 +69,11 @@ export default async function Article(props: Props) {
         <div className={styles.copy} dangerouslySetInnerHTML={{ __html: await marked.parse(intro) }} />
         <figure className={styles.figure}>
           <Image src={image.url} width={image.width} height={image.height} alt={image.alt} />
-          <figcaption>{caption}</figcaption>
+          <figcaption>{slug === "bert" && <strong>01 · </strong>}{caption}</figcaption>
         </figure>
-        <div className={styles.copy} dangerouslySetInnerHTML={{ __html: await marked.parse(body) }} />
+        {slug === "bert" ? <BertBody body={body} /> : (
+          <div className={styles.copy} dangerouslySetInnerHTML={{ __html: await marked.parse(body) }} />
+        )}
       </article>
       {next !== post && (
         <aside className={styles.next}>

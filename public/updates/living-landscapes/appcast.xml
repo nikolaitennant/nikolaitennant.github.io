@@ -5,23 +5,21 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <title>Living Landscapes</title>
     <link>https://nikolaitennant.com/projects/living-landscapes/</link>
     <item>
-      <title>Living Landscapes 7.7</title>
-      <pubDate>Fri, 18 Dec 2026 14:05:55 GMT</pubDate>
-      <description sparkle:format="plain-text">Living Landscapes 7.7
+      <title>Living Landscapes 7.7.1</title>
+      <pubDate>Fri, 18 Dec 2026 15:21:11 GMT</pubDate>
+      <description sparkle:format="plain-text">Living Landscapes 7.7.1
 
-• Still photos now move on their own. Water ripples to the shore, mist and clouds drift, and grass bends in the wind, with the clock and the camera held still. 55 landscapes use it. Dunes, canyons, lava and underwater scenes are unchanged.
-• Import your own photo and the app finds the water, mist, sky and plants on your Mac. Switch Water, Mist, Clouds and Breeze on or off separately. Choose Adjust areas… to paint which parts move.
-• Blue fog is no longer mistaken for water. Trees, fences and buildings inside mist stay still.
-• Photos and videos look sharper on displays larger than the picture, such as a 5K monitor. Fourteen smaller landscapes are now 5K wide. Videos are sharpened while the Mac is plugged in.
-• This download is about 70 MB larger.</description>
-      <sparkle:version>86</sparkle:version>
-      <sparkle:shortVersionString>7.7</sparkle:shortVersionString>
+• New screen saver. Choose Settings → General → Add screen saver…, then pick Living Landscapes under Wallpaper → Screen Saver… in System Settings. Today's landscape keeps moving while your Mac is idle, with the same daylight as your desktop. It plays the video when your desktop does.
+• The usage card keeps your default Claude sign-in. A leftover settings file could hide it.
+• Claude readings stay current. The card now reuses the reading your open Claude Code sessions already save, and no longer gets refused by the usage service.</description>
+      <sparkle:version>87</sparkle:version>
+      <sparkle:shortVersionString>7.7.1</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-      <sparkle:fullReleaseNotesLink>https://github.com/nikolaitennant/living-landscapes-releases/releases/tag/v7.7</sparkle:fullReleaseNotesLink>
-      <enclosure url="https://github.com/nikolaitennant/living-landscapes-releases/releases/download/v7.7/Living-Landscapes.zip" length="263311630" type="application/octet-stream" sparkle:edSignature="YWB3uuTyAm9d2kvBGQyPRmgls9eY35YhHhFNRAyxVng20DqNWn3rkWnCUXIZNUQuEvHKdHxEbMdA4y44wj66Ag=="></enclosure>
+      <sparkle:fullReleaseNotesLink>https://github.com/nikolaitennant/living-landscapes-releases/releases/tag/v7.7.1</sparkle:fullReleaseNotesLink>
+      <enclosure url="https://github.com/nikolaitennant/living-landscapes-releases/releases/download/v7.7.1/Living-Landscapes.zip" length="263769198" type="application/octet-stream" sparkle:edSignature="hFKQ3iqsJf9CVzR2LyEbh86/5N8+E6+NpA5rVFvTgXEghTyff/nY1Y7vo1shCSJWICAQWIKGXpN0jZ1mUlV2Dw=="></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: kZrevrXTgp7H9vAMw7rfxu3MG1i/bNwHp3s4jADtXIa1VrLXPdatHZLMCfdEdIWLO9vfGlCc+E2n9RYOVskzDw==
-length: 2126
+edSignature: wFYXPdetn5zVbOAeDWFHCDg/o5KxTOGc02an0eg8/N48S/O/+T8HsC1VupbxDZ33tbvSf3PCkfOg5Ma/DfqOBg==
+length: 1918
 -->

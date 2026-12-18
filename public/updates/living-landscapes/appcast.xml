@@ -5,22 +5,23 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <title>Living Landscapes</title>
     <link>https://nikolaitennant.com/projects/living-landscapes/</link>
     <item>
-      <title>Living Landscapes 7.6</title>
-      <pubDate>Thu, 17 Dec 2026 15:09:22 GMT</pubDate>
-      <description sparkle:format="plain-text">Living Landscapes 7.6
+      <title>Living Landscapes 7.7</title>
+      <pubDate>Fri, 18 Dec 2026 14:05:55 GMT</pubDate>
+      <description sparkle:format="plain-text">Living Landscapes 7.7
 
-• Select a landscape and choose Save changes to see it today. Your usual schedule resumes tomorrow. Choose Keep this view to pin it or Keep schedule to save other changes.
-• Try mist, rain and falling snow on the full videos of Patagonian Peaks, Sandstone pillars, Acadia shoreline, Scottish loch and Neist Point lighthouse. Weather explains what the current view supports.
-• Snow on slopes sits under Conditions on the two Icelandic highland photos. Preview January to see snow on the ground, even under clear skies.
-• Settings columns resize gradually. The menu bar shows your daylight location without a permanent save message.</description>
-      <sparkle:version>85</sparkle:version>
-      <sparkle:shortVersionString>7.6</sparkle:shortVersionString>
+• Still photos now move on their own. Water ripples to the shore, mist and clouds drift, and grass bends in the wind, with the clock and the camera held still. 55 landscapes use it. Dunes, canyons, lava and underwater scenes are unchanged.
+• Import your own photo and the app finds the water, mist, sky and plants on your Mac. Switch Water, Mist, Clouds and Breeze on or off separately. Choose Adjust areas… to paint which parts move.
+• Blue fog is no longer mistaken for water. Trees, fences and buildings inside mist stay still.
+• Photos and videos look sharper on displays larger than the picture, such as a 5K monitor. Fourteen smaller landscapes are now 5K wide. Videos are sharpened while the Mac is plugged in.
+• This download is about 70 MB larger.</description>
+      <sparkle:version>86</sparkle:version>
+      <sparkle:shortVersionString>7.7</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-      <sparkle:fullReleaseNotesLink>https://github.com/nikolaitennant/living-landscapes-releases/releases/tag/v7.6</sparkle:fullReleaseNotesLink>
-      <enclosure url="https://github.com/nikolaitennant/living-landscapes-releases/releases/download/v7.6/Living-Landscapes.zip" length="193570488" type="application/octet-stream" sparkle:edSignature="veUgEo5Bk0cntmcfPmMhsyfjvpgCDeknS/LmJCtZFtVNyAgJwZlooXtVzSWoSCTkWVqqK11LPw2q1op1Jww+Cw=="></enclosure>
+      <sparkle:fullReleaseNotesLink>https://github.com/nikolaitennant/living-landscapes-releases/releases/tag/v7.7</sparkle:fullReleaseNotesLink>
+      <enclosure url="https://github.com/nikolaitennant/living-landscapes-releases/releases/download/v7.7/Living-Landscapes.zip" length="263311630" type="application/octet-stream" sparkle:edSignature="YWB3uuTyAm9d2kvBGQyPRmgls9eY35YhHhFNRAyxVng20DqNWn3rkWnCUXIZNUQuEvHKdHxEbMdA4y44wj66Ag=="></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: GYAyC9RAZrRH6xuyrTsq31qPW1jMqNFr9w35pcrn+E3a7fmjJilPLfI9omFHdeudBxkx6hYiAOHmJ0oXy3QjDg==
-length: 1996
+edSignature: kZrevrXTgp7H9vAMw7rfxu3MG1i/bNwHp3s4jADtXIa1VrLXPdatHZLMCfdEdIWLO9vfGlCc+E2n9RYOVskzDw==
+length: 2126
 -->

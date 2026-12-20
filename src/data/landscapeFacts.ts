@@ -5,22 +5,25 @@ export const landscapePage = "/projects/living-landscapes/";
 export const landscapeRepository = "https://github.com/nikolaitennant/living-landscapes-releases";
 export const landscapeReleases = landscapeRepository + "/releases";
 
-type Release = { version: string; build: number; file: string; bytes: number; sha256: string };
+type Installer = { file: string; bytes: number; sha256: string };
+type Release = Installer & { version: string; build: number; windows?: Installer };
 
 // Only the release process writes this record, after checking the published archive.
 function publishedRelease(release: Release | null) {
   if (!release) return null;
-  const { version, build, file, bytes, sha256 } = release;
+  const { version, build, file, bytes, sha256, windows } = release;
+  const valid = (x: Installer, name: RegExp) => name.test(x.file) && Number.isSafeInteger(x.bytes) && x.bytes > 0 && /^[0-9a-f]{64}$/.test(x.sha256);
   if (!/^\d+\.\d+(?:\.\d+)?$/.test(version) || !Number.isSafeInteger(build) || build < 1 ||
-      !/^Living-Landscapes\.(zip|dmg)$/.test(file) || !Number.isSafeInteger(bytes) || bytes < 1 ||
-      !/^[0-9a-f]{64}$/.test(sha256)) throw new Error("Invalid Living Landscapes release");
-  return { ...release, url: landscapeReleases + "/download/v" + version + "/" + file,
-    notes: landscapeReleases + "/tag/v" + version, size: Math.ceil(bytes / 1_000_000) + " MB" };
+      !valid({ file, bytes, sha256 }, /^Living-Landscapes\.(zip|dmg)$/) ||
+      (windows && !valid(windows, /^LivingLandscapesSetup\.exe$/))) throw new Error("Invalid Living Landscapes release");
+  const download = (x: Installer) => ({ ...x, url: landscapeReleases + "/download/v" + version + "/" + x.file, size: Math.ceil(x.bytes / 1_000_000) + " MB" });
+  return { ...download({ file, bytes, sha256 }), version, build, windows: windows ? download(windows) : null,
+    notes: landscapeReleases + "/tag/v" + version };
 }
 
 export const landscapeRelease = publishedRelease(publication.release);
 export const landscapeAvailability = landscapeRelease
-  ? `Free download v${landscapeRelease.version} via site or GitHub Releases. Developer ID signed, notarised by Apple. Private source.`
+  ? `Free download v${landscapeRelease.version} via site or GitHub Releases. Mac app Developer ID signed, notarised by Apple.${landscapeRelease.windows ? " Windows installer for Windows 10 and 11." : ""} Private source.`
   : "The interactive preview is available now. The first public Mac download is still in preparation.";
 export const landscapeEditions = "Everyone gets the same app and updater. Anyone can import their own logo. Verified company accounts load private artwork and collections.";
 export const landscapeUsage = "Claude/Codex card off by default. Local reads every 15 seconds, providers every five minutes with backoff.";

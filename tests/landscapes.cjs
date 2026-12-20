@@ -70,4 +70,9 @@ test("the signed Living Landscapes feed agrees with the website and Pip", () => 
   assert(content.includes('length="' + release.bytes + '"'));
   assert.match(content, /sparkle:edSignature="[A-Za-z0-9+/]{86}=="/);
   assert.match(release.sha256, /^[a-f0-9]{64}$/);
+  if (release.windows) {
+    assert.equal(release.windows.file, "LivingLandscapesSetup.exe");
+    assert(Number.isSafeInteger(release.windows.bytes) && release.windows.bytes > 0);
+    assert.match(release.windows.sha256, /^[a-f0-9]{64}$/);
+  }
 });

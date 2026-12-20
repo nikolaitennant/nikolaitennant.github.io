@@ -4,6 +4,11 @@
     "build": 87,
     "file": "Living-Landscapes.zip",
     "bytes": 263769198,
-    "sha256": "39f84fe4a4d4a127902b30a0d5ac2febc2d36e539e635f0fe6a9123342cef4c1"
+    "sha256": "39f84fe4a4d4a127902b30a0d5ac2febc2d36e539e635f0fe6a9123342cef4c1",
+    "windows": {
+      "file": "LivingLandscapesSetup.exe",
+      "bytes": 466493440,
+      "sha256": "94bc67e4c5d98198f7dcb5d4f22b03c4b90b4eb28dd73e28e9e9ecd46933d4af"
+    }
   }
 }

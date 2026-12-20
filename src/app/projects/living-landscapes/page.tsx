@@ -8,8 +8,8 @@ import { livingLandscapesImage, pageMetadata } from "@/lib/pageMetadata";
 import styles from "./landscapes.module.css";
 
 export const metadata: Metadata = pageMetadata(
-  landscapePage, "Living Landscapes for Mac | Nikolai Tennant", app.description,
-  release ? `Living Landscapes ${release.version} · Download for Mac` : "Living Landscapes for Mac", livingLandscapesImage,
+  landscapePage, release?.windows ? "Living Landscapes for Mac and Windows | Nikolai Tennant" : "Living Landscapes for Mac | Nikolai Tennant", app.description,
+  release ? `Living Landscapes ${release.version} · Download for ${release.windows ? "Mac and Windows" : "Mac"}` : "Living Landscapes for Mac", livingLandscapesImage,
 );
 
 export default function LivingLandscapesPage() {
@@ -18,19 +18,21 @@ export default function LivingLandscapesPage() {
       <Link href="/projects/#living-landscapes" className={styles.back}><ArrowLeft size={15} aria-hidden="true" /> Projects</Link>
       <LandscapeShowcase>
         <header>
-          <p className={styles.kicker}>Free for Mac</p>
+          <p className={styles.kicker}>{release?.windows ? "Free for Mac and Windows" : "Free for Mac"}</p>
           <h1>Living <br />Landscapes</h1>
           <p className={styles.intro}>What would a photo you took at noon look like at sunset? Drag the slider to see how your desktop follows the daylight where you live.</p>
           <p className={styles.previewNote}>Watch <a href="#motion">a week of landscapes</a> or try <a href="#sync">moving a setup between Macs</a>.</p>
           {release ? (
             <div className="hero-actions">
               <a className="hero-primary" href={release.url}><Download size={16} aria-hidden="true" /> Download for Mac · {release.version}</a>
+              {release.windows && <a className="hero-primary" href={release.windows.url}><Download size={16} aria-hidden="true" /> Download for Windows</a>}
               <a className="hero-secondary" href={release.notes}>Get it on GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
             </div>
           ) : <p className={styles.availability}>{landscapeAvailability}</p>}
           <p className={styles.system}>
-            {release && <>Free · {release.size} · No account required<br /></>}
-            macOS 13 or later · Apple silicon and Intel
+            {release && <>Free · No account required<br /></>}
+            Mac: macOS 13 or later · Apple silicon and Intel{release && <> · {release.size}</>}
+            {release?.windows && <><br />Windows: Windows 10 or 11, 64-bit · {release.windows.size}</>}
           </p>
         </header>
       </LandscapeShowcase>
@@ -142,6 +144,7 @@ export default function LivingLandscapesPage() {
           {release && <p><strong>Version {release.version} is available now.</strong> You can also choose <strong>Check for Updates…</strong> in the menu bar panel.</p>}
           {release && <p>Choose <strong>Download for Mac</strong> above or select <strong>{release.file}</strong> under Assets on <a href={release.notes}>GitHub Releases</a>. Both links give you the same signed, Apple-notarised app.</p>}
           {release && <p>{release.file.endsWith(".zip") ? "Unzip the download, then move Living Landscapes to Applications." : "Open the disk image and drag Living Landscapes into Applications."} Open the app from Applications, then choose Living Landscapes in the menu bar.</p>}
+          {release?.windows && <p>On Windows, choose <strong>Download for Windows</strong> and run <strong>{release.windows.file}</strong>. It installs for your account without administrator rights and starts with Windows. The installer isn’t code-signed yet, so Windows may say it protected your PC: choose <strong>More info</strong>, then <strong>Run anyway</strong>. Open Settings from the mountains in the system tray. Windows copies check the same signed update feed, starting with the next release.</p>}
           <p>{landscapeUpdates}</p>
           <p className={styles.notes}>Read the <Link href={landscapePage + "privacy/"}>privacy policy</Link> for details on local storage, optional account features and Google sign-in.</p>
           {release && <details><summary>How do I update an older version?</summary>
@@ -150,11 +153,13 @@ export default function LivingLandscapesPage() {
           </details>}
           {release && <details><summary>Verify the download</summary>
             <p>Compare the SHA-256 checksum of {release.file} with this value.</p><code>{release.sha256}</code>
+            {release.windows && <><p>For {release.windows.file}, run <code>Get-FileHash {release.windows.file}</code> in PowerShell and compare it with this value.</p><code>{release.windows.sha256}</code></>}
           </details>}
           {release && <p className={styles.notes}><a href={release.notes}>Release notes for version {release.version}</a></p>}
           <p className={styles.notes}>The <a href={landscapeRepository}>public GitHub repository</a> has the <a href={landscapeRepository + "/blob/main/CHANGELOG.md"}>changelog</a>, <a href={landscapeRepository + "/blob/main/ROADMAP.md"}>roadmap</a> and <a href={landscapeRepository + "/blob/main/LICENSE"}>licence</a>. The source code stays private.</p>
           <div className="hero-actions">
             {release && <a className="hero-primary" href={release.url}><Download size={16} aria-hidden="true" /> Download for Mac · {release.version}</a>}
+            {release?.windows && <a className="hero-primary" href={release.windows.url}><Download size={16} aria-hidden="true" /> Download for Windows</a>}
             <Link className="hero-secondary" href="/contact/">Contact Nikolai for support <ArrowUpRight size={15} aria-hidden="true" /></Link>
           </div>
         </div>

@@ -82,6 +82,11 @@ export default function Projects() {
                 <Download size={16} aria-hidden="true" /> Download for Mac · {landscapeRelease.version}
               </a>
             )}
+            {landscapeRelease?.windows && (
+              <a className="hero-secondary" href={landscapeRelease.windows.url}>
+                <Download size={16} aria-hidden="true" /> Windows
+              </a>
+            )}
             <Link className="work-link" href={landscapePage} aria-describedby="landscapes-heading">
               Learn more <ArrowRight size={16} aria-hidden="true" />
             </Link>

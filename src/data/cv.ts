@@ -21,10 +21,10 @@ export type CVBullet = string | {
 
 const responsibilities: Record<string, { lead: string; bullets: CVBullet[] }> = {
   naturealpha: {
-    lead: "I built AlphaX’s asset-location system, which processed 600 companies in a single weekend. Manual validation alone had previously taken three weeks for the same number.",
+    lead: "I designed and built the software that coordinates AI agents to find and verify companies’ physical assets. In one internal run, the system processed 600 companies in a weekend. Manual validation alone had previously taken three weeks for the same number.",
     bullets: [
       {
-        text: "Developed the multi-agent orchestration architecture and specialised tools for three stages of investigation.",
+        text: "Wrote the orchestration code and built tools for three stages of each investigation.",
         stages: [
           { name: "Discovery and extraction", description: "Company and subsidiary profiling, web and filings research, probabilistic entity resolution, asset classification, geocoding and deduplication." },
           { name: "Validation", description: "Geospatial analysis, satellite imagery and cross-source verification." },

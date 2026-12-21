@@ -1,6 +1,6 @@
 import { quotaDetails, quotaSummary } from "./quota";
 import { landscapeFacts, landscapePage, landscapePreview } from "./landscapeFacts";
-import { airbnb, alphaXResult, brownFellowship, cityStudy, dataFluency, earendil, education, experience, flowStudio, handsetStudy, personalInfo, premierLeague, programmingLanguages, publication, ragScholar, senidResearch, skillAreas } from "./portfolio";
+import { airbnb, alphaXResult, brownFellowship, cityStudy, clocksmithPurpose, dataFluency, earendil, education, experience, flowStudio, handsetStudy, personalInfo, premierLeague, programmingLanguages, publication, ragScholar, senidResearch, skillAreas } from "./portfolio";
 import { mineSites } from "./mineSites";
 
 export type PortfolioLink = { href: string; label: string };
@@ -27,7 +27,7 @@ const currentRole: Note = {
   id: "alphax",
   match: /\b(alpha\s?x|nature\s?alpha|ald|geospatial|coverage gaps|satellite imagery|asset(?:s| intelligence)?|hedge funds?|financial institutions?|institutional investors?|current role|facilit(?:y|ies)|entity (?:resolution|matching)|(?:statistical|probabilistic) (?:record )?matching|web scraping)\b/i,
   reference: { href: "/experience/#naturealpha", label: "My role at AlphaX (NatureAlpha)" },
-  summary: "Nikolai is an AI Engineer at AlphaX (NatureAlpha). His current focus is asset-location data (ALD), part of the company’s wider nature, climate and geopolitical risk work for investors. He built the asset-location system and wrote the multi-agent orchestration code. " + alphaXResult + " He developed tools for company and subsidiary profiling, web and filings research, probabilistic entity resolution, classification, geocoding and deduplication. Validation agents check the results with geospatial tools, map data, satellite imagery and cross-source verification. Coverage tools flag gaps by region and asset type and trigger further searches for missing sites. He co-developed the review and delivery platform with the platform engineer. He also uses BigQuery on Google Cloud to help prepare data from several AlphaX products for monthly delivery to financial institutions.",
+  summary: "Nikolai is an AI Engineer at AlphaX (NatureAlpha). His current focus is asset-location data (ALD), part of the company’s wider nature, climate and geopolitical risk work for investors. He designed and built the multi-agent orchestration software that helps AlphaX find and verify companies’ physical assets. " + alphaXResult + " He developed tools for company and subsidiary profiling, web and filings research, probabilistic entity resolution, classification, geocoding and deduplication. Validation agents check the results with geospatial tools, map data, satellite imagery and cross-source verification. Coverage tools flag gaps by region and asset type and trigger further searches for missing sites. He co-developed the review and delivery platform with the platform engineer. He also uses BigQuery on Google Cloud to help prepare data from several AlphaX products for monthly delivery to financial institutions.",
   details: roleFacts(experience[0]) + " " + publicMethod,
 };
 const tescoMobile: Note = {
@@ -57,15 +57,15 @@ const research: Note = {
 const clocksmith: Note = {
   id: "clocksmith",
   match: /\b(clock\s?smith|hold(?:ing)? out (?:a |an )?(?:whole |entire )?sample|held[- ]out samples?|whole samples?|sample split)\b/i,
-  reference: { href: "/research/#clocksmith", label: "Clocksmith and the sample split illustration" },
-  summary: "Clocksmith is research software in development. Nikolai is building this Python package to compare ageing clocks and test how well they work on new samples. TimeFlies is the published ageing clock that prompted this question. The interactive example uses synthetic nuclei and reports no model scores.",
+  reference: { href: "/research/#clocksmith", label: "Clocksmith · Building and testing ageing clocks" },
+  summary: "Clocksmith is research software in development. Nikolai is developing " + clocksmithPurpose + ". It grew out of his work with colleagues in Brown’s Singh Lab on TimeFlies, the published fruit fly ageing clock. Data checks, training, gene interpretation and testing on new samples are central. Comparing models is one feature. The proposed clock benchmark is a separate research question. The interactive example uses synthetic nuclei and reports no model scores.",
   details: "The example uses four invented samples of 12 nuclei each. Holding out three nuclei per sample means all samples appear in training and testing. Holding out sample D means training on A, B and C and testing on D. Both examples use 36 training and 12 test nuclei.",
 };
 const alzheimers: Note = {
   id: "alzheimers",
   match: /\b(alzheimer\w*|dementia|age gap|disease model)\b/i,
-  reference: { href: "/research/#alzheimers", label: "TimeFlies and Alzheimer’s fly models" },
-  summary: "The TimeFlies paper compared genes associated with ageing with data from fly models of Alzheimer’s disease. Figure 4 of the same paper reports this comparison.",
+  reference: { href: "/research/#alzheimers", label: "Future research question about Alzheimer’s fly models" },
+  summary: "A future research question is whether TimeFlies would predict an older or younger age group for neurons from Alzheimer’s fly models compared with age-matched controls. Figure 4 of the TimeFlies paper reports gene expression overlap. The age prediction question remains open.",
   details: [publication.alzheimersFinding, publication.alzheimersQuestion].join(" "),
 };
 const benchmark: Note = {
@@ -171,7 +171,7 @@ const toolkit: Note = {
   reference: { href: "/experience/#skills", label: "Technical toolkit" },
   summary: [
     "Nikolai’s programming languages include " + programmingLanguages.join(", ") + ".",
-    "At AlphaX he built the multi-agent system that maps company sites and developed tools for discovery, validation and coverage. He also uses BigQuery on Google Cloud for monthly data deliveries across AlphaX’s products.",
+    "At AlphaX he wrote the multi-agent orchestration code and developed tools for discovery, validation and coverage. He co-developed the review platform with the platform engineer. He also uses BigQuery on Google Cloud for monthly data deliveries across AlphaX’s products.",
     "At dunnhumby he maintained PySpark pipelines and CI/CD jobs, built reusable data validation for retail modules and rebuilt Tesco Mobile’s handset substitution score using autoencoder embeddings as one input.",
     "At Brown he used neural networks to study ageing through gene expression and microscopy.",
   ].join(" "),
@@ -249,6 +249,11 @@ function searchNotes(question: string) {
 
 function explicitNotes(question: string): Note[] {
   const specific = namedNotes.filter(note => note.match.test(question));
+  // A broad topic like "ageing" should not put the paper ahead of a named project.
+  if (specific.includes(research) && !/\btime\s?flies\b/i.test(question)) {
+    const focus = specific.filter(note => note !== research);
+    if (focus.some(note => note === clocksmith || note === alzheimers || note === benchmark || note === senid)) return [...focus, research];
+  }
   if (specific.length) return specific;
   if (cv.match.test(question)) return [cv];
   if (contact.match.test(question)) return [contact];

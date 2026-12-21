@@ -284,7 +284,7 @@ export default function Hero() {
           </div>
           <h1 className="hero-name font-bold" aria-label={personalInfo.name}>{personalInfo.name.replace(" ", "\n").toUpperCase()}</h1>
           <p className="hero-specialty">{personalInfo.subtitle}</p>
-          <p className="hero-bio">At AlphaX, I build AI systems that help investors understand where companies operate, down to individual mines and power plants. At Brown, I developed a neural network that predicts a fruit fly’s age group from gene activity in a single nucleus.</p>
+          <p className="hero-bio">I build AI systems at AlphaX and study the biology of ageing. My software helps investors understand where companies operate and how local risks affect them. At Brown, I developed the neural network behind TimeFlies, an ageing clock for fruit flies.</p>
           <div className="hero-credentials"><Link className="hero-paper" href="/research/#timeflies">Co-first author · <i>Scientific Reports</i> (2026) <ArrowRight size={15} aria-hidden="true" /></Link>
             <Link className="hero-degree" href="/experience/#brown-masters">MSc in Data Science, Brown University <ArrowRight size={13} aria-hidden="true" /></Link></div>
 

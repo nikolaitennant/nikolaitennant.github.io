@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, copyFileSync, rmSync, writeFileSync } from "
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { personalInfo as me, publication as paper, ragScholar, senidResearch, education, experience } from "../../src/data/portfolio.ts";
+import { clocksmithDescription, personalInfo as me, publication as paper, ragScholar, senidResearch, education, experience } from "../../src/data/portfolio.ts";
 
 const link = url => `<a href="${url}">${url.replace(/^(https:\/\/(www\.)?|mailto:)/, "").replace(/\/$/, "")}</a>`;
 const heading = title => `<h2>${title}</h2>`;
@@ -28,7 +28,7 @@ const senid = entry("SenID · MSc research on cellular senescence", "Jan 2023 �
 const landscape = entry("Living Landscapes · macOS and Windows", "Dec 2026 – Present", "https://nikolaitennant.com/projects/living-landscapes/");
 const rag = entry("RAG Scholar · Web and iOS", "Jun 2025 – Present", ragScholar.reader);
 const impact = "Led customer profiling projects that generated over £829,000 in measured business value.";
-const assetSystem = "Built the system that maps where companies operate. It processed 600 companies in one weekend. Manual validation alone had previously taken three weeks for the same number.";
+const assetSystem = "Built software to coordinate AI agents that map companies’ physical assets. In one run we processed 600 companies in a weekend. Manual validation alone had previously taken three weeks for the same number.";
 const hackathon = "Our team placed second at Brown’s deep learning hackathon, which drew over 225 participants.";
 const ragResult = "I tested the app on 12 held-out questions about MIT course readings. It gave 10 correct, cited answers and flagged both unanswerable questions.";
 const course = education[0].coursework.join(", ");
@@ -115,7 +115,7 @@ const engineering = [
   alphaX,
   bullets(
     assetSystem,
-    "Wrote the orchestration code that assigns work to agents. Built tools to identify subsidiaries, extract locations from filings and match records that refer to the same site.",
+    "Wrote the orchestration code and built tools to identify subsidiaries, extract locations from filings and match records that refer to the same site.",
     "Built geospatial tools to check sites against maps and satellite imagery. Coverage checks directed agents to search for missing sites by region and asset type.",
     "Our platform engineer and I built the review platform and the cloud services that run investigations in parallel.",
     "Use BigQuery to help prepare monthly data deliveries to financial institutions.",
@@ -138,7 +138,7 @@ const engineering = [
 const clocksmith = [
   heading("Research in Progress"),
   detail("<b>Clocksmith</b> · Research software in development"),
-  detail("I’m building a Python package to compare ageing clocks. It will let researchers test how well a clock predicts age in new samples by holding out entire samples during training."),
+  detail(clocksmithDescription),
   detail(link("https://nikolaitennant.com/research/#clocksmith")),
 ];
 const research = [
@@ -206,7 +206,7 @@ const academic = [
   detail(link("https://nikolaitennant.com/reports/airbnb/")),
   heading("Industry Experience"),
   alphaX,
-  detail("Built AlphaX’s asset-location system to map companies’ physical operations. Developed the multi-agent orchestration layer and tools for probabilistic entity resolution, classification, geocoding and deduplication. My geospatial tools verify sites against satellite imagery. Coverage checks guide further searches."),
+  detail("Designed and built the multi-agent orchestration software that helps locate and verify companies’ physical assets. Developed tools for entity resolution, geocoding and satellite imagery checks. Our platform engineer and I built the review platform and cloud services for parallel investigations."),
   dh,
   detail("Built a validation framework for pandas and PySpark. Developed and tested rules to quantify the effect of price changes on sales for a reporting system that used large language models."),
   associate,
@@ -231,7 +231,7 @@ function checkPdf(pdf, expectedPages, content) {
   const required = [
     me.name, "AI Engineer", "Research Engineer", "Brown University", "Co-first author with Ananya Pavuluri",
     "held-out nuclei", "Scientific Reports", "TimeFlies, a single-cell ageing clock",
-    ...(expectedPages === 2 ? ["Clocksmith", "Research software in development", "Python package to compare ageing clocks"] : []),
+    ...(expectedPages === 2 ? ["Clocksmith", "Research software in development", "building, interpreting and testing ageing clocks"] : []),
     ...(content.includes("Living Landscapes") ? ["macOS and Windows", "Metal", "WebGL"] : []),
     ...Array.from(content.matchAll(/<a href="[^"]+">([^<]+)<\/a>/g), match => match[1]),
     ...Array.from(content.matchAll(/<h2>([^<]+)<\/h2>/g), match => match[1].replaceAll("&amp;", "&")),

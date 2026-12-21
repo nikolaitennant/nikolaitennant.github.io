@@ -52,6 +52,8 @@ test("Pip attributes AlphaX validation to agents", () => {
   const [role] = notesForQuestion("How does AlphaX validate assets?", []);
   assert.equal(role.id, "alphax");
   assert.match(role.summary, /multi-agent orchestration/);
+  assert.match(role.summary, /co-developed the review and delivery platform with the platform engineer/i);
+  assert.doesNotMatch(role.summary + role.details, /built the asset-location system/i);
   assert.match(role.summary, /Validation agents check the results.*geospatial tools.*satellite imagery/);
   assert.match(role.summary, /Coverage tools.*region and asset type/);
   assert.match(role.summary, /several AlphaX products for monthly delivery/);
@@ -359,6 +361,17 @@ test("Quota has independent project context, appearance options and direct downl
   }
 });
 
+test("Pip leads with the requested ageing research topic", () => {
+  const { notesForQuestion } = require(join(compiled, "src/data/ghostNotes.js"));
+  for (const [question, topic] of [
+    ["What is Clocksmith for ageing research?", "clocksmith"],
+    ["What is Clocksmith for aging research?", "clocksmith"],
+    ["What’s the proposed ageing clock benchmark?", "clock-benchmark"],
+    ["How does ageing relate to Alzheimer’s in flies?", "alzheimers"],
+    ["What is the published TimeFlies ageing clock?", "timeflies"],
+  ]) assert.equal(notesForQuestion(question, [])[0].id, topic, question);
+});
+
 test("Clocksmith's sample illustration stays separate from the published TimeFlies result", () => {
   const { notesForQuestion } = require(join(compiled, "src/data/ghostNotes.js"));
   const { pipView } = require(join(compiled, "src/data/pipViews.js"));
@@ -366,7 +379,9 @@ test("Clocksmith's sample illustration stays separate from the published TimeFli
   assert.equal(software.id, "clocksmith");
   assert.equal(pipView(software.id).link.href, "/research/#clocksmith");
   assert.match(software.summary, /research software in development/);
-  assert.match(software.summary, /Python package to compare ageing clocks/);
+  assert.match(software.summary, /Python package for building, interpreting and testing ageing clocks/);
+  assert.match(software.summary, /single-cell and single-nucleus RNA sequencing/);
+  assert.match(software.summary, /proposed clock benchmark is a separate research question/);
   assert.match(software.summary, /synthetic/);
   assert.doesNotMatch(software.summary + software.details, /\d+\s*%|F1 score/);
   const [paper] = notesForQuestion("What did TimeFlies report on held-out nuclei?", []);
@@ -375,4 +390,8 @@ test("Clocksmith's sample illustration stays separate from the published TimeFli
   assert.doesNotMatch(paper.summary + paper.details, /Python package/i);
   assert.match(paper.summary, /paper reports 94\.6% accuracy on held-out nuclei/);
   assert.match(paper.summary, /co-first authors/);
+  const question = notesForQuestion("What about Alzheimer’s in flies?", []).find(note => note.id === "alzheimers");
+  assert.match(question.summary, /future research question/i);
+  assert.match(question.summary, /older or younger/);
+  assert.match(question.summary, /Figure 4 .*gene expression/);
 });

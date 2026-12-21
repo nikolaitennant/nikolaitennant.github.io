@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { landscapePage } from "@/data/landscapeFacts";
 import { experience, ragScholar } from "@/data/portfolio";
 import FootprintGlobe from "./FootprintGlobe";
+import { HomeDunes } from "@/app/projects/living-landscapes/LandscapeShowcase";
 import { ResearchHighlight } from "./Publications";
 import RetailFigure from "./RetailFigure";
 import { ragScholarImage } from "@/lib/pageMetadata";
@@ -27,7 +28,7 @@ export default function HomeHighlights() {
           <div className="work-lead-copy">
             <h3>Mapping companies’ physical operations</h3>
             <p className="work-description">
-              A mining group can be headquartered in London and depend on water half a world away. I build the software that finds its mines, checks their locations and links them to their operators, so an investor can see which sites face water stress. AlphaX uses those locations in the nature, climate and geopolitical risk data it provides to investors.
+              I designed and built the software that coordinates AI agents to find and verify companies’ physical assets. My orchestration code assigns the work, selects tools and sends agents back to investigate gaps. For a mine or a power plant, that can mean tracing the operator to its parent company and checking the site against satellite imagery.
             </p>
             <Link className="work-link" href="/experience/#naturealpha">My role at AlphaX <ArrowRight size={16} aria-hidden="true" /></Link>
             <p className="asset-data-note">Explore open power-plant and mine data on this globe, or visit <a href="https://alphax.ai/#platform">AlphaX’s own map</a>.</p>
@@ -70,15 +71,11 @@ export default function HomeHighlights() {
             <p className="work-credit">Live wallpaper <span>·</span> Mac and Windows</p>
             <h3>Living Landscapes</h3>
             <p className="work-description">
-              I turned Andrew Svk’s photograph of the Namib dunes into a wallpaper that follows the local sun. Move the clock in the preview to watch the shadows cross the sand.
+              I turned Andrew Svk’s photograph of the Namib dunes into a wallpaper that follows the local sun. Drag the divider to compare the original with my wallpaper. Move the clock to watch the shadows cross the sand.
             </p>
             <Link className="work-link" href={landscapePage}>Learn more <ArrowRight aria-hidden="true" size={16} /></Link>
           </div>
-          <Link href={landscapePage} className="home-dunes" aria-label="Compare the Namib dunes by day and night in Living Landscapes">
-            <Image src={landscapePage + "preview/namib-original.jpg"} width={1600} height={900} alt="Andrew Svk’s original photograph of the Namib dunes" sizes="(max-width: 699px) 90vw, 32rem" />
-            <Image src={landscapePage + "preview/namib-day.webp"} width={1600} height={900} alt="The same ridge beneath the moon and stars" sizes="(max-width: 699px) 90vw, 32rem" />
-            <span>Original</span><span>My wallpaper · 23:00</span>
-          </Link>
+          <HomeDunes />
         </article>
       </div>
     </section>

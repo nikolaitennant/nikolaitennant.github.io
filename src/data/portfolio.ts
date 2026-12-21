@@ -11,7 +11,7 @@ export const personalInfo = {
   orcid: "https://orcid.org/0009-0006-0563-2105",
   openAlex: "https://openalex.org/A5114821001",
   semanticScholar: "https://www.semanticscholar.org/author/Nikolai-Tennant/2332751490",
-  bio: "Nikolai is an AI engineer in London. At AlphaX he designed and built the multi-agent system that maps companies’ physical operations. He and the platform engineer built the infrastructure for running investigations in parallel and benchmarking releases. Previously, he was a Research Engineer on dunnhumby’s Data Science Engineering team. At dunnhumby he rebuilt the grocery assortment logic for Tesco Mobile’s handset range. He uses machine learning to study the biology of ageing. At Brown he developed SenID’s image classifiers and the neural network behind TimeFlies, a single-cell ageing clock. He still maintains the research software with the Singh Lab. He and Ananya Pavuluri are co-first authors of the TimeFlies study in Scientific Reports. He also built RAG Scholar, a study app for web, iPhone and iPad, and Living Landscapes, a wallpaper app for macOS and Windows.",
+  bio: "Nikolai is an AI engineer in London. At AlphaX he designed and built the software that coordinates AI agents to find and verify companies’ physical assets. He and the platform engineer built the infrastructure for running investigations in parallel and benchmarking releases. Previously, he was a Research Engineer on dunnhumby’s Data Science Engineering team. At dunnhumby he rebuilt the grocery assortment logic for Tesco Mobile’s handset range. He uses machine learning to study the biology of ageing. At Brown he developed SenID’s image classifiers and the neural network behind TimeFlies, a single-cell ageing clock. He still maintains the research software with the Singh Lab. He and Ananya Pavuluri are co-first authors of the TimeFlies study in Scientific Reports. He also built RAG Scholar, a study app for web, iPhone and iPad, and Living Landscapes, a wallpaper app for macOS and Windows.",
   citizenship: "Dual US/UK citizen",
 };
 
@@ -48,7 +48,7 @@ export const handsetStudy = {
   method: "I rebuilt the assortment logic for handsets. That meant redesigning the inputs to the composite substitution score, which estimates how readily a shopper would choose one phone in place of another. Using an autoencoder trained on data from five million customers, I derived an embedding for each customer. These embeddings were one of the main inputs.",
 };
 
-export const alphaXResult = "The system processed 600 companies in a single weekend. Manual validation alone had previously taken three weeks for the same number.";
+export const alphaXResult = "In one internal run, the system processed 600 companies in a single weekend. Manual validation alone had previously taken three weeks for the same number.";
 
 export const experience = [
   {
@@ -60,7 +60,7 @@ export const experience = [
     period: "Jan 2026 – Present",
     mapSummary: "Multi-agent orchestration and the infrastructure behind AlphaX’s asset-location data.",
     description:
-      "At AlphaX, I build AI systems that turn fragmented data from multiple sources into structured data products for investors. My current focus is Asset Location Data (ALD), where I designed and built the multi-agent system that discovers, maps and validates companies’ physical operations.",
+      "At AlphaX, I build AI systems that turn fragmented data from multiple sources into structured data products for investors. For our Asset Location Data (ALD) product, I designed and built the software that coordinates AI agents to find and verify companies’ physical assets.",
     story: [
       "I wrote the orchestration code that determines how agents divide an investigation, which tools they use and when to investigate gaps in coverage. I developed tools for company and subsidiary profiling, web and filings research, probabilistic entity resolution, asset classification, geocoding and deduplication.",
       "Validation agents use geospatial tools to check locations against map data and satellite imagery. They cross-check sources to verify who operates each site and whether it is still active. Coverage tools flag gaps by region and asset type and direct further searches for missing sites.",
@@ -268,6 +268,9 @@ export const cityStudy = {
   report: "/reports/city-homicide-rates/",
 };
 
+export const clocksmithPurpose = "a Python package for building, interpreting and testing ageing clocks from single-cell and single-nucleus RNA sequencing data";
+export const clocksmithDescription = "I’m developing Clocksmith, " + clocksmithPurpose + ". Researchers can check their data, train a clock, examine which genes influence its predictions and test it on new samples.";
+
 export const publication = {
   title: "An snRNA-seq aging clock for the fruit fly head sheds light on sex-biased aging",
   authors: "Tennant, N., Pavuluri, A., Singh, G., Cortez, K., O’Connor-Giles, K., Larschan, E., & Singh, R.",
@@ -279,8 +282,8 @@ export const publication = {
   contribution: "I developed the computational methods, model and software for TimeFlies. Ananya Pavuluri and I worked together on explaining and visualising its predictions.",
   software: "I wrote the Python code that trains and evaluates the TimeFlies ageing clock. The code lets researchers compare five models on the same held-out nuclei and use SHAP to see which genes influenced a particular prediction.",
   softwareGuide: "https://rsinghlab.github.io/TimeFlies/",
-  alzheimersFinding: "In the published study, several genes that helped TimeFlies recognise ageing also showed altered activity in neurons from fly models of Alzheimer’s disease compared with flies of the same age.",
-  alzheimersQuestion: "Does that overlap mean the model would assign those cells an older age? A change in gene activity alone cannot answer that question.",
+  alzheimersFinding: "In our TimeFlies study, some genes that influenced the clock’s predictions also differed in expression between neurons from Alzheimer’s fly models and age-matched controls.",
+  alzheimersQuestion: "I’d like to test whether TimeFlies assigns those neurons an older or younger age group than it assigns the same type of neuron in control flies of the same age.",
   benchmark: "Imagine a 40-day-old fly. TimeFlies has to choose between 5, 30, 50 and 70 days. Another clock might predict 41 days. A fair comparison needs to account for what each clock can predict and which samples it has already seen.",
   link: "https://www.nature.com/articles/s41598-026-48613-0",
   description:

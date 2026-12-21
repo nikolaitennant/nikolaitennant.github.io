@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Download } from "lucide-react";
 import { type CVBullet, cvEducation, cvExperience, cvLinkGroups, cvProfile, cvProjects, cvResearch, cvSenID, cvSkills } from "@/data/cv";
-import { personalInfo } from "@/data/portfolio";
+import { clocksmithDescription, personalInfo } from "@/data/portfolio";
 import { pageMetadata } from "@/lib/pageMetadata";
 
 export const metadata = pageMetadata(
@@ -125,8 +125,8 @@ export default function CVPage() {
           <p className="cv-date">In development</p>
           <div>
             <h3>Clocksmith · Research software</h3>
-            <p>I’m building a Python package to compare ageing clocks. The example shows how testing on whole samples differs from testing on individual nuclei from samples the model has already seen.</p>
-            <Link className="cv-evidence" href="/research/#clocksmith">Try the sample comparison</Link>
+            <p>{clocksmithDescription}</p>
+            <Link className="cv-evidence" href="/research/#clocksmith">Explore the training and test split</Link>
           </div>
         </div>
       </section>

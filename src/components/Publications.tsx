@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Download, Maximize2 } from "lucide-react";
-import { citation, personalInfo, publication, researchProfileLinks, senidResearch } from "@/data/portfolio";
+import { citation, clocksmithDescription, personalInfo, publication, researchProfileLinks, senidResearch } from "@/data/portfolio";
 import CopyCitation from "./CopyCitation";
 import ResearchSplit from "./ResearchSplit";
 import { timefliesImage } from "@/lib/pageMetadata";
@@ -84,7 +84,8 @@ export default function Publications() {
           <h2 id="research-question">What can one cell tell us about <em>ageing?</em></h2>
           <p>In <a href="#senid">SenID</a>, I trained a model to spot signs of senescence in images of cell nuclei. In our published study, we developed <a href="#timeflies">TimeFlies</a>, a single-cell ageing clock that predicts a fly’s age group from gene expression in one nucleus.</p>
           <h3>Clocksmith <span>Research software in development</span></h3>
-          <p>I’m building a Python package to compare ageing clocks. If a clock works on a new nucleus from a familiar sample, how well does it work on a sample it’s never seen?</p>
+          <p>{clocksmithDescription}</p>
+          <p>One question grew out of my work on TimeFlies with the Singh Lab at Brown. If a clock works on a new nucleus from a familiar sample, how well does it work on a sample it’s never seen?</p>
         </div>
         <ResearchSplit />
       </section>
@@ -92,7 +93,7 @@ export default function Publications() {
         {[
           ["timeflies", "TimeFlies", "Single-cell ageing clock"],
           ["senid", "SenID", "MSc research"],
-          ["alzheimers", "Alzheimer’s in flies", "TimeFlies · Figure 4"],
+          ["alzheimers", "Alzheimer’s in flies", "Future research question"],
           ["benchmark", "Clock benchmark", "Proposed comparison"],
         ].map(([id, label, status]) =>
           <a href={"#" + id} key={id}><strong>{label} <ArrowDown size={13} aria-hidden="true" /></strong><span>{status}</span></a>
@@ -200,13 +201,13 @@ export default function Publications() {
     </section>
     <section data-pip-view="alzheimers" id="alzheimers" className="research-followup mx-auto max-w-6xl px-5 sm:px-8" aria-labelledby="alzheimers-heading">
       <header>
-        <p className="work-credit">Published in the TimeFlies paper · Figure 4</p>
-        <h2 id="alzheimers-heading">Do cells in Alzheimer’s-model flies look their age?</h2>
+        <p className="work-credit">Future research question</p>
+        <h2 id="alzheimers-heading">Would neurons in Alzheimer’s fly models look older or younger to TimeFlies?</h2>
       </header>
       <div>
         <p>{publication.alzheimersFinding}</p>
         <p>{publication.alzheimersQuestion}</p>
-        <a href={publication.link + "/figures/4"} className="work-link">See the published comparison in Figure 4 <ArrowUpRight size={14} aria-hidden="true" /></a>
+        <a href={publication.link + "/figures/4"} className="work-link">See the gene comparison in Figure 4 <ArrowUpRight size={14} aria-hidden="true" /></a>
       </div>
     </section>
     <section data-pip-view="clock-benchmark" id="benchmark" className="research-followup mx-auto max-w-6xl px-5 sm:px-8" aria-labelledby="benchmark-heading">

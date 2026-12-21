@@ -1196,12 +1196,6 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
   grid-column: 1 / -1; display: grid; align-items: center; gap: 1rem;
   padding: clamp(1.6rem, 3.4vw, 3rem) 0 0; border: 0; border-top: 1px solid hsl(var(--border));
 }
-.home-dunes { display: block; position: relative; border-radius: .85rem; overflow: hidden; }
-.home-dunes img { width: 100%; height: auto; }
-.home-dunes img + img { position: absolute; inset: 0; clip-path: inset(0 0 0 55%); }
-.home-dunes::after { content: ""; position: absolute; inset: 0 auto 0 55%; width: 1px; background: white; }
-.home-dunes span { position: absolute; bottom: 5%; left: 3%; padding: .23rem .52rem; font-size: clamp(.63rem, 1.65vw, .77rem); font-weight: 600; border-radius: 2rem; color: white; background: #0b151fcc; }
-.home-dunes span + span { left: auto; right: 3%; background: #dcf9e9; color: #10291e; }
 @media (min-width: 700px) {
   .work-stories article.home-landscapes { grid-template-columns: 1fr 1.12fr; column-gap: clamp(1.5rem, 5vw, 5rem); }
 }

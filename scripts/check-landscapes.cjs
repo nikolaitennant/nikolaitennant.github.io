@@ -319,6 +319,45 @@ async function check(name, origin) {
       if (process.env.REVIEW_DIR && (width === 1380 || width === 390)) {
         await project.screenshot({ path: resolve(process.env.REVIEW_DIR, name + "-projects-" + width + ".png") });
       }
+      await page.goto(origin + "/");
+      const dunes = page.locator(".home-landscapes");
+      await dunes.scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => [...document.querySelectorAll(".home-landscapes img")].filter(i => i.naturalWidth === 1600).length === 2);
+      assert.equal(await size(), 0, "homepage overflow at " + width);
+      assert.equal(await dunes.locator("a.work-link").getAttribute("href"), "/projects/living-landscapes/");
+      if (js) {
+        const compare = dunes.getByRole("slider", { name: /Compare/ });
+        const clock = dunes.getByRole("slider", { name: "Time of day" });
+        assert.equal(await clock.getAttribute("aria-valuetext"), "23:00");
+        assert.equal(await compare.inputValue(), "55");
+        const box = await compare.boundingBox();
+        const y = box.y + box.height / 2;
+        await page.mouse.move(box.x + box.width * .55, y);
+        await page.mouse.down();
+        await page.mouse.move(box.x + box.width * .32, y, { steps: 7 });
+        await page.mouse.up();
+        assert(Math.abs(Number(await compare.inputValue()) - 32) <= 1);
+        const split = await compare.inputValue();
+        assert.equal(await clock.getAttribute("aria-valuetext"), "23:00");
+        const bar = await clock.boundingBox();
+        await page.mouse.click(bar.x + bar.width / 2, bar.y + bar.height / 2);
+        await page.waitForFunction(() => {
+          const v = document.querySelector(".home-landscapes video");
+          return v.readyState >= 2 && !v.seeking && v.paused && Math.abs(v.currentTime - 4) < .15;
+        });
+        assert.equal(await compare.inputValue(), split);
+        const hour = await clock.inputValue();
+        await compare.press("ArrowRight");
+        assert.equal(await clock.inputValue(), hour);
+        await dunes.getByRole("button", { name: "Play the day" }).click();
+        await page.waitForFunction(() => document.querySelector(".home-landscapes video").currentTime > 4.1);
+        await dunes.getByRole("button", { name: "Pause", exact: true }).click();
+        assert(await dunes.locator("video").evaluate(el => el.paused));
+        assert.equal(new URL(page.url()).pathname, "/");
+      } else {
+        assert.equal(await dunes.locator('a[href$="namib-day.mp4"]').count(), 1);
+      }
+
       assert.deepEqual(failures, []);
       console.log(name, width, js ? "interactive" : "static", "OK");
       await page.close();

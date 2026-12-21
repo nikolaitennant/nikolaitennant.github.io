@@ -50,7 +50,8 @@ function drawFilm(source: HTMLVideoElement | HTMLImageElement | HTMLCanvasElemen
   b.globalAlpha = 1;
 }
 
-function Comparison({ selection, split, setSplit, held }: {
+function Comparison({ selection, split, setSplit, held, compact = false }: {
+  compact?: boolean;
   selection: Selection; split: number; setSplit: (value: number) => void; held: { current: number | null };
 }) {
   const { scene } = selection;
@@ -165,7 +166,7 @@ function Comparison({ selection, split, setSplit, held }: {
   }
 
   return <>
-    <div className={styles.stage} data-scene={scene.id} style={{ "--split": split + "%" } as CSSProperties}
+    <div className={styles.stage} data-no-swipe="" data-scene={scene.id} style={{ "--split": split + "%" } as CSSProperties}
       onPointerDown={event => {
         if (!event.isPrimary || event.button !== 0) return;
         event.currentTarget.setPointerCapture(event.pointerId);
@@ -189,10 +190,10 @@ function Comparison({ selection, split, setSplit, held }: {
       <div className={styles.layer} aria-hidden="true">
         {film ? <><img ref={poster} hidden alt="" src={file + ".jpg"} onLoad={() => paintFilm()} />
           <canvas ref={original} {...dimensions} /></> :
-          <img alt="" src={preview + "namib-original.jpg"} fetchPriority="high" />}
+          <img alt="" src={preview + "namib-original.jpg"} loading={compact ? "lazy" : "eager"} fetchPriority={compact ? "auto" : "high"} />}
       </div>
       <div className={styles.layer} aria-hidden="true" style={{ clipPath: "inset(0 0 0 var(--split))" }}>
-        {film ? <canvas ref={result} {...dimensions} /> : <img alt="" src={file + ".webp"} fetchPriority="high" />}
+        {film ? <canvas ref={result} {...dimensions} /> : <img alt="" src={file + ".webp"} loading={compact ? "lazy" : "eager"} fetchPriority={compact ? "auto" : "high"} />}
       </div>
       <video muted playsInline loop={film} ref={video} src={file + ".mp4"} preload="none" aria-hidden="true"
         style={{ opacity: !film && started && !failed ? 1 : 0, clipPath: "inset(0 0 0 var(--split))" }}
@@ -218,9 +219,9 @@ function Comparison({ selection, split, setSplit, held }: {
           value={minute} aria-valuetext={stamp} onChange={event => chooseTime(event.target.valueAsNumber)}
           style={{ "--progress": (100 * minute / 1439) + "%" } as CSSProperties} />
         <span>{stamp}</span>
-      </> : <span role="alert">Preview unavailable. Choose another scene.</span>}
+      </> : <span role="alert">{compact ? "The day preview couldn’t load." : "Preview unavailable. Choose another scene."}</span>}
     </div>
-    <figcaption>
+    {!compact && <figcaption>
       <strong>What I did</strong>{" "}
       {scene.id === "dunes" && <>
         I used the shape of the dunes in Andrew Svk’s photo to cast long shadows at{" "}
@@ -230,12 +231,23 @@ function Comparison({ selection, split, setSplit, held }: {
       {scene.id === "tea" && <>The mist and the flight are in the original film. I traced the ridgeline so I could warm the sky at sunset and leave the valleys in shade.</>}
       {scene.id === "kelp" && <>The fish and swaying kelp are in the original film. I let the light fade with depth, leaving the surface visible through the fronds.</>}
       {scene.id === "acadia" && <>I used the movement of the waves in <a href="https://npgallery.nps.gov/AssetDetail/6fc09aec-7fc2-47ed-b8cc-e1b10861dd3e">this National Park Service film</a> to shape the moon’s reflection.</>}
-    </figcaption>
+    </figcaption>}
   </>;
 }
 
+const dunes: Selection = { scene: scenes[0], play: false };
+
+export function HomeDunes() {
+  const [split, setSplit] = useState(55);
+  const held = useRef<number | null>(null);
+  return <figure aria-label={dunes.scene.label} className={styles.compact} data-no-swipe="">
+    <Comparison compact selection={dunes} split={split} setSplit={setSplit} held={held} />
+    <noscript><a href={preview + "namib-day.mp4"}>Watch a day in the dunes</a></noscript>
+  </figure>;
+}
+
 export default function LandscapeShowcase() {
-  const [selection, select] = useState<Selection>({ scene: scenes[0], play: false });
+  const [selection, select] = useState<Selection>(dunes);
   const [split, setSplit] = useState(55);
   const held = useRef<number | null>(null);
   useEffect(() => {

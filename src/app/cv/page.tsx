@@ -91,6 +91,20 @@ export default function CVPage() {
         ))}
       </section>
 
+      <section aria-labelledby="cv-skills" data-pip-view="skills">
+        <h2 id="cv-skills">Technical skills</h2>
+        <dl>{cvSkills.map(group => (
+          <div className="cv-entry" key={group.label}><dt>{group.label}</dt><dd>{group.items.join(", ")}</dd></div>
+        ))}</dl>
+      </section>
+
+      <section aria-labelledby="cv-projects">
+        <h2 id="cv-projects">Selected projects</h2>
+        {cvProjects.map(project => (
+          <CVEntry key={project.id} entry={project} />
+        ))}
+      </section>
+
       <section aria-labelledby="cv-research">
         <h2 id="cv-research">Publications &amp; Research</h2>
         <div className="cv-entry" data-pip-view="timeflies">
@@ -102,11 +116,19 @@ export default function CVPage() {
             <Bullets items={cvResearch.bullets} />
             <div className="flex flex-wrap gap-x-5">
               <a className="cv-evidence" href={cvResearch.repository}>TimeFlies source code</a>
-              <Link className="cv-evidence" href="/research/">Figures and ongoing research</Link>
+              <Link className="cv-evidence" href="/research/#timeflies">Published study and figures</Link>
             </div>
           </div>
         </div>
         <CVEntry entry={cvSenID} />
+        <div className="cv-entry" data-pip-view="clocksmith">
+          <p className="cv-date">In development</p>
+          <div>
+            <h3>Clocksmith · Research software</h3>
+            <p>I’m exploring how well ageing models work on samples they haven’t seen before. My interactive example shows how the choice of test data changes the question a model has to answer.</p>
+            <Link className="cv-evidence" href="/research/#clocksmith">Try the sample comparison</Link>
+          </div>
+        </div>
       </section>
 
       <section aria-labelledby="cv-education" data-pip-view="education">
@@ -121,20 +143,6 @@ export default function CVPage() {
             </div>
           </div>
         ))}
-      </section>
-
-      <section aria-labelledby="cv-projects">
-        <h2 id="cv-projects">Projects</h2>
-        {cvProjects.map(project => (
-          <CVEntry key={project.id} entry={project} />
-        ))}
-      </section>
-
-      <section aria-labelledby="cv-skills" data-pip-view="skills">
-        <h2 id="cv-skills">Technical skills</h2>
-        <dl>{cvSkills.map(group => (
-          <div className="cv-entry" key={group.label}><dt>{group.label}</dt><dd>{group.items.join(", ")}</dd></div>
-        ))}</dl>
       </section>
     </article>
   );

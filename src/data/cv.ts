@@ -1,7 +1,7 @@
 import { landscapePage } from "./landscapeFacts";
 import { education, experience, livingLandscapes, personalInfo, programmingLanguages, publication, ragScholar, researchProfileLinks, senidResearch, skillAreas } from "./portfolio";
 
-export const cvProfile = "At AlphaX, I build the multi-agent orchestration layer that helps investors map companies’ physical operations. Previously, I was a Research Engineer on dunnhumby’s Data Science Engineering team. At Brown, I developed the neural network behind TimeFlies.";
+export const cvProfile = "At AlphaX, I build AI agents that trace companies’ operations through filings, maps and satellite images. At Brown, I developed a neural network to study how ageing differs between male and female fruit flies.";
 
 export const cvLinkGroups = [
   {
@@ -71,7 +71,7 @@ export const cvResearch = {
   doi: publication.doi,
   repository: publication.repository,
   bullets: [
-    "Developed the convolutional neural network and Python package for TimeFlies. From gene expression in a single nucleus, the model predicted a fruit fly’s age group with 94.6% test accuracy across four age groups (F1 0.945).",
+    "Developed the convolutional neural network and Python package for TimeFlies. Our paper reports 94.6% accuracy on held-out nuclei across four fruit fly age groups (F1 0.945).",
     "Used SHAP with Pavuluri to identify genes that influenced age predictions. In follow-up experiments, Gunjan Singh and Pavuluri found that reducing CLAMP in adult neurons shortened lifespan in both sexes, with a larger effect in males.",
   ],
 };
@@ -93,19 +93,6 @@ export const cvSenID = {
 
 export const cvProjects = [
   {
-    id: "living-landscapes",
-    title: livingLandscapes.title,
-    description: "macOS wallpaper app",
-    credit: "December 2026 – Present",
-    bullets: [
-      "Built and released a native macOS app in Swift that relights 109 landscapes and users’ own photos and films to match local daylight. Core ML can estimate depth from a single photo on the Mac.",
-      "Wrote a Metal renderer that casts moving shadows across a photograph. For the Namib dunes, I used SegFormer to separate sky from sand and Depth Anything V2 to estimate the terrain. The shader uses horizon angles I calculated in 12 directions to determine when sunlight reaches each point on the dunes.",
-    ],
-    href: landscapePage,
-    linkLabel: "Try the daylight preview",
-    address: "nikolaitennant.com/projects/living-landscapes/",
-  },
-  {
     id: "rag-scholar",
     title: "RAG Scholar",
     description: "Retrieval-augmented generation for students",
@@ -117,6 +104,19 @@ export const cvProjects = [
     href: ragScholar.reader,
     linkLabel: "Open the study workspace",
     address: "ragscholar.nikolaitennant.com",
+  },
+  {
+    id: "living-landscapes",
+    title: livingLandscapes.title,
+    description: "Live wallpaper for macOS and Windows",
+    credit: "December 2026 – Present",
+    bullets: [
+      "I released a live wallpaper app that changes the light across 109 landscapes and people’s own photos and films. I wrote the Mac renderer in Metal and the Windows renderer in WebGL.",
+      "To cast shadows across a photograph of the Namib dunes, I used SegFormer to separate sky from sand and Depth Anything V2 to estimate the terrain. I calculated horizon angles in 12 directions at each point so the app can tell when the sun reaches it.",
+    ],
+    href: landscapePage,
+    linkLabel: "Compare the photo with my wallpaper",
+    address: "nikolaitennant.com/projects/living-landscapes/",
   },
 ];
 

@@ -51,21 +51,28 @@ const research: Note = {
   id: "timeflies",
   match: /\b(time\s?flies|scientific reports|fruit fl(?:y|ies)|ageing|aging|singh lab|iisage|snrna-seq|roX[12]|CLAMP|Gunjan Singh|Ananya Pavuluri)\b/i,
   reference: { href: "/research/", label: "TimeFlies research and paper" },
-  summary: "Nikolai uses machine learning to study the biology of ageing. In Brown’s Singh Lab, he developed the neural network behind TimeFlies to study sex differences in ageing. It predicts a fruit fly’s age group from gene expression in a single nucleus with 94.6% held-out accuracy. Nikolai and Ananya Pavuluri are co-first authors of the paper in Scientific Reports.",
+  summary: "Nikolai uses machine learning to study the biology of ageing. In Brown’s Singh Lab, he developed the neural network behind TimeFlies to study sex differences in ageing. The paper reports 94.6% accuracy on held-out nuclei when classifying the donor fly into one of four age groups. Nikolai and Ananya Pavuluri are co-first authors of the paper in Scientific Reports.",
   details: [roleFacts(experience.find(role => role.id === "singh-lab")!), publication.title, publication.status, publication.contribution, publication.software, "The study classified four donor ages with an F1 score of 0.945. Two long noncoding RNAs, roX1 and roX2, helped distinguish ages across cell types. Both help regulate X-chromosome dosage compensation. Gunjan Singh and Ananya Pavuluri performed the survival experiment. Adult flies with reduced neuronal CLAMP, a protein regulating both RNAs, had shorter lifespans than controls. Kaitlyn Cortez, Ananya Pavuluri and Gunjan Singh analysed the experimental results."].join(" "),
+};
+const clocksmith: Note = {
+  id: "clocksmith",
+  match: /\b(clock\s?smith|hold(?:ing)? out (?:a |an )?(?:whole |entire )?sample|held[- ]out samples?|whole samples?|sample split)\b/i,
+  reference: { href: "/research/#clocksmith", label: "Clocksmith and the sample split illustration" },
+  summary: "Clocksmith is research software in development. It grew out of Nikolai’s work on the published TimeFlies study. He is interested in whether age predictions carry over to entirely new samples. The interactive example uses synthetic nuclei and reports no model scores.",
+  details: "The example uses four invented samples of 12 nuclei each. Holding out three nuclei per sample means all samples appear in training and testing. Holding out sample D means training on A, B and C and testing on D. Both examples use 36 training and 12 test nuclei.",
 };
 const alzheimers: Note = {
   id: "alzheimers",
   match: /\b(alzheimer\w*|dementia|age gap|disease model)\b/i,
-  reference: { href: "/research/#alzheimers", label: "Ongoing Alzheimer’s fly research" },
-  summary: "In ongoing work, Nikolai and the Singh Lab are testing whether TimeFlies predicts an older or younger age group than expected for flies modelling Alzheimer’s disease. The direction of any age gap is an open question.",
+  reference: { href: "/research/#alzheimers", label: "TimeFlies and Alzheimer’s fly models" },
+  summary: "The TimeFlies paper compared genes associated with ageing with data from fly models of Alzheimer’s disease. This is a published comparison in Figure 4.",
   details: [publication.alzheimersFinding, publication.alzheimersQuestion].join(" "),
 };
 const benchmark: Note = {
   id: "clock-benchmark",
-  match: /\b(benchmark\w*|registered report|university of washington)\b/i,
-  reference: { href: "/research/#benchmark", label: "The ageing clock benchmark invitation" },
-  summary: "A University of Washington team invited the group to include TimeFlies in a proposed ageing-clock comparison. How to evaluate its four age classes alongside continuous predictions is still under discussion.",
+  match: /\b(benchmark\w*|comparing clocks)\b/i,
+  reference: { href: "/research/#benchmark", label: "A proposed ageing clock benchmark" },
+  summary: "A proposed ageing-clock comparison raises the question of how to evaluate four age classes alongside continuous age predictions.",
   details: publication.benchmark,
 };
 const rag: Note = {
@@ -174,7 +181,7 @@ const toolkit: Note = {
     "TimeFlies · Nikolai developed the convolutional network. He and Ananya Pavuluri used SHAP to interpret age predictions.",
     "SenID · He tested ResNet50 on human nuclei after training on mouse nuclei.",
     "RAG Scholar · Keyword and vector search with citation checks. The React and SwiftUI clients share data through Firebase.",
-    "Living Landscapes · A Swift, AppKit and SwiftUI Mac app with a Metal renderer for photographs and films. On macOS 14 and later the app can use Core ML to estimate depth for imported photos.",
+    "Living Landscapes · Swift, AppKit, SwiftUI and Metal on macOS, C# and WebGL on Windows. On macOS 14 and later the app can use Core ML to estimate depth for imported photos.",
     "Pip · Model tool calls retrieve portfolio evidence and figures.",
   ].join("\n"),
 };
@@ -221,7 +228,7 @@ const orcid: Note = {
   summary: "Nikolai Tennant’s ORCID iD is " + personalInfo.orcid.split("/").pop() + ".",
   details: "Nikolai and Ananya Pavuluri are co-first authors of the TimeFlies study. The 2024 bioRxiv preprint and 2026 Scientific Reports article are versions of the same study. " + publication.preprint + " " + publication.doi,
 };
-const namedNotes = [currentRole, tescoMobile, pastRoles, research, alzheimers, benchmark, scholarProfile, orcid, rag, senid, experiments, cities, pricing, simulation, flow, quota, landscapes, atlas, ghost];
+const namedNotes = [currentRole, tescoMobile, pastRoles, research, clocksmith, alzheimers, benchmark, scholarProfile, orcid, rag, senid, experiments, cities, pricing, simulation, flow, quota, landscapes, atlas, ghost];
 export const portfolioNotes = [...namedNotes, about, background, methods, toolkit, career, cv, contact];
 
 const commonWords = new Set("the and with how who what which where when why his him her you your for can could would should tell take please show find from about that this work project projects portfolio nikolai tennant".split(" "));
@@ -247,7 +254,7 @@ function explicitNotes(question: string): Note[] {
   if (contact.match.test(question)) return [contact];
   if (about.match.test(question.replace(/[.?!]+$/, "").trim())) return [about];
   if (background.match.test(question)) return [background];
-  if (/\bresearch(?: projects?)?\b/i.test(question)) return [research, senid];
+  if (/\bresearch(?: projects?)?\b/i.test(question)) return [research, clocksmith, senid];
   if (/\b(papers?|publications?|co-first|f1)\b/i.test(question)) return [research];
   if (/\b(projects?|side project)\b/i.test(question)) {
     const projects = [rag, landscapes, quota, simulation, flow, experiments, pricing, cities];

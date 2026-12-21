@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Download, Maximize2 } from "lucide-react";
 import { citation, personalInfo, publication, researchProfileLinks, senidResearch } from "@/data/portfolio";
 import CopyCitation from "./CopyCitation";
+import ResearchSplit from "./ResearchSplit";
 import { timefliesImage } from "@/lib/pageMetadata";
 
 const figures = {
@@ -42,7 +43,7 @@ export function ResearchHighlight() {
           <p className="work-credit">Singh Lab, Brown University</p>
           <h2 id="home-research-title">Can one cell tell us the age of a fly?</h2>
           <p className="work-description">At Brown I developed TimeFlies’ neural network. Given gene expression from one nucleus, it identified the donor fly’s age group with 94.6% test accuracy. The genes behind those predictions led my co-authors to a protein they could test in living flies.</p>
-          <Link href="/research/" className="work-link">Explore the study and code <ArrowRight size={16} aria-hidden="true" /></Link>
+          <Link href="/research/#timeflies" className="work-link">Explore the study and code <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
         <figure data-pip-view="timeflies-ages">
           <Link href="/research/#model-heading"><Image src={timefliesImage.url} alt={timefliesImage.alt} width={timefliesImage.width} height={timefliesImage.height} sizes="(max-width: 700px) 94vw, 32rem" /></Link>
@@ -65,10 +66,9 @@ export default function Publications() {
   return (
     <>
     <header className="research-mast mx-auto max-w-6xl px-5 sm:px-8">
-      <div className="flex flex-wrap items-baseline gap-x-5">
+      <div className="research-profiles flex flex-wrap items-baseline gap-x-5">
         <h1 className="mr-auto">Research</h1>
-        <p className="page-intro order-1 w-full md:order-last">What can a single cell tell us about ageing?</p>
-        <ul aria-label="Research profiles" className="order-2 flex flex-wrap gap-x-4 md:order-none md:gap-x-5">
+        <ul aria-label="Research profiles" className="flex flex-wrap gap-x-4 md:gap-x-5">
           {researchProfileLinks.map(({ label, href }) => (
             <li key={href}>
               <a href={href} rel="me" className="work-link max-[379px]:underline max-[379px]:underline-offset-4">
@@ -79,12 +79,21 @@ export default function Publications() {
         </ul>
         <Link href="/contact/#research-profiles" className="work-link">All profiles <ArrowRight size={14} aria-hidden="true" /></Link>
       </div>
+      <section className="research-lead" id="clocksmith" aria-labelledby="research-question" data-pip-view="clocksmith">
+        <div>
+          <h2 id="research-question">What can one cell tell us about <em>ageing?</em></h2>
+          <p>In <a href="#senid">SenID</a>, I trained a model to spot signs of senescence in images of cell nuclei. In our published <a href="#timeflies">TimeFlies</a> study, we used gene expression in one nucleus to predict a fly’s age group.</p>
+          <h3>Clocksmith <span>Research software in development</span></h3>
+          <p>A question from TimeFlies led me to start building Clocksmith. If an ageing clock works on a new nucleus from a familiar sample, how well does it work on a sample it’s never seen?</p>
+        </div>
+        <ResearchSplit />
+      </section>
       <nav aria-label="Research contents">
         {[
           ["timeflies", "TimeFlies", "Paper and software"],
           ["senid", "SenID", "MSc research"],
-          ["alzheimers", "Alzheimer’s in flies", "Ongoing research"],
-          ["benchmark", "Clock benchmark", "Invitation"],
+          ["alzheimers", "Alzheimer’s in flies", "Published comparison"],
+          ["benchmark", "Clock benchmark", "Proposed comparison"],
         ].map(([id, label, status]) =>
           <a href={"#" + id} key={id}><strong>{label} <ArrowDown size={13} aria-hidden="true" /></strong><span>{status}</span></a>
         )}
@@ -106,8 +115,8 @@ export default function Publications() {
       <div className="paper-reading">
         <div className="paper-copy">
           <section aria-labelledby="abstract">
-            <h3 id="abstract">Abstract in brief</h3>
-            <p>We trained TimeFlies on gene expression from individual nuclei in fruit fly heads. On held-out data, it identified which of four age groups a fly belonged to with 94.6% accuracy.</p>
+            <h3 id="abstract">What we found</h3>
+            <p>We trained TimeFlies on gene expression from individual nuclei in fruit fly heads. The paper reports 94.6% accuracy on held-out nuclei. For each nucleus, the model chose between four donor ages of 5, 30, 50 and 70 days.</p>
             <p>Two long noncoding RNAs, <i>roX1</i> and <i>roX2</i>, helped distinguish ages across cell types. Both help balance gene activity on the X chromosome. Gunjan Singh and Ananya Pavuluri tested what happened when adult fly neurons made less CLAMP, a protein that regulates both RNAs. Lifespan fell in both sexes compared with controls, with a larger effect in males.</p>
             <a className="work-link" href={publication.link + "#Abs1"}>Read the published abstract <ArrowUpRight size={14} aria-hidden="true" /></a>
           </section>
@@ -122,7 +131,7 @@ export default function Publications() {
       </div>
       <section className="paper-method" aria-labelledby="model-heading">
         <h3 id="model-heading">Inside the model</h3>
-        <p>A cell’s expression profile is the input. A one-dimensional convolutional network predicts the donor’s age group. The comparison below reports test F1 across five model families.</p>
+        <p>Each input is the gene expression profile of one nucleus. A one-dimensional convolutional network predicts the donor’s age group. The comparison below reports test F1 across five model families.</p>
         <ManuscriptFigure figure={figures.model} />
       </section>
       <section className="paper-software" data-pip-view="timeflies-software" aria-labelledby="timeflies-software">
@@ -191,7 +200,7 @@ export default function Publications() {
     </section>
     <section data-pip-view="alzheimers" id="alzheimers" className="research-followup mx-auto max-w-6xl px-5 sm:px-8" aria-labelledby="alzheimers-heading">
       <header>
-        <p className="work-credit">Ongoing work · Singh Lab</p>
+        <p className="work-credit">TimeFlies · Published comparison</p>
         <h2 id="alzheimers-heading">Do cells in Alzheimer’s-model flies look their age?</h2>
       </header>
       <div>
@@ -201,7 +210,7 @@ export default function Publications() {
       </div>
     </section>
     <section data-pip-view="clock-benchmark" id="benchmark" className="research-followup mx-auto max-w-6xl px-5 sm:px-8" aria-labelledby="benchmark-heading">
-      <header><p className="work-credit">Benchmark invitation</p><h2 id="benchmark-heading">How do you compare clocks that tell time differently?</h2></header>
+      <header><p className="work-credit">Proposed benchmark</p><h2 id="benchmark-heading">How do you compare clocks that tell time differently?</h2></header>
       <div><p>{publication.benchmark}</p></div>
     </section>
     </>

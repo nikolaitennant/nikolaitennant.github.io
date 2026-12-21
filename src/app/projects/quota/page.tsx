@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { pageMetadata } from "@/lib/pageMetadata";
+import { pageMetadata, quotaImage } from "@/lib/pageMetadata";
 import { quotaSummary, quotaRelease as release } from "@/data/quota";
 import QuotaDownloads from "@/components/QuotaDownloads";
 import Widget from "./Widget";
 import styles from "./quota.module.css";
 
-export const metadata = pageMetadata("/projects/quota/", "Quota for Mac and Windows | Nikolai Tennant", quotaSummary, "Quota for Claude Code and Codex");
+export const metadata = pageMetadata("/projects/quota/", "Quota for Mac and Windows | Nikolai Tennant", quotaSummary, "Quota for Claude Code and Codex", quotaImage);
 
 export default function Quota() {
   return <article data-pip-view="quota" className={styles.page}>

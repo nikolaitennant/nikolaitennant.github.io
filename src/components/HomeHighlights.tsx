@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { landscapePage } from "@/data/landscapeFacts";
 import { experience, ragScholar } from "@/data/portfolio";
 import FootprintGlobe from "./FootprintGlobe";
 import { ResearchHighlight } from "./Publications";
@@ -63,6 +64,21 @@ export default function HomeHighlights() {
             </Link>
             <figcaption>Explore a film editing class and open the passage behind an answer.</figcaption>
           </figure>
+        </article>
+        <article data-pip-view="living-landscapes" className="home-landscapes">
+          <div>
+            <p className="work-credit">Live wallpaper <span>·</span> Mac and Windows</p>
+            <h3>Living Landscapes</h3>
+            <p className="work-description">
+              I turned Andrew Svk’s photograph of the Namib dunes into a wallpaper that follows the local sun. Move the clock in the preview to watch the shadows cross the sand.
+            </p>
+            <Link className="work-link" href={landscapePage}>Learn more <ArrowRight aria-hidden="true" size={16} /></Link>
+          </div>
+          <Link href={landscapePage} className="home-dunes" aria-label="Compare the Namib dunes by day and night in Living Landscapes">
+            <Image src={landscapePage + "preview/namib-original.jpg"} width={1600} height={900} alt="Andrew Svk’s original photograph of the Namib dunes" sizes="(max-width: 699px) 90vw, 32rem" />
+            <Image src={landscapePage + "preview/namib-day.webp"} width={1600} height={900} alt="The same ridge beneath the moon and stars" sizes="(max-width: 699px) 90vw, 32rem" />
+            <span>Original</span><span>My wallpaper · 23:00</span>
+          </Link>
         </article>
       </div>
     </section>

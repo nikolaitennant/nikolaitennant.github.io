@@ -358,3 +358,18 @@ test("Quota has independent project context, appearance options and direct downl
     assert.match(steps[1].input, /15 seconds.*five minutes.*New accounts start separate.*reviewed excerpt.*sharing history and memory/s);
   }
 });
+
+test("Clocksmith's sample illustration stays separate from the published TimeFlies result", () => {
+  const { notesForQuestion } = require(join(compiled, "src/data/ghostNotes.js"));
+  const { pipView } = require(join(compiled, "src/data/pipViews.js"));
+  const [software] = notesForQuestion("What is Clocksmith?", []);
+  assert.equal(software.id, "clocksmith");
+  assert.equal(pipView(software.id).link.href, "/research/#clocksmith");
+  assert.match(software.summary, /research software in development/);
+  assert.match(software.summary, /synthetic/);
+  assert.doesNotMatch(software.summary + software.details, /\d+\s*%|F1 score/);
+  const [paper] = notesForQuestion("What did TimeFlies report on held-out nuclei?", []);
+  assert.equal(paper.id, "timeflies");
+  assert.match(paper.summary, /paper reports 94\.6% accuracy on held-out nuclei/);
+  assert.match(paper.summary, /co-first authors/);
+});

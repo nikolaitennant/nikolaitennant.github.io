@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, copyFileSync, rmSync, writeFileSync } from "
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { personalInfo as me, publication as paper, ragScholar, senidResearch, education, experience, programmingLanguages } from "../../src/data/portfolio.ts";
+import { personalInfo as me, publication as paper, ragScholar, senidResearch, education, experience } from "../../src/data/portfolio.ts";
 
 const link = url => `<a href="${url}">${url.replace(/^(https:\/\/(www\.)?|mailto:)/, "").replace(/\/$/, "")}</a>`;
 const heading = title => `<h2>${title}</h2>`;
@@ -19,26 +19,19 @@ const header = `<header>
 </header>`;
 const intro = text => `<p class="profile">${text}</p>`;
 const job = id => experience.find(role => role.id === id);
-const role = id => row(`<i>${job(id).title}, Customer Decision Sciences</i>`, job(id).period, id.endsWith("associate") ? "entry" : "");
+const role = id => row(`<i>${job(id).title}, Customer Decision Sciences</i>`, job(id).period, id.endsWith("associate") ? "role entry" : "role");
 const alphaX = entry("AlphaX (NatureAlpha) · AI Engineer", job("naturealpha").period);
 const dh = entry("dunnhumby", "London, UK") + role("dunnhumby");
 const associate = role("dunnhumby-associate");
 const lab = entry("Singh Lab, Brown University · Postgraduate Research Assistant", job("singh-lab").period);
 const senid = entry("SenID · MSc research on cellular senescence", "Jan 2023 – May 2023", senidResearch.github);
-const landscape = entry("Living Landscapes · macOS", "Dec 2026 – Present", "https://nikolaitennant.com/projects/living-landscapes/");
+const landscape = entry("Living Landscapes · macOS and Windows", "Dec 2026 – Present", "https://nikolaitennant.com/projects/living-landscapes/");
 const rag = entry("RAG Scholar · Web and iOS", "Jun 2025 – Present", ragScholar.reader);
 const impact = "Led customer profiling projects that generated over £829,000 in measured business value.";
-const assetSystem = "Built AlphaX’s asset-location system, which processed 600 companies in a single weekend. Manual validation alone had previously taken three weeks for the same number.";
+const assetSystem = "Built the system that maps where companies operate. It processed 600 companies in one weekend. Manual validation alone had previously taken three weeks for the same number.";
 const hackathon = "Our team placed second at Brown’s deep learning hackathon, which drew over 225 participants.";
 const ragResult = "I tested the app on 12 held-out questions about MIT course readings. It gave 10 correct, cited answers and flagged both unanswerable questions.";
 const course = education[0].coursework.join(", ");
-const skills = [
-  ["Languages", programmingLanguages.join(", ")],
-  ["AI", "Agent orchestration, evaluation, tool calling, LangGraph, retrieval-augmented generation (RAG)"],
-  ["Machine learning", "PyTorch, TensorFlow, scikit-learn, deep learning, computer vision, SHAP"],
-  ["Data engineering", "PySpark, pandas, BigQuery, Databricks, PostgreSQL, DuckDB"],
-  ["Software", "FastAPI, React, Next.js, SwiftUI, Docker, AWS, Google Cloud, CI/CD, automated testing"],
-];
 const list = entries => entries.map(([label, text]) => detail(`<b>${label}</b> &nbsp; ${text}`)).join("");
 const fullPaper = detail(`${paper.authors.replace("Tennant, N.", "<b>Tennant, N.</b>")} (2026). ${paper.title}. <i>Scientific Reports</i>, 16, 17434.`) +
   detail(`<b>Co-first author with Ananya Pavuluri.</b> &nbsp; ${link(paper.doi)}`);
@@ -48,47 +41,55 @@ const masters = degree(0, "MSc Data Science · GPA 4.0/4.0");
 const ba = degree(1, "BA History · Undergraduate Certificate in Data Fluency");
 const fellowship = "<b>Data Science Fellow (2021)</b> &nbsp; Developed a computing and sustainability module with Dr Karianne Bergen.";
 
+const engineeringHeader = role => `<header>
+  <h1>${me.name}</h1>
+  <p><b>${role}</b> <span>|</span> ${me.location} <span>|</span> ${link("mailto:" + me.email)} <span>|</span> ${link("https://nikolaitennant.com")}</p>
+  <p>${link(me.github)} <span>|</span> ${link(me.linkedin)}</p>
+</header>`;
 const ai = [
-  header,
-  intro("At AlphaX, I build the multi-agent orchestration layer that helps investors map companies’ physical operations. Previously, I was a Research Engineer at dunnhumby. At Brown, I developed the neural network behind TimeFlies."),
-  heading("Work Experience"),
+  engineeringHeader("AI Engineer"),
+  intro("At AlphaX, I build AI agents that trace companies’ operations through filings, maps and satellite images. At Brown, I developed a neural network to study how ageing differs between male and female fruit flies."),
+  heading("Professional Experience"),
   alphaX,
   bullets(
     assetSystem,
-    "Developed the multi-agent orchestration layer and tools for company profiling, site extraction, probabilistic entity resolution, asset classification, geocoding and deduplication.",
-    "Built geospatial tools to validate sites against satellite imagery and coverage tools to flag missing sites.",
-    "Co-developed the review and delivery platform. Help prepare monthly data deliveries across AlphaX’s products.",
+    "Wrote the orchestration logic that sends agents back to investigate missing sites by region or asset type.",
+    "Built tools to match company records, geocode sites and verify locations against satellite imagery.",
+    "Co-developed the review platform and cloud services for parallel investigations with our platform engineer.",
   ),
   dh,
   bullets(
-    "Built a validation framework for pandas and PySpark. Maintained PySpark pipelines and CI/CD jobs.",
-    "Wrote and tested rules for an LLM reporting system to quantify how average item prices affected sales.",
+    "Built a framework for validating pandas and PySpark data. Teams could add their own checks to shared rules.",
+    "Wrote and tested rules for an LLM reporting system to measure how much of a sales decline came from lower prices.",
   ),
   associate,
   bullets(
-    "Rebuilt grocery assortment logic for Tesco Mobile. Restructured data from five million customers and used an autoencoder to generate embeddings, a key new input to the composite handset substitution score.",
+    "Redesigned how Tesco Mobile estimates which handsets shoppers would buy in place of one another. Added customer embeddings from an autoencoder trained on data from five million customers.",
     impact,
-    "Co-developed and tested a Python package to predict how product range changes affect sales and profit.",
+    "Co-developed and tested a Python package to predict how changes to a product range affect sales and profit.",
   ),
-  heading("Publications &amp; Research"),
+  heading("Technical Skills"),
+  list([
+    ["Languages", "Python, SQL, TypeScript, Swift, R"],
+    ["AI systems", "Multi-agent orchestration, tool calling, LangGraph, retrieval-augmented generation, evaluation"],
+    ["Modelling and data", "PyTorch, scikit-learn, SHAP, pandas, PySpark, BigQuery, PostgreSQL"],
+    ["Software", "FastAPI, React, SwiftUI, Docker, Google Cloud, CI/CD"],
+  ]),
+  heading("Selected Projects"),
+  rag,
+  bullets("Combined keyword and vector search with automatic quotation checks. On 12 held-out questions about MIT readings, it gave 10 correct, cited answers and flagged both unanswerable questions."),
+  landscape,
+  bullets("Released a wallpaper app that relights 109 landscapes and users’ own photos and films. Wrote renderers in Metal for macOS and WebGL for Windows that cast moving shadows across a single photo."),
+  heading("Research and Publications"),
   lab,
+  bullets("Developed the TimeFlies neural network and Python package. The model predicted one of four fruit fly age groups from a single nucleus. The paper reports 94.6% accuracy on held-out nuclei (F1 0.945)."),
   detail(`${paper.title}. <i>Scientific Reports</i> (2026).`),
   detail(`<b>Co-first author with Ananya Pavuluri.</b> &nbsp; ${link(paper.doi)}`),
-  bullets(
-    "Developed the TimeFlies Python package. The convolutional neural network classified four age groups with 94.6% test accuracy (F1 0.945). Pavuluri and I used SHAP to identify genes that influenced predictions.",
-  ),
-  detail(`${link(paper.repository)} &nbsp; ${link(me.orcid)}`),
+  detail(`<b>Code</b> &nbsp; ${link(paper.repository)} &nbsp; <b>ORCID</b> &nbsp; ${link(me.orcid)}`),
   senid,
   bullets("Trained ResNet50 on mouse cells to recognise senescence in human cells (ROC AUC 0.848). Our team placed second at Brown’s deep learning hackathon, which drew over 225 participants."),
   heading("Education"),
   brown, masters, ba, detail(fellowship),
-  heading("Projects"),
-  landscape,
-  bullets("Built and released a Swift app that relights 109 landscapes and users’ own photos and films. Wrote a Metal renderer that uses Core ML depth estimates to cast moving shadows from a single photograph."),
-  rag,
-  bullets("Built a React and SwiftUI app with keyword and vector search and automated quotation checks. On 12 held-out questions about MIT readings, it gave 10 correct, cited answers and flagged both unanswerable questions."),
-  heading("Technical Skills"),
-  list(skills),
 ];
 
 const timeflies = [
@@ -96,7 +97,7 @@ const timeflies = [
   detail("I joined Ritambhara Singh’s lab during my MSc and continued part-time alongside my work at dunnhumby. The research was part of the NSF-funded IISAGE initiative."),
   bullets(
     "Developed the 1D convolutional neural network and Python package for TimeFlies. The model uses gene expression from a single nucleus in a fruit fly’s head to predict the fly’s age group.",
-    "Classified four age groups (5, 30, 50 and 70 days) with 94.6% test accuracy and an F1 score of 0.945. The software compares models on the same held-out nuclei.",
+    "Our paper reports 94.6% accuracy and an F1 score of 0.945 on held-out nuclei across four age groups (5, 30, 50 and 70 days).",
     "Used SHAP with Ananya Pavuluri to identify genes that influenced age predictions. In follow-up experiments, Gunjan Singh and Pavuluri found that reducing CLAMP in adult neurons shortened lifespan in both sexes, with a larger effect in males.",
   ),
   detail(`<b>Code</b> &nbsp; ${link(paper.repository)} &nbsp; <b>Documentation</b> &nbsp; ${link(paper.softwareGuide)}`),
@@ -114,54 +115,67 @@ const engineering = [
   alphaX,
   bullets(
     assetSystem,
-    "Developed multi-agent orchestration to map companies’ physical operations, with tools for company profiling, extraction, probabilistic entity resolution, classification, geocoding and deduplication.",
-    "Built geospatial tools to verify locations against map data and satellite imagery, cross-source checks for site status and coverage tools to flag missing sites by region and asset type.",
-    "Co-developed the review and delivery platform with our platform engineer.",
-    "Use BigQuery to help prepare monthly data deliveries across AlphaX’s products for financial institutions.",
+    "Wrote the orchestration code that assigns work to agents. Built tools to identify subsidiaries, extract locations from filings and match records that refer to the same site.",
+    "Built geospatial tools to check sites against maps and satellite imagery. Coverage checks directed agents to search for missing sites by region and asset type.",
+    "Our platform engineer and I built the review platform and the cloud services that run investigations in parallel.",
+    "Use BigQuery to help prepare monthly data deliveries to financial institutions.",
   ),
   dh,
   bullets(
-    "Promoted after rotations in applied data science and data engineering. Maintained PySpark pipelines and CI/CD jobs on the Data Science Engineering team and trained colleagues in Python and PySpark.",
+    "Maintained PySpark pipelines and CI/CD jobs on the Data Science Engineering team. Trained colleagues in Python and PySpark.",
     "Built a validation framework for pandas and PySpark. Each module could add its own rules to standard checks for missing values, duplicates and row counts.",
-    "Developed and tested sales analysis rules for a system combining a rules engine and large language models (LLMs). One rule quantified the impact of a lower average price per item on sales.",
+    "Wrote and tested rules for a reporting system that uses large language models. One rule measured how much of a sales decline came from a lower average price per item.",
   ),
   associate,
   bullets(
-    "Rebuilt grocery assortment logic to select handsets for Tesco Mobile shops. With years between purchases, we had little evidence of which phones shoppers would buy in place of one another.",
-    "Restructured data from five million customers and used an autoencoder to derive customer embeddings. I rebuilt the composite handset substitution score with these embeddings as a key new input.",
+    "Adapted grocery assortment models to help Tesco Mobile choose handsets for each store. Customers can go years between phones, which gave us few repeat purchases to learn from.",
+    "Redesigned the handset substitution score using customer embeddings from an autoencoder trained on data from five million customers.",
     impact,
     "Co-developed a Python package to estimate how changes to a product range affect sales and profit. Wrote automated tests for the full workflow.",
     "Moved a product ranking algorithm out of an API into a Python module and became its main maintainer.",
   ),
 ];
-const ongoing = "Several genes that helped TimeFlies predict age also showed altered activity in neurons from fly models of Alzheimer’s disease. We are testing whether the model assigns these cells to an older or younger age group than the fly’s actual age.";
+const clocksmith = [
+  heading("Research in Progress"),
+  detail("<b>Clocksmith</b> · Research software in development"),
+  detail("I’m developing a way to test how well ageing models work on new samples. The key choice is whether to hold out individual nuclei from each sample or an entire sample the model has never seen."),
+  detail(link("https://nikolaitennant.com/research/#clocksmith")),
+];
 const research = [
-  header,
-  intro("I designed the multi-agent orchestration behind AlphaX’s asset-location system. I was previously a Research Engineer at dunnhumby. At Brown, I developed TimeFlies to study how ageing differs between male and female fruit flies. I still maintain the Python package."),
+  engineeringHeader("Research Engineer"),
+  intro("I use machine learning to study how ageing differs between male and female fruit flies. I maintain the TimeFlies Python package alongside my work on multi-agent systems at AlphaX."),
   heading("Research Experience"),
   ...timeflies,
   ...microscopy,
-  heading("Publication"),
+  heading("Technical Skills"),
+  list([
+    ["Languages", "Python, R, SQL, TypeScript, Swift"],
+    ["Machine learning", "PyTorch, TensorFlow, scikit-learn, computer vision, SHAP, LIME"],
+    ["Data engineering", "pandas, PySpark, BigQuery, PostgreSQL, DuckDB"],
+    ["Software", "Git, Docker, Google Cloud, automated testing, CI/CD"],
+  ]),
+  heading("Peer-reviewed Publication"),
   fullPaper,
-  detail(link(me.orcid)),
-  heading("Ongoing Research"),
-  detail(ongoing),
-  heading("Education"),
-  brown, masters, detail("Selected coursework in " + course + "."), ba, detail(fellowship),
+  detail(`${link(me.orcid)} &nbsp; | &nbsp; ${link(me.scholar)}`),
+  ...clocksmith,
   nextPage("Research Engineering"),
   heading("Industry Experience"),
   ...engineering,
-  heading("Independent Projects"),
+  heading("Selected Projects"),
   rag,
   bullets(
-    "Built a study app in React and SwiftUI that searches course readings by keyword and embedding. It checks quotations against the original text and links each answer to the relevant page.",
-    ragResult,
+    "Built a study app in React and SwiftUI. It searches readings by keyword and embedding, checks quotations against the source text and links each answer to the relevant page.",
+    "On 12 held-out questions about MIT readings, the app gave 10 correct, cited answers and flagged both unanswerable questions.",
   ),
   landscape,
-  bullets("Built a Swift app that relights 109 landscapes. For the Namib dunes, I used SegFormer to isolate the sky, Depth Anything V2 to estimate terrain and a Metal shader to cast moving shadows."),
-  heading("Technical Skills"),
-  list(skills),
+  bullets(
+    "Released a wallpaper app that relights 109 landscapes and users’ own photos and films. Wrote the renderers in Metal for macOS and WebGL for Windows.",
+    "Used SegFormer to separate sky from sand in a photo of the Namib dunes. Estimated terrain with Depth Anything V2 and calculated horizon angles in 12 directions to determine where shadows fall.",
+  ),
+  heading("Education"),
+  brown, masters, ba, detail(fellowship),
 ];
+
 const academic = [
   header,
   `<p class="identifiers">${link(me.orcid)} &nbsp; | &nbsp; ${link("https://nikolaitennant.com/research/")}</p>`,
@@ -178,9 +192,7 @@ const academic = [
   ...timeflies,
   ...microscopy,
   nextPage("Academic CV"),
-  heading("Ongoing Research"),
-  entry("TimeFlies · Ageing in fly models of Alzheimer’s disease", "Brown University"),
-  detail(ongoing),
+  ...clocksmith,
   heading("Teaching and Fellowship"),
   entry("Data Science Fellow · Brown University", "2021"),
   detail("Selected for Brown’s Data Science Fellows programme. Worked with Dr Karianne Bergen on a computing and sustainability module for <i>Machine Learning for the Earth and Environment</i>. Selected readings and wrote activities on the ethics of using machine learning in scientific research."),
@@ -217,11 +229,15 @@ function checkPdf(pdf, expectedPages, content) {
   const pages = text.split("\f").filter(page => page.trim());
   if (pages.length !== expectedPages) throw new Error(`${pdf} has ${pages.length} pages, expected ${expectedPages}`);
   const required = [
-    me.name, "AI Engineer", "Research Engineer", "Brown University", "Co-first author",
+    me.name, "AI Engineer", "Research Engineer", "Brown University", "Co-first author with Ananya Pavuluri",
+    "held-out nuclei", "Scientific Reports",
+    ...(expectedPages === 2 ? ["Clocksmith", "Research software in development"] : []),
+    ...(content.includes("Living Landscapes") ? ["macOS and Windows", "Metal", "WebGL"] : []),
     ...Array.from(content.matchAll(/<a href="[^"]+">([^<]+)<\/a>/g), match => match[1]),
     ...Array.from(content.matchAll(/<h2>([^<]+)<\/h2>/g), match => match[1].replaceAll("&amp;", "&")),
   ];
-  const missing = required.filter(value => !text.includes(value));
+  const flat = text.replace(/\s+/g, " ");
+  const missing = required.filter(value => !flat.includes(value));
   if (missing.length) throw new Error(`${pdf} is missing text: ${missing.join(", ")}`);
 }
 
@@ -233,11 +249,12 @@ try {
     const html = join(temp, name + ".html");
     const pdf = join(temp, name + ".pdf");
     const short = pages === 1;
+    const engineeringCV = name !== "academic-cv";
     const content = blocks.join("\n");
     writeFileSync(html, template.replace("{{title}}", title)
-      .replace("{{edition}}", short ? "short" : "long")
+      .replace("{{edition}}", (short ? "short" : "long") + (engineeringCV ? " engineering" : ""))
       .replace("{{paper}}", short ? "letter" : "A4")
-      .replace("{{margin}}", short ? "0.5in 0.6in" : "0.65in 0.7in")
+      .replace("{{margin}}", short ? "0.5in 0.6in" : engineeringCV ? "0.6in 0.64in" : "0.65in 0.7in")
       .replace("{{content}}", content));
     execFileSync(chrome, ["--headless", "--no-pdf-header-footer", "--disable-background-networking",
       "--user-data-dir=" + join(temp, "chrome"), "--print-to-pdf=" + pdf, pathToFileURL(html).href], {stdio: "pipe"});

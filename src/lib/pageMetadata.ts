@@ -17,6 +17,10 @@ export const senidImage = {
   url: "/research/senid/cell-comparison.jpg", width: 1200, height: 630, type: "image/jpeg",
   alt: "Fluorescence microscopy from SenID, showing a cycling human nucleus beside a senescent one.",
 };
+export const quotaImage = {
+  url: "/projects/quota/share.jpg", width: 1200, height: 630, type: "image/jpeg",
+  alt: "Quota in light and dark mode, showing sample Claude Code and Codex allowances and reset times.",
+};
 export const livingLandscapesImage = {
   url: "/projects/living-landscapes/share-dunes.jpg", width: 1200, height: 630, type: "image/jpeg",
   alt: "Early light on a Namib sand dune, one of the landscapes in Living Landscapes.",

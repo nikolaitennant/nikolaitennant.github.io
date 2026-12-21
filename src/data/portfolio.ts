@@ -116,7 +116,7 @@ export const experience = [
     highlights: [
       { label: "TimeFlies", text: "From gene expression in a single nucleus, our model identified the donor fly’s age group with 94.6% test accuracy." },
       { label: "Interpreting the model", text: "Ananya Pavuluri and I used SHAP to identify which genes contributed to an age prediction. She and Gunjan Singh then tested one of those leads in living flies." },
-      { label: "Ongoing research", text: "Testing whether TimeFlies assigns cells from Alzheimer’s-model flies an older or younger age than the fly’s known age." },
+      { label: "Published work", text: "Ananya Pavuluri and I share first authorship of the TimeFlies paper in Scientific Reports." },
     ],
     technologies: ["Python", "Deep Learning", "CNN", "Genomics", "Single-cell Analysis"],
   },
@@ -280,11 +280,11 @@ export const publication = {
   software: "TimeFlies is an installable Python package for classifying single-cell data. Researchers can choose a label from their own dataset, compare models on the same held-out cells and use SHAP to see which genes influenced a prediction. The same workflow runs from Python or the command line.",
   softwareGuide: "https://rsinghlab.github.io/TimeFlies/",
   alzheimersFinding: "In the published study, several genes that helped TimeFlies recognise ageing also showed altered activity in neurons from fly models of Alzheimer’s disease compared with flies of the same age.",
-  alzheimersQuestion: "We’re now testing whether the clock assigns those cells to an older or younger age group than we’d expect from the fly’s actual age. A consistent gap could show us which cell types change most in ways that resemble ageing.",
-  benchmark: "A team at the University of Washington has invited us to include TimeFlies in a proposed comparison of transcriptomic ageing clocks. Our clock predicts four age groups. Many others give an age in days or years. With few independent fly datasets available, we’re discussing how to make that comparison fair.",
+  alzheimersQuestion: "Does that overlap mean the model would assign those cells an older age? A change in gene activity alone cannot answer that question.",
+  benchmark: "Imagine a 40-day-old fly. TimeFlies has to choose between 5, 30, 50 and 70 days. Another clock might predict 41 days. A fair comparison needs to account for what each clock can predict and which samples it has already seen.",
   link: "https://www.nature.com/articles/s41598-026-48613-0",
   description:
-    "Co-developed TimeFlies, a deep-learning model that estimates donor age from single-nucleus RNA sequencing data. It achieved 94.6% accuracy and a 0.945 F1 score in the fruit fly head.",
+    "Co-developed TimeFlies, a deep-learning model that estimates donor age from single-nucleus RNA sequencing data. The paper reports 94.6% accuracy and an F1 score of 0.945 on held-out nuclei from fruit fly heads.",
   keyFindings: [
     "1D CNN with 94.6% accuracy and 0.945 F1",
     "Model generalises across cell types in the fly head",

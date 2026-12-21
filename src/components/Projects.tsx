@@ -10,7 +10,7 @@ import { landscapePage, landscapeRelease } from "@/data/landscapeFacts";
 const projectIndex = [
   ["rag-scholar", ragScholar.title], ["premier-league", "Football forecasts"],
   ["airbnb", "Airbnb pricing"], ["living-landscapes", livingLandscapes.title],
-  ["earendil", earendil.title], ["flow-studio", flowStudio.title],
+  ["quota", "Quota"], ["earendil", earendil.title], ["flow-studio", flowStudio.title],
 ];
 
 export default function Projects() {
@@ -72,7 +72,7 @@ export default function Projects() {
       </article>
       <article data-pip-view="living-landscapes" id="living-landscapes" aria-labelledby="landscapes-heading" className="football-project landscapes-project">
         <div>
-          <p className="work-credit">Mac app · Swift and Metal</p>
+          <p className="work-credit">Mac and Windows · Live wallpaper</p>
           <h2 id="landscapes-heading">{livingLandscapes.title}</h2>
           <p className="work-description">{livingLandscapes.origin}</p>
           <p className="work-description">{livingLandscapes.preview}</p>
@@ -93,6 +93,11 @@ export default function Projects() {
           </div>
         </div>
         <LandscapePreview />
+      </article>
+      <article data-pip-view="quota" id="quota" aria-labelledby="quota-heading" className="city-project">
+        <div><p className="work-credit">In development · Mac and Windows</p><h2 id="quota-heading">Quota</h2></div>
+        <div><p className="work-description">A desktop widget showing your remaining Claude Code and Codex allowances and when they reset.</p>
+          <Link className="work-link" href="/projects/quota/">Explore Quota <ArrowRight size={16} aria-hidden="true" /></Link></div>
       </article>
       <article data-pip-view="earendil" id="earendil" aria-labelledby="earendil-heading" className="city-project">
         <div><p className="work-credit">Work in progress · Built with a friend</p><h2 id="earendil-heading">{earendil.title}</h2></div>

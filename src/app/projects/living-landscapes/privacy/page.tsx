@@ -28,9 +28,9 @@ export default function LandscapePrivacy() {
         </div>
       </section>
       <section className={styles.section}>
-        <h2>Claude Code and Codex</h2>
+        <h2>Claude Code and Codex in 7.8</h2>
         <div>
-          <p>The optional usage card starts off. If you turn it on, the app uses existing sign-ins on your Mac to request your remaining allowance from Anthropic or OpenAI. It uses local account details to distinguish profiles and caches readings on your Mac. Switch the card off to stop its checks.</p>
+          <p>The optional usage card included in version 7.8 starts off. If you turn it on, the app uses existing sign-ins on your Mac to request your remaining allowance from Anthropic or OpenAI. It uses local account details to distinguish profiles and caches readings on your Mac. Switch the card off to stop its checks.</p>
           <p>If you hand off a chat, review the text before copying it. Closing the window clears the draft. Your clipboard and the receiving chat can retain a copy. Sharing history and memory gives the selected accounts access to each other’s local conversations in the same tool.</p>
         </div>
       </section>

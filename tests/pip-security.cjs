@@ -249,17 +249,16 @@ test("Pip retrieves the same Living Landscapes facts on a lookup and on the open
   assert.equal(notesForQuestion("How does the moon reflect on the Scottish loch?", [])[0].id, "living-landscapes");
   assert.equal(notesForQuestion("Can I preview moonlight on water?", [])[0].id, "living-landscapes");
   assert.equal(notesForQuestion("How does this Mac wallpaper work?", [])[0].id, "living-landscapes");
-  assert.equal(notesForQuestion("Can I hand off a chat between accounts?", [])[0].id, "living-landscapes");
+  assert.equal(notesForQuestion("Can I hand off a chat between accounts?", [])[0].id, "quota");
   assert.equal(notesForQuestion("Can I move my photos and logos to another Mac?", [])[0].id, "living-landscapes");
   assert.equal(notesForQuestion("And can I download it?", [{ role: "ai", text: "", sourceIds: ["living-landscapes"] }])[0].id, "living-landscapes");
   for (const [name, args, scope] of [
     ["lookup_portfolio", { ids: ["living-landscapes"] }, undefined],
     ["read_current_section", {}, "living-landscapes"],
-    ["read_current_section", {}, "landscapes-usage"],
     ["read_current_section", {}, "landscapes-library"],
   ]) {
     const steps = [];
-    const reply = await runPipTurn({ question: "How often does the usage card refresh?", page: landscapePage, scope, history: [] }, async step => {
+    const reply = await runPipTurn({ question: "Can I compare the original photo?", page: landscapePage, scope, history: [] }, async step => {
       steps.push(step);
       return steps.length === 1 ? { text: "", calls: [{ name, arguments: JSON.stringify(args) }] } : { text: "Model output", calls: [] };
     });
@@ -270,7 +269,7 @@ test("Pip retrieves the same Living Landscapes facts on a lookup and on the open
     assert.match(evidence, /109 views, 89 with footage/);
     assert.match(evidence, /Movement filters.*water, mist, clouds or plants.*Windows.*system tray.*Updates/);
     assert.match(evidence, /Recorded videos.*Patagonian Peaks.*Get 72s video.*23 aerial glides.*38 forward shots/);
-    assert.match(evidence, /Menu bar → Preview opens Settings.*Usage widget.*Check for Updates/);
+    assert.match(evidence, /Menu bar → Preview opens Settings.*Check for Updates/);
     assert.match(evidence, /Play a day.*15-second shot.*Neist Point.*Patagonian Peaks flight.*Sandstone Pillars/);
     assert.match(evidence, /five videos.*Acadia shoreline.*Scottish loch.*Neist Point lighthouse.*recorded ripples/);
     assert.match(evidence, /Smart Loop.*both directions.*adjust the blend length/);
@@ -282,17 +281,17 @@ test("Pip retrieves the same Living Landscapes facts on a lookup and on the open
     assert.match(evidence, /for the team at AlphaX.*my own Mac/);
     assert.match(evidence, /same app and updater.*import their own logo.*Verified company accounts.*private artwork and collections/);
     assert.match(evidence, /locally without an account.*Cloudflare Worker.*Google sign-in.*Firestore in London.*Firebase Storage/);
-    assert.match(evidence, /56-second Full wave.*identity and email only.*No Drive access.*Sync starts off.*same account.*Latest setup.*usage accounts are excluded.*sample images/);
+    assert.match(evidence, /56-second Full wave.*identity and email only.*No Drive access.*Sync starts off.*same account.*Latest setup.*usage accounts are excluded/);
     assert.doesNotMatch(evidence, /private Drive app folder|drive\.google\.com|\.lledition|drive\.usercontent/i);
-    assert.match(evidence, /15 seconds.*five minutes.*after your Mac wakes.*30 minutes/);
-    assert.match(evidence, /New accounts start separate.*reviewed excerpt.*sharing history and memory/);
+    assert.match(evidence, /after your Mac wakes.*30 minutes/);
+    assert.doesNotMatch(evidence, /Claude|Codex|usage widget|usage card/);
     assert.doesNotMatch(evidence, /every six hours/);
     assert.match(evidence, /DETR ResNet-50.*Depth Anything V2.*Metal.*WebView2 and WebGL/);
-    if (landscapeRelease) assert.match(evidence, /Free download.*Private source.*No account required.*Pyrenees.*Lake Tahoe, Namib dunes and Isle of Skye day sliders.*seven clips/);
+    if (landscapeRelease) assert.match(evidence, /Free download.*Private source.*No account required.*Pyrenees.*original Lake Tahoe photo.*Acadia film.*seven clips/);
     assert.match(evidence, /Mon Tuscany.*Tue Iceland sunset.*Wed Pyrenees.*Thu centred AlphaX logo.*water reflection.*Neist Point on Skye.*Fri Acadia cliffs.*Sat imported Lake Tahoe JPEG.*Sun moonlit Namib/);
-    assert.match(evidence, /Neist Point lighthouse.*Sunday.*slider.*Namib photograph/);
+    assert.match(evidence, /Neist Point lighthouse.*Sunday.*Namib photograph/);
     assert.doesNotMatch(evidence, /alpine lake snowfall|Mon lava|rainforest rain/i);
-    assert.match(evidence, /Tahiti wave.*Liquid Glass.*120 fps.*footage and display/);
+    assert.match(evidence, /Tahiti wave.*120 fps.*footage and display/);
     assert.doesNotMatch(evidence, /private testing|private pilot|invited 7\.0|6\.1 download|7\.0 preview/i);
     assert.match(evidence, /Use for today.*Save changes.*tomorrow.*Keep this view.*Keep schedule/);
     assert.match(evidence, /Weather presets or city forecast.*falling snow.*five full videos.*Other clips use clouds.*Snow on slopes/);
@@ -340,5 +339,21 @@ test("Pip reads the published article even when a lookup selects adjacent resear
       assert.ok(Buffer.byteLength(JSON.stringify(steps[1])) < limits.inputBytes - 200);
       if (post.slug === "bert") assert.match(entry.facts, /Several samples could come from one fly/);
     }
+  }
+});
+
+test("Quota has independent project context and distinguishes the bundled 7.8 card", async () => {
+  const { notesForQuestion } = require(join(compiled, "src/data/ghostNotes.js"));
+  const question = "How often does the usage card refresh?";
+  assert.equal(notesForQuestion(question, [])[0].id, "quota");
+  for (const [name, args] of [["lookup_portfolio", { ids: ["quota"] }], ["read_current_section", {}]]) {
+    const steps = [];
+    const reply = await runPipTurn({ question, page: "/projects/quota/", scope: "quota", history: [] }, async step => {
+      steps.push(step);
+      return steps.length === 1 ? { text: "", calls: [{ name, arguments: JSON.stringify(args) }] } : { text: "Model output", calls: [] };
+    });
+    assert.equal(reply.references[0].href, "/projects/quota/");
+    assert.match(steps[1].input, /Quota.*in development.*no standalone public download/s);
+    assert.match(steps[1].input, /7\.8.*15 seconds.*five minutes.*New accounts start separate.*reviewed excerpt.*sharing history and memory/s);
   }
 });

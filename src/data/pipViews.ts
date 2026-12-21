@@ -1,3 +1,4 @@
+import { quotaDetails, quotaSummary } from "./quota";
 import { landscapeFacts, landscapePage, landscapePreview } from "./landscapeFacts";
 import { portfolioNotes, type PortfolioLink } from "./ghostNotes";
 import { mineSites } from "./mineSites";
@@ -22,8 +23,8 @@ const appDetails = landscapeFacts + " " + landscapePreview;
 detail("living-landscapes", "living-landscapes", "Living Landscapes for Mac and Windows",
   "A wallpaper that follows the local sun and changes landscape daily. " + appDetails, landscapePage,
   "How does the light change through the day?");
-detail("landscapes-usage", "living-landscapes", "Living Landscapes · Account usage and updates",
-  appDetails, landscapePage + "#usage", "How often does the usage card refresh?");
+detail("quota", "quota", "Quota · Claude Code and Codex",
+  quotaSummary + " " + quotaDetails, "/projects/quota/", "How often does the usage card refresh?");
 detail("landscapes-library", "living-landscapes", "Living Landscapes · Personal library",
   appDetails, landscapePage + "#sync", "What can I take to a new Mac?");
 

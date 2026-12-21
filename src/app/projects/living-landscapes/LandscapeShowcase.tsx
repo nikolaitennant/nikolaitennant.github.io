@@ -1,321 +1,152 @@
 "use client";
 
-import Image from "next/image";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, Expand, ImageIcon, MoonStar, Play, Waves } from "lucide-react";
-import PlaybackSpeed, { type SpeedProps } from "@/components/PlaybackSpeed";
-import DaySlider from "@/components/DaySlider";
-import { livingLandscapes as app } from "@/data/portfolio";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { ChevronsLeftRight, Film, Image as Photo, Pause, Play } from "lucide-react";
 import { landscapePage } from "@/data/landscapeFacts";
 import styles from "./landscapes.module.css";
 
-const week = [
-  { id: "tuscany", day: "Monday", title: "First light in Tuscany", duration: 20, timing: "03:45 – 06:45",
-    alt: "Low sunlight picking out layers of mist between the hills of Val d’Orcia.",
-    description: "The hills start out in silhouette. As the sky brightens, you can pick out the mist between them and a row of cypresses on the ridge." },
-  { id: "iceland", day: "Tuesday", title: "Golden hour in Iceland", duration: 20, timing: "19:45 – 21:45",
-    alt: "The gold and ochre ridges of Landmannalaugar in the evening light.",
-    description: "As the sun drops, shadows stretch across the gullies of Landmannalaugar. Watch the last patch of light on the ridge fade into dusk." },
-  { id: "forest", day: "Wednesday", title: "Dawn in the Pyrenees", duration: 20, timing: "04:00 – 07:00",
-    alt: "Sunlight catching the mist between forested slopes in the French Pyrenees.",
-    description: "The upper slopes catch the first light while the valley is still in shade. Twenty seconds cover three hours of morning light." },
-  { id: "skye", day: "Thursday", title: "A reflection off the Isle of Skye", duration: 24, timing: "18:00 – 21:30",
-    alt: "The blue AlphaX logo centred over the sea beside Neist Point lighthouse on the Isle of Skye.",
-    description: "I centred the AlphaX logo over the water at Neist Point. Watch the reflection ripple just below the letters as the light fades." },
-  { id: "acadia", day: "Friday", title: "Evening on the Maine coast", duration: 20, timing: "19:30 – 21:45",
-    alt: "Waves breaking against pink granite below a line of pines in Acadia National Park.",
-    description: "Watch the last warm light leave the granite at Otter Cliff. The app animates a single photograph of the Maine coast." },
-  { id: "tahoe", day: "Saturday", title: "One photo of Lake Tahoe", duration: 24, timing: "05:00 – 21:45",
-    alt: "Pine trees framing Emerald Bay and the mountains on the opposite shore.",
-    description: "I imported a single JPEG. The app estimated the depth of the scene on my Mac, then used it to move shadows across the trees and hills." },
-  { id: "namib", day: "Sunday", title: "Night falls over the Namib", duration: 20, timing: "21:05 – 23:00",
-    alt: "A crescent moon and stars above the curved ridge of a dune in Namibia.",
-    description: "This is the same dune you can explore with the slider above. As the ridge fades into silhouette, the moon and stars appear." },
-];
-const media = landscapePage + "week/";
-
-const stages = [
-  ["source.jpg", "Photograph", "The camera captured one moment, complete with the original shadows.", "Orange dunes in bright light under a blue sky"],
-  ["mask.png", "Sky mask", "SegFormer separates the sky, shown in red, from the sand.", "Red sky above the black outline of the dune"],
-  ["horizon.png", "Terrain", "Brighter areas need a higher sun to clear the ridge from this direction.", "A pale band where the ridge blocks the sun"],
-  ["dunes/0500.webp", "Morning light", "At 05:00, Metal uses the sun’s height and direction to shade the ridge.", "The same dune at sunrise"],
-];
-
-function DuneCredit() {
-  return <><a href={app.photoSource}>{app.photoTitle}</a> by {app.photoCredit}, cropped and relit under the <a href={app.photoLicenseUrl}>{app.photoLicense}</a>.</>;
-}
-
 const preview = landscapePage + "preview/";
-const studies = [
-  { key: "tahoe", name: "Lake Tahoe", icon: ImageIcon, folder: preview + "tahoe/", times: app.dayFrames, start: app.dayStart,
-    label: "An imported photo of Emerald Bay, with changing light across the pines and mountains",
-    caption: <>I imported a single <a href="https://commons.wikimedia.org/wiki/File:Emerald_Bay,_Lake_Tahoe_01.jpg">photo by Blake Everett</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>). My Mac estimated depth to cast the shadows.</> },
-  { key: "namib", name: "Namib dunes", icon: MoonStar, folder: landscapePage + "dunes/", times: app.namibFrames, start: app.dayStart,
-    label: app.dayLabel + ", with a crescent moon and stars after dark",
-    caption: <>Drag to 23:00 to see the night sky. <DuneCredit /></> },
-  { key: "skye", name: "Isle of Skye", icon: Waves, folder: preview + "skye/", times: app.dayFrames, start: 7,
-    label: "Neist Point on the Isle of Skye from dawn to night, with the lighthouse lit after sunset",
-    caption: <>Watch the lighthouse come on at dusk. <a href="https://commons.wikimedia.org/wiki/File:Isle_of_Skye_-_Neist_Point_Lighthouse_at_sunset_(50666980882).jpg">Neist Point</a> by Sanshiro Kubota, cropped and relit under <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</> },
-];
+const week = landscapePage + "week/";
+const filmDuration = 86 / 24;
+const clock = (seconds: number) => {
+  const minutes = Math.round(300 + seconds * (1005 / 24));
+  return [Math.floor(minutes / 60), minutes % 60].map(n => String(n).padStart(2, "0")).join(":");
+};
 
-function DaylightPreview({ playing, stopFilm, speed, onSpeed }: SpeedProps & { playing: boolean; stopFilm: () => void }) {
-  const [study, choose] = useState(studies[0]);
-  const frames = study.times.map(frame => ({
-    ...frame, src: study.folder + frame.time.replace(":", "") + ".webp",
-  }));
-  return (
-    <figure>
-      <div className={styles.choices} role="group" aria-label="Choose a landscape for the daylight preview">
-        {studies.map(item => (
-          <button key={item.key} type="button" aria-pressed={study === item}
-            onClick={() => { stopFilm(); choose(item); }}>
-            <item.icon size={16} aria-hidden />{item.name}
-          </button>
-        ))}
-      </div>
-      <DaySlider key={study.key} frames={frames} label={study.label} start={study.start}
-        speed={speed} onSpeed={onSpeed} suspended={playing} onInteract={stopFilm} />
-      <figcaption aria-live="polite">{study.caption} Light for 21 June in London.</figcaption>
-    </figure>
-  );
-}
-
-// An in-page example with bundled renders. There is no account or upload here.
-export function MoonlightPreview() {
-  const [state, setState] = useState<"ready" | "playing" | "replay" | "failed">("ready");
-  const url = "/projects/living-landscapes/preview/acadia-moon.mp4";
-  const poster = "/projects/living-landscapes/preview/acadia-moon.webp";
-  const label = state === "failed" ? "Open video" : state === "replay" ? "Replay" : "Play";
-  const action = useRef<HTMLAnchorElement>(null);
-  const player = useRef<HTMLVideoElement>(null);
-
-  if (state === "playing") {
-    return <video className={styles.stage} ref={player} controls autoPlay muted playsInline src={url} poster={poster}
-      aria-label="Moonlight glints on waves between the rocks at Acadia. Silent preview."
-      onLoadedMetadata={event => event.currentTarget.focus({ preventScroll: true })}
-      onError={() => setState("failed")}
-      onEnded={() => {
-        const returnFocus = document.activeElement === player.current;
-        setState("replay");
-        if (returnFocus) requestAnimationFrame(() => action.current?.focus({ preventScroll: true }));
-      }} />;
-  }
-  return (
-    <a ref={action} href={url} className={styles.stage} aria-label={label + " moonlight on the waves at Acadia"}
-      onClick={event => {
-        if (state === "failed" || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-        event.preventDefault();
-        setState("playing");
-      }}>
-      <Image src={poster} width={1280} height={720} alt="Moonlight on the waves below the pine trees of Acadia." />
-      <span className={styles.timing}><Play size={14} fill="currentColor" aria-hidden /> {label}</span>
-    </a>
-  );
-}
-
-export function LibraryPreview() {
-  const [photo, includePhoto] = useState(true);
-  const [logo, includeLogo] = useState(false);
-  return (
-    <figure className={styles.library}>
-      <div className={styles.transfer}>
-        <Image src={logo ? preview + (photo ? "tahoe-alphax.webp" : "dunes-alphax.webp")
-          : photo ? preview + "tahoe/1930.webp" : landscapePage + "dunes/2105.webp"}
-          width={1280} height={800} alt={photo ? "Lake Tahoe in evening light" : "Evening light on the Namib dunes"} />
-      </div>
-      <fieldset>
-        <legend>Try a sample transfer</legend>
-        <div>
-          <label><input type="checkbox" checked={photo} onChange={e => includePhoto(e.target.checked)} />
-            Include photo</label>
-          <label><input type="checkbox" checked={logo} onChange={e => includeLogo(e.target.checked)} />
-            Include logo</label>
-        </div>
-      </fieldset>
-      <figcaption>
-        <strong aria-live="polite" aria-atomic="true">{photo ? "Lake Tahoe transfers" : "The second Mac keeps its dunes"}{logo ? " with the AlphaX logo." : " without the logo."}</strong>
-        This example uses the photos credited above. Nothing is uploaded or saved.
-      </figcaption>
-    </figure>
-  );
-}
-
-const widgetStyles = [
-  { key: "glass", name: "Liquid Glass" }, { key: "dark", name: "Dark" }, { key: "light", name: "Light" },
-];
-
-export function WidgetPreview() {
-  const [style, choose] = useState(widgetStyles[0]);
-  const src = preview + "settings-" + style.key + ".webp";
-  return (
-    <figure className={styles.widget}>
-      <div className={styles.choices} role="group" aria-label="Preview a widget style">
-        {widgetStyles.map(item => (
-          <button key={item.key} type="button" aria-pressed={style === item} onClick={() => choose(item)}>{item.name}</button>
-        ))}
-      </div>
-      <a href={src} target="_blank" rel="noopener" aria-label={`Open ${style.name} Settings preview at full size in a new tab`}>
-        <Image src={src} width={2112} height={1352}
-          alt={`Living Landscapes Settings showing weekly allowances and reset times for four sample accounts in the ${style.name} widget`} />
-        <Expand size={17} aria-hidden />
-      </a>
-      <figcaption>Living Landscapes settings with fictional accounts. Open the image to see it full size.</figcaption>
-    </figure>
-  );
-}
-
-export default function LandscapeShowcase({ children }: { children: ReactNode }) {
-  const [speed, setSpeed] = useState(1);
+// Both Acadia views are encoded in one stream so even a seek or a dropped
+// frame leaves the breaking waves exactly aligned across the divider.
+function Comparison({ film }: { film: boolean }) {
   const video = useRef<HTMLVideoElement>(null);
-  useEffect(() => {
-    if (video.current) video.current.playbackRate = speed;
-  }, [speed]);
-  const [index, setIndex] = useState(0);
+  const original = useRef<HTMLCanvasElement>(null);
+  const result = useRef<HTMLCanvasElement>(null);
+  const [split, setSplit] = useState(54);
+  const [time, setTime] = useState(film ? 0 : 22);
+  const [started, setStarted] = useState(false);
   const [playing, setPlaying] = useState(false);
-  // A link from the download guide or Pip should open the right poster
-  // without fetching either video until the visitor presses Play.
+  const [failed, setFailed] = useState(false);
+  const duration = film ? filmDuration : 24;
+  const stamp = film ? time.toFixed(1) + " s" : clock(time);
+  const src = film ? preview + "acadia-pair.mp4" : week + "tahoe.mp4";
+
   useEffect(() => {
-    const day = new URLSearchParams(window.location.search).get("day")?.toLowerCase();
-    const linked = week.findIndex(item => item.day.toLowerCase() === day);
-    if (linked >= 0) setIndex(linked);
-  }, []);
-  // Sample the display once. Choose a file on play so a change of refresh
-  // rate cannot restart a running clip or fetch a second movie in advance.
-  const canPlay120 = useRef(false);
-  const [highRate, setHighRate] = useState(false);
-  useEffect(() => {
-    if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
-      || !navigator.mediaCapabilities?.decodingInfo) return;
-    let start = 0, frames = 0, request = 0, cancelled = false;
-    function sample(now: number) {
-      if (!start) start = now;
-      else frames++;
-      if (frames < 10) {
-        request = requestAnimationFrame(sample);
-      } else if (now - start <= 100) {
-        navigator.mediaCapabilities.decodingInfo({
-          type: "file",
-          video: { contentType: 'video/mp4; codecs="avc1.64002a"', width: 1280, height: 800, bitrate: 13_000_000, framerate: 120 },
-        }).then(info => { if (!cancelled) canPlay120.current = info.supported && info.smooth; }).catch(() => {});
+    const el = video.current!;
+    const left = result.current?.getContext("2d");
+    const right = original.current?.getContext("2d");
+    let frame = 0;
+    function paint() {
+      if (el.readyState < 2) return;
+      if (film) {
+        right?.drawImage(el, 0, 0, 1280, 720, 0, 0, 1280, 720);
+        left?.drawImage(el, 0, 720, 1280, 720, 0, 0, 1280, 720);
       }
+      setTime(el.currentTime);
     }
-    request = requestAnimationFrame(sample);
-    return () => { cancelled = true; cancelAnimationFrame(request); };
-  }, []);
-  const [failed, setFailed] = useState<string | null>(null);
-  const scene = week[index];
-  const poster = media + scene.id + ".jpg";
-  const url = media + scene.id + ".mp4";
-  function select(day: number) {
-    setPlaying(false);
-    const next = (day + week.length) % week.length;
-    setIndex(next);
-    const address = new URL(window.location.href);
-    if (address.searchParams.has("day")) {
-      address.searchParams.set("day", week[next].day.toLowerCase());
-      window.history.replaceState(window.history.state, "", address);
+    function tick() {
+      cancelAnimationFrame(frame);
+      paint();
+      if (!el.paused) frame = requestAnimationFrame(tick);
     }
+    const stop = () => cancelAnimationFrame(frame);
+    const hide = () => { if (document.hidden) el.pause(); };
+    el.addEventListener("playing", tick);
+    el.addEventListener("pause", stop);
+    el.addEventListener("seeked", paint);
+    document.addEventListener("visibilitychange", hide);
+    const observer = new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) el.pause(); });
+    observer.observe(el.parentElement!);
+    return () => {
+      stop();
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", hide);
+      el.removeEventListener("playing", tick);
+      el.removeEventListener("pause", stop);
+      el.removeEventListener("seeked", paint);
+      el.pause();
+    };
+  }, [film]);
+
+  function toggle() {
+    const el = video.current!;
+    if (!el.paused) return el.pause();
+    if (!started || el.ended || el.currentTime >= duration - 0.02) el.currentTime = 0;
+    setStarted(true);
+    el.play().catch(error => { if (error.name !== "AbortError") setFailed(true); });
   }
-  return (
-    <>
-      <div className={styles.hero}>
-        {children}
-        <DaylightPreview speed={speed} onSpeed={setSpeed} playing={playing} stopFilm={() => setPlaying(false)} />
+  function seek(value: number) {
+    const el = video.current!;
+    el.pause();
+    setStarted(true);
+    setTime(value);
+    el.currentTime = value;
+  }
+
+  return <>
+    <div className={styles.stage} style={{ "--split": split + "%" } as CSSProperties}>
+      <div className={styles.layer} aria-hidden="true">
+        {film ? <><img className={styles.pair} alt="" src={preview + "acadia-pair.jpg"} />
+          <canvas ref={original} width={1280} height={720} /></> :
+          <img alt="" src={preview + "tahoe-original.jpg"} fetchPriority="high" />}
       </div>
-      <section id="motion" className={styles.showcase} aria-labelledby="motion-heading">
-        <div className={styles.week} id="scenes">
-          <div className={styles.movieIntro}>
-            <h2 id="motion-heading">A week on your Mac</h2>
-            <p>Pick a day to play a clip I rendered in Living Landscapes. Each clip shows a different way to use the app.</p>
-          </div>
-          <div className={styles.scene}>
-            <div aria-live="polite" aria-atomic="true">
-              <p className={styles.kicker}>{scene.day} · {scene.duration} seconds</p>
-              <h3>{scene.title}</h3>
-              <p id="scene-description">{scene.description}</p>
-            </div>
-            <div className={styles.stepper}>
-              <button type="button" aria-label="Previous day" onClick={() => select(index - 1)}><ArrowLeft size={18} aria-hidden /></button>
-              <span>{index + 1} / {week.length}</span>
-              <button type="button" aria-label="Next day" onClick={() => select(index + 1)}><ArrowRight size={18} aria-hidden /></button>
-              <PlaybackSpeed speed={speed} onSpeed={setSpeed} />
-            </div>
-          </div>
-          <div className={styles.player}>
-            {playing ? (
-              <video key={scene.id + highRate} className={styles.stage} src={highRate ? media + scene.id + "-120.mp4" : url} poster={poster}
-                controls autoPlay muted playsInline aria-label={scene.title} aria-describedby="scene-description"
-                ref={video}
-                onRateChange={event => {
-                  if (event.currentTarget.readyState > 0) setSpeed(event.currentTarget.playbackRate);
-                }}
-                onLoadedMetadata={event => {
-                  event.currentTarget.playbackRate = speed;
-                  event.currentTarget.focus({ preventScroll: true });
-                }}
-                onError={() => {
-                  if (highRate) {
-                    canPlay120.current = false;
-                    setHighRate(false);
-                  } else {
-                    setFailed(scene.id);
-                    setPlaying(false);
-                  }
-                }} />
-            ) : (
-              <a className={styles.stage} href={url} aria-label={`${failed === scene.id ? "Open" : "Play"} ${scene.title}, ${scene.duration} seconds, ${scene.timing}`}
-                aria-describedby="scene-description"
-                onClick={event => {
-                  if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || failed === scene.id) return;
-                  event.preventDefault();
-                  setHighRate(canPlay120.current);
-                  setPlaying(true);
-                }}>
-                <Image key={scene.id} src={poster} width={1280} height={800} alt={scene.alt} />
-                <span><Play size={14} fill="currentColor" aria-hidden /> {failed === scene.id ? "Open video" : "Play"} · {scene.duration}s</span>
-                <span className={styles.timing}>{scene.timing}</span>
-              </a>
-            )}
-            <div className={styles.days} role="group" aria-label="Choose a day">
-              {week.map((item, i) => (
-                <button key={item.id} type="button" onClick={() => select(i)} aria-pressed={index === i}
-                  aria-label={`${item.day}, ${item.title}`}>
-                  <Image src={media + item.id + "-small.jpg"} width={240} height={150} alt="" />
-                  {item.day.slice(0, 3)}
-                </button>
-              ))}
-            </div>
-            <noscript><ul className={styles.plainLinks}>
-              {week.slice(1).map(item => <li key={item.id}><a href={media + item.id + ".mp4"}>{item.day} · {item.title}</a></li>)}
-            </ul></noscript>
-          </div>
-        </div>
-        <details id="technical" className={styles.process}>
-          <summary>How does a photograph cast a moving shadow?</summary>
-          <p>For the Namib dunes, I used SegFormer to separate sky from sand and Depth Anything V2 to estimate the shape of the land. For each point on the dune, I calculated how high the sun needs to rise above the surrounding sand in twelve directions. A Metal shader uses those maps to draw the shadow as the sun moves.</p>
-          <div className={styles.steps}>
-            {stages.map(([image, name, text, alt], index) => (
-              <figure key={image}>
-                <Image src={landscapePage + image} width={640} height={400} alt={alt} loading="lazy" />
-                <figcaption><strong>{index + 1}. {name}</strong>{text}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </details>
-        <details className={styles.credits}>
-          <summary>Photography and film credits</summary>
-          <p>I cropped and relit these scenes in Living Landscapes using London daylight on 21 June. The AlphaX logo appears separately in the examples.</p>
-          <ul>
-            <li><a href="https://commons.wikimedia.org/wiki/File:Tuscan_sunrise_-_Flickr_-_Salvatore_Gerace.jpg">Tuscan sunrise</a> by Salvatore Gerace (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>).</li>
-            <li><a href="https://commons.wikimedia.org/wiki/File:View_on_Landmannalaugar_area_from_Laugavegur_2012_panoramic_2.jpg">Landmannalaugar</a> by Borvan53. The original and the relit photograph are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
-            <li><a href="https://unsplash.com/photos/2GeemxzkzY8">Pyrenees</a> by Damien Dufour (<a href={app.photoLicenseUrl}>Unsplash License</a>).</li>
-            <li><a href="https://commons.wikimedia.org/wiki/File:Isle_of_Skye_-_Neist_Point_Lighthouse_at_sunset_(50666980882).jpg">Neist Point</a> by Sanshiro Kubota (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>).</li>
-            <li><a href="https://commons.wikimedia.org/wiki/File:Acadia_National_Park,_Otter_Cliff.jpg">Otter Cliff, Acadia National Park</a> by Matthew Lambert, National Park Service (public domain).</li>
-            <li><a href="https://commons.wikimedia.org/wiki/File:Emerald_Bay,_Lake_Tahoe_01.jpg">Emerald Bay</a> by Blake Everett (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>).</li>
-            <li><DuneCredit /></li>
-          </ul>
-        </details>
-      </section>
-    </>
-  );
+      <div className={styles.layer} aria-hidden="true" style={{ clipPath: "inset(0 calc(100% - var(--split)) 0 0)" }}>
+        {film ? <><img className={styles.pair} style={{ objectPosition: "bottom" }} alt="" src={preview + "acadia-pair.jpg"} />
+          <canvas ref={result} width={1280} height={720} /></> : <img alt="" src={week + "tahoe.jpg"} fetchPriority="high" />}
+      </div>
+      <video muted playsInline loop={film} ref={video} src={src} preload="none" aria-hidden="true"
+        style={{ opacity: !film && started && !failed ? 1 : 0, clipPath: "inset(0 calc(100% - var(--split)) 0 0)" }}
+        onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)}
+        onError={() => setFailed(true)} />
+      <span className={styles.tag} hidden={split < 30}>Wallpaper</span>
+      <span className={styles.tag} hidden={split > 70}>Original</span>
+      <input className={styles.divider} type="range" min="0" max="100" value={split}
+        aria-label="Compare the wallpaper with the original" aria-valuetext={split + "% wallpaper"}
+        onChange={event => setSplit(event.target.valueAsNumber)} />
+      <span className={styles.handle} aria-hidden="true"><ChevronsLeftRight size={24} /></span>
+    </div>
+    <div className={styles.transport}>
+      {!failed ? <>
+        <button type="button" onClick={toggle} aria-label={playing ? "Pause" : film ? "Play the waves" : "Play the day"}>
+          {playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}
+          <span>{playing ? "Pause" : film ? "Play video" : "Play day"}</span>
+        </button>
+        <input type="range" aria-label={film ? "Video position" : "Time of day"} min="0" max={duration} step="any"
+          value={time} aria-valuetext={stamp} onChange={event => seek(event.target.valueAsNumber)}
+          style={{ "--progress": (100 * time / duration) + "%" } as CSSProperties} />
+        <span>{stamp}</span>
+      </> : <a href={film ? preview + "acadia-moon.mp4" : src}>Open wallpaper video</a>}
+    </div>
+    <figcaption>
+      {film ? <>I used the movement of the waves in <a href="https://npgallery.nps.gov/AssetDetail/6fc09aec-7fc2-47ed-b8cc-e1b10861dd3e">this National Park Service film</a> to shape the moon’s reflection.</>
+        : <>I imported <a href="https://commons.wikimedia.org/wiki/File:Emerald_Bay,_Lake_Tahoe_01.jpg">Blake Everett’s photo of Emerald Bay</a>. My Mac estimated the depth of the hills and trees to cast moving shadows.</>}
+    </figcaption>
+  </>;
+}
+
+export default function LandscapeShowcase() {
+  const [film, setFilm] = useState(false);
+  useEffect(() => {
+    const handleHash = () => {
+      const anchor = window.location.hash;
+      if (anchor === "#moonlight") setFilm(true);
+      if (anchor === "#installation" || anchor === "#sync") {
+        const section = document.getElementById(anchor.slice(1));
+        if (section instanceof HTMLDetailsElement) section.open = true;
+      }
+    };
+    handleHash();
+    window.addEventListener("hashchange", handleHash);
+    return () => window.removeEventListener("hashchange", handleHash);
+  }, []);
+  return <figure id="preview" className={styles.showcase}>
+    <div id="moonlight" className={styles.tools}>
+      <div role="group" aria-label="Choose a comparison">
+        <button onClick={() => setFilm(false)} aria-pressed={!film}><Photo size={16} />Photo <span>· Lake Tahoe</span></button>
+        <button onClick={() => setFilm(true)} aria-pressed={film}><Film size={16} />Video <span>· Acadia</span></button>
+      </div>
+      <span><ChevronsLeftRight size={16} /> Drag to compare</span>
+    </div>
+    <Comparison key={film ? "film" : "photo"} film={film} />
+    <noscript>
+      <p>Watch <a href={week + "tahoe.mp4"}>the day at Lake Tahoe</a> or <a href={preview + "acadia-pair.mp4"}>the original and moonlit Acadia film together</a>.</p>
+    </noscript>
+  </figure>;
 }

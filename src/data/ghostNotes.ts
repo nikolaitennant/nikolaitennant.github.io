@@ -1,3 +1,4 @@
+import { quotaDetails, quotaSummary } from "./quota";
 import { landscapeFacts, landscapePage, landscapePreview } from "./landscapeFacts";
 import { airbnb, alphaXResult, brownFellowship, cityStudy, dataFluency, earendil, education, experience, flowStudio, handsetStudy, personalInfo, premierLeague, programmingLanguages, publication, ragScholar, senidResearch, skillAreas } from "./portfolio";
 import { mineSites } from "./mineSites";
@@ -122,9 +123,16 @@ const flow: Note = {
   summary: "Flow Studio is Nikolai’s private, rule-based Vinyasa class-planning prototype. An instructor can lock part of a sequence and regenerate the rest.",
   details: flowStudio.description,
 };
+const quota: Note = {
+  id: "quota",
+  match: /\b(quota|(?:account )?usage (?:card|widget)|claude (?:code )?and codex|hand off a chat|chat handoffs?)\b/i,
+  reference: { href: "/projects/quota/", label: "Quota" },
+  summary: quotaSummary,
+  details: quotaDetails,
+};
 const landscapes: Note = {
   id: "living-landscapes",
-  match: /\b(living landscapes?|wallpapers?|menu[- ]bar app|mac app|metal shader|detr resnet-50|depth anything|namib dunes|a week on your mac|neist point|isle of skye|patagonian peaks|sandstone pillars|scottish loch|moonlight on (the )?(water|waves)|play a day|snow on slopes|smart loops?|watch join|loop (?:a |my )?(?:video|film)|repair wallpaper|animated photos?|recorded videos?|landmannalaugar|acadia shoreline|tahiti (?:wave|reef)|moon and stars|liquid glass|living photos?|account usage (?:card|widget)|claude and codex|hand off a chat|chat handoffs?|sparkle updates?|sample transfer|firebase library|(?:transfer|move|restore|sync)\b.{0,45}\b(?:new mac|second mac|another mac|photos? and logos?))\b/i,
+  match: /\b(living landscapes?|wallpapers?|menu[- ]bar app|mac app|metal shader|detr resnet-50|depth anything|namib dunes|a week on (?:your mac|my desktop)|neist point|isle of skye|patagonian peaks|sandstone pillars|scottish loch|moonlight on (the )?(water|waves)|play a day|snow on slopes|smart loops?|watch join|loop (?:a |my )?(?:video|film)|repair wallpaper|animated photos?|recorded videos?|landmannalaugar|acadia shoreline|tahiti (?:wave|reef)|moon and stars|living photos?|sparkle updates?|sample transfer|firebase library|(?:transfer|move|restore|sync)\b.{0,45}\b(?:new mac|second mac|another mac|photos? and logos?))\b/i,
   reference: { href: landscapePage, label: "Living Landscapes for Mac and Windows" },
   summary: "Living Landscapes is Nikolai’s wallpaper app for Mac and Windows. Each day’s landscape follows local daylight. " + landscapePreview,
   details: landscapeFacts,
@@ -213,7 +221,7 @@ const orcid: Note = {
   summary: "Nikolai Tennant’s ORCID iD is " + personalInfo.orcid.split("/").pop() + ".",
   details: "Nikolai and Ananya Pavuluri are co-first authors of the TimeFlies study. The 2024 bioRxiv preprint and 2026 Scientific Reports article are versions of the same study. " + publication.preprint + " " + publication.doi,
 };
-const namedNotes = [currentRole, tescoMobile, pastRoles, research, alzheimers, benchmark, scholarProfile, orcid, rag, senid, experiments, cities, pricing, simulation, flow, landscapes, atlas, ghost];
+const namedNotes = [currentRole, tescoMobile, pastRoles, research, alzheimers, benchmark, scholarProfile, orcid, rag, senid, experiments, cities, pricing, simulation, flow, quota, landscapes, atlas, ghost];
 export const portfolioNotes = [...namedNotes, about, background, methods, toolkit, career, cv, contact];
 
 const commonWords = new Set("the and with how who what which where when why his him her you your for can could would should tell take please show find from about that this work project projects portfolio nikolai tennant".split(" "));
@@ -242,7 +250,7 @@ function explicitNotes(question: string): Note[] {
   if (/\bresearch(?: projects?)?\b/i.test(question)) return [research, senid];
   if (/\b(papers?|publications?|co-first|f1)\b/i.test(question)) return [research];
   if (/\b(projects?|side project)\b/i.test(question)) {
-    const projects = [rag, landscapes, simulation, flow, experiments, pricing, cities];
+    const projects = [rag, landscapes, quota, simulation, flow, experiments, pricing, cities];
     const specificProject = searchNotes(question).filter(note => projects.includes(note));
     return specificProject.length ? specificProject : projects;
   }

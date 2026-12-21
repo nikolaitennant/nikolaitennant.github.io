@@ -39,7 +39,7 @@ async function check(name, origin) {
       assert.doesNotMatch(await root.innerText(), /Claude|Codex|usage widget/i);
       assert.equal(await root.locator('#motion a[href$=".mp4"]').count(), 7);
       assert.equal(videos.length, 0, "comparison must not fetch video on load");
-      assert(await root.locator('img[src$="tahoe-original.jpg"]').evaluate(el => el.naturalWidth === 1600));
+      assert(await root.locator('img[src$="winter-original.jpg"]').evaluate(el => el.naturalWidth === 1600));
       if (js) {
         const slider = root.getByRole("slider", { name: /Compare/ });
         await slider.press("Home");
@@ -101,25 +101,52 @@ async function check(name, origin) {
       assert.match(await page.locator("article").innerText(), /Sign-in is optional/i);
       await page.waitForLoadState("networkidle");
       const beforePreview = videos.length;
+      if (width === 820) await page.emulateMedia({ reducedMotion: "no-preference" });
       await page.goto(origin + "/projects/#living-landscapes");
       const order = ["rag-scholar", "living-landscapes", "quota", "premier-league", "airbnb", "earendil", "flow-studio"];
       assert.deepEqual(await page.locator("#projects > article").evaluateAll(items => items.map(item => item.id)), order);
       assert.deepEqual(await page.locator(".project-index a").evaluateAll(items => items.map(item => item.hash.slice(1))), order);
       const project = page.locator("#living-landscapes");
       await project.scrollIntoViewIfNeeded();
+      const checkRow = async selector => {
+        const rects = await project.locator(selector).evaluateAll(items => items.map(el => el.getBoundingClientRect().toJSON()));
+        assert.equal(rects.length, 2, selector);
+        const [a,b] = rects;
+        assert(a.width > 0 && a.right < b.left && Math.abs(a.y-b.y) < 1 && Math.abs(a.height-b.height) < 1, selector + " should line up");
+      };
+      if (release?.windows) {
+        await checkRow(".landscape-downloads .hero-primary");
+        assert(await project.locator(".landscape-downloads a > span").evaluateAll(labels => labels.length === 2 && labels.every(label => {
+          const style = getComputedStyle(label);
+          return label.offsetHeight < 1.9 * parseFloat(style.fontSize) && label.scrollWidth <= label.clientWidth + 1;
+        })), "Each download label should fit on one line");
+      }
+      await checkRow(".day-slider-stage");
+      assert.equal(await project.locator("video").count(), 0);
+      assert.equal(await project.locator(".landscape-source img").getAttribute("src"), "/projects/living-landscapes/preview/clock/original-23.jpg");
       if (js) {
         const choose = name => project.getByRole("button", { name, exact: true }).click();
         const clock = project.getByRole("slider", { name: "Time of day" });
         await project.locator("canvas").waitFor({ state: "visible" });
         assert.equal(videos.length, beforePreview, "Reduced motion should load only the still");
-        assert.deepEqual(await project.locator(".landscape-step strong").allTextContents(), ["Original video", "What I did"]);
-        assert.equal(await project.locator(".landscape-source video").getAttribute("src"), "/projects/living-landscapes/preview/clock/canyon-120-avc.mp4");
+        assert.deepEqual(await project.locator(".landscape-step strong").allTextContents(), ["Original frame", "What I did"]);
+        if (width === 820) {
+          await choose("Play video");
+          await page.waitForFunction(() => [...document.querySelectorAll("#living-landscapes video")].every(v => !v.paused && v.currentTime > .2));
+          assert.match(await project.locator(".landscape-stage video").getAttribute("src"), /-lit-avc\.mp4$/);
+          await choose("Pause video");
+          await choose("Animated photo");
+          await project.locator("canvas").waitFor({ state: "visible" });
+        }
         const multiplier = project.getByRole("combobox", { name: "Playback speed" });
         await multiplier.selectOption("0.5");
         await clock.press("End");
         assert.equal(await clock.getAttribute("aria-valuetext"), "23:59");
+        await choose("Play video");
+        await checkRow(".day-slider-stage");
+        assert.deepEqual(await project.locator(".landscape-step strong").allTextContents(), ["Original video", "What I did"]);
+        assert.equal(await project.locator(".landscape-source video").getAttribute("src"), "/projects/living-landscapes/preview/clock/canyon-120-avc.mp4");
         if (width === 1380 || width === 390) {
-          await choose("Play video");
           await page.waitForFunction(() => document.querySelector("#living-landscapes .landscape-stage video").currentTime > 0.25);
           assert.equal(await project.locator(".landscape-stage video").evaluate(v => v.playbackRate), 0.5);
           await page.waitForFunction(() => {
@@ -151,6 +178,7 @@ async function check(name, origin) {
         await choose("Pyrenees");
         assert.match(await project.locator(".landscape-source img").getAttribute("src"), /original-93.jpg$/);
         assert.equal(await multiplier.inputValue(), "0.25");
+        await checkRow(".day-slider-stage");
         await page.waitForFunction(() => {
           const images = [...document.querySelectorAll("#living-landscapes .day-slider .day-slider-stage img")];
           return images.length === 12 && images.every(img => img.src.includes("/week/forest/") && img.naturalWidth === 960);

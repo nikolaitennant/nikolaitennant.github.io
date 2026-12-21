@@ -28,7 +28,7 @@ export const landscapeAvailability = landscapeRelease
 export const landscapeEditions = "Everyone gets the same app and updater. Anyone can import their own logo. Verified company accounts load private artwork and collections.";
 export const landscapeUpdates = "Sparkle checks at launch, after your Mac wakes and every 30 minutes. Windows uses the same signed feed. You choose when to install.";
 export const landscapePreview = [
-  "On Projects, recorded previews play a Metal export. Holding an hour uses simpler browser lighting so the film keeps moving. For Tahoe, light areas of the depth map are near. Twelve angles record which directions are blocked. The Mac shader uses the solar position to shade the hills.",
+  "On Projects, recorded previews play a Metal export. Holding an hour uses simpler browser lighting so the film keeps moving. For Winter lake, light areas of the depth map are near. Twelve angles record which directions are blocked. The Mac shader uses the solar position to shade the hills.",
   "Settings → Landscapes → Movement filters the current collection by water, mist, clouds or plants. It leaves the schedule alone. On Windows, use the mountains icon in the system tray to open Settings → General → Updates. Version 7.7.1 can update directly to 7.8.",
   "Menu bar → Preview opens Settings on Landscapes, or Motion for your own media. General holds Google sign-in. Check for Updates… is on the menu bar panel and under General.",
   "Selecting a scene defaults to Use for today. Save changes applies it now and the schedule resumes tomorrow. Keep this view pins the scene. Keep schedule saves other edits only. Display pins override the schedule.",
@@ -51,6 +51,6 @@ export const landscapeFacts = [
   "109 views, 89 with footage. No account required.",
   "DETR ResNet-50 maps sky, water and plants. Depth Anything V2 estimates terrain. Mac uses Swift and Metal. Windows uses WebView2 and WebGL.",
   landscapeUpdates,
-  "Projects shows the original above What I did for Painted Canyon, Redwood River, Isle of Skye and the Pyrenees slider. Compare an original Lake Tahoe photo with moving shadows, or an Acadia film with moonlight on the waves. Drag to reveal the source. The divider follows the clock when you scrub. How I built it shows the depth map.",
+  "Projects opens on Animated photo. Original left, result right. Play video starts both views for Painted Canyon, Redwood River and Skye. Pyrenees is a photo. Compare the original Winter lake still with moving light and ripples or the Acadia film with moonlight. The divider follows the clock. How I built it shows the depth map.",
   "A week on my desktop, seven clips (20–24s). Mon Tuscany, Tue Iceland sunset, Wed Pyrenees, Thu centred AlphaX logo and water reflection at Neist Point on Skye, Fri Acadia cliffs, Sat imported Lake Tahoe JPEG with depth, Sun moonlit Namib.",
 ].join(" ");

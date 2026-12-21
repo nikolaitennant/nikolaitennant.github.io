@@ -46,26 +46,31 @@ export default function Projects() {
       </article>
 
       <article data-pip-view="living-landscapes" id="living-landscapes" aria-labelledby="landscapes-heading" className="football-project landscapes-project">
-        <div>
-          <p className="work-credit">Mac and Windows · Live wallpaper</p>
-          <h2 id="landscapes-heading">{livingLandscapes.title}</h2>
-          <p className="work-description">{livingLandscapes.origin}</p>
-          <p className="work-description">{livingLandscapes.preview}</p>
-          <Link className="work-link" href={landscapePage + "#process"}>How I built it <ArrowRight size={16} aria-hidden="true" /></Link>
-          <div className="hero-actions">
+        <div className="landscape-intro">
+          <div>
+            <p className="work-credit">Live wallpaper for Mac and Windows{landscapeRelease && ` · Free · v${landscapeRelease.version}`}</p>
+            <h2 id="landscapes-heading">{livingLandscapes.title}</h2>
+            <p className="work-description">{livingLandscapes.origin} {livingLandscapes.preview}</p>
+          </div>
+          <div className="landscape-actions">
             {landscapeRelease && (
-              <a className="hero-primary" href={landscapeRelease.url}>
-                <Download size={16} aria-hidden="true" /> Download for Mac · {landscapeRelease.version}
-              </a>
+              <div className="landscape-downloads">
+                <a className="hero-primary" href={landscapeRelease.url} aria-label="Download for Mac">
+                  <Download size={16} aria-hidden="true" /><span>Download <span className="download-for">for </span>Mac</span>
+                </a>
+                {landscapeRelease.windows && (
+                  <a className="hero-primary" href={landscapeRelease.windows.url} aria-label="Download for Windows">
+                    <Download size={16} aria-hidden="true" /><span>Download <span className="download-for">for </span>Windows</span>
+                  </a>
+                )}
+              </div>
             )}
-            {landscapeRelease?.windows && (
-              <a className="hero-secondary" href={landscapeRelease.windows.url}>
-                <Download size={16} aria-hidden="true" /> Windows
-              </a>
-            )}
-            <Link className="work-link" href={landscapePage} aria-describedby="landscapes-heading">
-              Compare the originals <ArrowRight size={16} aria-hidden="true" />
-            </Link>
+            <div className="landscape-links">
+              <Link className="work-link" href={landscapePage + "#process"}>How I built it <ArrowRight size={16} aria-hidden="true" /></Link>
+              <Link className="work-link" href={landscapePage} aria-describedby="landscapes-heading">
+                More comparisons <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
         <LandscapePreview />

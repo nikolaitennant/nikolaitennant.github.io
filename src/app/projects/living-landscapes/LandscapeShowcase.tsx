@@ -6,7 +6,6 @@ import { landscapePage } from "@/data/landscapeFacts";
 import styles from "./landscapes.module.css";
 
 const preview = landscapePage + "preview/";
-const week = landscapePage + "week/";
 const filmDuration = 86 / 24;
 const clock = (seconds: number) => {
   const minutes = Math.round(300 + seconds * (1005 / 24));
@@ -20,13 +19,13 @@ function Comparison({ film }: { film: boolean }) {
   const original = useRef<HTMLCanvasElement>(null);
   const result = useRef<HTMLCanvasElement>(null);
   const [split, setSplit] = useState(54);
-  const [time, setTime] = useState(film ? 0 : 22);
+  const [time, setTime] = useState(film ? 0 : 22.5);
   const [started, setStarted] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
   const duration = film ? filmDuration : 24;
   const stamp = film ? time.toFixed(1) + " s" : clock(time);
-  const src = film ? preview + "acadia-pair.mp4" : week + "tahoe.mp4";
+  const src = film ? preview + "acadia-pair.mp4" : preview + "winter-lake.mp4";
 
   useEffect(() => {
     const el = video.current!;
@@ -90,11 +89,11 @@ function Comparison({ film }: { film: boolean }) {
       <div className={styles.layer} aria-hidden="true">
         {film ? <><img className={styles.pair} alt="" src={preview + "acadia-pair.jpg"} />
           <canvas ref={original} width={1280} height={720} /></> :
-          <img alt="" src={preview + "tahoe-original.jpg"} fetchPriority="high" />}
+          <img alt="" src={preview + "winter-original.jpg"} fetchPriority="high" />}
       </div>
       <div className={styles.layer} aria-hidden="true" style={{ clipPath: "inset(0 calc(100% - var(--split)) 0 0)" }}>
         {film ? <><img className={styles.pair} style={{ objectPosition: "bottom" }} alt="" src={preview + "acadia-pair.jpg"} />
-          <canvas ref={result} width={1280} height={720} /></> : <img alt="" src={week + "tahoe.jpg"} fetchPriority="high" />}
+          <canvas ref={result} width={1280} height={720} /></> : <img alt="" src={preview + "winter-lake.jpg"} fetchPriority="high" />}
       </div>
       <video muted playsInline loop={film} ref={video} src={src} preload="none" aria-hidden="true"
         style={{ opacity: !film && started && !failed ? 1 : 0, clipPath: "inset(0 calc(100% - var(--split)) 0 0)" }}
@@ -124,7 +123,7 @@ function Comparison({ film }: { film: boolean }) {
     </div>
     <figcaption>
       {film ? <>I used the movement of the waves in <a href="https://npgallery.nps.gov/AssetDetail/6fc09aec-7fc2-47ed-b8cc-e1b10861dd3e">this National Park Service film</a> to shape the moon’s reflection.</>
-        : <>I imported <a href="https://commons.wikimedia.org/wiki/File:Emerald_Bay,_Lake_Tahoe_01.jpg">Blake Everett’s photo of Emerald Bay</a>. My Mac estimated the depth of the hills and trees to cast moving shadows.</>}
+        : <>I started with one still image of an alpine lake. I moved the light across the snow and added ripples to the reflection. Drag the clock to see both change.</>}
     </figcaption>
   </>;
 }
@@ -144,17 +143,17 @@ export default function LandscapeShowcase() {
     window.addEventListener("hashchange", handleHash);
     return () => window.removeEventListener("hashchange", handleHash);
   }, []);
-  return <figure id="preview" aria-label={film ? "Daylight and moonlight on the same waves in Acadia" : "Original photograph and changing light on Lake Tahoe"} className={styles.showcase}>
+  return <figure id="preview" aria-label={film ? "Daylight and moonlight on the same waves in Acadia" : "Original photograph and changing light on an alpine lake in winter"} className={styles.showcase}>
     <div id="moonlight" className={styles.tools}>
       <div role="group" aria-label="Choose a comparison">
-        <button onClick={() => setFilm(false)} aria-pressed={!film}><Photo size={16} />Photo <span>· Lake Tahoe</span></button>
+        <button onClick={() => setFilm(false)} aria-pressed={!film}><Photo size={16} />Photo <span>· Winter lake</span></button>
         <button onClick={() => setFilm(true)} aria-pressed={film}><Film size={16} />Video <span>· Acadia</span></button>
       </div>
       <span><ChevronsLeftRight size={16} /> Drag to compare</span>
     </div>
     <Comparison key={film ? "film" : "photo"} film={film} />
     <noscript>
-      <p>Watch <a href={week + "tahoe.mp4"}>the day at Lake Tahoe</a> or <a href={preview + "acadia-pair.mp4"}>the original and moonlit Acadia film together</a>.</p>
+      <p>Watch <a href={preview + "winter-lake.mp4"}>the day at the alpine lake</a> or <a href={preview + "acadia-pair.mp4"}>the original and moonlit Acadia film together</a>.</p>
     </noscript>
   </figure>;
 }

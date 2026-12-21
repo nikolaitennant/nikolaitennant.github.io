@@ -1605,31 +1605,51 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
 }
 .football-project { display: grid; gap: 1.5rem clamp(2rem, 6vw, 6rem); align-items: center; margin-top: clamp(2.1rem, 5vw, 4rem); border-top: 1px solid hsl(var(--border)); padding-top: clamp(1.6rem, 4vw, 3rem); scroll-margin-top: 7rem; }
 .football-project figure { width: min(100%, 21rem); }
-.landscapes-project figure { width: 100%; min-width: 0; max-width: 34rem; }
-.landscape-tabs { display: flex; gap: .15rem; margin-bottom: .65rem; padding: .2rem; border-radius: .7rem; background: hsl(var(--foreground) / .055); }
-.landscape-tabs button { flex: auto; display: flex; justify-content: center; align-items: center; gap: .4rem; min-height: 2.3rem; padding: 0 .2rem; border-radius: .53rem; font-size: clamp(.74rem, 3.2vw, .86rem); font-weight: 550; color: hsl(var(--muted-foreground)); }
+.football-project.landscapes-project { grid-template-columns: minmax(0,1fr); }
+.landscape-intro { display: grid; align-items: center; gap: 1rem 2rem; }
+@media(min-width: 960px) { .landscape-intro { grid-template-columns: minmax(0,1fr) 26rem; } }
+.landscape-actions { width: 100%; max-width: 26rem; }
+.landscape-downloads { display: grid; grid-template-columns: repeat(auto-fit, minmax(45%,1fr)); gap: .6rem; }
+.landscape-downloads .hero-primary { justify-content: center; text-align: center; padding: .65rem .6rem; }
+.landscape-downloads svg { flex: none; }
+.landscape-links { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 0 .6rem; padding-top: .25rem; }
+@media(max-width: 485px) {
+  .landscape-downloads .hero-primary { font-size: clamp(.73rem,3.2vw,.87rem); gap: .3rem; padding-inline: .25rem; }
+  .landscape-downloads .download-for { display: none; }
+  .landscape-intro .work-credit { font-size: .74rem; }
+  .landscape-links .work-link { font-size: .8rem; }
+}
+@media(max-width: 365px) {
+  .landscape-downloads svg { display: none; }
+  .landscapes-project .day-slider-controls { gap: .35rem; }
+  .landscapes-project .day-slider-controls input { min-width: 3.5rem; }
+  .landscapes-project .day-slider-controls output { font-size: .75rem; }
+}
+.landscapes-project figure { width: 100%; min-width: 0; display: grid; grid-template-columns: minmax(0,1fr) clamp(1.65rem,4vw,3rem) minmax(0,1fr); }
+.landscape-toolbar, .landscapes-project .day-slider-controls, .landscapes-project figcaption { grid-column: 1 / -1; }
+.landscape-toolbar { display: flex; gap: .6rem 1.35rem; flex-wrap: wrap; }
+.landscape-tabs { display: flex; flex: 1 1 29rem; gap: .15rem; padding: .2rem; border-radius: .7rem; background: hsl(var(--foreground) / .055); }
+.landscape-tabs button { flex: auto; display: flex; justify-content: center; align-items: center; gap: .4rem; min-height: 2.4rem; padding: 0 .2rem; border-radius: .53rem; font-size: clamp(.74rem, 3.2vw, .86rem); font-weight: 550; color: hsl(var(--muted-foreground)); }
 .landscape-tabs button:hover { color: hsl(var(--foreground)); }
 .landscape-tabs button[aria-pressed="true"] { color: hsl(var(--background)); background: hsl(var(--foreground)); }
-@media (max-width: 485px), (min-width: 700px) and (max-width: 930px) {
-  .landscape-tabs:first-child { display: grid; grid-template-columns: 1fr 1fr; }
-}
-.landscape-mode { margin: .5rem 0 0; }
-.landscapes-project { align-items: start; }
-.landscape-step { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .4rem; margin: 1.1rem 0 .5rem; }
-.landscape-step strong { font-weight: 600; font-size: 1.04rem; letter-spacing: -.02em; }
-.landscape-step span, .landscape-explanation { font-size: .84rem; color: hsl(var(--muted-foreground)); }
-.landscape-explanation { line-height: 1.55; margin: -.13rem 0 .72rem; text-wrap: pretty; }
+.landscape-mode { flex: 1 1 19rem; }
+.landscape-mode button { flex: 1; color: hsl(var(--foreground)); }
+.landscape-tabs button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+@media(max-width: 520px) { .landscape-tabs:first-child { display: grid; grid-template-columns: 1fr 1fr; } }
+.landscape-step { grid-column: 1; display: flex; align-items: baseline; justify-content: space-between; gap: .4rem; margin: 1.1rem 0 .5rem; }
+.landscape-step + .landscape-step { grid-column: 3; }
+.landscape-step strong { font-weight: 600; font-size: clamp(.84rem, 3.4vw, 1.05rem); letter-spacing: -.02em; }
+.landscape-step span { font-size: .82rem; color: hsl(var(--muted-foreground)); }
+@media(max-width: 640px) { .landscape-step span { display: none; } }
+.landscape-explanation { display: block; font-size: .95rem; color: hsl(var(--foreground)); margin-bottom: .25rem; line-height: 1.5; text-wrap: pretty; }
+.landscape-arrow { display: grid; place-items: center; }
+.landscape-arrow svg { width: clamp(1.1rem,2.25vw,1.55rem); height: auto; }
+.landscapes-project .day-slider { display: contents; }
 .landscape-source video, .landscape-source img { width: 100%; height: 100%; object-fit: cover; }
-@media(min-width: 768px) { .landscapes-project > div:first-child { position: sticky; top: 7rem; } }
-.landscape-mode button { flex: 1; }
 .landscape-stage video { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .landscape-stage canvas, .landscape-poster { width: 100%; height: 100%; position: absolute; inset: 0; background-size: cover; }
-.landscape-pause { position: absolute; right: .65rem; bottom: .65rem; height: 2.15rem; width: 2.15rem; display: grid; place-items: center; border: 1px solid #ffffff70; color: white; border-radius: 50%; background: #09142299; backdrop-filter: blur(8px); }
-.landscape-replay { display: flex; gap: .4rem; padding: 0 .85rem; width: auto; font-size: .8rem; border-radius: 1.2rem; }
+.landscapes-project .day-slider-controls { margin-top: .9rem; }
 .landscape-stage + .day-slider-controls output { min-width: auto; }
-.landscape-tabs button:focus-visible, .landscape-pause:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
-@media(max-width: 370px) { .landscape-tabs svg { display: none; } }
-.landscapes-project .hero-actions { column-gap: 0.75rem; }
 .day-slider-stage { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 0.45rem; background: #0b0e14; }
 .day-slider-stage img { object-fit: cover; }
 .day-slider-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; margin-top: 0.65rem; }
@@ -1653,7 +1673,6 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
   .brown-layout { grid-template-columns: 0.8fr 1.2fr; }
   .contact-page { grid-template-columns: 1.1fr 0.85fr; }
   .football-project { grid-template-columns: minmax(0, 1fr) minmax(12rem, 0.65fr); }
-  .football-project.landscapes-project { grid-template-columns: minmax(0, 0.9fr) minmax(16rem, 1fr); }
   .scholar-project { grid-template-areas: "intro screens" "method screens"; grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.85fr); grid-template-rows: auto 1fr; }
   .scholar-intro { padding-top: 2.75rem; }
   .city-project { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }

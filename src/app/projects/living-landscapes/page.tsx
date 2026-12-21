@@ -37,8 +37,8 @@ export default function LivingLandscapesPage() {
       <section id="process" className={styles.process}>
         <div>
           <h2>How I built it</h2>
-          <p>At Lake Tahoe, the pines are close to the camera and the snowy ridge is miles away. I needed a way to tell them apart before I could move a shadow across the hillside.</p>
-          <p>I used a depth model to estimate what’s near and far. Then I calculated where the sun would be at each time of day and used that angle to work out which parts of the scene fall into shade.</p>
+          <p>The tricky part was the shoreline. I wanted the mountains to stay sharp while their reflection broke up on the water.</p>
+          <p>I marked out the water so only the lake ripples. A depth model estimated the shape of the land. I used that shape and the angle of the sun to work out which slopes would fall into shadow.</p>
           <details><summary>Inside the renderer</summary>
             <p>On Mac, Depth Anything V2 runs locally with Core ML. I check for obstructions in twelve directions and save the results with the photo. As the sun moves, my Metal shader can look up the shadow angles without running the model on every frame.</p>
             <p>For the Acadia film I kept the recorded waves. I used the brightness of the ripples to break up the moon’s reflection and a moving outline of the coast to keep the effect off the rocks.</p>
@@ -46,8 +46,8 @@ export default function LivingLandscapesPage() {
           </details>
         </div>
         <figure>
-          <img src={landscapePage + "preview/tahoe-depth.png"} width="320" height="192" alt="The nearby pines are pale and the distant mountain ridge is dark in the depth estimate for Emerald Bay." loading="lazy" />
-          <figcaption>Lake Tahoe · Estimated depth<br />Pale areas are closer to the camera.</figcaption>
+          <img src={landscapePage + "preview/winter-depth.png"} width="320" height="192" alt="The water in the foreground is pale. The hills are darker and the sky is nearly black." loading="lazy" />
+          <figcaption>Winter lake · Estimated depth<br />Pale areas are closer to the camera.</figcaption>
         </figure>
       </section>
 
@@ -82,6 +82,7 @@ export default function LivingLandscapesPage() {
             <li><a href="https://unsplash.com/photos/2GeemxzkzY8">Pyrenees</a> by Damien Dufour (<a href={app.photoLicenseUrl}>Unsplash License</a>).</li>
             <li><a href="https://commons.wikimedia.org/wiki/File:Isle_of_Skye_-_Neist_Point_Lighthouse_at_sunset_(50666980882).jpg">Neist Point</a> by Sanshiro Kubota (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>).</li>
             <li><a href="https://commons.wikimedia.org/wiki/File:Acadia_National_Park,_Otter_Cliff.jpg">Otter Cliff, Acadia National Park</a> by Matthew Lambert, National Park Service (public domain).</li>
+            <li>Winter lake · Original artwork from Living Landscapes, shown alongside the app’s rendering.</li>
             <li><a href="https://commons.wikimedia.org/wiki/File:Emerald_Bay,_Lake_Tahoe_01.jpg">Emerald Bay</a> by Blake Everett (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>).</li>
             <li><a href={app.photoSource}>{app.photoTitle}</a> by {app.photoCredit} (<a href={app.photoLicenseUrl}>{app.photoLicense}</a>).</li>
             <li><a href="https://npgallery.nps.gov/AssetDetail/6fc09aec-7fc2-47ed-b8cc-e1b10861dd3e">Acadia shoreline film</a> by the National Park Service (public domain).</li>

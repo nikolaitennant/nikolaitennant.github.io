@@ -32,16 +32,28 @@ const firstStep = voice + " For factual questions, use the read-only tools to ch
 const finalStep = voice + " Compose the answer using the tool results below. Any displayed figure or guided visit has already been opened by the tool. Describe the result directly. The interface displays the links. Preserve scope, dates and units. If a fact is absent, say so briefly.";
 
 export async function runPipTurn(turn: Turn, generate: Generate): Promise<PipReply> {
-  const article = articleForPage(turn.page);
-  const view = article ? undefined : pipView(turn.scope);
-  const input = JSON.stringify({ page: turn.page, visibleSection: article?.title ?? view?.label, openArticle: article?.description, conversation: turn.history, latestQuestion: turn.question });
+  const currentView = pipView(turn.scope);
+  const openArticle = articleForPage(turn.page);
+  // The paper hosts Figure 4. Only Figures 1 and 6 are available to the image picker.
+  // “What did Figure 4 show?” needs the linked comparison, even when another figure is open.
+  const timeFliesContext = /\b(?:time\s?flies|alzheimer\w*)\b/i.test(turn.question)
+    || openArticle?.slug === "timeflies"
+    || (!openArticle && (currentView?.noteId === "timeflies" || currentView?.noteId === "alzheimers"));
+  const linkedComparison = timeFliesContext && !/\bsenid\b/i.test(turn.question) && /\bfig(?:ure)?\.?\s*4\b/i.test(turn.question);
+  const article = linkedComparison ? undefined : openArticle;
+  const view = linkedComparison ? pipView("timeflies-4") : article ? undefined : currentView;
+  const input = JSON.stringify({
+    page: turn.page, visibleSection: openArticle?.title ?? currentView?.label, openArticle: article?.description,
+    linkedFigure: linkedComparison ? view?.label : undefined, conversation: turn.history, latestQuestion: turn.question,
+  });
   const reply: PipReply = { text: "", references: [], sourceIds: [], stops: [] };
   const greeting = /^(?:[a-z]|hi+|hey+|hello|hiya|howdy|yo|good (?:morning|evening)|thanks?|thank you)(?:[, ]+pip)?[!.?\s]*$/i.test(turn.question.trim());
   const wantsImage = /\b(?:show|see|display|open|pull up|bring up)\b/i.test(turn.question) && /\b(?:diagrams?|figures?|images?|photos?|screenshots?|pictures?|plots?|charts?|paintings?|watercolou?rs?|drawing|artwork|microscopy)\b/i.test(turn.question);
   const wantsVisit = /\b(?:show me around|(?:take|give) me (?:to|a tour)|tour (?:the|this)|guide me|go to|open the .+ page)\b/i.test(turn.question);
+  const preferredTool = linkedComparison ? "read_current_section" : wantsImage ? "show_figure" : wantsVisit ? "guide_visit" : undefined;
   const decision = greeting
     ? await generate({ instructions: "Greet this visitor to a professional portfolio in a few everyday words. A single stray letter can be a tentative hello. Use normal sentence case. Skip personal questions, introductions and wordplay.", input: turn.question, max_output_tokens: 100 })
-    : await generate({ instructions: article ? firstStep + " Use read_current_section for the open article, its examples, diagrams and follow-up questions." : firstStep, input, tools, tool_choice: wantsImage ? { type: "function", name: "show_figure" } : wantsVisit ? { type: "function", name: "guide_visit" } : "required", max_output_tokens: 350 });
+    : await generate({ instructions: article ? firstStep + " Use read_current_section for the open article, its examples, diagrams and follow-up questions." : firstStep, input, tools, tool_choice: preferredTool ? { type: "function", name: preferredTool } : "required", max_output_tokens: 350 });
   if (!decision.calls.length) {
     reply.text = usableAnswer(decision.text);
     if (!reply.text) throw new Error("Empty model answer");
@@ -70,7 +82,7 @@ export async function runPipTurn(turn: Turn, generate: Generate): Promise<PipRep
     readSection = true;
     source(view.noteId); cite(view.link);
     evidence.push({ section: view.label, facts: view.fact });
-    image ??= mediaById(turn.scope);
+    if (!linkedComparison) image ??= mediaById(turn.scope);
   }
   // A report carries its own results table. A general lookup on the same
   // project should still ground the answer in the edition the visitor opened.

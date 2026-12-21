@@ -74,6 +74,10 @@ for (const site of mineSites) {
   ].join(" "), site.source, "What does that capacity measure?");
 }
 detail("timeflies-1", "timeflies", "Figure 1 · Age and gene importance", "Figure 1 shows accuracy and F1 across cell types, ranks influential genes, and shows gene-set enrichment and the top genes for each cell type. It connects donor-age prediction with the genes that carry that signal.", publication.link + "/figures/1", "What do the genes in this figure tell us?");
+detail("timeflies-4", "alzheimers", "TimeFlies · Figure 4", [
+  publication.alzheimersFinding,
+  "Whether the clock would predict an older or younger age group for those neurons remains an open question.",
+].join(" "), publication.link + "/figures/4");
 detail("timeflies-6", "timeflies", "Figure 6 · The TimeFlies model", "Figure 6 compares held-out F1 for five model families and diagrams the one-dimensional convolutional network. A single nucleus’s gene expression is the input and the output is one of four donor age groups.", publication.link + "/figures/6", "How does this model read one cell?");
 detail("rag-desktop", "rag-scholar", "RAG Scholar · Desktop reader", "A student in a sample museum class asks for the survey response rate. The recorded answer uses the uploaded door register and audit sheet to explain why 84 completed forms from 120 invitations gives 70%. A follow-up asks about duplicate forms. The cited quotation from page 1 of the audit sheet is highlighted beside the conversation.", "/projects/rag-scholar/desktop-citation.webp", "How did the tutor get 70% from the class documents?");
 for (const course of Object.keys(demoClasses) as DemoClass[]) {

@@ -55,7 +55,11 @@ test("Pip attributes AlphaX validation to agents", () => {
   assert.match(role.summary, /co-developed the review and delivery platform with the platform engineer/i);
   assert.doesNotMatch(role.summary + role.details, /built the asset-location system/i);
   assert.match(role.summary, /Validation agents check the results.*geospatial tools.*satellite imagery/);
-  assert.match(role.summary, /Coverage tools.*region and asset type/);
+  assert.match(role.summary, /Coverage tools.*region and asset type.*trigger further searches/);
+  const { pipView } = require(join(compiled, "src/data/pipViews.js"));
+  const roleFacts = pipView("naturealpha").fact;
+  assert.match(roleFacts, /probabilistic entity resolution.*Validation agents.*who operates each site.*still active/);
+  assert.match(roleFacts, /Coverage tools flag gaps by region and asset type and direct further searches/);
   assert.match(role.summary, /several AlphaX products for monthly delivery/);
   assert.doesNotMatch(role.summary + role.details, /built the databases/i);
   assert.doesNotMatch(role.summary + role.details, /\banalysts?\b/i);
@@ -361,6 +365,42 @@ test("Quota has independent project context, appearance options and direct downl
   }
 });
 
+test("Pip cites the published TimeFlies Figure 4 without substituting a different image", async () => {
+  for (const [question, scope] of [
+    ["What did Figure 4 of TimeFlies show and what future question does it raise?", undefined],
+    ["Show me Fig. 4", "timeflies-1"],
+    ["What did Figure 4 show?", "alzheimers"],
+  ]) {
+    const steps = [];
+    const reply = await runPipTurn({ question, scope, page: "/research/", history: [] }, async step => {
+      steps.push(step);
+      if (steps.length === 1) {
+        assert.equal(step.tool_choice.name, "read_current_section");
+        return { text: "", calls: [{ name: step.tool_choice.name, arguments: "{}" }] };
+      }
+      return { text: "Model output", calls: [] };
+    });
+    assert.deepEqual(reply.sourceIds, ["alzheimers"]);
+    assert.equal(reply.references[0].href, "https://www.nature.com/articles/s41598-026-48613-0/figures/4");
+    assert.equal(steps[1].imageId, undefined);
+    assert.equal(reply.mediaId, undefined);
+    const [evidence] = JSON.parse(steps[1].input.split("\nPublished tool results\n")[1]);
+    assert.match(evidence.facts, /differed in expression.*age-matched controls/);
+    assert.match(evidence.facts, /older or younger.*open question/);
+  }
+});
+
+test("Pip keeps other numbered figures and reports separate", async () => {
+  for (const [question, scope] of [["Show me Figure 4", "senid"], ["Show me Figure 4 of SenID", "timeflies"], ["Show me Figure 6", "timeflies-1"], ["Show me Figure 40", "timeflies"]]) {
+    const reply = await runPipTurn({ question, scope, page: "/research/", history: [] }, async step => {
+      if (!step.tools) return { text: "Model output", calls: [] };
+      assert.equal(step.tool_choice.name, "show_figure");
+      return { text: "", calls: [{ name: "show_figure", arguments: '{"id":null}' }] };
+    });
+    assert(!reply.references.some(link => link.href.endsWith("/figures/4")));
+  }
+});
+
 test("Pip leads with the requested ageing research topic", () => {
   const { notesForQuestion } = require(join(compiled, "src/data/ghostNotes.js"));
   for (const [question, topic] of [
@@ -381,6 +421,7 @@ test("Clocksmith's sample illustration stays separate from the published TimeFli
   assert.match(software.summary, /research software in development/);
   assert.match(software.summary, /Python package for building, interpreting and testing ageing clocks/);
   assert.match(software.summary, /single-cell and single-nucleus RNA sequencing/);
+  assert.match(software.summary, /optional Jupyter notebook/);
   assert.match(software.summary, /proposed clock benchmark is a separate research question/);
   assert.match(software.summary, /synthetic/);
   assert.doesNotMatch(software.summary + software.details, /\d+\s*%|F1 score/);

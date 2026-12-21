@@ -58,7 +58,7 @@ const clocksmith: Note = {
   id: "clocksmith",
   match: /\b(clock\s?smith|hold(?:ing)? out (?:a |an )?(?:whole |entire )?sample|held[- ]out samples?|whole samples?|sample split)\b/i,
   reference: { href: "/research/#clocksmith", label: "Clocksmith · Building and testing ageing clocks" },
-  summary: "Clocksmith is research software in development. Nikolai is developing " + clocksmithPurpose + ". It grew out of his work with colleagues in Brown’s Singh Lab on TimeFlies, the published fruit fly ageing clock. Data checks, training, gene interpretation and testing on new samples are central. Comparing models is one feature. The proposed clock benchmark is a separate research question. The interactive example uses synthetic nuclei and reports no model scores.",
+  summary: "Clocksmith is research software in development. Nikolai is developing " + clocksmithPurpose + ". The toolkit includes an optional Jupyter notebook. It grew out of his work with colleagues in Brown’s Singh Lab on TimeFlies, the published fruit fly ageing clock. Data checks, training, gene interpretation and testing on new samples are central. Comparing models is one feature. The proposed clock benchmark is a separate research question. The interactive example uses synthetic nuclei and reports no model scores.",
   details: "The example uses four invented samples of 12 nuclei each. Holding out three nuclei per sample means all samples appear in training and testing. Holding out sample D means training on A, B and C and testing on D. Both examples use 36 training and 12 test nuclei.",
 };
 const alzheimers: Note = {

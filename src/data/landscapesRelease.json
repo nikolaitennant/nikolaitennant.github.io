@@ -1,14 +1,14 @@
 {
   "release": {
-    "version": "7.7.1",
-    "build": 87,
+    "version": "7.8",
+    "build": 88,
     "file": "Living-Landscapes.zip",
-    "bytes": 263769198,
-    "sha256": "39f84fe4a4d4a127902b30a0d5ac2febc2d36e539e635f0fe6a9123342cef4c1",
+    "bytes": 263803339,
+    "sha256": "5c769edfdeaa15198c4539b8db771facc141fcc929d7307e4bdc81f4628a4f1d",
     "windows": {
       "file": "LivingLandscapesSetup.exe",
-      "bytes": 466493440,
-      "sha256": "94bc67e4c5d98198f7dcb5d4f22b03c4b90b4eb28dd73e28e9e9ecd46933d4af"
+      "bytes": 466493952,
+      "sha256": "a0103bc1ac8f1fc3d65d76f1fdedd8c5882ec1424c621fdc8673b18b7b5c0b8a"
     }
   }
 }

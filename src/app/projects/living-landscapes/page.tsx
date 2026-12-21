@@ -49,6 +49,7 @@ export default function LivingLandscapesPage() {
         <div>
           <p>In a <strong>recorded video</strong>, the movement comes from the camera. In the 56-second Tahiti clip, you can watch a wave curl overhead and break into foam. My Metal renderer changes the light as the footage plays.</p>
           <p>An <strong>animated photo</strong> starts with a single image. The app adds effects such as ripples, drifting snow and moving shadows. Of the 109 views, 89 also have recorded footage. Open <strong>Settings → Landscapes → Recorded videos</strong> and tick <strong>Offline videos</strong> to see which films are ready to play.</p>
+          <p>Looking for ripples or drifting mist? In <strong>Settings → Landscapes</strong>, use <strong>Movement</strong> beside the search box to find water, mist, clouds or plants that move. The filter only narrows the collection you’re browsing. Your schedule stays the same.</p>
           <p>Choose <strong>Preview</strong> in the menu bar and try Neist Point. Download the video, then choose <strong>Play a day</strong> to watch the lighthouse come on at dusk. The day takes 15 seconds. Drag the clock to linger at sunset.</p>
           <p>Click a landscape and choose <strong>Save changes</strong> to use it today. Your usual schedule resumes tomorrow. Choose <strong>Keep this view</strong> to make it permanent or <strong>Keep schedule</strong> to save only your other changes.</p>
           <details>
@@ -134,7 +135,7 @@ export default function LivingLandscapesPage() {
           </details>
           <details>
             <summary>Which account data does the app use?</summary>
-            <p>With the card on, the app uses existing Claude Code and Codex sign-ins on your Mac to request usage from the respective providers. It saves readings in your Mac’s cache. The card needs Python 3, available with Apple’s Command Line Tools.</p>
+            <p>The card uses your existing Claude Code and Codex sign-ins to request usage from each provider. It saves readings on this computer. If you delete an account folder, the card clears the account’s saved name, colour and readings. On Mac, the card needs Python 3, available with Apple’s Command Line Tools.</p>
           </details>
         </div>
       </section>
@@ -144,7 +145,8 @@ export default function LivingLandscapesPage() {
           {release && <p><strong>Version {release.version} is available now.</strong> You can also choose <strong>Check for Updates…</strong> in the menu bar panel.</p>}
           {release && <p>Choose <strong>Download for Mac</strong> above or select <strong>{release.file}</strong> under Assets on <a href={release.notes}>GitHub Releases</a>. Both links give you the same signed, Apple-notarised app.</p>}
           {release && <p>{release.file.endsWith(".zip") ? "Unzip the download, then move Living Landscapes to Applications." : "Open the disk image and drag Living Landscapes into Applications."} Open the app from Applications, then choose Living Landscapes in the menu bar.</p>}
-          {release?.windows && <p>On Windows, choose <strong>Download for Windows</strong> and run <strong>{release.windows.file}</strong>. It installs for your account without administrator rights and starts with Windows. The installer isn’t code-signed yet, so Windows may say it protected your PC: choose <strong>More info</strong>, then <strong>Run anyway</strong>. Open Settings from the mountains in the system tray. Windows copies check the same signed update feed, starting with the next release.</p>}
+          {release?.windows && <p>On Windows, choose <strong>Download for Windows</strong>. The installer has no Windows publisher signature. Check the SHA-256 value under <strong>Verify the download</strong> before running <strong>{release.windows.file}</strong>. It installs for your account without administrator rights and starts with Windows.</p>}
+          {release?.windows && <p>Already running 7.7.1 on Windows? Open the mountains icon in the system tray and choose <strong>Settings → General → Updates → Check for Updates…</strong>. Choose <strong>Update now</strong> to install the new version. The app checks the signed feed and verifies the installer before it runs.</p>}
           <p>{landscapeUpdates}</p>
           <p className={styles.notes}>Read the <Link href={landscapePage + "privacy/"}>privacy policy</Link> for details on local storage, optional account features and Google sign-in.</p>
           {release && <details><summary>How do I update an older version?</summary>

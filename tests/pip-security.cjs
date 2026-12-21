@@ -268,6 +268,7 @@ test("Pip retrieves the same Living Landscapes facts on a lookup and on the open
     const evidence = steps[1].input;
     assert(evidence.includes(landscapeFacts));
     assert.match(evidence, /109 views, 89 with footage/);
+    assert.match(evidence, /Movement filters.*water, mist, clouds or plants.*Windows.*system tray.*Updates/);
     assert.match(evidence, /Recorded videos.*Patagonian Peaks.*Get 72s video.*23 aerial glides.*38 forward shots/);
     assert.match(evidence, /Menu bar → Preview opens Settings.*Usage widget.*Check for Updates/);
     assert.match(evidence, /Play a day.*15-second shot.*Neist Point.*Patagonian Peaks flight.*Sandstone Pillars/);
@@ -286,7 +287,7 @@ test("Pip retrieves the same Living Landscapes facts on a lookup and on the open
     assert.match(evidence, /15 seconds.*five minutes.*after your Mac wakes.*30 minutes/);
     assert.match(evidence, /New accounts start separate.*reviewed excerpt.*sharing history and memory/);
     assert.doesNotMatch(evidence, /every six hours/);
-    assert.match(evidence, /SegFormer.*Depth Anything V2/);
+    assert.match(evidence, /DETR ResNet-50.*Depth Anything V2.*Metal.*WebView2 and WebGL/);
     if (landscapeRelease) assert.match(evidence, /Free download.*Private source.*No account required.*Pyrenees.*Lake Tahoe, Namib dunes and Isle of Skye day sliders.*seven clips/);
     assert.match(evidence, /Mon Tuscany.*Tue Iceland sunset.*Wed Pyrenees.*Thu centred AlphaX logo.*water reflection.*Neist Point on Skye.*Fri Acadia cliffs.*Sat imported Lake Tahoe JPEG.*Sun moonlit Namib/);
     assert.match(evidence, /Neist Point lighthouse.*Sunday.*slider.*Namib photograph/);

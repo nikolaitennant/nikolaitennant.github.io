@@ -74,5 +74,19 @@ test("the signed Living Landscapes feed agrees with the website and Pip", () => 
     assert.equal(release.windows.file, "LivingLandscapesSetup.exe");
     assert(Number.isSafeInteger(release.windows.bytes) && release.windows.bytes > 0);
     assert.match(release.windows.sha256, /^[a-f0-9]{64}$/);
+    // 7.7.1's Windows installer was added separately. Build 88 introduced the shared feed.
+    if (release.build >= 88) {
+      const entries = content.match(/<item>[\s\S]*?<\/item>/g) || [];
+      assert.equal(entries.length, 2);
+      for (const [asset, windows] of [[release, false], [release.windows, true]]) {
+        const item = entries.find(entry => entry.includes('url="' + root + "v" + release.version + "/" + asset.file + '"'));
+        assert(item, asset.file);
+        assert.equal(item.includes('sparkle:os="windows"'), windows);
+        assert(item.includes("<sparkle:version>" + release.build + "</sparkle:version>"));
+        assert(item.includes("<sparkle:shortVersionString>" + release.version + "</sparkle:shortVersionString>"));
+        assert(item.includes('length="' + asset.bytes + '"'));
+        assert.match(item, /sparkle:edSignature="[A-Za-z0-9+/]{86}=="/);
+      }
+    }
   }
 });

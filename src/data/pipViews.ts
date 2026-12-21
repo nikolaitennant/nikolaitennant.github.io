@@ -19,7 +19,7 @@ function detail(id: string, noteId: string, label: string, fact: string, href: s
 }
 
 const appDetails = landscapeFacts + " " + landscapePreview;
-detail("living-landscapes", "living-landscapes", "Living Landscapes for Mac",
+detail("living-landscapes", "living-landscapes", "Living Landscapes for Mac and Windows",
   "A wallpaper that follows the local sun and changes landscape daily. " + appDetails, landscapePage,
   "How does the light change through the day?");
 detail("landscapes-usage", "living-landscapes", "Living Landscapes · Account usage and updates",

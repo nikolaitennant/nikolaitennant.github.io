@@ -5,21 +5,34 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <title>Living Landscapes</title>
     <link>https://nikolaitennant.com/projects/living-landscapes/</link>
     <item>
-      <title>Living Landscapes 7.7.1</title>
-      <pubDate>Fri, 18 Dec 2026 15:21:11 GMT</pubDate>
-      <description sparkle:format="plain-text">Living Landscapes 7.7.1
+      <title>Living Landscapes 7.8</title>
+      <pubDate>Mon, 21 Dec 2026 02:07:57 GMT</pubDate>
+      <description sparkle:format="plain-text">Living Landscapes 7.8
 
-• New screen saver. Choose Settings → General → Add screen saver…, then pick Living Landscapes under Wallpaper → Screen Saver… in System Settings. Today's landscape keeps moving while your Mac is idle, with the same daylight as your desktop. It plays the video when your desktop does.
-• The usage card keeps your default Claude sign-in. A leftover settings file could hide it.
-• Claude readings stay current. The card now reuses the reading your open Claude Code sessions already save, and no longer gets refused by the usage service.</description>
-      <sparkle:version>87</sparkle:version>
-      <sparkle:shortVersionString>7.7.1</sparkle:shortVersionString>
+• Living Landscapes now runs on Windows 10 and 11. Download LivingLandscapesSetup.exe from this release. It has the same landscapes, daylight, weather and motion as the Mac app, with your own photos, videos and logos, sync, the usage card and a Windows screen saver. It installs for your account without administrator rights. Windows copies of 7.7.1 update to this version from Settings → General → Updates.
+• Movement beside the library search shows only the views where water, mist, clouds or plants move. It works within the chosen collection and isn't saved, like search.
+• The usage card forgets the names, colours and readings of account folders you have deleted.</description>
+      <sparkle:version>88</sparkle:version>
+      <sparkle:shortVersionString>7.8</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-      <sparkle:fullReleaseNotesLink>https://github.com/nikolaitennant/living-landscapes-releases/releases/tag/v7.7.1</sparkle:fullReleaseNotesLink>
-      <enclosure url="https://github.com/nikolaitennant/living-landscapes-releases/releases/download/v7.7.1/Living-Landscapes.zip" length="263769198" type="application/octet-stream" sparkle:edSignature="hFKQ3iqsJf9CVzR2LyEbh86/5N8+E6+NpA5rVFvTgXEghTyff/nY1Y7vo1shCSJWICAQWIKGXpN0jZ1mUlV2Dw=="></enclosure>
+      <sparkle:fullReleaseNotesLink>https://github.com/nikolaitennant/living-landscapes-releases/releases/tag/v7.8</sparkle:fullReleaseNotesLink>
+      <enclosure url="https://github.com/nikolaitennant/living-landscapes-releases/releases/download/v7.8/Living-Landscapes.zip" length="263803339" type="application/octet-stream" sparkle:edSignature="wiXQjCAQ1csHkDR06urtIgzeTeOq8yT6w6eQZIZKsw8XJLBFk3iWp5YEQPkaCiaAYwVsrwrX+5zWISpCY0oCDA=="></enclosure>
+    </item>
+    <item>
+      <title>Living Landscapes 7.8</title>
+      <pubDate>Mon, 21 Dec 2026 02:07:57 GMT</pubDate>
+      <description sparkle:format="plain-text">Living Landscapes 7.8
+
+• Living Landscapes now runs on Windows 10 and 11. Download LivingLandscapesSetup.exe from this release. It has the same landscapes, daylight, weather and motion as the Mac app, with your own photos, videos and logos, sync, the usage card and a Windows screen saver. It installs for your account without administrator rights. Windows copies of 7.7.1 update to this version from Settings → General → Updates.
+• Movement beside the library search shows only the views where water, mist, clouds or plants move. It works within the chosen collection and isn't saved, like search.
+• The usage card forgets the names, colours and readings of account folders you have deleted.</description>
+      <sparkle:version>88</sparkle:version>
+      <sparkle:shortVersionString>7.8</sparkle:shortVersionString>
+      <sparkle:fullReleaseNotesLink>https://github.com/nikolaitennant/living-landscapes-releases/releases/tag/v7.8</sparkle:fullReleaseNotesLink>
+      <enclosure url="https://github.com/nikolaitennant/living-landscapes-releases/releases/download/v7.8/LivingLandscapesSetup.exe" length="466493952" type="application/octet-stream" sparkle:os="windows" sparkle:edSignature="U2iojPyALuaozwkiSrSwp1soSowb9Xl8n9YUolFPGITEJywik4HpIGTDsFqrzt5RJ06hSyoEjT2lsELFslv3Bg=="></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: wFYXPdetn5zVbOAeDWFHCDg/o5KxTOGc02an0eg8/N48S/O/+T8HsC1VupbxDZ33tbvSf3PCkfOg5Ma/DfqOBg==
-length: 1918
+edSignature: iCUIEq19WiPoTUWd3jpKs9NulynZjob02mgGA6mLPA+QPO9whYlTgwLJAQtWAED1ZrJntgkrpBVVPoBL1u7KAw==
+length: 3508
 -->

@@ -201,7 +201,7 @@ const lastLight = [
 export const livingLandscapes = {
   title: "Living Landscapes",
   origin: "I built this wallpaper app for the team at AlphaX, then realised I wanted it on my own Mac too.",
-  description: "Choose from 109 landscapes or use your own photo or film. Living Landscapes brings the changing light outside to your Mac. Free for macOS 13 and later.",
+  description: "Watch the daylight change across 109 landscapes or use your own photo or film. Free for macOS 13 and later and 64-bit Windows 10 and 11.",
   preview: "Watch a full day pass in 15 seconds, or drag the clock to hold the light at sunset as the camera moves. I wrote the Metal renderer that lights both films and still photographs. You can use your own photos and films or choose from 109 landscapes.",
   image: "/projects/living-landscapes/dunes/0500.webp",
   imageAlt: "A Namib sand dune at sunrise, its sharp crest casting a long curved shadow across orange sand",

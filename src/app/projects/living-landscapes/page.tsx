@@ -5,6 +5,7 @@ import LandscapeShowcase from "./LandscapeShowcase";
 import { livingLandscapes as app } from "@/data/portfolio";
 import { landscapeAvailability, landscapePage, landscapeRepository, landscapeRelease as release, landscapeUpdates } from "@/data/landscapeFacts";
 import { livingLandscapesImage, pageMetadata } from "@/lib/pageMetadata";
+import Process from "./Process";
 import Effects from "./Effects";
 import Week from "./Week";
 import styles from "./landscapes.module.css";
@@ -21,7 +22,7 @@ export default function LivingLandscapesPage() {
       <header className={styles.masthead}>
         <div>
           <h1>Living Landscapes</h1>
-          <p>Turn a photo or film into wallpaper that follows your local daylight.</p>
+          <p>Live wallpaper for Mac and Windows. Watch the light change across your own photos and films.</p>
         </div>
         {release ? <div className={styles.downloads}>
           <div>
@@ -34,22 +35,7 @@ export default function LivingLandscapesPage() {
 
       <LandscapeShowcase />
 
-      <section id="process" className={styles.process}>
-        <div>
-          <h2>How I built it</h2>
-          <p>The mist looks almost as bright as the sky. If I warmed every pale part of the picture at sunset, the valleys would glow too.</p>
-          <p>I made a map of the sky. On the still, one map is enough. For the flight, I used 24 maps along the camera’s path and blended them as it moved.</p>
-          <details><summary>Inside the renderer</summary>
-            <p>For a photo you import on Mac, I use Depth Anything V2 to estimate the terrain locally. I check for obstructions in twelve directions. As the sun moves, the Metal shader can look up the shadow angles without running the model on every frame.</p>
-            <p>For the Acadia film I kept the recorded waves. I used the brightness of the ripples to break up the moon’s reflection and a moving outline of the coast to keep the effect off the rocks.</p>
-            <p>On the <Link href="/projects/#living-landscapes">Projects page</Link>, the automatic day is a recording of the Mac renderer. Dragging the clock applies a simpler lighting effect in your browser, so the camera can keep moving while the sun stays still.</p>
-          </details>
-        </div>
-        <figure>
-          <img src={landscapePage + "preview/tea-sky.png"} width="256" height="160" alt="A pale band traces the sky above the tea gardens. The hills and the mist below it are dark." loading="lazy" />
-          <figcaption>Tea gardens · Sky mask<br />White marks the sky. Dark areas keep the colour of the hills.</figcaption>
-        </figure>
-      </section>
+      <Process />
 
       <Effects />
 
@@ -61,10 +47,10 @@ export default function LivingLandscapesPage() {
 
       <section className={styles.guide} aria-label="Help and credits">
         <details><summary>How do I use my own photos and videos?</summary>
-          <p>On Mac, import a photo and choose the motion you want. On macOS 14 or later the app can estimate depth locally. For a film, trim your clip and choose <strong>Edit loop → Preview loop</strong>. Smart Loop looks for a smooth join and saves a silent copy when you set the wallpaper. Your original stays intact.</p>
+          <p>On either platform, open <strong>Landscapes → Import photo or video</strong>. For a photo, choose which areas should move. For a film, use <strong>Edit loop</strong> to trim the clip. Smart Loop looks for a smooth join. The app saves a silent copy when you set the wallpaper. Your original stays intact.</p>
         </details>
-        <details id="sync" data-pip-view="landscapes-library"><summary>Can I move my setup to another Mac?</summary>
-          <p>Yes. Sign in with Google and turn on sync for favourites, sky and motion settings. Photos and logos are optional. On the other Mac, open <strong>General → My library → Latest setup → Preview</strong>. You can use the app without an account.</p>
+        <details id="sync" data-pip-view="landscapes-library"><summary>Can I move my setup between Mac and Windows?</summary>
+          <p>Yes. Sign in with Google and turn on sync for favourites, sky and motion settings. Photos and logos are optional. On the other computer, sign in with the same account and open <strong>General → My library → Latest setup → Preview</strong>. You can use the app without an account.</p>
         </details>
         <details id="installation"><summary>Install, update and verify downloads</summary>
           {release ? <>

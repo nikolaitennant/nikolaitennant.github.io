@@ -26,16 +26,16 @@ export const landscapeAvailability = landscapeRelease
   ? `Free download v${landscapeRelease.version} from GitHub Releases. Developer ID signed Mac app, notarised by Apple.${landscapeRelease.windows ? " Windows 10 and 11." : ""} Private source.`
   : "The interactive preview is available now. The first public Mac download is still in preparation.";
 export const landscapeEditions = "Everyone gets the same app and updater. Anyone can import their own logo. Verified company accounts load private artwork and collections.";
-export const landscapeUpdates = "Sparkle checks at launch, after your Mac wakes and every 30 minutes. Windows uses the same signed feed. You choose when to install.";
+export const landscapeUpdates = "Both apps check the same feed at launch, after your computer wakes and every 30 minutes. You choose when to install.";
 export const landscapePreview = [
-  "On Projects, recorded previews play a Metal export. Holding an hour uses simpler browser lighting so the film keeps moving. A still and 24 film masks isolate the sky above the tea gardens. Kelp forest shows light fading with depth. Twelve angles record which directions are blocked. The Mac shader uses the solar position to shade the hills.",
+  "On Projects, recorded previews play a Metal export. Holding an hour uses simpler browser lighting so the film keeps moving. A still and 24 film masks isolate the sky above the tea gardens. Kelp forest shows light fading with depth. Twelve angles record which directions are blocked. Both Mac and Windows use the solar position to shade the hills.",
   "Settings → Landscapes → Movement filters the current collection by water, mist, clouds or plants. It leaves the schedule alone. On Windows, use the mountains icon in the system tray to open Settings → General → Updates. Version 7.7.1 can update directly to 7.8.",
   "Menu bar → Preview opens Settings on Landscapes, or Motion for your own media. General holds Google sign-in. Check for Updates… is on the menu bar panel and under General.",
   "Selecting a scene defaults to Use for today. Save changes applies it now and the schedule resumes tomorrow. Keep this view pins the scene. Keep schedule saves other edits only. Display pins override the schedule.",
   "Import photos and films, trim silent loops. The Tahiti wave has a 56-second Full wave option. Settings → Landscapes → Recorded videos shows offline clips. For Patagonian Peaks use Download video or Get 72s video. 23 aerial glides turn slowly. 38 forward shots hold after a minute.",
   "Use the app locally without an account. For sync, a Cloudflare Worker checks Google sign-in and mediates the private library. Firestore in London holds account records and saved settings. Firebase Storage in the eastern US holds selected images.",
   "Google requests identity and email only. No Drive access. Sync starts off. Save favourites, motion and sky settings. Photos and logos are separate choices. Up to 20 photos and 5 logos within 100 MB, 24 MB each.",
-  "On a new Mac use the same account, Settings → General → My library → Latest setup → Preview. Save or cancel. Videos, location, chats, team art and usage accounts are excluded.",
+  "On another Mac or PC use the same account, Settings → General → My library → Latest setup → Preview. Save or cancel. Videos, location, chats, team art and usage accounts are excluded.",
   "Play a day previews 24 hours in one 15-second shot on downloaded videos at least 15s long. Drag the clock to hold light. The Neist Point lighthouse lights up at dusk. Weather → Open sky has sun, moon and stars on open photos and five videos. Full Patagonian Peaks flight, Sandstone Pillars, Acadia shoreline, Scottish loch and Neist Point lighthouse. Sky tracks separately from the tower.",
   "Weather presets or city forecast. Conditions shows each view’s options. Mist, rain and falling snow track the same five full videos. Other clips use clouds. Try Animate photo. Dunes stay dry, warm views skip snow, underwater and lava keep their lighting. Snow on slopes adds seasonal snow to two Icelandic highland photos.",
   "Preview midnight on Acadia for moonlight on water. Low sun, moon and logo reflections follow recorded ripples or the photo’s simulated swell. Cloud, land, lunar phase and crop affect visibility.",
@@ -51,6 +51,6 @@ export const landscapeFacts = [
   "109 views, 89 with footage. No account required.",
   "DETR ResNet-50 maps sky, water and plants. Depth Anything V2 estimates terrain. Mac uses Swift and Metal. Windows uses WebView2 and WebGL.",
   landscapeUpdates,
-  "Projects opens on Animated photo. Original left, My wallpaper right. Drag or play the day in 8 seconds. Play video starts both views for Painted Canyon, Redwood River and Skye. Pyrenees is a photo. Compare Tea gardens as a still or video, the Kelp forest video underwater, or the Acadia film in moonlight. The divider follows the clock. See the sky mask.",
+  "Projects opens on a photo. Tap either side for Painted Canyon, Redwood River or Skye video. Pyrenees is a still. Tea gardens day in 8 seconds, Kelp forest video and Acadia film. Select a film to play. The clock sets light. The divider compares views. How I built it shows masks and depth.",
   "A week on my desktop, seven clips (20–24s). Mon Tuscany, Tue Iceland sunset, Wed Pyrenees, Thu centred AlphaX logo and water reflection at Neist Point on Skye, Fri Acadia cliffs, Sat imported Lake Tahoe JPEG with depth, Sun moonlit Namib.",
 ].join(" ");

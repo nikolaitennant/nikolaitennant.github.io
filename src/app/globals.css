@@ -1631,8 +1631,10 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
 .landscape-tabs { display: flex; flex: 1 1 29rem; gap: .15rem; padding: .2rem; border-radius: .7rem; background: hsl(var(--foreground) / .055); }
 .landscape-tabs button { flex: auto; display: flex; justify-content: center; align-items: center; gap: .4rem; min-height: 2.4rem; padding: 0 .2rem; border-radius: .53rem; font-size: clamp(.74rem, 3.2vw, .86rem); font-weight: 550; color: hsl(var(--muted-foreground)); }
 .landscape-tabs button:hover { color: hsl(var(--foreground)); }
-.landscape-tabs button[aria-pressed="true"] { color: hsl(var(--background)); background: hsl(var(--foreground)); }
-.landscape-mode { flex: 1 1 19rem; }
+.landscape-tabs button[aria-pressed="true"], .landscape-mode button[data-selected="true"] { color: hsl(var(--background)); background: hsl(var(--foreground)); }
+.landscape-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.35rem; grid-column: 1 / -1; margin-top: .9rem; }
+.landscape-surface { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+.landscape-mode { flex: 1 1 18.5rem; }
 .landscape-mode button { flex: 1; color: hsl(var(--foreground)); }
 .landscape-tabs button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
 @media(max-width: 520px) { .landscape-tabs:first-child { display: grid; grid-template-columns: 1fr 1fr; } }
@@ -1650,7 +1652,8 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
 .landscape-stage video { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .landscape-stage canvas, .landscape-poster { width: 100%; height: 100%; position: absolute; inset: 0; background-size: cover; }
 .landscapes-project .day-slider-controls { margin-top: .9rem; }
-.landscape-stage + .day-slider-controls output { min-width: auto; }
+.landscape-controls .day-slider-controls { margin-top: 0; flex: 2 1 23rem; }
+.landscape-controls .day-slider-controls output { min-width: auto; }
 .day-slider-stage { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 0.45rem; background: #0b0e14; }
 .day-slider-stage img { object-fit: cover; }
 .day-slider-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; margin-top: 0.65rem; }

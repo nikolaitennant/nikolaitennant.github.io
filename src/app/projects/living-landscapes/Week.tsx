@@ -12,6 +12,7 @@ const base = landscapePage + "week/";
 
 export default function Week() {
   const [current, setCurrent] = useState<number | null>(null);
+  const [play, setPlay] = useState(false);
   useEffect(() => {
     const day = new URLSearchParams(location.search).get("day");
     const index = days.findIndex(([name]) => name.toLowerCase() === day);
@@ -24,13 +25,14 @@ export default function Week() {
           onClick={event => {
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
+            setPlay(true);
             setCurrent(current === i ? null : i);
           }}>
           <img src={base + file + "-small.jpg"} loading="lazy" alt="" />
           <span>{day.slice(0, 3)}</span>
         </a>)}
     </div>
-    {current !== null && <video key={current} className={styles.player} muted playsInline controls
+    {current !== null && <video key={current} className={styles.player} muted playsInline controls autoPlay={play}
       aria-label={days[current][2] + " wallpaper"} src={base + days[current][1] + ".mp4"} poster={base + days[current][1] + ".jpg"} />}
   </>;
 }

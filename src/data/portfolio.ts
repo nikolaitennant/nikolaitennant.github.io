@@ -200,9 +200,9 @@ const lastLight = [
 
 export const livingLandscapes = {
   title: "Living Landscapes",
-  origin: "I built this wallpaper app for the team at AlphaX, then realised I wanted it on my own Mac too.",
+  origin: "I built this wallpaper app for the team at AlphaX and brought it to both Mac and Windows.",
   description: "Watch the daylight change across 109 landscapes or use your own photo or film. Free for macOS 13 and later and 64-bit Windows 10 and 11.",
-  preview: "Drag the clock to see how I changed the light in each scene.",
+  preview: "Drag the clock to change the light or tap either image to play the video.",
   image: "/projects/living-landscapes/dunes/0500.webp",
   imageAlt: "A Namib sand dune at sunrise, its sharp crest casting a long curved shadow across orange sand",
   dayFrames: [
@@ -319,7 +319,7 @@ export const skillAreas = [
   { area: "Software and infrastructure", tools: ["FastAPI", "React", "Next.js", "SwiftUI", "AppKit", "Metal", "Firebase", "Docker", "AWS", "Google Cloud", "Git", "CI/CD", "Automated testing"], work: [
     { place: "AlphaX", href: "/experience/#naturealpha", text: "Our platform engineer and I built cloud services to run investigations in parallel and benchmark new versions before release." },
     { place: "RAG Scholar", href: "/projects/#rag-scholar", text: "I used Firebase to keep each student’s readings and conversations in sync across the React web app and the SwiftUI apps for iPhone and iPad." },
-    { place: "Living Landscapes", href: "/projects/living-landscapes/", text: "I built the Mac app in Swift with AppKit and SwiftUI. On macOS 14 and later, Core ML can estimate depth from a single photograph so Metal can cast shadows as the sun moves." },
+    { place: "Living Landscapes", href: "/projects/living-landscapes/", text: "I built the Mac app in Swift and Metal and the Windows app in C# and WebGL. Both use the estimated depth of a photograph to cast shadows as the sun moves." },
     { place: "dunnhumby", href: "/experience/#dunnhumby-associate", text: "I separated data preparation and product ranking into Python classes so the ranking algorithm could run independently of the API." },
   ] },
 ];

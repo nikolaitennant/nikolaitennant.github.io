@@ -53,60 +53,120 @@ async function check(name, origin) {
         assert.equal(await slider.inputValue(), "99");
         const clock = root.getByRole("slider", { name: "Time of day" });
         await clock.press("Home");
-        await page.waitForFunction(() => document.querySelector("#preview input[aria-label='Time of day']").getAttribute("aria-valuetext") === "05:00");
-        assert.equal(await slider.inputValue(), "22");
+        assert.equal(await clock.getAttribute("aria-valuetext"), "00:00");
+        await page.waitForFunction(() => {
+          const video = document.querySelector("#preview video");
+          return video.readyState > 1 && !video.seeking && video.paused;
+        });
+        assert.equal(await slider.inputValue(), "99", "Choosing an hour must not move the divider");
         await clock.press("End");
-        assert.equal(await slider.inputValue(), "78");
+        assert.equal(await clock.getAttribute("aria-valuetext"), "23:59");
         await slider.press("ArrowLeft");
-        assert.equal(await slider.inputValue(), "77");
-        await clock.press("Home");
-        await page.locator("#process img").scrollIntoViewIfNeeded();
-        await page.waitForFunction(() => document.querySelector("#process img").naturalWidth === 256);
-        await page.locator("#preview").scrollIntoViewIfNeeded();
-        const play = async label => {
-          await root.getByRole("button", { name: label }).click();
-          await page.waitForFunction(() => document.querySelector("#preview video").currentTime > 0.15);
-          await root.getByRole("button", { name: "Pause", exact: true }).click();
-          assert(await root.locator("#preview video").evaluate(el => el.paused));
+        assert.equal(await clock.inputValue(), "1439");
+        const dragPicture = async fraction => {
+          await slider.scrollIntoViewIfNeeded();
+          const rect = await slider.boundingBox();
+          const y = rect.y + rect.height * .55;
+          await page.mouse.move(rect.x + rect.width * +await slider.inputValue() / 100, y);
+          await page.mouse.down();
+          await page.mouse.move(rect.x + rect.width * fraction, y, { steps: 7 });
+          await page.mouse.up();
+          assert(Math.abs(+await slider.inputValue() - fraction * 100) < 2);
         };
-        await play("Play the day");
-        assert.equal(await root.locator("#preview video").evaluate(v=>v.duration), 8);
-        assert.equal(await clock.getAttribute("max"), "8");
-        for (const [name,file] of [["Sunset flight video over the tea gardens", "tea"], ["Kelp forest video", "kelp"], ["Acadia video", "acadia"]]) {
-          const button = root.getByRole("button", { name, exact: true });
+        await dragPicture(.38);
+        const handle = await slider.boundingBox();
+        await page.mouse.click(handle.x + handle.width * .38, handle.y + handle.height / 2);
+        assert.equal(await clock.inputValue(), "1439");
+        assert(await root.locator("#preview video").evaluate(el => el.paused));
+        await clock.press("Home");
+        const preview = root.locator("#preview");
+        await preview.getByRole("button", { name:"Play the day" }).click();
+        await page.waitForFunction(() => document.querySelector("#preview video").currentTime > 0.15);
+        const pause = () => preview.getByRole("button", { name:"Pause", exact:true }).click();
+        await pause();
+        assert.equal(await preview.locator("video").evaluate(v=>v.duration),8);
+        assert.equal(await slider.inputValue(),"38");
+        assert.equal(await clock.getAttribute("max"), "1439");
+        const movie = preview.locator("video");
+        const colors = () => preview.locator("canvas").evaluateAll(els => els.map(el => {
+          const {data} = el.getContext("2d").getImageData(0,0,el.width,el.height);
+          let sum = 0;
+          for(let k=0;k<data.length;k+=628) sum += data[k]+data[k+1]+data[k+2];
+          return sum;
+        }));
+        for (const [name,file] of [["Sunset flight video over the tea gardens", "tea-light"], ["Kelp forest video", "kelp-light"], ["Acadia video", "acadia-pair"]]) {
+          const button = preview.getByRole("button", { name, exact:true });
           await button.click();
           assert.equal(await button.getAttribute("aria-pressed"), "true");
-          assert.equal(await root.locator("#preview video").getAttribute("src"), "/projects/living-landscapes/preview/" + file + "-pair.mp4");
-          await play("Play video");
-          assert.deepEqual(await root.locator("#preview video").evaluate(v => [v.videoWidth, v.videoHeight]), [1280,1440]);
+          assert.equal(await movie.getAttribute("src"), "/projects/living-landscapes/preview/" + file + ".mp4");
+          await page.waitForFunction(() => {
+            const v = document.querySelector("#preview video");
+            return v.currentTime > .15 && !v.paused;
+          });
+          await clock.press("Home");
+          assert.equal(await slider.inputValue(),"38");
+          assert(await movie.evaluate(v=>!v.paused), "Changing light must leave the camera running");
+          await pause();
+          await preview.getByRole("button",{name:"Play video",exact:true}).waitFor();
+          assert.deepEqual(await movie.evaluate(v => [v.videoWidth,v.videoHeight]), file === "acadia-pair" ? [1280,1440] : [1920,1080]);
+          const instant = await movie.evaluate(v => v.currentTime);
+          await clock.press("Home");
+          const dark = await colors();
+          await clock.press("End");
+          await clock.press("Home");
+          const bar = await clock.boundingBox();
+          await page.mouse.click(bar.x + bar.width / 2,bar.y + bar.height / 2);
+          const light = await colors();
+          assert(dark[0] > 0 && light[0] === dark[0], "The original must stay identical");
+          assert(light[1] > dark[1] * 1.2, file + " should brighten at midday");
+          assert.equal(await movie.evaluate(v=>v.currentTime),instant,"Clock must not seek the film");
+          await clock.press("Home");
+          await dragPicture(.72);
+          assert.equal(await clock.inputValue(),"0");
+          assert(await movie.evaluate(v=>v.paused));
+          await dragPicture(.38);
+          const box = await slider.boundingBox();
+          await page.mouse.click(box.x + box.width * .7,box.y + box.height * .6);
+          await page.waitForFunction(() => !document.querySelector("#preview video").paused);
+          await pause();
+          assert.equal(await slider.inputValue(),"38");
         }
-        assert.deepEqual(await root.locator("#preview video").evaluate(el => [el.videoWidth, el.videoHeight]), [1280, 1440]);
-        const pixels = await root.locator("canvas").evaluateAll(els => els.map(el => [...el.getContext("2d").getImageData(50, 50, 1, 1).data]));
-        assert.equal(pixels.length, 2);
-        assert(pixels.every(rgba => rgba[3] === 255));
-        assert(pixels[0][0] > pixels[1][0], "the original sky should be brighter than the relit sky");
+        const study = root.locator("#process");
+        for (const [name, file] of [["Sky","sky.png"],["Water","water.png"],["Depth","depth.png"],["East light","east.png"],["West light","west.png"],["Sunset","2115.jpg"],["Night","2300.jpg"]]) {
+          await study.getByRole("button", { name,exact:true }).click();
+          await page.waitForFunction(f=>document.querySelector('#process img[src$="skye-'+f+'"]')?.naturalWidth>0,file);
+        }
+        await study.locator('img[src$="tea-sky.png"]').scrollIntoViewIfNeeded();
+        await page.waitForFunction(() => document.querySelector('#process img[src$="tea-sky.png"]').naturalWidth === 256);
         for (const [name, image] of [["Night","night"],["Mist","mist"],["January","winter"]]) {
-          const choice = root.getByRole("button", {name, exact:true});
+          const choice = root.locator('[aria-label="Explore the effects"]').getByRole("button", {name, exact:true});
           await choice.click();
           assert.equal(await choice.getAttribute("aria-pressed"), "true");
           await page.waitForFunction(id => document.querySelector('img[src$="/' + id + '.jpg"]')?.naturalWidth === 800, image);
         }
         await page.goto(origin + "/projects/living-landscapes/#kelp");
-        await page.waitForSelector('#preview video[src$="kelp-pair.mp4"]', { state: "attached" });
+        await page.waitForSelector('#preview video[src$="kelp-light.mp4"]', { state: "attached" });
         await root.getByRole("link", { name: "Thursday in Skye" }).click();
         assert.match(await root.locator("#motion video").getAttribute("src"), /skye\.mp4$/);
+        await page.waitForFunction(()=>document.querySelector("#motion video").currentTime > .1);
         await root.getByRole("link", { name: /Install guide/ }).click();
         await page.waitForSelector("#installation[open]");
         assert.equal(await size(), 0);
         await page.goto(origin + "/projects/living-landscapes/?day=thursday#motion");
         await page.waitForSelector('#motion video[src$="skye.mp4"]');
       } else {
-        assert.equal(await root.locator('a[href$="/acadia-pair.mp4"]').count(), 1);
+        assert.equal(await root.locator('a[href$="/acadia-moon.mp4"]').count(), 1);
       }
       await page.goto(origin + "/projects/quota/");
       assert.equal(await size(), 0);
       assert.match(await page.locator("article").innerText(), /In development.*Quota.*Claude Code and Codex/s);
       assert.equal(await page.locator('article a[href*="download"]').count(), 0);
+      if (js) {
+        for (const [name,file] of [["Expanded","expanded"],["Account","detail"],["Compact","compact"]]) {
+          await page.getByRole("button",{name,exact:true}).click();
+          await page.waitForFunction(f=>document.querySelector('article img[src$="/quota/'+f+'.png"]')?.naturalWidth>0,file);
+        }
+      }
       await page.goto(origin + "/projects/living-landscapes/privacy/");
       await page.getByRole("heading", { name: "Privacy policy", exact: true }).waitFor();
       assert.equal(await size(), 0, name + " privacy overflow at " + width);
@@ -143,8 +203,11 @@ async function check(name, origin) {
         await project.locator("canvas").waitFor({ state: "visible" });
         assert.equal(videos.length, beforePreview, "Reduced motion should load only the still");
         assert.deepEqual(await project.locator(".landscape-step strong").allTextContents(), ["Original frame", "My wallpaper"]);
+        const videoButton = project.getByRole("button", { name: "Play video", exact: true });
+        const screen = await project.locator(".landscape-stage").boundingBox();
+        assert((await videoButton.boundingBox()).y >= screen.y + screen.height, "Controls must be below the preview");
         if (width === 820) {
-          await choose("Play video");
+          await project.locator(".landscape-stage .landscape-surface").click();
           await page.waitForFunction(() => [...document.querySelectorAll("#living-landscapes video")].every(v => !v.paused && v.currentTime > .2));
           assert.match(await project.locator(".landscape-stage video").getAttribute("src"), /-lit-avc\.mp4$/);
           await choose("Pause video");
@@ -171,8 +234,10 @@ async function check(name, origin) {
           assert.equal(await clock.inputValue(), "1439", "Film playback must leave a fixed clock alone");
           await choose("Pause video");
           await choose("Redwood River");
-          await project.locator("canvas").waitFor({ state: "visible" });
-          await choose("Play video");
+          await page.waitForFunction(() => !document.querySelector("#living-landscapes .landscape-stage video").paused);
+          await project.locator(".landscape-source .landscape-surface").click();
+          await page.waitForFunction(() => document.querySelector("#living-landscapes .landscape-stage video").paused);
+          await project.locator(".landscape-stage .landscape-surface").click();
           await page.waitForFunction(() => document.querySelector("#living-landscapes .landscape-stage video").currentTime > 0.25);
         }
         await choose("Isle of Skye");

@@ -57,6 +57,7 @@ export default function LandscapePreview() {
   const clock = useRef(0);
   const position = useRef(0);
   const reduced = useRef(false);
+  const pinned = useRef(false);
   const [compatibility, setCompatibility] = useState(false);
   const [failed, setFailed] = useState(false);
   const figure = useRef<HTMLElement>(null);
@@ -91,9 +92,9 @@ export default function LandscapePreview() {
     let onScreen = false;
     const update = () => setVisible(onScreen && !document.hidden);
     const observer = new IntersectionObserver(([entry]) => {
-      onScreen = entry.intersectionRatio >= 0.35;
+      onScreen = entry.isIntersecting;
       update();
-    }, { threshold: 0.35 });
+    });
     observer.observe(figure.current!);
     document.addEventListener("visibilitychange", update);
     motion.addEventListener("change", preference);
@@ -243,18 +244,20 @@ export default function LandscapePreview() {
   }, [clip, visible, moving, ended, automatic]);
 
   function choose(index: number, recorded: boolean) {
-    if (index === scene && recorded === film) return;
-    const startVideo = recorded && !film;
-    const keepPlaying = moving && !ended && !reduced.current;
-    // A deliberate Play starts both cameras. A manually chosen hour stays
-    // pinned even when switching medium, speed or location.
-    if (ended || running) {
+    if (index === scene && recorded === film) {
+      if (recorded && ended) replay();
+      else if (recorded) setMoving(true);
+      return;
+    }
+    // A chosen time stays fixed. Finishing the automatic photo day
+    // should still start a fresh day when the visitor selects a film.
+    if (!pinned.current) {
       changeTime(0);
-      setRunning(!reduced.current || startVideo);
+      setRunning(recorded || !reduced.current);
     }
     position.current = 0;
     setEnded(false);
-    setMoving(recorded && (startVideo || keepPlaying));
+    setMoving(recorded);
     setReady(false);
     setFailed(false);
     setScene(index);
@@ -262,15 +265,17 @@ export default function LandscapePreview() {
   }
 
   function replay() {
+    pinned.current = false;
     position.current = 0;
     if (video.current) video.current.currentTime = 0;
     changeTime(0);
     setEnded(false);
-    setMoving(true);
+    setMoving(film);
     setRunning(true);
   }
 
   function hold(value: number) {
+    pinned.current = true;
     if (automatic) position.current = Math.min(filmSeconds - .02, video.current?.currentTime ?? 0);
     changeTime(value);
     setRunning(false);
@@ -279,6 +284,7 @@ export default function LandscapePreview() {
   function toggleClock() {
     if (ended || minute === 1439) { replay(); return; }
     if (running) { hold(clock.current); return; }
+    pinned.current = false;
     position.current = clock.current / minutesPerFilmSecond;
     setRunning(true);
     if (film) setMoving(true);
@@ -305,13 +311,6 @@ export default function LandscapePreview() {
             <button key={name} type="button" aria-pressed={scene === i} onClick={() => choose(i, i < scenes.length && film)}>{name}</button>
           )}
         </div>
-        {item && <div className="landscape-tabs landscape-mode" role="group" aria-label="Preview mode">
-          <button type="button" aria-pressed={!film} onClick={() => choose(scene,false)}><ImageIcon size={15} aria-hidden="true" /> Animated photo</button>
-          <button type="button" aria-pressed={film} onClick={toggleVideo}>
-            {ended ? <RotateCcw size={15} aria-hidden="true" /> : moving ? <Pause size={15} aria-hidden="true" /> : <Play size={15} fill="currentColor" aria-hidden="true" />}
-            {playerLabel}
-          </button>
-        </div>}
       </div>
       <div className="landscape-step"><strong>Original {film ? "video" : item ? "frame" : "photo"}</strong>
         <span>{item ? "Apple Aerial" : "Damien Dufour"}</span>
@@ -322,6 +321,8 @@ export default function LandscapePreview() {
           src={base + item.film + (scene === 2 ? "-source.mp4" : "-120-avc.mp4")}
           aria-label={item.name + " before lighting effects"} /> :
           <img src={photo} alt={item ? item.name + " original still from Apple Aerial" : "Mist in the French Pyrenees photographed by Damien Dufour"} />}
+        {item && <button type="button" className="landscape-surface" tabIndex={-1} onClick={toggleVideo}
+          aria-label={playerLabel + " on both sides from the original"} />}
       </div>
       <div className="landscape-arrow" aria-hidden="true"><ArrowRight strokeWidth={2.1} /></div>
       {item ? <>
@@ -342,16 +343,27 @@ export default function LandscapePreview() {
           <canvas key={"canvas-" + key} ref={canvas} width="640" height="400" role="img" aria-label={item.alt}
             style={{ visibility: ready && !automatic && !(native && film) ? "visible" : "hidden" }} />
           {!ready && <div className="landscape-poster" style={{ backgroundImage: "url(" + poster + ")" }} />}
+          <button type="button" className="landscape-surface" tabIndex={-1} onClick={toggleVideo}
+            aria-label={playerLabel + " on both sides from my wallpaper"} />
         </div>
-        <div className="day-slider-controls">
-          <button type="button" title={dayPlaying ? "Pause the clock" : "Play the day"} aria-label={dayPlaying ? "Pause the day" : "Play the day"}
-            onClick={() => automatic && !moving && !ended ? setMoving(true) : toggleClock()}>
-            {dayPlaying ? <Pause size={14} /> : <Play size={14} />}
-          </button>
-          <input type="range" aria-label="Time of day" min="0" max="1439" value={minute} aria-valuetext={timeLabel(minute)}
-            onChange={event => hold(Number(event.target.value))} />
-          <PlaybackSpeed speed={speed} onSpeed={setSpeed} />
-          <output aria-hidden="true"><span>{timeLabel(minute)}</span> London</output>
+        <div className="landscape-controls">
+          <div className="landscape-tabs landscape-mode" role="group" aria-label="Photo or video">
+            <button type="button" aria-pressed={!film} onClick={() => choose(scene,false)}><ImageIcon size={15} aria-hidden="true" /> Animated photo</button>
+            <button type="button" data-selected={film} onClick={toggleVideo}>
+              {ended ? <RotateCcw size={15} aria-hidden="true" /> : moving ? <Pause size={15} aria-hidden="true" /> : <Play size={15} fill="currentColor" aria-hidden="true" />}
+              {playerLabel}
+            </button>
+          </div>
+          <div className="day-slider-controls">
+            <button type="button" title={dayPlaying ? "Pause the clock" : "Play the day"} aria-label={dayPlaying ? "Pause the day" : "Play the day"}
+              onClick={() => automatic && !moving && !ended ? setMoving(true) : toggleClock()}>
+              {dayPlaying ? <Pause size={14} /> : <Play size={14} />}
+            </button>
+            <input type="range" aria-label="Time of day" min="0" max="1439" value={minute} aria-valuetext={timeLabel(minute)}
+              onChange={event => hold(Number(event.target.value))} />
+            <PlaybackSpeed speed={speed} onSpeed={setSpeed} />
+            <output aria-hidden="true"><span>{timeLabel(minute)}</span> London</output>
+          </div>
         </div>
         <figcaption>
           <span className="landscape-explanation"><strong>What I did</strong> {description}</span>

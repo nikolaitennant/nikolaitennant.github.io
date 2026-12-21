@@ -278,12 +278,12 @@ test("Pip retrieves the same Living Landscapes facts on a lookup and on the open
     assert.match(evidence, /Compact 1080p.*Balanced 4K\/60.*Repair wallpaper preserves settings/);
     assert.match(evidence, /Mission Control.*visit each desktop for a few seconds/);
     assert(evidence.includes(livingLandscapes.origin));
-    assert.match(evidence, /for the team at AlphaX.*my own Mac/);
+    assert.match(evidence, /for the team at AlphaX.*Mac and Windows/);
     assert.match(evidence, /same app and updater.*import their own logo.*Verified company accounts.*private artwork and collections/);
     assert.match(evidence, /locally without an account.*Cloudflare Worker.*Google sign-in.*Firestore in London.*Firebase Storage/);
     assert.match(evidence, /56-second Full wave.*identity and email only.*No Drive access.*Sync starts off.*same account.*Latest setup.*usage accounts are excluded/);
     assert.doesNotMatch(evidence, /private Drive app folder|drive\.google\.com|\.lledition|drive\.usercontent/i);
-    assert.match(evidence, /after your Mac wakes.*30 minutes/);
+    assert.match(evidence, /after your computer wakes.*30 minutes/);
     assert.doesNotMatch(evidence, /Claude|Codex|usage widget|usage card/);
     assert.doesNotMatch(evidence, /every six hours/);
     assert.match(evidence, /DETR ResNet-50.*Depth Anything V2.*Metal.*WebView2 and WebGL/);

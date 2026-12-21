@@ -42,7 +42,7 @@ export function ResearchHighlight() {
         <div>
           <p className="work-credit">Singh Lab, Brown University</p>
           <h2 id="home-research-title">Can one cell tell us the age of a fly?</h2>
-          <p className="work-description">At Brown I developed TimeFlies’ neural network. Given gene expression from one nucleus, it identified the donor fly’s age group with 94.6% test accuracy. The genes behind those predictions led my co-authors to a protein they could test in living flies.</p>
+          <p className="work-description">Our ageing clock, TimeFlies, identified the fly’s age group with 94.6% accuracy on held-out nuclei. Ananya Pavuluri and I traced those predictions back to individual genes. That gave our team a lead to test in living flies.</p>
           <Link href="/research/#timeflies" className="work-link">Explore the study and code <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
         <figure data-pip-view="timeflies-ages">
@@ -82,17 +82,17 @@ export default function Publications() {
       <section className="research-lead" id="clocksmith" aria-labelledby="research-question" data-pip-view="clocksmith">
         <div>
           <h2 id="research-question">What can one cell tell us about <em>ageing?</em></h2>
-          <p>In <a href="#senid">SenID</a>, I trained a model to spot signs of senescence in images of cell nuclei. In our published <a href="#timeflies">TimeFlies</a> study, we used gene expression in one nucleus to predict a fly’s age group.</p>
+          <p>In <a href="#senid">SenID</a>, I trained a model to spot signs of senescence in images of cell nuclei. In our published study, we developed <a href="#timeflies">TimeFlies</a>, a single-cell ageing clock that predicts a fly’s age group from gene expression in one nucleus.</p>
           <h3>Clocksmith <span>Research software in development</span></h3>
-          <p>A question from TimeFlies led me to start building Clocksmith. If an ageing clock works on a new nucleus from a familiar sample, how well does it work on a sample it’s never seen?</p>
+          <p>I’m building a Python package to compare ageing clocks. If a clock works on a new nucleus from a familiar sample, how well does it work on a sample it’s never seen?</p>
         </div>
         <ResearchSplit />
       </section>
       <nav aria-label="Research contents">
         {[
-          ["timeflies", "TimeFlies", "Paper and software"],
+          ["timeflies", "TimeFlies", "Single-cell ageing clock"],
           ["senid", "SenID", "MSc research"],
-          ["alzheimers", "Alzheimer’s in flies", "Published comparison"],
+          ["alzheimers", "Alzheimer’s in flies", "TimeFlies · Figure 4"],
           ["benchmark", "Clock benchmark", "Proposed comparison"],
         ].map(([id, label, status]) =>
           <a href={"#" + id} key={id}><strong>{label} <ArrowDown size={13} aria-hidden="true" /></strong><span>{status}</span></a>
@@ -116,7 +116,7 @@ export default function Publications() {
         <div className="paper-copy">
           <section aria-labelledby="abstract">
             <h3 id="abstract">What we found</h3>
-            <p>We trained TimeFlies on gene expression from individual nuclei in fruit fly heads. The paper reports 94.6% accuracy on held-out nuclei. For each nucleus, the model chose between four donor ages of 5, 30, 50 and 70 days.</p>
+            <p>TimeFlies is a single-cell ageing clock. We trained it on gene expression from individual nuclei in fruit fly heads. The paper reports 94.6% accuracy on held-out nuclei. For each nucleus, the model chose between four donor ages of 5, 30, 50 and 70 days.</p>
             <p>Two long noncoding RNAs, <i>roX1</i> and <i>roX2</i>, helped distinguish ages across cell types. Both help balance gene activity on the X chromosome. Gunjan Singh and Ananya Pavuluri tested what happened when adult fly neurons made less CLAMP, a protein that regulates both RNAs. Lifespan fell in both sexes compared with controls, with a larger effect in males.</p>
             <a className="work-link" href={publication.link + "#Abs1"}>Read the published abstract <ArrowUpRight size={14} aria-hidden="true" /></a>
           </section>
@@ -135,9 +135,9 @@ export default function Publications() {
         <ManuscriptFigure figure={figures.model} />
       </section>
       <section className="paper-software" data-pip-view="timeflies-software" aria-labelledby="timeflies-software">
-        <h3 id="timeflies-software">The Python package</h3>
+        <h3 id="timeflies-software">Research software and model implementation</h3>
         <p>{publication.software}</p>
-        <a className="work-link" href={publication.softwareGuide}>Package documentation <ArrowUpRight size={14} aria-hidden="true" /></a>
+        <a className="work-link" href={publication.softwareGuide}>Technical documentation <ArrowUpRight size={14} aria-hidden="true" /></a>
       </section>
       <footer className="paper-citation">
         <h3>Citation and figure credits</h3>
@@ -200,7 +200,7 @@ export default function Publications() {
     </section>
     <section data-pip-view="alzheimers" id="alzheimers" className="research-followup mx-auto max-w-6xl px-5 sm:px-8" aria-labelledby="alzheimers-heading">
       <header>
-        <p className="work-credit">TimeFlies · Published comparison</p>
+        <p className="work-credit">Published in the TimeFlies paper · Figure 4</p>
         <h2 id="alzheimers-heading">Do cells in Alzheimer’s-model flies look their age?</h2>
       </header>
       <div>

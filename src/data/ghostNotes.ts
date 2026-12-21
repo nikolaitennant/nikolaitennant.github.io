@@ -50,22 +50,22 @@ const pastRoles: Note = {
 const research: Note = {
   id: "timeflies",
   match: /\b(time\s?flies|scientific reports|fruit fl(?:y|ies)|ageing|aging|singh lab|iisage|snrna-seq|roX[12]|CLAMP|Gunjan Singh|Ananya Pavuluri)\b/i,
-  reference: { href: "/research/", label: "TimeFlies research and paper" },
-  summary: "Nikolai uses machine learning to study the biology of ageing. In Brown’s Singh Lab, he developed the neural network behind TimeFlies to study sex differences in ageing. The paper reports 94.6% accuracy on held-out nuclei when classifying the donor fly into one of four age groups. Nikolai and Ananya Pavuluri are co-first authors of the paper in Scientific Reports.",
+  reference: { href: "/research/#timeflies", label: "TimeFlies ageing clock and paper" },
+  summary: "Nikolai uses machine learning to study the biology of ageing. In Brown’s Singh Lab, he developed the neural network behind TimeFlies, a single-cell ageing clock for fruit flies. The team studied how ageing differs between the sexes. The paper reports 94.6% accuracy on held-out nuclei when classifying the donor fly into one of four age groups. Nikolai and Ananya Pavuluri are co-first authors of the paper in Scientific Reports.",
   details: [roleFacts(experience.find(role => role.id === "singh-lab")!), publication.title, publication.status, publication.contribution, publication.software, "The study classified four donor ages with an F1 score of 0.945. Two long noncoding RNAs, roX1 and roX2, helped distinguish ages across cell types. Both help regulate X-chromosome dosage compensation. Gunjan Singh and Ananya Pavuluri performed the survival experiment. Adult flies with reduced neuronal CLAMP, a protein regulating both RNAs, had shorter lifespans than controls. Kaitlyn Cortez, Ananya Pavuluri and Gunjan Singh analysed the experimental results."].join(" "),
 };
 const clocksmith: Note = {
   id: "clocksmith",
   match: /\b(clock\s?smith|hold(?:ing)? out (?:a |an )?(?:whole |entire )?sample|held[- ]out samples?|whole samples?|sample split)\b/i,
   reference: { href: "/research/#clocksmith", label: "Clocksmith and the sample split illustration" },
-  summary: "Clocksmith is research software in development. It grew out of Nikolai’s work on the published TimeFlies study. He is interested in whether age predictions carry over to entirely new samples. The interactive example uses synthetic nuclei and reports no model scores.",
+  summary: "Clocksmith is research software in development. Nikolai is building this Python package to compare ageing clocks and test how well they work on new samples. TimeFlies is the published ageing clock that prompted this question. The interactive example uses synthetic nuclei and reports no model scores.",
   details: "The example uses four invented samples of 12 nuclei each. Holding out three nuclei per sample means all samples appear in training and testing. Holding out sample D means training on A, B and C and testing on D. Both examples use 36 training and 12 test nuclei.",
 };
 const alzheimers: Note = {
   id: "alzheimers",
   match: /\b(alzheimer\w*|dementia|age gap|disease model)\b/i,
   reference: { href: "/research/#alzheimers", label: "TimeFlies and Alzheimer’s fly models" },
-  summary: "The TimeFlies paper compared genes associated with ageing with data from fly models of Alzheimer’s disease. This is a published comparison in Figure 4.",
+  summary: "The TimeFlies paper compared genes associated with ageing with data from fly models of Alzheimer’s disease. Figure 4 of the same paper reports this comparison.",
   details: [publication.alzheimersFinding, publication.alzheimersQuestion].join(" "),
 };
 const benchmark: Note = {

@@ -31,8 +31,8 @@
   /* Dark mode */
   .dark {
     --background: 216 28% 7%;
-    --glitch-front: rgba(0, 229, 255, 0.78);
-    --glitch-back: rgba(255, 0, 64, 0.62);
+    --glitch-front: rgba(0, 229, 255, 0.48);
+    --glitch-back: rgba(255, 0, 64, 0.38);
     --research-spotlight: rgba(0, 229, 255, 0.08);
     --contact-glow-start: #06b6d4;
     --contact-glow-end: #1d4ed8;
@@ -113,20 +113,6 @@ a[href*="spline.design"] {
 }
 
 /* Main ghost — lives inside About section */
-.hero-glitch {
-  --glitch-x: 3px;
-  --glitch-y: -1.5px;
-  text-shadow:
-    var(--glitch-x) var(--glitch-y) 0 var(--glitch-front),
-    calc(-1 * var(--glitch-x)) calc(-1 * var(--glitch-y)) 0 var(--glitch-back);
-}
-
-html:not(.dark) .hero-glitch {
-  text-shadow:
-    calc(var(--glitch-x) * 0.65) calc(var(--glitch-y) * 0.65) 0 var(--glitch-front),
-    calc(var(--glitch-x) * -0.65) calc(var(--glitch-y) * -0.65) 0 var(--glitch-back);
-}
-
 .gw-main {
   position: absolute;
   z-index: 10;
@@ -880,6 +866,13 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
   white-space: pre-line;
 }
 
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-name { transition: text-shadow 180ms ease; }
+  .hero-name:hover {
+    text-shadow: 1.5px -0.75px var(--glitch-front), -1.5px 0.75px var(--glitch-back);
+  }
+}
+
 .hero-specialty {
   color: hsl(var(--foreground) / 0.88);
   font-size: clamp(1.17rem, 3.15vw, 1.68rem);
@@ -1166,7 +1159,6 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
 @media (prefers-reduced-motion: reduce) {
   .ghost-guide *, .ghost-guide *::before { animation: none !important; transition: none !important; }
   .guide-ghost-gaze, .ghost-flight-body, .ghost-flight-shadow { transform: none !important; }
-  .hero-glitch { text-shadow: none; }
 }
 
 @media (max-width: 767px) {

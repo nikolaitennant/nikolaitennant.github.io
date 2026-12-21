@@ -125,7 +125,7 @@ export default function CVPage() {
           <p className="cv-date">In development</p>
           <div>
             <h3>Clocksmith · Research software</h3>
-            <p>I’m exploring how well ageing models work on samples they haven’t seen before. My interactive example shows how the choice of test data changes the question a model has to answer.</p>
+            <p>I’m building a Python package to compare ageing clocks. The example shows how testing on whole samples differs from testing on individual nuclei from samples the model has already seen.</p>
             <Link className="cv-evidence" href="/research/#clocksmith">Try the sample comparison</Link>
           </div>
         </div>

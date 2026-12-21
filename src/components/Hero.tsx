@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import React, { useEffect, useRef, useState, useCallback } from "react";
+import React, { useEffect, useRef, useCallback } from "react";
 import { ArrowDown, ArrowRight, Github, Linkedin, Mail } from "lucide-react";
 import { createNoise3D } from "simplex-noise";
 import { personalInfo } from "@/data/portfolio";
@@ -269,92 +269,6 @@ const ParticleField: React.FC = () => {
   );
 };
 
-// ── Layer 3: Glitch Decode + Spring Anaglyph ────────────────────
-const GlitchText: React.FC<{ text: string; className?: string; delay?: number }> = ({
-  text, className = "", delay = 0,
-}) => {
-  const [display, setDisplay] = useState(text);
-  const h1Ref = useRef<HTMLHeadingElement>(null);
-  const lastMouse = useRef({ x: 0, y: 0, t: 0 });
-  const target = useRef({ x: 3, y: -1.5 });
-  const current = useRef({ x: 3, y: -1.5 });
-  const frameRef = useRef<number>(0);
-  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%&";
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    let interval: ReturnType<typeof setInterval>;
-    const timeout = setTimeout(() => {
-      let iteration = 0;
-      interval = setInterval(() => {
-        setDisplay(
-          text.split("").map((char, idx) =>
-            idx < iteration || /\s/.test(char) ? char : chars[Math.floor(Math.random() * chars.length)]
-          ).join("")
-        );
-        if (iteration >= text.length) clearInterval(interval);
-        iteration += 0.8;
-      }, 68);
-    }, delay);
-    return () => { clearTimeout(timeout); clearInterval(interval); };
-  }, [text, delay]);
-
-  useEffect(() => () => cancelAnimationFrame(frameRef.current), []);
-
-  function animateShadow() {
-    if (frameRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    function tick() {
-      frameRef.current = 0;
-      const dx = target.current.x - current.current.x;
-      const dy = target.current.y - current.current.y;
-      const settled = Math.abs(dx) + Math.abs(dy) < 0.1;
-      current.current.x = settled ? target.current.x : current.current.x + dx * 0.16;
-      current.current.y = settled ? target.current.y : current.current.y + dy * 0.16;
-      h1Ref.current?.style.setProperty("--glitch-x", `${current.current.x}px`);
-      h1Ref.current?.style.setProperty("--glitch-y", `${current.current.y}px`);
-      if (!settled) frameRef.current = requestAnimationFrame(tick);
-    }
-    frameRef.current = requestAnimationFrame(tick);
-  }
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    const now = Date.now();
-    const dt = Math.max(1, now - lastMouse.current.t);
-    const vx = (e.clientX - lastMouse.current.x) / dt * 16;
-    const vy = (e.clientY - lastMouse.current.y) / dt * 16;
-    lastMouse.current = { x: e.clientX, y: e.clientY, t: now };
-
-    const speed = Math.sqrt(vx * vx + vy * vy);
-    const force = Math.min(speed * 0.6, 8);
-
-    if (speed > 0.3) {
-      target.current = { x: (vx / speed) * force, y: (vy / speed) * force };
-      animateShadow();
-    }
-  };
-
-  const handleMouseLeave = () => {
-    target.current = { x: 3, y: -1.5 };
-    animateShadow();
-  };
-
-  return (
-    <div className="select-none">
-      <h1
-        ref={h1Ref}
-        className={`hero-glitch font-bold tracking-tighter ${className}`}
-        aria-label={text.replace(/\s+/g, " ")}
-        onMouseEnter={(e) => { lastMouse.current = { x: e.clientX, y: e.clientY, t: Date.now() }; }}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-      >
-        {display}
-      </h1>
-    </div>
-  );
-};
-
 export default function Hero() {
   return (
     <section data-pip-view="about" id="hero" data-ghost-world aria-label="About Nikolai Tennant" className="hero-home relative isolate overflow-hidden bg-background">
@@ -368,10 +282,10 @@ export default function Hero() {
             <Image src="/nikolai-tennant-portrait.webp" alt="" width={42} height={42} priority />
             <p className="hero-location">{personalInfo.title} <span aria-hidden="true">/</span> {personalInfo.location}</p>
           </div>
-          <GlitchText text={personalInfo.name.replace(" ", "\n").toUpperCase()} className="hero-name" delay={105} />
+          <h1 className="hero-name font-bold" aria-label={personalInfo.name}>{personalInfo.name.replace(" ", "\n").toUpperCase()}</h1>
           <p className="hero-specialty">{personalInfo.subtitle}</p>
-          <p className="hero-bio">I like taking a question from the first experiment to working software. At AlphaX, I built a multi-agent system that helps investors map where companies operate. In my research at Brown, I’ve used machine learning to explore what a single cell can tell us about ageing.</p>
-          <div className="hero-credentials"><Link className="hero-paper" href="/research/">Co-first author · <i>Scientific Reports</i> (2026) <ArrowRight size={15} aria-hidden="true" /></Link>
+          <p className="hero-bio">At AlphaX, I build AI systems that help investors understand where companies operate, down to individual mines and power plants. At Brown, I developed a neural network that predicts a fruit fly’s age group from gene activity in a single nucleus.</p>
+          <div className="hero-credentials"><Link className="hero-paper" href="/research/#timeflies">Co-first author · <i>Scientific Reports</i> (2026) <ArrowRight size={15} aria-hidden="true" /></Link>
             <Link className="hero-degree" href="/experience/#brown-masters">MSc in Data Science, Brown University <ArrowRight size={13} aria-hidden="true" /></Link></div>
 
           <div className="hero-actions">

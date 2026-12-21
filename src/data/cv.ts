@@ -71,7 +71,7 @@ export const cvResearch = {
   doi: publication.doi,
   repository: publication.repository,
   bullets: [
-    "Developed the convolutional neural network and Python package for TimeFlies. Our paper reports 94.6% accuracy on held-out nuclei across four fruit fly age groups (F1 0.945).",
+    "Developed the convolutional neural network behind TimeFlies, a single-cell ageing clock. The model predicts a fruit fly’s age group from gene expression in one nucleus. Our paper reports 94.6% accuracy on held-out nuclei across four age groups (F1 0.945).",
     "Used SHAP with Pavuluri to identify genes that influenced age predictions. In follow-up experiments, Gunjan Singh and Pavuluri found that reducing CLAMP in adult neurons shortened lifespan in both sexes, with a larger effect in males.",
   ],
 };

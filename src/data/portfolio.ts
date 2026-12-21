@@ -11,7 +11,7 @@ export const personalInfo = {
   orcid: "https://orcid.org/0009-0006-0563-2105",
   openAlex: "https://openalex.org/A5114821001",
   semanticScholar: "https://www.semanticscholar.org/author/Nikolai-Tennant/2332751490",
-  bio: "Nikolai is an AI engineer in London. At AlphaX he designed and built the multi-agent system that maps companies’ physical operations. He and the platform engineer built the infrastructure for running investigations in parallel and benchmarking releases. Previously, he was a Research Engineer on dunnhumby’s Data Science Engineering team. At dunnhumby he rebuilt the grocery assortment logic for Tesco Mobile’s handset range. He uses machine learning to study the biology of ageing. At Brown he developed SenID’s image classifiers and the neural network behind TimeFlies. He still maintains the research software with the Singh Lab. He and Ananya Pavuluri are co-first authors of the TimeFlies study in Scientific Reports. He also built RAG Scholar, a study app for web, iPhone and iPad, and Living Landscapes, a macOS wallpaper app.",
+  bio: "Nikolai is an AI engineer in London. At AlphaX he designed and built the multi-agent system that maps companies’ physical operations. He and the platform engineer built the infrastructure for running investigations in parallel and benchmarking releases. Previously, he was a Research Engineer on dunnhumby’s Data Science Engineering team. At dunnhumby he rebuilt the grocery assortment logic for Tesco Mobile’s handset range. He uses machine learning to study the biology of ageing. At Brown he developed SenID’s image classifiers and the neural network behind TimeFlies, a single-cell ageing clock. He still maintains the research software with the Singh Lab. He and Ananya Pavuluri are co-first authors of the TimeFlies study in Scientific Reports. He also built RAG Scholar, a study app for web, iPhone and iPad, and Living Landscapes, a wallpaper app for macOS and Windows.",
   citizenship: "Dual US/UK citizen",
 };
 
@@ -110,9 +110,9 @@ export const experience = [
     companyUrl: "https://rsinghlab.org/121-2/#:~:text=TimeFlies",
     companyContext: "develops machine-learning methods to combine biological datasets and interpret a model’s predictions.",
     period: "2023 – 2025",
-    mapSummary: "Built the neural network behind TimeFlies to study ageing in fruit flies.",
+    mapSummary: "Built the neural network behind TimeFlies, an ageing clock for fruit flies.",
     description:
-      "In Ritambhara Singh’s lab at Brown, we studied how gene expression changes with age in male and female fruit flies. I joined in summer 2023 and developed the neural network and software behind TimeFlies. I continued the research part-time when I joined dunnhumby that September. My appointment ended in 2025. I worked with the team through publication in April 2026 and still help maintain TimeFlies.",
+      "In Ritambhara Singh’s lab at Brown, we studied how gene expression changes with age in male and female fruit flies. I joined in summer 2023 and developed the neural network behind TimeFlies, our single-cell ageing clock. I continued the research part-time when I joined dunnhumby that September. My appointment ended in 2025. I worked with the team through publication in April 2026 and still help maintain the model code.",
     highlights: [
       { label: "TimeFlies", text: "From gene expression in a single nucleus, our model identified the donor fly’s age group with 94.6% test accuracy." },
       { label: "Interpreting the model", text: "Ananya Pavuluri and I used SHAP to identify which genes contributed to an age prediction. She and Gunjan Singh then tested one of those leads in living flies." },
@@ -277,14 +277,14 @@ export const publication = {
   journal: "Scientific Reports",
   status: "Published · 2026",
   contribution: "I developed the computational methods, model and software for TimeFlies. Ananya Pavuluri and I worked together on explaining and visualising its predictions.",
-  software: "TimeFlies is an installable Python package for classifying single-cell data. Researchers can choose a label from their own dataset, compare models on the same held-out cells and use SHAP to see which genes influenced a prediction. The same workflow runs from Python or the command line.",
+  software: "I wrote the Python code that trains and evaluates the TimeFlies ageing clock. The code lets researchers compare five models on the same held-out nuclei and use SHAP to see which genes influenced a particular prediction.",
   softwareGuide: "https://rsinghlab.github.io/TimeFlies/",
   alzheimersFinding: "In the published study, several genes that helped TimeFlies recognise ageing also showed altered activity in neurons from fly models of Alzheimer’s disease compared with flies of the same age.",
   alzheimersQuestion: "Does that overlap mean the model would assign those cells an older age? A change in gene activity alone cannot answer that question.",
   benchmark: "Imagine a 40-day-old fly. TimeFlies has to choose between 5, 30, 50 and 70 days. Another clock might predict 41 days. A fair comparison needs to account for what each clock can predict and which samples it has already seen.",
   link: "https://www.nature.com/articles/s41598-026-48613-0",
   description:
-    "Co-developed TimeFlies, a deep-learning model that estimates donor age from single-nucleus RNA sequencing data. The paper reports 94.6% accuracy and an F1 score of 0.945 on held-out nuclei from fruit fly heads.",
+    "Developed the neural network behind TimeFlies, a single-cell ageing clock that predicts a fruit fly’s age group from gene expression in one nucleus. The paper reports 94.6% accuracy and an F1 score of 0.945 on held-out nuclei from fruit fly heads.",
   keyFindings: [
     "1D CNN with 94.6% accuracy and 0.945 F1",
     "Model generalises across cell types in the fly head",

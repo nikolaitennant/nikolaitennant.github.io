@@ -82,7 +82,7 @@ const ai = [
   bullets("Released a wallpaper app that relights 109 landscapes and users’ own photos and films. Wrote renderers in Metal for macOS and WebGL for Windows that cast moving shadows across a single photo."),
   heading("Research and Publications"),
   lab,
-  bullets("Developed the TimeFlies neural network and Python package. The model predicted one of four fruit fly age groups from a single nucleus. The paper reports 94.6% accuracy on held-out nuclei (F1 0.945)."),
+  bullets("Developed the neural network behind TimeFlies, a single-cell ageing clock for fruit flies. It classified four age groups with 94.6% accuracy on held-out nuclei (F1 0.945)."),
   detail(`${paper.title}. <i>Scientific Reports</i> (2026).`),
   detail(`<b>Co-first author with Ananya Pavuluri.</b> &nbsp; ${link(paper.doi)}`),
   detail(`<b>Code</b> &nbsp; ${link(paper.repository)} &nbsp; <b>ORCID</b> &nbsp; ${link(me.orcid)}`),
@@ -96,7 +96,7 @@ const timeflies = [
   lab,
   detail("I joined Ritambhara Singh’s lab during my MSc and continued part-time alongside my work at dunnhumby. The research was part of the NSF-funded IISAGE initiative."),
   bullets(
-    "Developed the 1D convolutional neural network and Python package for TimeFlies. The model uses gene expression from a single nucleus in a fruit fly’s head to predict the fly’s age group.",
+    "Developed the 1D convolutional neural network behind TimeFlies, a single-cell ageing clock. It uses gene expression in one nucleus from a fruit fly’s head to predict the fly’s age group.",
     "Our paper reports 94.6% accuracy and an F1 score of 0.945 on held-out nuclei across four age groups (5, 30, 50 and 70 days).",
     "Used SHAP with Ananya Pavuluri to identify genes that influenced age predictions. In follow-up experiments, Gunjan Singh and Pavuluri found that reducing CLAMP in adult neurons shortened lifespan in both sexes, with a larger effect in males.",
   ),
@@ -138,12 +138,12 @@ const engineering = [
 const clocksmith = [
   heading("Research in Progress"),
   detail("<b>Clocksmith</b> · Research software in development"),
-  detail("I’m developing a way to test how well ageing models work on new samples. The key choice is whether to hold out individual nuclei from each sample or an entire sample the model has never seen."),
+  detail("I’m building a Python package to compare ageing clocks. It will let researchers test how well a clock predicts age in new samples by holding out entire samples during training."),
   detail(link("https://nikolaitennant.com/research/#clocksmith")),
 ];
 const research = [
   engineeringHeader("Research Engineer"),
-  intro("I use machine learning to study how ageing differs between male and female fruit flies. I maintain the TimeFlies Python package alongside my work on multi-agent systems at AlphaX."),
+  intro("I build multi-agent systems at AlphaX and study the biology of ageing. At Brown, I developed the neural network behind TimeFlies to study how ageing differs between male and female fruit flies."),
   heading("Research Experience"),
   ...timeflies,
   ...microscopy,
@@ -197,8 +197,8 @@ const academic = [
   entry("Data Science Fellow · Brown University", "2021"),
   detail("Selected for Brown’s Data Science Fellows programme. Worked with Dr Karianne Bergen on a computing and sustainability module for <i>Machine Learning for the Earth and Environment</i>. Selected readings and wrote activities on the ethics of using machine learning in scientific research."),
   heading("Selected Research Software and Projects"),
-  entry("TimeFlies · Python package", "Singh Lab"),
-  detail("Researchers can train the classifier on a label from their own single-cell dataset, compare models and use SHAP to examine individual predictions. I maintain the package, which runs from Python or the command line."),
+  entry("TimeFlies · Single-cell ageing clock", "Singh Lab"),
+  detail("I wrote and maintain the Python code for training and evaluating the clock. It compares five model families on the same held-out nuclei and uses SHAP to identify genes that influence individual predictions."),
   rag,
   detail("Developed a retrieval-augmented generation (RAG) study app with keyword and vector search. It checks quotations against the source readings. " + ragResult),
   entry("Estimating nightly prices for Los Angeles Airbnb listings", "Brown University, 2023"),
@@ -230,8 +230,8 @@ function checkPdf(pdf, expectedPages, content) {
   if (pages.length !== expectedPages) throw new Error(`${pdf} has ${pages.length} pages, expected ${expectedPages}`);
   const required = [
     me.name, "AI Engineer", "Research Engineer", "Brown University", "Co-first author with Ananya Pavuluri",
-    "held-out nuclei", "Scientific Reports",
-    ...(expectedPages === 2 ? ["Clocksmith", "Research software in development"] : []),
+    "held-out nuclei", "Scientific Reports", "TimeFlies, a single-cell ageing clock",
+    ...(expectedPages === 2 ? ["Clocksmith", "Research software in development", "Python package to compare ageing clocks"] : []),
     ...(content.includes("Living Landscapes") ? ["macOS and Windows", "Metal", "WebGL"] : []),
     ...Array.from(content.matchAll(/<a href="[^"]+">([^<]+)<\/a>/g), match => match[1]),
     ...Array.from(content.matchAll(/<h2>([^<]+)<\/h2>/g), match => match[1].replaceAll("&amp;", "&")),

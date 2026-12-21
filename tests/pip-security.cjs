@@ -366,10 +366,13 @@ test("Clocksmith's sample illustration stays separate from the published TimeFli
   assert.equal(software.id, "clocksmith");
   assert.equal(pipView(software.id).link.href, "/research/#clocksmith");
   assert.match(software.summary, /research software in development/);
+  assert.match(software.summary, /Python package to compare ageing clocks/);
   assert.match(software.summary, /synthetic/);
   assert.doesNotMatch(software.summary + software.details, /\d+\s*%|F1 score/);
   const [paper] = notesForQuestion("What did TimeFlies report on held-out nuclei?", []);
   assert.equal(paper.id, "timeflies");
+  assert.match(paper.summary, /single-cell ageing clock/);
+  assert.doesNotMatch(paper.summary + paper.details, /Python package/i);
   assert.match(paper.summary, /paper reports 94\.6% accuracy on held-out nuclei/);
   assert.match(paper.summary, /co-first authors/);
 });

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Download, CloudSun, Mountain, PanelsTopLeft } from "lucide-react";
+import { ArrowLeft, Download } from "lucide-react";
 import LandscapeShowcase from "./LandscapeShowcase";
 import { livingLandscapes as app } from "@/data/portfolio";
 import { landscapeAvailability, landscapePage, landscapeRepository, landscapeRelease as release, landscapeUpdates } from "@/data/landscapeFacts";
 import { livingLandscapesImage, pageMetadata } from "@/lib/pageMetadata";
+import Effects from "./Effects";
 import Week from "./Week";
 import styles from "./landscapes.module.css";
 
@@ -33,17 +34,28 @@ export default function LivingLandscapesPage() {
 
       <LandscapeShowcase />
 
-      <section className={styles.features} aria-label="Wallpaper features">
-        <div><Mountain /><h2>Find a view</h2>
-          <p>Choose from 109 landscapes, including 89 with recorded video. Filter by movement to find rippling water, drifting mist, clouds or plants.</p></div>
-        <div><CloudSun /><h2>Follow the weather</h2>
-          <p>Pick a city for live weather or set the scene yourself. On five films, rain, snow and mist follow the camera as it moves.</p></div>
-        <div><PanelsTopLeft /><h2>Set each screen</h2>
-          <p>Keep a favourite on your laptop and wake up to a different view on your monitor. Add a logo and watch its reflection break across the water.</p></div>
+      <section id="process" className={styles.process}>
+        <div>
+          <h2>How I built it</h2>
+          <p>At Lake Tahoe, the pines are close to the camera and the snowy ridge is miles away. I needed a way to tell them apart before I could move a shadow across the hillside.</p>
+          <p>I used a depth model to estimate what’s near and far. Then I calculated where the sun would be at each time of day and used that angle to work out which parts of the scene fall into shade.</p>
+          <details><summary>Inside the renderer</summary>
+            <p>On Mac, Depth Anything V2 runs locally with Core ML. I check for obstructions in twelve directions and save the results with the photo. As the sun moves, my Metal shader can look up the shadow angles without running the model on every frame.</p>
+            <p>For the Acadia film I kept the recorded waves. I used the brightness of the ripples to break up the moon’s reflection and a moving outline of the coast to keep the effect off the rocks.</p>
+            <p>On the <Link href="/projects/#living-landscapes">Projects page</Link>, the automatic day is a recording of the Mac renderer. Dragging the clock applies a simpler lighting effect in your browser, so the camera can keep moving while the sun stays still.</p>
+          </details>
+        </div>
+        <figure>
+          <img src={landscapePage + "preview/tahoe-depth.png"} width="320" height="192" alt="The nearby pines are pale and the distant mountain ridge is dark in the depth estimate for Emerald Bay." loading="lazy" />
+          <figcaption>Lake Tahoe · Estimated depth<br />Pale areas are closer to the camera.</figcaption>
+        </figure>
       </section>
+
+      <Effects />
 
       <section className={styles.rotation} id="motion">
         <h2>A week on my desktop</h2>
+        <p>Choose from 109 landscapes, 89 with recorded video. Filter by moving water, mist, clouds or plants. Pin one view to a display or change it every morning.</p>
         <Week />
       </section>
 
@@ -63,7 +75,7 @@ export default function LivingLandscapesPage() {
           </> : <p>{landscapeAvailability}</p>}
         </details>
         <details><summary>Photography and film credits</summary>
-          <p>For the seven day previews I used the light in London on 21 June. I cropped and relit each photograph in Living Landscapes.</p>
+          <p>I used London daylight on 21 June for the weekly previews and 15 January and 15 July for the two seasons. I cropped and relit each photograph in Living Landscapes.</p>
           <ul>
             <li><a href="https://commons.wikimedia.org/wiki/File:Tuscan_sunrise_-_Flickr_-_Salvatore_Gerace.jpg">Tuscan sunrise</a> by Salvatore Gerace (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>).</li>
             <li><a href="https://commons.wikimedia.org/wiki/File:View_on_Landmannalaugar_area_from_Laugavegur_2012_panoramic_2.jpg">Landmannalaugar</a> by Borvan53. The original and the relit photograph are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>

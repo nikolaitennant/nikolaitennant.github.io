@@ -1613,7 +1613,14 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
 @media (max-width: 485px), (min-width: 700px) and (max-width: 930px) {
   .landscape-tabs:first-child { display: grid; grid-template-columns: 1fr 1fr; }
 }
-.landscape-mode { margin: .6rem 0 0; }
+.landscape-mode { margin: .5rem 0 0; }
+.landscapes-project { align-items: start; }
+.landscape-step { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .4rem; margin: 1.1rem 0 .5rem; }
+.landscape-step strong { font-weight: 600; font-size: 1.04rem; letter-spacing: -.02em; }
+.landscape-step span, .landscape-explanation { font-size: .84rem; color: hsl(var(--muted-foreground)); }
+.landscape-explanation { line-height: 1.55; margin: -.13rem 0 .72rem; text-wrap: pretty; }
+.landscape-source video, .landscape-source img { width: 100%; height: 100%; object-fit: cover; }
+@media(min-width: 768px) { .landscapes-project > div:first-child { position: sticky; top: 7rem; } }
 .landscape-mode button { flex: 1; }
 .landscape-stage video { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .landscape-stage canvas, .landscape-poster { width: 100%; height: 100%; position: absolute; inset: 0; background-size: cover; }

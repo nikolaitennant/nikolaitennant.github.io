@@ -202,7 +202,7 @@ export const livingLandscapes = {
   title: "Living Landscapes",
   origin: "I built this wallpaper app for the team at AlphaX, then realised I wanted it on my own Mac too.",
   description: "Watch the daylight change across 109 landscapes or use your own photo or film. Free for macOS 13 and later and 64-bit Windows 10 and 11.",
-  preview: "Drag across the original photo or video to see how I cast shadows across Lake Tahoe and put moonlight on the waves at Acadia.",
+  preview: "The first view is the source. Underneath it, you can move the sun through a whole day. I used the position of the sun in London on 21 June for these examples.",
   image: "/projects/living-landscapes/dunes/0500.webp",
   imageAlt: "A Namib sand dune at sunrise, its sharp crest casting a long curved shadow across orange sand",
   dayFrames: [

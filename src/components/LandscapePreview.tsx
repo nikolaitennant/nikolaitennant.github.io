@@ -10,9 +10,9 @@ import DaySlider from "./DaySlider";
 
 const base = landscapePage + "preview/clock/";
 const scenes = [
-  { name: "Painted Canyon", film: "canyon", horizon: .15, photo: "painted-canyon", alt: "Sunlight on the red sandstone pillars of Coal Mine Canyon, Arizona" },
-  { name: "Redwood River", film: "river", horizon: .2625, photo: "redwood", alt: "A flight down a river between wooded banks in Northern California" },
-  { name: "Isle of Skye", film: "skye", horizon: .4437, photo: "point", alt: "The lantern at Neist Point above the AlphaX logo reflected in the water" },
+  { name: "Painted Canyon", number: 23, film: "canyon", horizon: .15, photo: "painted-canyon", alt: "Sunlight on the red sandstone pillars of Coal Mine Canyon, Arizona" },
+  { name: "Redwood River", number: 29, film: "river", horizon: .2625, photo: "redwood", alt: "A flight down a river between wooded banks in Northern California" },
+  { name: "Isle of Skye", number: 90, film: "skye", horizon: .4437, photo: "point", alt: "The lantern at Neist Point above the AlphaX logo reflected in the water" },
 ];
 const forest = app.dayFrames.map(frame => ({
   ...frame, src: landscapePage + "week/forest/" + frame.time.replace(":", "") + ".jpg",
@@ -56,6 +56,7 @@ export default function LandscapePreview() {
   const [compatibility, setCompatibility] = useState(false);
   const [failed, setFailed] = useState(false);
   const figure = useRef<HTMLElement>(null);
+  const original = useRef<HTMLVideoElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const item = scenes[scene];
@@ -160,6 +161,43 @@ export default function LandscapePreview() {
     if (video.current) video.current.playbackRate = speed;
   }, [speed, clip]);
 
+  // The clock can switch the lower view between a Metal export and a
+  // browser-lit source. Tie the reference clip to the camera, never the sun.
+  useEffect(() => {
+    const player = video.current;
+    const source = original.current;
+    if (!player || !source) return;
+    const sync = () => {
+      source.playbackRate = player.playbackRate;
+      if (source.readyState && Math.abs(source.currentTime - player.currentTime) > .055) {
+        source.currentTime = player.currentTime;
+      }
+    };
+    const play = () => {
+      sync();
+      if (source.paused && !player.paused) source.play().catch(() => {});
+    };
+    const pause = () => { source.pause(); sync(); };
+    player.addEventListener("playing", play);
+    player.addEventListener("timeupdate", sync);
+    player.addEventListener("seeked", sync);
+    player.addEventListener("ratechange", sync);
+    player.addEventListener("pause", pause);
+    player.addEventListener("waiting", pause);
+    source.addEventListener("loadedmetadata", sync);
+    if (!player.paused) play();
+    return () => {
+      player.removeEventListener("playing", play);
+      player.removeEventListener("timeupdate", sync);
+      player.removeEventListener("seeked", sync);
+      player.removeEventListener("ratechange", sync);
+      player.removeEventListener("pause", pause);
+      player.removeEventListener("waiting", pause);
+      source.removeEventListener("loadedmetadata", sync);
+      source.pause();
+    };
+  }, [clip, film, scene]);
+
   useEffect(() => {
     const player = video.current;
     if (!player || !visible || !moving || ended) return;
@@ -238,6 +276,12 @@ export default function LandscapePreview() {
     if (film) setMoving(true);
   }
 
+  const photo = base + "original-" + (item?.number ?? 93) + ".jpg";
+  const description = item ? [
+    "I changed the colour of the sky and the light on the sandstone as the sun moves.",
+    "I shifted the light on the treetops and let the river fall into shadow at dusk.",
+    film ? "I added the logo and its reflection, then tracked the lighthouse so its beam stays on the tower." : "I added a logo above the water and made its reflection follow the light.",
+  ][scene] : "I relit Damien Dufour’s photograph from before sunrise until after dark.";
   const dayPlaying = running && !ended && (!film || moving);
   const playerLabel = ended ? "Replay day" : moving ? "Pause video" : "Play video";
   return (
@@ -247,6 +291,21 @@ export default function LandscapePreview() {
           <button key={name} type="button" aria-pressed={scene === i} onClick={() => choose(i, i < scenes.length && (!item || film))}>{name}</button>
         )}
       </div>
+      {item && <div className="landscape-tabs landscape-mode" role="group" aria-label="Preview mode">
+          <button type="button" aria-pressed={film} onClick={() => choose(scene,true)}><Film size={15} /> Recorded video</button>
+          <button type="button" aria-pressed={!film} onClick={() => choose(scene,false)}><ImageIcon size={15} /> Animated photo</button>
+        </div>}
+      <div className="landscape-step"><strong>Original {film && item ? "video" : item ? "frame" : "photo"}</strong>
+        <span>{item ? "Apple Aerial" : "Damien Dufour"}</span>
+      </div>
+      <div className="day-slider-stage landscape-source">
+        {item && film ? <video key={item.film} ref={original} muted playsInline preload="none" poster={photo}
+          src={base + item.film + (scene === 2 ? "-source.mp4" : "-120-avc.mp4")}
+          aria-label={item.name + " before lighting effects"} /> :
+          <img src={photo} alt={item ? item.name + " original still from Apple Aerial" : "Mist in the French Pyrenees photographed by Damien Dufour"} />}
+      </div>
+      <div className="landscape-step"><strong>What I did</strong><span>{item && film ? "Video" : "Still image"} · London daylight</span></div>
+      <p className="landscape-explanation">{description}</p>
       {item ? <>
         <div className="day-slider-stage landscape-stage">
           {film && <video key={clip} ref={video} muted playsInline preload={position.current > 0 ? "auto" : "none"} aria-hidden={!automatic && !native}
@@ -280,14 +339,10 @@ export default function LandscapePreview() {
           <PlaybackSpeed speed={speed} onSpeed={setSpeed} />
           <output aria-hidden="true"><span>{timeLabel(minute)}</span> London</output>
         </div>
-        <div className="landscape-tabs landscape-mode" role="group" aria-label="Preview mode">
-          <button type="button" aria-pressed={film} onClick={() => choose(scene,true)}><Film size={15} /> Recorded video</button>
-          <button type="button" aria-pressed={!film} onClick={() => choose(scene,false)}><ImageIcon size={15} /> Animated photo</button>
-        </div>
         <figcaption>
           {failed && <span role="alert">Preview unavailable. Try another scene. </span>}
           {["Coal Mine Canyon, Arizona", "Redwood Narrows, California", "Neist Point, Isle of Skye"][scene]}. Apple Aerial imagery. Lit for 21 June in London.
-          {scene === 2 && film && " The light in the tower is a preview effect."}
+          {film && " Drag the clock to hold the light while the camera keeps moving."}
         </figcaption>
       </> : <>
         <DaySlider speed={speed} onSpeed={setSpeed} frames={forest} start={app.dayStart} label="Morning light, midday and night on forested slopes in the French Pyrenees" />

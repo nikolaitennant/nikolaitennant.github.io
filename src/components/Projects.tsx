@@ -76,6 +76,7 @@ export default function Projects() {
           <h2 id="landscapes-heading">{livingLandscapes.title}</h2>
           <p className="work-description">{livingLandscapes.origin}</p>
           <p className="work-description">{livingLandscapes.preview}</p>
+          <Link className="work-link" href={landscapePage + "#process"}>How I built it <ArrowRight size={16} aria-hidden="true" /></Link>
           <div className="hero-actions">
             {landscapeRelease && (
               <a className="hero-primary" href={landscapeRelease.url}>
@@ -88,7 +89,7 @@ export default function Projects() {
               </a>
             )}
             <Link className="work-link" href={landscapePage} aria-describedby="landscapes-heading">
-              Learn more <ArrowRight size={16} aria-hidden="true" />
+              Compare the originals <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
         </div>

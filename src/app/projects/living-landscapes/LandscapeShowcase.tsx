@@ -39,7 +39,7 @@ function Comparison({ film }: { film: boolean }) {
         right?.drawImage(el, 0, 0, 1280, 720, 0, 0, 1280, 720);
         left?.drawImage(el, 0, 720, 1280, 720, 0, 0, 1280, 720);
       }
-      setTime(el.currentTime);
+      if (!el.seeking) setTime(el.currentTime);
     }
     function tick() {
       cancelAnimationFrame(frame);
@@ -49,6 +49,7 @@ function Comparison({ film }: { film: boolean }) {
     const stop = () => cancelAnimationFrame(frame);
     const hide = () => { if (document.hidden) el.pause(); };
     el.addEventListener("playing", tick);
+    el.addEventListener("loadeddata", paint);
     el.addEventListener("pause", stop);
     el.addEventListener("seeked", paint);
     document.addEventListener("visibilitychange", hide);
@@ -59,6 +60,7 @@ function Comparison({ film }: { film: boolean }) {
       observer.disconnect();
       document.removeEventListener("visibilitychange", hide);
       el.removeEventListener("playing", tick);
+      el.removeEventListener("loadeddata", paint);
       el.removeEventListener("pause", stop);
       el.removeEventListener("seeked", paint);
       el.pause();
@@ -76,6 +78,9 @@ function Comparison({ film }: { film: boolean }) {
     const el = video.current!;
     el.pause();
     setStarted(true);
+    // Keep both sides visible at dawn and dusk. Dragging the divider itself
+    // still lets visitors reveal either image all the way to the edge.
+    setSplit(Math.round(22 + 56 * value / duration));
     setTime(value);
     el.currentTime = value;
   }
@@ -100,7 +105,10 @@ function Comparison({ film }: { film: boolean }) {
       <input className={styles.divider} type="range" min="0" max="100" value={split}
         aria-label="Compare the wallpaper with the original" aria-valuetext={split + "% wallpaper"}
         onChange={event => setSplit(event.target.valueAsNumber)} />
-      <span className={styles.handle} aria-hidden="true"><ChevronsLeftRight size={24} /></span>
+      <span className={styles.handle} aria-hidden="true">
+        <ChevronsLeftRight size={24} />
+        {split > 12 && split < 88 && <span className={styles.marker}>{stamp}</span>}
+      </span>
     </div>
     <div className={styles.transport}>
       {!failed ? <>
@@ -136,7 +144,7 @@ export default function LandscapeShowcase() {
     window.addEventListener("hashchange", handleHash);
     return () => window.removeEventListener("hashchange", handleHash);
   }, []);
-  return <figure id="preview" className={styles.showcase}>
+  return <figure id="preview" aria-label={film ? "Daylight and moonlight on the same waves in Acadia" : "Original photograph and changing light on Lake Tahoe"} className={styles.showcase}>
     <div id="moonlight" className={styles.tools}>
       <div role="group" aria-label="Choose a comparison">
         <button onClick={() => setFilm(false)} aria-pressed={!film}><Photo size={16} />Photo <span>· Lake Tahoe</span></button>

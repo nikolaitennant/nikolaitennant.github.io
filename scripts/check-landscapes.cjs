@@ -40,7 +40,12 @@ async function check(name, origin) {
       assert.doesNotMatch(await root.innerText(), /Claude|Codex|usage widget/i);
       assert.equal(await root.locator('#motion a[href$=".mp4"]').count(), 7);
       assert.equal(videos.length, 0, "comparison must not fetch video on load");
-      assert(await root.locator('img[src$="tea-original.jpg"]').evaluate(el => el.naturalWidth === 1600));
+      const preview = root.locator("#preview");
+      assert.equal(await preview.getByRole("button", { name:"Namib dunes photo" }).getAttribute("aria-pressed"), "true");
+      for (const file of ["namib-original.jpg", "namib-day.webp"]) {
+        assert.deepEqual(await preview.locator('img[src$="' + file + '"]').evaluate(el => [el.naturalWidth, el.naturalHeight]), [1600,900]);
+      }
+      assert.match(await preview.locator("video").getAttribute("src"), /namib-day\.mp4$/);
       if (js) {
         const slider = root.getByRole("slider", { name: /Compare/ });
         assert.equal(await root.locator("#preview").getByText("Original", {exact:true}).isVisible(), true);
@@ -53,6 +58,7 @@ async function check(name, origin) {
         await slider.press("ArrowLeft");
         assert.equal(await slider.inputValue(), "99");
         const clock = root.getByRole("slider", { name: "Time of day" });
+        assert.equal(await clock.getAttribute("aria-valuetext"), "23:00");
         await clock.press("Home");
         assert.equal(await clock.getAttribute("aria-valuetext"), "00:00");
         await page.waitForFunction(() => {
@@ -60,6 +66,15 @@ async function check(name, origin) {
           return video.readyState > 1 && !video.seeking && video.paused;
         });
         assert.equal(await slider.inputValue(), "99", "Choosing an hour must not move the divider");
+        for (const [name, stamp, seconds] of [["sunset","21:00",7],["moon and stars","23:00",23/3]]) {
+          await preview.getByRole("button", { name, exact: true }).click();
+          await page.waitForFunction(seconds => {
+            const v = document.querySelector("#preview video");
+            return !v.seeking && v.paused && Math.abs(v.currentTime - seconds) < .02;
+          }, seconds);
+          assert.equal(await clock.getAttribute("aria-valuetext"), stamp);
+          assert.equal(await slider.inputValue(), "99");
+        }
         await clock.press("End");
         assert.equal(await clock.getAttribute("aria-valuetext"), "23:59");
         await slider.press("ArrowLeft");
@@ -79,10 +94,12 @@ async function check(name, origin) {
         await page.mouse.click(handle.x + handle.width * .38, handle.y + handle.height / 2);
         assert.equal(await clock.inputValue(), "1439");
         assert(await root.locator("#preview video").evaluate(el => el.paused));
-        await clock.press("Home");
-        const preview = root.locator("#preview");
+        await preview.getByRole("button", { name:"moon and stars", exact:true }).click();
         await preview.getByRole("button", { name:"Play the day" }).click();
-        await page.waitForFunction(() => document.querySelector("#preview video").currentTime > 0.15);
+        await page.waitForFunction(() => {
+          const v = document.querySelector("#preview video");
+          return !v.paused && v.currentTime > .15 && v.currentTime < 4;
+        });
         const pause = () => preview.getByRole("button", { name:"Pause", exact:true }).click();
         await pause();
         assert.equal(await preview.locator("video").evaluate(v=>v.duration),8);
@@ -139,7 +156,7 @@ async function check(name, origin) {
         }
         await study.locator('img[src$="tea-sky.png"]').scrollIntoViewIfNeeded();
         await page.waitForFunction(() => document.querySelector('#process img[src$="tea-sky.png"]').naturalWidth === 256);
-        for (const [name, image] of [["Night","night"],["Mist","mist"],["January","winter"]]) {
+        for (const [name, image] of [["Night","tuscany-night"],["Morning","tuscany-sunrise"],["Mist","mist"],["January","winter"]]) {
           const choice = root.locator('[aria-label="Explore the effects"]').getByRole("button", {name, exact:true});
           await choice.click();
           assert.equal(await choice.getAttribute("aria-pressed"), "true");
@@ -157,6 +174,7 @@ async function check(name, origin) {
         await page.waitForSelector('#motion video[src$="skye.mp4"]');
       } else {
         assert.equal(await root.locator('a[href$="/acadia-moon.mp4"]').count(), 1);
+        assert.equal(await preview.locator('a[href$="/namib-day.mp4"]').count(), 1);
       }
       await page.goto(origin + "/projects/quota/");
       assert.equal(await size(), 0);
@@ -208,6 +226,10 @@ async function check(name, origin) {
       assert.deepEqual(await page.locator("#projects > article").evaluateAll(items => items.map(item => item.id)), order);
       assert.deepEqual(await page.locator(".project-index a").evaluateAll(items => items.map(item => item.hash.slice(1))), order);
       const project = page.locator("#living-landscapes");
+      const more = project.locator(".landscape-links a");
+      assert.equal(await more.count(), 1);
+      assert.equal((await more.textContent()).trim(), "Learn more");
+      assert.equal(await more.getAttribute("href"), "/projects/living-landscapes/");
       await quotaLinks(page.locator("#quota"));
       await project.scrollIntoViewIfNeeded();
       const checkRow = async selector => {

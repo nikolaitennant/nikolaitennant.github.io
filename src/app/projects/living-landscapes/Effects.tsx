@@ -5,10 +5,10 @@ import { landscapePage } from "@/data/landscapeFacts";
 import styles from "./landscapes.module.css";
 
 const examples = [
-  { title: "Light in the Namib", views: [
-    ["day", "Morning", "Sunlight across Andrew Svk’s Namib dune at 06:00"],
-    ["night", "Night", "A crescent moon over the same dune at 23:00"],
-  ], text: "The angle of the light changes with the sun. After dark, the app places the moon and stars above the ridge." },
+  { title: "Light in Tuscany", views: [
+    ["tuscany-sunrise", "Morning", "The sun above misty hills in Tuscany at 05:30"],
+    ["tuscany-night", "Night", "The moon above the Tuscan hills at 23:00"],
+  ], text: "The sun is already in this photo. The app detects the bright patch in the sky and skips drawing a second sun." },
   { title: "Weather on Skye", views: [
     ["coast", "Clear", "Sunlight on the sea by Neist Point lighthouse"],
     ["mist", "Mist", "Mist obscuring the lighthouse with grass still visible in front"],

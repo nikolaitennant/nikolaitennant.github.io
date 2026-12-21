@@ -28,7 +28,7 @@ export const landscapeAvailability = landscapeRelease
 export const landscapeEditions = "Everyone gets the same app and updater. Anyone can import their own logo. Verified company accounts load private artwork and collections.";
 export const landscapeUpdates = "Both apps check the same feed at launch, after your computer wakes and every 30 minutes. You choose when to install.";
 export const landscapePreview = [
-  "On Projects, recorded previews play a Metal export. Holding an hour uses simpler browser lighting so the film keeps moving. A still and 24 film masks isolate the sky above the tea gardens. Kelp forest shows light fading with depth. Twelve angles record which directions are blocked. Both Mac and Windows use the solar position to shade the hills.",
+  "On Projects, recorded previews play a Metal export. Holding an hour uses simpler browser lighting so the film keeps moving. A mask keeps the moon and stars above the dunes. In Sunset flight, 24 masks follow the hills above the tea gardens. Kelp forest shows light fading with depth. Twelve angles record which directions are blocked. Both Mac and Windows use the solar position to shade the hills.",
   "Settings → Landscapes → Movement filters the current collection by water, mist, clouds or plants. It leaves the schedule alone. On Windows, use the mountains icon in the system tray to open Settings → General → Updates. Version 7.7.1 can update directly to 7.8.",
   "Menu bar → Preview opens Settings on Landscapes, or Motion for your own media. General holds Google sign-in. Check for Updates… is on the menu bar panel and under General.",
   "Selecting a scene defaults to Use for today. Save changes applies it now and the schedule resumes tomorrow. Keep this view pins the scene. Keep schedule saves other edits only. Display pins override the schedule.",
@@ -51,6 +51,6 @@ export const landscapeFacts = [
   "109 views, 89 with footage. No account required.",
   "DETR ResNet-50 maps sky, water and plants. Depth Anything V2 estimates terrain. Mac uses Swift and Metal. Windows uses WebView2 and WebGL.",
   landscapeUpdates,
-  "Projects opens on a photo. Tap either side for Painted Canyon, Redwood River or Skye video. Pyrenees is a still. Tea gardens day in 8 seconds, Kelp forest video and Acadia film. Select a film to play. The clock sets light. The divider compares views. How I built it shows masks and depth.",
+  "Projects opens on a photo. Tap for Painted Canyon, Redwood River or Skye video. Pyrenees is a still. Learn more opens an 8-second day in the Namib dunes, Sunset flight, Kelp forest video and Acadia film. The clock sets light. The divider compares views. How I built it shows masks and depth.",
   "A week on my desktop, seven clips (20–24s). Mon Tuscany, Tue Iceland sunset, Wed Pyrenees, Thu centred AlphaX logo and water reflection at Neist Point on Skye, Fri Acadia cliffs, Sat imported Lake Tahoe JPEG with depth, Sun moonlit Namib.",
 ].join(" ");

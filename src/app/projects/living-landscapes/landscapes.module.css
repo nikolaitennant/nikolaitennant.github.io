@@ -53,6 +53,10 @@
 .tag { position: absolute; top: 4%; left: 2.3%; color: white; background: #0c141caa; backdrop-filter: blur(12px); padding: .38rem .8rem; border-radius: 2em; font-size: clamp(.69rem, 1.2vw, .86rem); font-weight: 530; }
 @media(max-width: 700px) { .tag[data-tight=true] { display: none; } }
 .tag + .tag { right: 2.3%; left: auto; background: #dcf9e9; color: #10291e; font-weight: 670; }
+.stage[data-scene="dunes"] .tag { top: auto; bottom: 4%; }
+@media (scripting: enabled) {
+  .showcase figcaption button:enabled { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+}
 .showcase figcaption strong { display: block; color: var(--ink); margin-bottom: .2rem; }
 .divider { margin: 0; opacity: 0; pointer-events: none; }
 .divider::-webkit-slider-thumb { appearance: none; width: 1px; }

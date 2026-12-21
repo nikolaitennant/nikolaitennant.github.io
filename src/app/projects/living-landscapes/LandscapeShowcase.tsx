@@ -7,10 +7,10 @@ import styles from "./landscapes.module.css";
 
 const preview = landscapePage + "preview/";
 const scenes = [
-  { id: "garden", name: "Tea gardens", file: "garden-day", minute: 1260, label: "Daylight on a still frame of the tea gardens in India" },
-  { id: "tea", name: "Sunset flight", file: "tea-light", minute: 1275, label: "A flight over the tea gardens with adjustable light" },
-  { id: "kelp", name: "Kelp forest", file: "kelp-light", minute: 280, label: "Fish swimming through a Pacific kelp forest in two kinds of light" },
-  { id: "acadia", name: "Acadia", file: "acadia-pair", minute: 0, label: "Waves in Acadia in daylight and moonlight" },
+  { id: "dunes", kind: "photo", name: "Namib dunes", file: "namib-day", minute: 1380, label: "The original Namib dunes photograph beside my wallpaper with moving sunlight, moon and stars" },
+  { id: "tea", kind: "video", name: "Sunset flight", file: "tea-light", minute: 1275, label: "A flight over the tea gardens with adjustable light" },
+  { id: "kelp", kind: "video", name: "Kelp forest", file: "kelp-light", minute: 280, label: "Fish swimming through a Pacific kelp forest in two kinds of light" },
+  { id: "acadia", kind: "video", name: "Acadia", file: "acadia-pair", minute: 0, label: "Waves in Acadia in daylight and moonlight" },
 ] as const;
 
 type Scene = typeof scenes[number];
@@ -54,7 +54,7 @@ function Comparison({ selection, split, setSplit, held }: {
   selection: Selection; split: number; setSplit: (value: number) => void; held: { current: number | null };
 }) {
   const { scene } = selection;
-  const film = scene.id !== "garden";
+  const film = scene.kind === "video";
   const coast = scene.id === "acadia";
   const file = preview + scene.file;
   const video = useRef<HTMLVideoElement>(null);
@@ -65,6 +65,7 @@ function Comparison({ selection, split, setSplit, held }: {
   const drag = useRef<{ id: number; x: number; moved: boolean; handle: boolean } | null>(null);
   const [minute, setMinute] = useState<number>(held.current ?? scene.minute);
   const hour = useRef(minute);
+  const restartDay = useRef(false);
   const [started, setStarted] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -90,7 +91,9 @@ function Comparison({ selection, split, setSplit, held }: {
 
   function play() {
     const el = video.current!;
-    if (!film && (!started || el.ended || el.currentTime >= daySeconds - 0.02)) el.currentTime = 0;
+    // Play the full eight seconds after a caption shortcut. A manual seek resumes where the user stopped.
+    if (!film && (!started || restartDay.current || el.ended || el.currentTime >= daySeconds - 0.02)) el.currentTime = 0;
+    restartDay.current = false;
     el.play().catch(error => { if (error.name !== "AbortError") setFailed(true); });
   }
   function toggle() {
@@ -150,7 +153,8 @@ function Comparison({ selection, split, setSplit, held }: {
     if (selection.play) play();
   }, [selection]);
 
-  function chooseTime(value: number) {
+  function chooseTime(value: number, fromCaption = false) {
+    restartDay.current = fromCaption;
     held.current = hour.current = value;
     setMinute(value);
     if (film) {
@@ -161,7 +165,7 @@ function Comparison({ selection, split, setSplit, held }: {
   }
 
   return <>
-    <div className={styles.stage} style={{ "--split": split + "%" } as CSSProperties}
+    <div className={styles.stage} data-scene={scene.id} style={{ "--split": split + "%" } as CSSProperties}
       onPointerDown={event => {
         if (!event.isPrimary || event.button !== 0) return;
         event.currentTarget.setPointerCapture(event.pointerId);
@@ -185,10 +189,10 @@ function Comparison({ selection, split, setSplit, held }: {
       <div className={styles.layer} aria-hidden="true">
         {film ? <><img ref={poster} hidden alt="" src={file + ".jpg"} onLoad={() => paintFilm()} />
           <canvas ref={original} {...dimensions} /></> :
-          <img alt="" src={preview + "tea-original.jpg"} fetchPriority="high" />}
+          <img alt="" src={preview + "namib-original.jpg"} fetchPriority="high" />}
       </div>
       <div className={styles.layer} aria-hidden="true" style={{ clipPath: "inset(0 0 0 var(--split))" }}>
-        {film ? <canvas ref={result} {...dimensions} /> : <img alt="" src={file + ".jpg"} fetchPriority="high" />}
+        {film ? <canvas ref={result} {...dimensions} /> : <img alt="" src={file + ".webp"} fetchPriority="high" />}
       </div>
       <video muted playsInline loop={film} ref={video} src={file + ".mp4"} preload="none" aria-hidden="true"
         style={{ opacity: !film && started && !failed ? 1 : 0, clipPath: "inset(0 0 0 var(--split))" }}
@@ -218,7 +222,11 @@ function Comparison({ selection, split, setSplit, held }: {
     </div>
     <figcaption>
       <strong>What I did</strong>{" "}
-      {scene.id === "garden" && <>I relit one frame of India’s tea gardens over a full day. Try midnight, then drag the white divider across the hills.</>}
+      {scene.id === "dunes" && <>
+        I used the shape of the dunes in Andrew Svk’s photo to cast long shadows at{" "}
+        <button type="button" disabled={failed} onClick={() => chooseTime(1260, true)}>sunset</button>.
+        A sky mask keeps the <button type="button" disabled={failed} onClick={() => chooseTime(scene.minute, true)}>moon and stars</button> above the ridge.
+      </>}
       {scene.id === "tea" && <>The mist and the flight are in the original film. I traced the ridgeline so I could warm the sky at sunset and leave the valleys in shade.</>}
       {scene.id === "kelp" && <>The fish and swaying kelp are in the original film. I let the light fade with depth, leaving the surface visible through the fronds.</>}
       {scene.id === "acadia" && <>I used the movement of the waves in <a href="https://npgallery.nps.gov/AssetDetail/6fc09aec-7fc2-47ed-b8cc-e1b10861dd3e">this National Park Service film</a> to shape the moon’s reflection.</>}
@@ -228,7 +236,7 @@ function Comparison({ selection, split, setSplit, held }: {
 
 export default function LandscapeShowcase() {
   const [selection, select] = useState<Selection>({ scene: scenes[0], play: false });
-  const [split, setSplit] = useState(46);
+  const [split, setSplit] = useState(55);
   const held = useRef<number | null>(null);
   useEffect(() => {
     const handleHash = () => {
@@ -249,9 +257,9 @@ export default function LandscapeShowcase() {
     <div className={styles.tools}>
       <div role="group" aria-label="Choose a comparison">
         {scenes.map(item => (
-          <button key={item.id} id={anchorFor(item.id)} type="button" onClick={() => select({ scene: item, play: item.id !== "garden" })}
-            aria-label={item.id === "tea" ? "Sunset flight video over the tea gardens" : item.name + (item.id === "garden" ? " photo" : " video")} aria-pressed={scene === item}>
-            {item.id === "garden" ? <Photo size={16} aria-hidden="true" /> : <Film size={16} aria-hidden="true" />}
+          <button key={item.id} id={anchorFor(item.id)} type="button" onClick={() => select({ scene: item, play: item.kind === "video" })}
+            aria-label={item.id === "tea" ? "Sunset flight video over the tea gardens" : item.name + " " + item.kind} aria-pressed={scene === item}>
+            {item.kind === "photo" ? <Photo size={16} aria-hidden="true" /> : <Film size={16} aria-hidden="true" />}
             {item.name}
           </button>
         ))}
@@ -259,6 +267,6 @@ export default function LandscapeShowcase() {
       <span><ChevronsLeftRight size={16} /> Drag to compare</span>
     </div>
     <Comparison key={scene.id} selection={selection} split={split} setSplit={setSplit} held={held} />
-    <noscript><p><a href={preview + "garden-day.mp4"}>Tea gardens from midnight to midnight</a> · <a href={preview + "acadia-moon.mp4"}>Acadia by moonlight</a></p></noscript>
+    <noscript><p><a href={preview + "namib-day.mp4"}>Namib dunes from midnight to midnight</a> · <a href={preview + "acadia-moon.mp4"}>Acadia by moonlight</a></p></noscript>
   </figure>;
 }

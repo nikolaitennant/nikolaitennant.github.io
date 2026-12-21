@@ -69,9 +69,8 @@ export default function Projects() {
               </div>
             )}
             <div className="landscape-links">
-              <Link className="work-link" href={landscapePage + "#process"}>How I built it <ArrowRight size={16} aria-hidden="true" /></Link>
               <Link className="work-link" href={landscapePage} aria-describedby="landscapes-heading">
-                More comparisons <ArrowRight size={16} aria-hidden="true" />
+                Learn more <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
           </div>

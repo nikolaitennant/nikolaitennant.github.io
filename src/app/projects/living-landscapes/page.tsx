@@ -61,14 +61,14 @@ export default function LivingLandscapesPage() {
           </> : <p>{landscapeAvailability}</p>}
         </details>
         <details><summary>Photography and film credits</summary>
-          <p>I used London daylight on 21 June for the weekly previews and 15 January and 15 July for the two seasons. I cropped and relit each photograph in Living Landscapes.</p>
+          <p>I used London daylight on 21 June for the comparisons and weekly previews, and 15 January and 15 July for the two seasons. I cropped and relit each photograph in Living Landscapes.</p>
           <ul>
             <li><a href="https://commons.wikimedia.org/wiki/File:Tuscan_sunrise_-_Flickr_-_Salvatore_Gerace.jpg">Tuscan sunrise</a> by Salvatore Gerace (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>).</li>
             <li><a href="https://commons.wikimedia.org/wiki/File:View_on_Landmannalaugar_area_from_Laugavegur_2012_panoramic_2.jpg">Landmannalaugar</a> by Borvan53. The original and the relit photograph are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
             <li><a href="https://unsplash.com/photos/2GeemxzkzY8">Pyrenees</a> by Damien Dufour (<a href={app.photoLicenseUrl}>Unsplash License</a>).</li>
             <li><a href="https://commons.wikimedia.org/wiki/File:Isle_of_Skye_-_Neist_Point_Lighthouse_at_sunset_(50666980882).jpg">Neist Point</a> by Sanshiro Kubota (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>).</li>
             <li><a href="https://commons.wikimedia.org/wiki/File:Acadia_National_Park,_Otter_Cliff.jpg">Otter Cliff, Acadia National Park</a> by Matthew Lambert, National Park Service (public domain).</li>
-            <li>Tea Gardens Day and Kelp · Apple Aerial. The comparisons use a still and short film excerpts with daylight calculated for London on 21 June.</li>
+            <li>Sunset flight and Kelp forest use excerpts from Apple’s Tea Gardens Day and Kelp aerial films.</li>
             <li><a href="https://commons.wikimedia.org/wiki/File:Emerald_Bay,_Lake_Tahoe_01.jpg">Emerald Bay</a> by Blake Everett (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>).</li>
             <li><a href={app.photoSource}>{app.photoTitle}</a> by {app.photoCredit} (<a href={app.photoLicenseUrl}>{app.photoLicense}</a>).</li>
             <li><a href="https://npgallery.nps.gov/AssetDetail/6fc09aec-7fc2-47ed-b8cc-e1b10861dd3e">Acadia shoreline film</a> by the National Park Service (public domain).</li>

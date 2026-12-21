@@ -7,7 +7,7 @@ import PlaybackSpeed, { type SpeedProps } from "./PlaybackSpeed";
 
 type Frame = { src: string; time: string; label: string };
 
-const SECONDS_PER_FRAME = 1.7;
+const DAY_SECONDS = 8;
 
 // A day at one scene, rendered by the app. It plays through the day while it is on screen;
 // dragging the slider or pressing pause stops it, and reduced motion never starts it.
@@ -43,7 +43,7 @@ export default function DaySlider({ frames, label, start = 0, startPaused = fals
     let request = 0;
     let previous = performance.now();
     const tick = (now: number) => {
-      const step = Math.min(0.1, (now - previous) / 1000) * speed / SECONDS_PER_FRAME;
+      const step = Math.min(0.1, (now - previous) / 1000) * speed * last / DAY_SECONDS;
       previous = now;
       if (!document.hidden) setPosition((value) => (value + step >= last ? 0 : value + step));
       request = requestAnimationFrame(tick);

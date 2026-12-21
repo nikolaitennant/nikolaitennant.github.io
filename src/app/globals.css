@@ -1641,6 +1641,7 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
 .landscape-step strong { font-weight: 600; font-size: clamp(.84rem, 3.4vw, 1.05rem); letter-spacing: -.02em; }
 .landscape-step span { font-size: .82rem; color: hsl(var(--muted-foreground)); }
 @media(max-width: 640px) { .landscape-step span { display: none; } }
+.landscape-explanation strong { margin-right: .35em; font-weight: 650; }
 .landscape-explanation { display: block; font-size: .95rem; color: hsl(var(--foreground)); margin-bottom: .25rem; line-height: 1.5; text-wrap: pretty; }
 .landscape-arrow { display: grid; place-items: center; }
 .landscape-arrow svg { width: clamp(1.1rem,2.25vw,1.55rem); height: auto; }

@@ -37,17 +37,17 @@ export default function LivingLandscapesPage() {
       <section id="process" className={styles.process}>
         <div>
           <h2>How I built it</h2>
-          <p>The tricky part was the shoreline. I wanted the mountains to stay sharp while their reflection broke up on the water.</p>
-          <p>I marked out the water so only the lake ripples. A depth model estimated the shape of the land. I used that shape and the angle of the sun to work out which slopes would fall into shadow.</p>
+          <p>The mist looks almost as bright as the sky. If I warmed every pale part of the picture at sunset, the valleys would glow too.</p>
+          <p>I made a map of the sky. On the still, one map is enough. For the flight, I used 24 maps along the camera’s path and blended them as it moved.</p>
           <details><summary>Inside the renderer</summary>
-            <p>On Mac, Depth Anything V2 runs locally with Core ML. I check for obstructions in twelve directions and save the results with the photo. As the sun moves, my Metal shader can look up the shadow angles without running the model on every frame.</p>
+            <p>For a photo you import on Mac, I use Depth Anything V2 to estimate the terrain locally. I check for obstructions in twelve directions. As the sun moves, the Metal shader can look up the shadow angles without running the model on every frame.</p>
             <p>For the Acadia film I kept the recorded waves. I used the brightness of the ripples to break up the moon’s reflection and a moving outline of the coast to keep the effect off the rocks.</p>
             <p>On the <Link href="/projects/#living-landscapes">Projects page</Link>, the automatic day is a recording of the Mac renderer. Dragging the clock applies a simpler lighting effect in your browser, so the camera can keep moving while the sun stays still.</p>
           </details>
         </div>
         <figure>
-          <img src={landscapePage + "preview/winter-depth.png"} width="320" height="192" alt="The water in the foreground is pale. The hills are darker and the sky is nearly black." loading="lazy" />
-          <figcaption>Winter lake · Estimated depth<br />Pale areas are closer to the camera.</figcaption>
+          <img src={landscapePage + "preview/tea-sky.png"} width="256" height="160" alt="A pale band traces the sky above the tea gardens. The hills and the mist below it are dark." loading="lazy" />
+          <figcaption>Tea gardens · Sky mask<br />White marks the sky. Dark areas keep the colour of the hills.</figcaption>
         </figure>
       </section>
 
@@ -82,7 +82,7 @@ export default function LivingLandscapesPage() {
             <li><a href="https://unsplash.com/photos/2GeemxzkzY8">Pyrenees</a> by Damien Dufour (<a href={app.photoLicenseUrl}>Unsplash License</a>).</li>
             <li><a href="https://commons.wikimedia.org/wiki/File:Isle_of_Skye_-_Neist_Point_Lighthouse_at_sunset_(50666980882).jpg">Neist Point</a> by Sanshiro Kubota (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>).</li>
             <li><a href="https://commons.wikimedia.org/wiki/File:Acadia_National_Park,_Otter_Cliff.jpg">Otter Cliff, Acadia National Park</a> by Matthew Lambert, National Park Service (public domain).</li>
-            <li>Winter lake · Original artwork from Living Landscapes, shown alongside the app’s rendering.</li>
+            <li>Tea Gardens Day and Kelp · Apple Aerial. The comparisons use a still and short film excerpts with daylight calculated for London on 21 June.</li>
             <li><a href="https://commons.wikimedia.org/wiki/File:Emerald_Bay,_Lake_Tahoe_01.jpg">Emerald Bay</a> by Blake Everett (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>).</li>
             <li><a href={app.photoSource}>{app.photoTitle}</a> by {app.photoCredit} (<a href={app.photoLicenseUrl}>{app.photoLicense}</a>).</li>
             <li><a href="https://npgallery.nps.gov/AssetDetail/6fc09aec-7fc2-47ed-b8cc-e1b10861dd3e">Acadia shoreline film</a> by the National Park Service (public domain).</li>

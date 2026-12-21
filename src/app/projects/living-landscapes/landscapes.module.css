@@ -33,6 +33,16 @@
 .downloads > a:hover, .links a:hover, .showcase a, .section a, .guide a { text-decoration: underline; text-underline-offset: .2em; }
 .tools { justify-content: space-between; gap: .5rem; margin-bottom: .85rem; }
 .tools div { gap: .25rem; }
+.tools button { scroll-margin-top: 8rem; }
+@media(max-width: 845px) {
+  .showcase .tools { display: block; }
+  .showcase .tools > span { display: none; }
+  .tools div { justify-content: space-between; }
+}
+@media(max-width: 665px) {
+  .showcase .tools div { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .showcase .tools button { padding-inline: .3rem; font-size: .81rem; }
+}
 .tools button { color: var(--secondary-text); min-height: 2.5rem; padding-inline: 1rem; border: 1px solid transparent; border-radius: 2rem; }
 .tools button:hover { color: inherit; }
 .tools button[aria-pressed=true] { color: var(--ink); background-color: hsl(var(--foreground) / .06); border-color: var(--rule); }
@@ -41,7 +51,9 @@
 .stage video, .stage img, .stage canvas, .layer, .divider { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .stage .pair { object-position: top; }
 .tag { position: absolute; top: 4%; left: 2.3%; color: white; background: #0c141caa; backdrop-filter: blur(12px); padding: .38rem .8rem; border-radius: 2em; font-size: clamp(.69rem, 1.2vw, .86rem); font-weight: 530; }
-.tag + .tag { right: 2.3%; left: auto; }
+@media(max-width: 700px) { .tag[data-tight=true] { display: none; } }
+.tag + .tag { right: 2.3%; left: auto; background: #dcf9e9; color: #10291e; font-weight: 670; }
+.showcase figcaption strong { display: block; color: var(--ink); margin-bottom: .2rem; }
 .divider { margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
 .divider::-webkit-slider-thumb { appearance: none; width: 1px; }
 .divider::-moz-range-thumb { width: 1px; }
@@ -94,7 +106,7 @@
   .page { padding-top: .25rem; }
   .page h1 { font-size: 10.1vw; }
   .masthead { margin-top: .5rem; }
-  .tools button span, .transport button span { display: none; }
+  .transport button span { display: none; }
   .tools button { min-height: 2.55rem; font-size: .82rem; padding: .35rem .64rem; gap: .25rem; }
   .tools > span { font-size: .75rem; text-align: right; }
   .tools > span svg { display: none; }

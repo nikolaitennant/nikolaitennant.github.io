@@ -18,7 +18,10 @@ const forest = app.dayFrames.map(frame => ({
   ...frame, src: landscapePage + "week/forest/" + frame.time.replace(":", "") + ".jpg",
 }));
 
-const firstLight = 125;
+const daySeconds = 8;
+// The pre-rendered films cover the same day in 15 seconds of source time.
+const filmSeconds = 15;
+const minutesPerFilmSecond = 1440 / filmSeconds;
 const photoLight = [0,258,300,360,440,540,720,900,1080,1200,1260,1308,1440].map((time,i) => [time,i%12]);
 
 function drawPhoto(canvas: HTMLCanvasElement, source: HTMLImageElement, minute: number) {
@@ -43,7 +46,7 @@ export default function LandscapePreview() {
   const [speed, setSpeed] = useState(1);
   const [scene, setScene] = useState(0);
   const [film, setFilm] = useState(false);
-  const [minute, setMinute] = useState(firstLight);
+  const [minute, setMinute] = useState(0);
   const [visible, setVisible] = useState(false);
   const [running, setRunning] = useState(false);
   const [moving, setMoving] = useState(false);
@@ -51,7 +54,7 @@ export default function LandscapePreview() {
   const [ended, setEnded] = useState(false);
   const [native, setNative] = useState(false);
   const renderer = useRef<ReturnType<typeof filmLight>>(null);
-  const clock = useRef(firstLight);
+  const clock = useRef(0);
   const position = useRef(0);
   const reduced = useRef(false);
   const [compatibility, setCompatibility] = useState(false);
@@ -63,6 +66,7 @@ export default function LandscapePreview() {
   const item = scenes[scene];
   const key = item && (film ? item.film : item.photo);
   const automatic = film && running;
+  const filmRate = speed * (automatic ? filmSeconds / daySeconds : 1);
   const poster = item && base + item.film + (automatic ? "-night.jpg" : "-start.jpg");
   const clip = key + (automatic ? "-lit" : "-120") + (compatibility ? "-avc.mp4" : ".mp4");
 
@@ -152,7 +156,7 @@ export default function LandscapePreview() {
     let previous = performance.now();
     let current = clock.current;
     const tick = (now: number) => {
-      current += Math.max(0, now - previous) * .096 * speed;
+      current += Math.max(0, now - previous) * 1440 * speed / (daySeconds * 1000);
       previous = now;
       const next = Math.min(1439, Math.floor(current));
       if (next !== clock.current) changeTime(next);
@@ -164,8 +168,8 @@ export default function LandscapePreview() {
   }, [film, visible, running, item, ready, speed]);
 
   useEffect(() => {
-    if (video.current) video.current.playbackRate = speed;
-  }, [speed, clip]);
+    if (video.current) video.current.playbackRate = filmRate;
+  }, [filmRate, clip]);
 
   // The clock can switch the right view between a Metal export and a
   // browser-lit source. Tie the reference clip to the camera, never the sun.
@@ -217,7 +221,7 @@ export default function LandscapePreview() {
     // Let the browser present the full-rate Metal export directly. Only a
     // manually held hour needs to light the original frames in the browser.
     const timer = automatic ? window.setInterval(() => {
-      if (player.readyState >= 2) changeTime(Math.min(1439, Math.floor(player.currentTime * 96)));
+      if (player.readyState >= 2) changeTime(Math.min(1439, Math.floor(player.currentTime * minutesPerFilmSecond)));
     }, 60) : undefined;
     let fallback: number | undefined;
     if (!automatic) {
@@ -245,7 +249,7 @@ export default function LandscapePreview() {
     // A deliberate Play starts both cameras. A manually chosen hour stays
     // pinned even when switching medium, speed or location.
     if (ended || running) {
-      changeTime(recorded ? 0 : firstLight);
+      changeTime(0);
       setRunning(!reduced.current || startVideo);
     }
     position.current = 0;
@@ -267,7 +271,7 @@ export default function LandscapePreview() {
   }
 
   function hold(value: number) {
-    if (automatic) position.current = Math.min(14.98, video.current?.currentTime ?? 0);
+    if (automatic) position.current = Math.min(filmSeconds - .02, video.current?.currentTime ?? 0);
     changeTime(value);
     setRunning(false);
   }
@@ -275,7 +279,7 @@ export default function LandscapePreview() {
   function toggleClock() {
     if (ended || minute === 1439) { replay(); return; }
     if (running) { hold(clock.current); return; }
-    position.current = clock.current / 96;
+    position.current = clock.current / minutesPerFilmSecond;
     setRunning(true);
     if (film) setMoving(true);
   }
@@ -312,7 +316,7 @@ export default function LandscapePreview() {
       <div className="landscape-step"><strong>Original {film ? "video" : item ? "frame" : "photo"}</strong>
         <span>{item ? "Apple Aerial" : "Damien Dufour"}</span>
       </div>
-      <div className="landscape-step"><strong>What I did</strong><span>Living Landscapes</span></div>
+      <div className="landscape-step"><strong>My wallpaper</strong><span>Living Landscapes</span></div>
       <div className="day-slider-stage landscape-source">
         {item && film ? <video key={item.film} ref={original} muted playsInline preload="none" poster={photo}
           src={base + item.film + (scene === 2 ? "-source.mp4" : "-120-avc.mp4")}
@@ -325,7 +329,7 @@ export default function LandscapePreview() {
           {film && <video key={clip} ref={video} muted playsInline preload={position.current > 0 ? "auto" : "none"} aria-hidden={!automatic && !native}
             src={base + clip} poster={poster} aria-label={item.alt}
             onLoadedMetadata={event => {
-              event.currentTarget.playbackRate = speed;
+              event.currentTarget.playbackRate = filmRate;
               if (position.current > 0) event.currentTarget.currentTime = position.current;
             }}
             onSeeked={() => { if (!moving) paintStill.current?.(); }}
@@ -350,14 +354,14 @@ export default function LandscapePreview() {
           <output aria-hidden="true"><span>{timeLabel(minute)}</span> London</output>
         </div>
         <figcaption>
-          <span className="landscape-explanation">{description}</span>
+          <span className="landscape-explanation"><strong>What I did</strong> {description}</span>
           {failed && <span role="alert">Preview unavailable. Try another scene. </span>}
           {["Coal Mine Canyon, Arizona", "Redwood Narrows, California", "Neist Point, Isle of Skye"][scene]}. Still and film from Apple Aerial. London daylight on 21 June.
           {film && " Drag the clock to hold the light while the camera moves."}
         </figcaption>
       </> : <>
-        <DaySlider speed={speed} onSpeed={setSpeed} frames={forest} start={app.dayStart} label="Morning light, midday and night on forested slopes in the French Pyrenees" />
-        <figcaption><span className="landscape-explanation">{description}</span>The Pyrenees, lit for 21 June in London. Photograph by <a href="https://unsplash.com/photos/2GeemxzkzY8">Damien Dufour</a>, cropped and relit under the <a href={app.photoLicenseUrl}>Unsplash License</a>.</figcaption>
+        <DaySlider speed={speed} onSpeed={setSpeed} frames={forest} label="Morning light, midday and night on forested slopes in the French Pyrenees" />
+        <figcaption><span className="landscape-explanation"><strong>What I did</strong> {description}</span>The Pyrenees, lit for 21 June in London. Photograph by <a href="https://unsplash.com/photos/2GeemxzkzY8">Damien Dufour</a>, cropped and relit under the <a href={app.photoLicenseUrl}>Unsplash License</a>.</figcaption>
       </>}
     </figure>
   );

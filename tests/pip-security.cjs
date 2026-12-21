@@ -287,7 +287,7 @@ test("Pip retrieves the same Living Landscapes facts on a lookup and on the open
     assert.doesNotMatch(evidence, /Claude|Codex|usage widget|usage card/);
     assert.doesNotMatch(evidence, /every six hours/);
     assert.match(evidence, /DETR ResNet-50.*Depth Anything V2.*Metal.*WebView2 and WebGL/);
-    if (landscapeRelease) assert.match(evidence, /Free download.*Private source.*No account required.*Pyrenees.*original Winter lake still.*Acadia film.*seven clips/);
+    if (landscapeRelease) assert.match(evidence, /Free download.*Private source.*No account required.*Pyrenees.*Tea gardens.*Kelp forest video.*Acadia film.*seven clips/);
     assert.match(evidence, /Mon Tuscany.*Tue Iceland sunset.*Wed Pyrenees.*Thu centred AlphaX logo.*water reflection.*Neist Point on Skye.*Fri Acadia cliffs.*Sat imported Lake Tahoe JPEG.*Sun moonlit Namib/);
     assert.match(evidence, /Neist Point lighthouse.*Sunday.*Namib photograph/);
     assert.doesNotMatch(evidence, /alpine lake snowfall|Mon lava|rainforest rain/i);

@@ -5,6 +5,7 @@ const { createServer } = require("node:http");
 const { resolve } = require("node:path");
 const send = require("next/dist/compiled/send");
 const pw = require("playwright");
+const quotaRelease = require("../src/data/quotaRelease.json");
 const { release } = require("../src/data/landscapesRelease.json");
 
 const server = createServer((req, res) => {
@@ -159,12 +160,39 @@ async function check(name, origin) {
       }
       await page.goto(origin + "/projects/quota/");
       assert.equal(await size(), 0);
-      assert.match(await page.locator("article").innerText(), /In development.*Quota.*Claude Code and Codex/s);
-      assert.equal(await page.locator('article a[href*="download"]').count(), 0);
+      const quota = page.locator('article[data-pip-view="quota"]');
+      const quotaLinks = async q => {
+        assert.doesNotMatch(await q.innerText(), /Living Landscapes|in development|coming soon/i);
+        for (const [os,asset] of [["Mac",quotaRelease.mac],["Windows",quotaRelease.windows]]) {
+          const link = q.getByRole("link",{name:"Download Quota for " + os,exact:true});
+          assert.equal(await link.getAttribute("download"),asset.file);
+          assert.equal(await link.getAttribute("href"),"/downloads/quota/" + quotaRelease.version + "/" + asset.file);
+        }
+      };
+      await quotaLinks(quota);
+      assert.match(await quota.innerText(), /Quota.*Claude Code and Codex/s);
+      assert.match(await quota.innerText(), /unsigned/);
       if (js) {
-        for (const [name,file] of [["Expanded","expanded"],["Account","detail"],["Compact","compact"]]) {
-          await page.getByRole("button",{name,exact:true}).click();
-          await page.waitForFunction(f=>document.querySelector('article img[src$="/quota/'+f+'.png"]')?.naturalWidth>0,file);
+        const show = async (name, file) => {
+          await quota.getByRole("button", {name,exact:true}).click();
+          await page.waitForFunction(f=>document.querySelector('article img[src$="/widget/'+f+'.png"]')?.naturalWidth>0,file);
+        };
+        await show("Dark","dark-compact");
+        await show("Light","light-compact");
+        await show("Liquid Glass","glass-compact");
+        await show("Solid","solid-compact");
+        await show("Automatic","dark-compact");
+        await page.getByRole("button",{name:"Toggle theme"}).click();
+        await page.waitForSelector('article img[src$="/widget/light-compact.png"]');
+        await show("Liquid Glass","glass-light-compact");
+        await page.getByRole("button",{name:"Toggle theme"}).click();
+        for (const [name,file] of [["Expanded","expanded"],["Account","detail"],["Standard","standard"],["Compact","compact"]]) {
+          await show(name, "glass-" + file);
+          assert.equal(await size(),0);
+          assert(await quota.locator('figure img').evaluate(img => {
+            const box = img.getBoundingClientRect(), stage = img.parentElement.parentElement.getBoundingClientRect();
+            return box.left>=stage.left-1 && box.right<=stage.right+1 && box.top>=stage.top-1 && box.bottom<=stage.bottom+1;
+          }),"The entire Quota card should be visible at " + width + " in " + name);
         }
       }
       await page.goto(origin + "/projects/living-landscapes/privacy/");
@@ -180,6 +208,7 @@ async function check(name, origin) {
       assert.deepEqual(await page.locator("#projects > article").evaluateAll(items => items.map(item => item.id)), order);
       assert.deepEqual(await page.locator(".project-index a").evaluateAll(items => items.map(item => item.hash.slice(1))), order);
       const project = page.locator("#living-landscapes");
+      await quotaLinks(page.locator("#quota"));
       await project.scrollIntoViewIfNeeded();
       const checkRow = async selector => {
         const rects = await project.locator(selector).evaluateAll(items => items.map(el => el.getBoundingClientRect().toJSON()));

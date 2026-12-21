@@ -4,6 +4,9 @@ import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
 import { airbnb, earendil, flowStudio, livingLandscapes, premierLeague, ragScholar } from "@/data/portfolio";
 import Orchestration from "./Orchestration";
 import RagScholarFigure from "./RagScholarFigure";
+import QuotaDownloads from "./QuotaDownloads";
+import QuotaWidget from "@/app/projects/quota/Widget";
+import { quotaRelease } from "@/data/quota";
 import LandscapePreview from "./LandscapePreview";
 import { landscapePage, landscapeRelease } from "@/data/landscapeFacts";
 
@@ -75,10 +78,20 @@ export default function Projects() {
         </div>
         <LandscapePreview />
       </article>
-      <article data-pip-view="quota" id="quota" aria-labelledby="quota-heading" className="city-project">
-        <div><p className="work-credit">In development · Mac and Windows</p><h2 id="quota-heading">Quota</h2></div>
-        <div><p className="work-description">A desktop widget showing your remaining Claude Code and Codex allowances and when they reset.</p>
-          <Link className="work-link" href="/projects/quota/">Explore Quota <ArrowRight size={16} aria-hidden="true" /></Link></div>
+      <article data-pip-view="quota" id="quota" aria-labelledby="quota-heading" className="quota-project">
+        <div>
+          <p className="work-credit">Desktop widget for Mac and Windows · Free preview · v{quotaRelease.version}</p>
+          <h2 id="quota-heading">Quota</h2>
+          <p className="work-description">See your remaining Claude Code and Codex allowances and the next reset across all your accounts.</p>
+          <div className="landscape-actions">
+            <QuotaDownloads />
+            <div className="landscape-links">
+              <Link className="work-link" href="/projects/quota/">Explore Quota <ArrowRight size={16} aria-hidden="true" /></Link>
+              <Link className="work-link" href="/projects/quota/#install">Install guide <ArrowRight size={16} aria-hidden="true" /></Link>
+            </div>
+          </div>
+        </div>
+        <QuotaWidget compact />
       </article>
       <article data-pip-view="football" id="premier-league" aria-labelledby="football-heading" className="football-project">
         <div>

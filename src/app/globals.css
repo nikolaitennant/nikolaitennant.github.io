@@ -1672,6 +1672,9 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
 .day-slider-controls button:focus-visible, .day-slider-controls input:focus-visible { outline: 2px solid hsl(var(--foreground)); outline-offset: 2px; }
 .day-slider-controls output { flex: none; min-width: 8.2rem; font-size: 0.8rem; color: hsl(var(--muted-foreground)); font-variant-numeric: tabular-nums; }
 .day-slider-controls output span { margin-right: 0.3rem; color: hsl(var(--foreground)); font-weight: 600; }
+.quota-project { display: grid; align-items: center; gap: 1.5rem 3rem; padding-top: clamp(1.6rem, 4vw, 3rem); border-top: 1px solid hsl(var(--border)); margin-top: clamp(2.1rem, 5vw, 4rem); scroll-margin-top: 7rem; }
+.quota-project .landscape-actions { margin-top: 1.35rem; }
+@media(min-width: 930px) { .quota-project { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } }
 .city-project { display: grid; gap: 1rem 3rem; min-width: 0; margin-top: 2.6rem; padding-top: 1.6rem; border-top: 1px solid hsl(var(--border)); scroll-margin-top: 7rem; }
 @media (min-width: 700px) {
   .brown-layout { grid-template-columns: 0.8fr 1.2fr; }

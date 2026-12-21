@@ -342,7 +342,7 @@ test("Pip reads the published article even when a lookup selects adjacent resear
   }
 });
 
-test("Quota has independent project context and distinguishes the bundled 7.8 card", async () => {
+test("Quota has independent project context, appearance options and direct downloads", async () => {
   const { notesForQuestion } = require(join(compiled, "src/data/ghostNotes.js"));
   const question = "How often does the usage card refresh?";
   assert.equal(notesForQuestion(question, [])[0].id, "quota");
@@ -353,7 +353,8 @@ test("Quota has independent project context and distinguishes the bundled 7.8 ca
       return steps.length === 1 ? { text: "", calls: [{ name, arguments: JSON.stringify(args) }] } : { text: "Model output", calls: [] };
     });
     assert.equal(reply.references[0].href, "/projects/quota/");
-    assert.match(steps[1].input, /Quota.*in development.*no standalone public download/s);
-    assert.match(steps[1].input, /7\.8.*15 seconds.*five minutes.*New accounts start separate.*reviewed excerpt.*sharing history and memory/s);
+    assert.match(steps[1].input, /Quota.*free .* preview directly.*Mac or Windows.*Liquid Glass/s);
+    assert.doesNotMatch(steps[1].input, /Living Landscapes|7\.8|in development|no standalone public download/i);
+    assert.match(steps[1].input, /15 seconds.*five minutes.*New accounts start separate.*reviewed excerpt.*sharing history and memory/s);
   }
 });

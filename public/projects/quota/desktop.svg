@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none">
+  <defs>
+    <linearGradient id="base" x1=".06" y1="0" x2=".96" y2=".58">
+      <stop stop-color="#152c58"/><stop offset=".37" stop-color="#4056a0"/><stop offset=".72" stop-color="#ad94d3"/><stop offset="1" stop-color="#fec398"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".6" y1="0" x2=".5" y2=".86">
+      <stop stop-color="#acfeea"/><stop offset=".19" stop-color="#46c6c3"/><stop offset=".57" stop-color="#227c9e"/><stop offset="1" stop-color="#10214f"/>
+    </linearGradient>
+    <linearGradient id="rim" x1=".2" y1=".16" x2=".53" y2=".86">
+      <stop stop-color="#6ed4de"/><stop offset=".25" stop-color="#218497"/><stop offset=".69" stop-color="#12264b"/><stop offset="1" stop-color="#0c2032"/>
+    </linearGradient>
+    <linearGradient id="rose" x1=".24" y1=".89" x2=".77" y2=".12">
+      <stop stop-color="#453575"/><stop offset=".5" stop-color="#ba7397"/><stop offset=".95" stop-color="#ffc9a4"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy=".02" r=".85">
+      <stop stop-color="#7ae9d8" stop-opacity=".8"/><stop offset="1" stop-color="#80baff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#base)" d="M0 0h1200v800H0z"/>
+  <path fill="url(#glow)" d="M0 0h1200v800H0z"/>
+  <path fill="url(#rose)" stroke="#ffd0b3" stroke-opacity=".55" d="M275 823C805 654 823 61 1251 54V826Z"/>
+  <path fill="url(#fold)" stroke="#d3fff6" stroke-width="2" stroke-opacity=".38" d="M-10 433C347 546 325 2 869 -32H637C344 -7 106 41 -10 161Z"/>
+  <path fill="url(#rim)" d="M-5 154C301 -108 602 655 1204 302V805H-5Z"/>
+  <path fill="url(#fold)" stroke="#97ead8" stroke-opacity=".42" d="M-53 346C219 689 620 841 1218 344V823H-53Z"/>
+  <path fill="url(#rim)" stroke="#aafff4" stroke-opacity=".37" d="M20 816C596 784 989 662 1208 481V815Z"/>
+</svg>

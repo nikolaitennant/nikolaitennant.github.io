@@ -8,9 +8,9 @@ import LandscapePreview from "./LandscapePreview";
 import { landscapePage, landscapeRelease } from "@/data/landscapeFacts";
 
 const projectIndex = [
-  ["rag-scholar", ragScholar.title], ["premier-league", "Football forecasts"],
-  ["airbnb", "Airbnb pricing"], ["living-landscapes", livingLandscapes.title],
-  ["quota", "Quota"], ["earendil", earendil.title], ["flow-studio", flowStudio.title],
+  ["rag-scholar", ragScholar.title], ["living-landscapes", livingLandscapes.title],
+  ["quota", "Quota"], ["premier-league", "Football forecasts"], ["airbnb", "Airbnb pricing"],
+  ["earendil", earendil.title], ["flow-studio", flowStudio.title],
 ];
 
 export default function Projects() {
@@ -45,31 +45,6 @@ export default function Projects() {
         </div>
       </article>
 
-      <article data-pip-view="football" id="premier-league" aria-labelledby="football-heading" className="football-project">
-        <div>
-          <p className="work-credit">Sports modelling</p>
-          <h2 id="football-heading">{premierLeague.title}</h2>
-          <p className="work-description">{premierLeague.description}</p>
-          <p className="work-description">{premierLeague.result}</p>
-          <div className="paper-links">
-            <Link href={premierLeague.report}>Read my report <ArrowRight size={14} aria-hidden="true" /></Link>
-            <a href={premierLeague.github}>Forecasting code <ArrowUpRight size={14} aria-hidden="true" /></a>
-          </div>
-        </div>
-        <figure>
-          <a href="/premier-league-matrix.png" aria-label="Open the full-size match prediction matrix">
-            <Image src="/premier-league-matrix.png" width={1864} height={1454} sizes="(max-width: 767px) 80vw, 25vw" alt="LightGBM confusion matrix. Of 30 draws, 10 were predicted as away wins, 2 as draws and 18 as home wins." className="h-auto w-full" />
-          </a>
-          <figcaption>Predicted and actual outcomes for 150 matches.</figcaption>
-        </figure>
-      </article>
-      <article data-pip-view="airbnb" id="airbnb" aria-labelledby="airbnb-heading" className="football-project">
-        <div><p className="work-credit">{airbnb.course}</p><h2 id="airbnb-heading">{airbnb.title}</h2>
-          <p className="work-description">{airbnb.description}</p><p className="work-description">{airbnb.result}</p>
-          <div className="paper-links"><Link href={airbnb.report}>Read the study <ArrowRight size={14} aria-hidden="true" /></Link><a href={airbnb.github}>Analysis in R <ArrowUpRight size={14} aria-hidden="true" /></a></div>
-        </div>
-        <figure><Link href={airbnb.report}><Image src="/projects/airbnb/regression.webp" width={988} height={557} alt="Predicted versus observed nightly prices for linear and lasso regression, from the team poster" sizes="(max-width: 767px) 85vw, 24rem" /></Link><figcaption>Each dot is one listing. On the red line, the predicted price matches the advertised price.</figcaption></figure>
-      </article>
       <article data-pip-view="living-landscapes" id="living-landscapes" aria-labelledby="landscapes-heading" className="football-project landscapes-project">
         <div>
           <p className="work-credit">Mac and Windows · Live wallpaper</p>
@@ -99,6 +74,31 @@ export default function Projects() {
         <div><p className="work-credit">In development · Mac and Windows</p><h2 id="quota-heading">Quota</h2></div>
         <div><p className="work-description">A desktop widget showing your remaining Claude Code and Codex allowances and when they reset.</p>
           <Link className="work-link" href="/projects/quota/">Explore Quota <ArrowRight size={16} aria-hidden="true" /></Link></div>
+      </article>
+      <article data-pip-view="football" id="premier-league" aria-labelledby="football-heading" className="football-project">
+        <div>
+          <p className="work-credit">Sports modelling</p>
+          <h2 id="football-heading">{premierLeague.title}</h2>
+          <p className="work-description">{premierLeague.description}</p>
+          <p className="work-description">{premierLeague.result}</p>
+          <div className="paper-links">
+            <Link href={premierLeague.report}>Read my report <ArrowRight size={14} aria-hidden="true" /></Link>
+            <a href={premierLeague.github}>Forecasting code <ArrowUpRight size={14} aria-hidden="true" /></a>
+          </div>
+        </div>
+        <figure>
+          <a href="/premier-league-matrix.png" aria-label="Open the full-size match prediction matrix">
+            <Image src="/premier-league-matrix.png" width={1864} height={1454} sizes="(max-width: 767px) 80vw, 25vw" alt="LightGBM confusion matrix. Of 30 draws, 10 were predicted as away wins, 2 as draws and 18 as home wins." className="h-auto w-full" />
+          </a>
+          <figcaption>Predicted and actual outcomes for 150 matches.</figcaption>
+        </figure>
+      </article>
+      <article data-pip-view="airbnb" id="airbnb" aria-labelledby="airbnb-heading" className="football-project">
+        <div><p className="work-credit">{airbnb.course}</p><h2 id="airbnb-heading">{airbnb.title}</h2>
+          <p className="work-description">{airbnb.description}</p><p className="work-description">{airbnb.result}</p>
+          <div className="paper-links"><Link href={airbnb.report}>Read the study <ArrowRight size={14} aria-hidden="true" /></Link><a href={airbnb.github}>Analysis in R <ArrowUpRight size={14} aria-hidden="true" /></a></div>
+        </div>
+        <figure><Link href={airbnb.report}><Image src="/projects/airbnb/regression.webp" width={988} height={557} alt="Predicted versus observed nightly prices for linear and lasso regression, from the team poster" sizes="(max-width: 767px) 85vw, 24rem" /></Link><figcaption>Each dot is one listing. On the red line, the predicted price matches the advertised price.</figcaption></figure>
       </article>
       <article data-pip-view="earendil" id="earendil" aria-labelledby="earendil-heading" className="city-project">
         <div><p className="work-credit">Work in progress · Built with a friend</p><h2 id="earendil-heading">{earendil.title}</h2></div>

@@ -102,6 +102,9 @@ async function check(name, origin) {
       await page.waitForLoadState("networkidle");
       const beforePreview = videos.length;
       await page.goto(origin + "/projects/#living-landscapes");
+      const order = ["rag-scholar", "living-landscapes", "quota", "premier-league", "airbnb", "earendil", "flow-studio"];
+      assert.deepEqual(await page.locator("#projects > article").evaluateAll(items => items.map(item => item.id)), order);
+      assert.deepEqual(await page.locator(".project-index a").evaluateAll(items => items.map(item => item.hash.slice(1))), order);
       const project = page.locator("#living-landscapes");
       await project.scrollIntoViewIfNeeded();
       if (js) {

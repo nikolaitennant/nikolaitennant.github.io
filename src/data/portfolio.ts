@@ -175,7 +175,8 @@ export const ragScholar = {
 };
 
 export const premierLeague = {
-  title: "Premier League projections",
+  title: "Premier League forecasts",
+  explorer: "/projects/football/",
   description: "I combined player performance and bookmaker odds to forecast the outcome of Premier League matches. I compared models on data from 457 games across the 2021/22 and 2022/23 seasons.",
   result: "Draws were the hardest call. In this LightGBM evaluation, the model picked 55 of 61 home wins and only 2 of 30 draws.",
   github: "https://github.com/nikolaitennant/Premier-League-Result-Projections",

@@ -91,10 +91,10 @@ const senid: Note = {
 };
 const experiments: Note = {
   id: "football",
-  match: /\b(premier league|shap|football)\b/i,
-  reference: { href: "/projects/#premier-league", label: "Premier League projections" },
-  summary: "Premier League Projections is Nikolai’s football forecasting project, with SHAP explanations for the model outputs.",
-  details: [premierLeague.description, premierLeague.result].join(" "),
+  match: /\b(premier league|shap|football|chelsea|liverpool|bookmaker odds)\b/i,
+  reference: { href: premierLeague.explorer, label: premierLeague.title },
+  summary: "Nikolai revisited his Brown football forecasting project. Compare the refitted model and bookmaker probabilities for 300 historical Premier League matches, including Chelsea’s 2–2 with Liverpool.",
+  details: [premierLeague.description, premierLeague.result, "In the first test, Chelsea against Liverpool on 2 January 2022 was one of two correctly called draws. The refitted model gave the draw 35.9% and the normalised odds gave it 27.1%. Across both 150-match tests, the model’s draw Brier score was 0.1788 versus 0.1792 for the odds. All-outcome log loss was 1.0059 versus 0.9501 for the odds. Lower scores are better. These are retrospective results with LightGBM 4.6.0, not evidence of a future edge. The original report and SHAP explanations are on the report page."].join(" "),
 };
 const cities: Note = {
   id: "city-study",

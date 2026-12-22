@@ -10,6 +10,27 @@ import { GhostConversationProvider } from "@/components/ghost/GhostConversation"
 import GhostVisit from "@/components/ghost/GhostVisit";
 
 const interactive = "a, button, input, select, textarea, [contenteditable], [data-no-swipe]";
+const keepClear = [
+  "a,button,input,select,textarea,summary,[role=button],[role=slider],[data-pip-clear]",
+  "img,figure,video,canvas,table,pre,blockquote",
+  "p,h1,h2,h3,h4,dt,dd,li",
+].join(",");
+
+function coversContent(box: DOMRect, nearby: Set<Element>) {
+  const overlaps = (r: DOMRect) => r.width && r.height && r.right > box.left - 5 &&
+    r.left < box.right + 5 && r.top < box.bottom + 5 && r.bottom > box.top - 5;
+  for (const el of nearby) {
+    if (!overlaps(el.getBoundingClientRect()) || el.checkVisibility?.({ visibilityProperty: true }) === false) continue;
+    // A short last line can leave room beside a paragraph. Closed disclosures
+    // can still have measurable descendants even though they aren't painted.
+    if (el.matches("p,h1,h2,h3,h4,dt,dd,li")) {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      if (Array.from(range.getClientRects()).some(overlaps)) return true;
+    } else if (Array.from(el.getClientRects()).some(overlaps)) return true;
+  }
+  return false;
+}
 
 export default function SiteFrame({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -43,28 +64,56 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
     const dock = pipPosition.current;
     const footer = dock?.nextElementSibling;
     if (!dock || !footer) return;
-    const phone = window.matchMedia("(max-width: 767px)");
+    const compact = window.matchMedia("(max-width: 1240px)");
     const viewport = window.visualViewport;
+    const nearby = new Set<Element>();
+    let measured = false;
     let frame = 0;
     function position() {
       frame = 0;
-      if (!phone.matches || !dock || !footer) return;
+      if (!compact.matches || !dock || !footer) return;
       const bottom = dock.getBoundingClientRect().bottom;
       const top = viewport?.offsetTop ?? 0;
       const visibleBottom = Math.min(bottom, top + (viewport?.height ?? innerHeight), footer.getBoundingClientRect().top);
       // Keep the sticky header and Pip aligned when the mobile browser bar moves.
       // Allow pinch zoom and the onscreen keyboard to pan the page freely.
       const headerTop = viewport?.scale === 1 && viewport.height + top >= innerHeight - 1 ? Math.max(0, top) : 0;
+      const pip = dock.querySelector<HTMLElement>('.pip-companion[data-open="false"]');
+      if (pip) pip.toggleAttribute("data-clear", measured && !coversContent(pip.getBoundingClientRect(), nearby));
+      const inset = Math.max(0, bottom - visibleBottom) + "px";
+      if (dock.style.getPropertyValue("--pip-bottom-inset") !== inset) schedule();
       document.documentElement.style.setProperty("--mobile-header-top", headerTop + "px");
-      dock.style.setProperty("--pip-bottom-inset", Math.max(0, bottom - visibleBottom) + "px");
+      dock.style.setProperty("--pip-bottom-inset", inset);
       dock.style.setProperty("--pip-available-height", Math.max(0, visibleBottom - top) + "px");
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(position);
     }
-    const size = new ResizeObserver(schedule);
+    // Track only the elements near the viewport. A long report can contain
+    // hundreds of links, most of which need no layout reads while scrolling.
+    const visible = new IntersectionObserver(entries => {
+      measured = true;
+      for (const entry of entries) {
+        if (entry.isIntersecting) nearby.add(entry.target);
+        else nearby.delete(entry.target);
+      }
+      schedule();
+    }, { rootMargin: "100px 0px" });
+    const refresh = () => {
+      visible.disconnect();
+      nearby.clear();
+      if (compact.matches) main.current?.querySelectorAll(keepClear).forEach(el => visible.observe(el));
+    };
+    refresh();
+    compact.addEventListener("change", refresh);
+    const size = new ResizeObserver(entries => {
+      if (entries.some(entry => entry.target === main.current)) refresh();
+      schedule();
+    });
     size.observe(footer);
     if (main.current) size.observe(main.current);
+    const launch = new MutationObserver(schedule);
+    launch.observe(dock, { childList: true, subtree: true });
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     viewport?.addEventListener("resize", schedule);
@@ -73,13 +122,16 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
     return () => {
       document.documentElement.style.removeProperty("--mobile-header-top");
       size.disconnect();
+      launch.disconnect();
+      visible.disconnect();
+      compact.removeEventListener("change", refresh);
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       viewport?.removeEventListener("resize", schedule);
       viewport?.removeEventListener("scroll", schedule);
     };
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     const direction = swipeDirection.current;

@@ -1259,8 +1259,10 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
 .about-page { padding-block: clamp(2.5rem, 6vw, 5.5rem); }
 .about-mast { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; align-items: start; border-bottom: 1px solid hsl(var(--border)); padding-bottom: clamp(1.5rem, 4vw, 3rem); }
 .about-mast h1, .web-cv h1 { font-size: clamp(2.6rem, 6.3vw, 5.3rem); font-weight: 650; letter-spacing: -0.07em; line-height: 1; }
-.about-opening { margin-block: 1rem 0.65rem; font-size: clamp(1.4rem, 2.7vw, 2.2rem); line-height: 1.18; letter-spacing: -0.04em; }
-.about-lede { max-width: 67ch; color: hsl(var(--muted-foreground)); font-size: 1.04rem; line-height: 1.65; text-wrap: pretty; }
+.about-notes { grid-column: 1 / -1; display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: .7rem 2rem; border-top: 1px solid hsl(var(--border)); margin-top: 1.1rem; padding-top: 1.25rem; color: hsl(var(--muted-foreground)); font-size: .86rem; line-height: 1.65; }
+.about-notes p { max-width: 68ch; }
+.about-notes > a { font-weight: 550; }
+.about-lede { margin-top: 1.25rem; max-width: 67ch; color: hsl(var(--muted-foreground)); font-size: 1.04rem; line-height: 1.65; text-wrap: pretty; }
 .about-portrait { width: clamp(4rem, 13vw, 10.5rem); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
 .about-story > p { max-width: 64ch; margin-top: 0.7rem; font-size: 1.01rem; line-height: 1.7; color: hsl(var(--muted-foreground)); }
 .about-tabs { display: flex; gap: clamp(1.4rem, 4vw, 3rem); border-bottom: 1px solid hsl(var(--border)); }
@@ -1270,7 +1272,7 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
 .about-chapter:not([hidden]) { display: grid; align-items: start; gap: 1.6rem clamp(2rem, 6vw, 5rem); padding-top: clamp(1.3rem, 3vw, 2.4rem); scroll-margin-top: 7rem; }
 .about-chapter:focus-visible { outline-offset: .35rem; }
 .about-story > p:first-child { margin-top: 0; }
-.about-story a, .web-cv a:not(.hero-primary) { color: hsl(var(--foreground)); text-decoration: underline; text-underline-offset: 0.2em; }
+.about-story a, .about-notes a, .web-cv a:not(.hero-primary) { color: hsl(var(--foreground)); text-decoration: underline; text-underline-offset: 0.2em; }
 #background { row-gap: .7rem; }
 @media (min-width: 700px) {
   #outside-work { grid-template-columns: minmax(0, 1fr) minmax(12rem, .85fr); }
@@ -1557,7 +1559,7 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
 }
 .companion-position > aside { position: absolute; right: max(1rem, env(safe-area-inset-right)); bottom: max(.85rem, env(safe-area-inset-bottom)); pointer-events: auto; }
 /* Let the closed launcher follow the story when it won't fit in the outer margin. */
-@media (min-width: 768px) and (max-width: 98rem) {
+@media (1240px < width <= 98rem) {
   .about-page { padding-bottom: clamp(4.75rem, 6vw, 5.5rem); }
   main:has(.about-page) + .companion-position:has(.pip-companion[data-open="false"]) { position: relative; }
 }
@@ -1671,10 +1673,8 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
     padding-inline: var(--arrow-gutter);
   }
 }
-@media (max-width: 404px) {
-  .site-header-actions { gap: .12rem; }
-  .site-header-actions > * { min-width: 0; width: clamp(2rem, 10.25vw, 2.75rem); }
-  .site-header-actions > [href="/contact/"] { width: auto; }
+@media (max-width: 370px) {
+  .site-header-actions { gap: .15rem; }
 }
 .contact-page { display: grid; gap: 2.25rem clamp(2rem,6vw,6rem); align-items: start; padding-block: clamp(3rem,9vw,8.5rem); }
 .contact-page h1 { font-size: clamp(2.8rem,6.8vw,5.7rem); font-weight: 650; line-height: 1; letter-spacing: -0.07em; }
@@ -1693,7 +1693,17 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
 .project-index { display:flex; flex-wrap:wrap; gap:0 1.2rem; margin:.8rem 0 .9rem; }
 .project-index a { display:inline-flex; align-items:center; min-height:2.25rem; font-size:.85rem; text-decoration:underline; text-decoration-color:hsl(var(--muted-foreground) / .5); text-underline-offset:.22em; }
 .project-index a:hover, .project-index a:focus-visible { text-decoration-color:currentColor; }
-.projects-page h2 { margin-top: 0.45rem; font-size: clamp(1.7rem, 3.1vw, 2.7rem); font-weight: 630; line-height: 1.08; letter-spacing: -0.05em; }
+.project-group, .early-projects summary {
+  margin-top: clamp(2.75rem, 6vw, 5rem); padding-block: .65rem; border-block: 1px solid hsl(var(--border));
+  color: hsl(var(--muted-foreground)); font-size: 1.03rem; font-weight: 560; letter-spacing: -.015em;
+}
+.project-index + .project-group { margin-top: 1.35rem; }
+.project-group + article, .early-projects .city-project { border-top: 0; margin-top: 0; }
+.city-project .work-description:first-child { margin-top: 0; }
+.early-projects summary { cursor: pointer; margin-top: 2.25rem; }
+.early-projects summary:hover { color: hsl(var(--foreground)); }
+.projects-page .forecast-link { margin-top: 1rem; }
+.projects-page h3[id] { margin-top: 0.45rem; font-size: clamp(1.7rem, 3.1vw, 2.7rem); font-weight: 630; line-height: 1.08; letter-spacing: -0.05em; }
 .projects-page figcaption { margin-top: 0.55rem; font-size: 0.79rem; color: hsl(var(--muted-foreground)); }
 .scholar-project { display: grid; grid-template-areas: "intro" "screens" "method"; gap: 1.25rem clamp(2rem, 6vw, 6rem); border-top: 1px solid hsl(var(--border)); padding-top: clamp(1.5rem, 3vw, 2.5rem); scroll-margin-top: 7rem; }
 .scholar-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.1rem; margin: 1.15rem 0 .4rem; }
@@ -1739,7 +1749,7 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
   .scholar-player { padding: max(.3rem, env(safe-area-inset-top)) .75rem max(.6rem, env(safe-area-inset-bottom)); }
 }
 .football-project { display: grid; gap: 1.5rem clamp(2rem, 6vw, 6rem); align-items: center; margin-top: clamp(2.1rem, 5vw, 4rem); border-top: 1px solid hsl(var(--border)); padding-top: clamp(1.6rem, 4vw, 3rem); scroll-margin-top: 7rem; }
-.football-project figure { width: min(100%, 21rem); }
+#premier-league figure { width: 100%; }
 .football-project.landscapes-project { grid-template-columns: minmax(0,1fr); }
 .landscape-intro { display: grid; align-items: center; gap: 1rem 2rem; }
 @media(min-width: 960px) { .landscape-intro { grid-template-columns: minmax(0,1fr) 26rem; } }
@@ -2079,25 +2089,29 @@ html:not(.dark) .ghost-guide { --guide-ink: #4e4c36; --guide-bubble: #e7dfcc; --
   .pip-chat-panel { max-height: calc(var(--pip-available-height, 100dvh) - 1.5rem); overflow-y: auto; overscroll-behavior: contain; }
   .pip-companion .ghost-guide-log { max-height: clamp(4rem, calc(var(--pip-available-height, 100dvh) - 11rem), 40dvh); }
 }
-/* Keep the closed launcher clear of previews, sliders and links when the page
-   fills the viewport. The open conversation stays at the bottom. */
+/* Keep a single bottom-right target. When a control passes underneath,
+   leave that control usable and bring Pip back in the same spot. */
 @media (max-width: 1240px) {
+  .companion-position:has(.pip-companion[data-open="false"]) { position: fixed; inset: 0; height: auto; margin-top: 0; }
   .companion-position > .pip-companion[data-open="false"] {
-    position: fixed;
-    inset: var(--mobile-header-top, 0px) auto auto clamp(2.8rem, 12.5vw, 4.5rem);
+    right: max(.8rem, env(safe-area-inset-right));
+    bottom: calc(var(--pip-bottom-inset, 0px) + max(.7rem, env(safe-area-inset-bottom)));
   }
-  .pip-companion .pip-launcher { flex-direction: row-reverse; gap: 0; height: 3.1rem; }
-  .pip-companion .pip-call { justify-content: center; width: 2.75rem; padding: 0; }
-  .pip-companion .pip-call-label { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; clip-path: inset(50%); overflow: hidden; }
-  .pip-companion :is(.pip-flight-space, .pip-perch) { width: 2.45rem; }
-  .pip-companion .pip-dismiss { min-width: 1.65rem; }
+  .companion-position:has(.pip-companion) + .portfolio-footer { margin-top: calc(2.25rem + env(safe-area-inset-bottom)); }
+  .pip-companion .pip-launcher {
+    gap: 0; padding: 0 .5rem 0 .06rem; border: 1px solid var(--pip-edge); border-radius: 2rem;
+    background: var(--pip-paper); box-shadow: 0 3px 12px #0002;
+  }
+  .pip-companion .pip-call { gap: .4rem; padding: 0; }
+  .pip-companion .pip-call-label { padding: 0; font-size: .84rem; border: 0; background: none; box-shadow: none; }
+  .pip-companion .pip-call-label::after { display: none; }
+  .pip-companion :is(.pip-flight-space, .pip-perch) { width: 2.5rem; }
+  .pip-companion .pip-dismiss { min-width: 2.15rem; }
+  body:has(.career-strip[data-pip-visible]) .pip-launcher { padding-right: .95rem; }
+  .pip-companion[data-open="false"]:not([data-clear], :has(:focus-visible)) { opacity: 0; pointer-events: none; }
 }
-@media (min-width: 768px) and (max-width: 1240px) {
-  .companion-position > .pip-companion[data-open="false"] { left: 3.45rem; }
-  .pip-companion .pip-launcher { height: 4rem; }
-}
-@media (min-width: 1000px) and (max-width: 1240px) {
-  .companion-position > .pip-companion[data-open="false"] { left: max(4.5rem, (100vw - 72rem) / 2 + 4.5rem); }
+@media (max-width: 1240px) and (prefers-reduced-motion: no-preference) {
+  .pip-companion[data-open="false"][data-clear] { transition: opacity .16s ease-out .1s; }
 }
 /* Stack the label and bird within the side margin on small laptops. */
 @media (1240px < width <= 1520px) {
@@ -2186,12 +2200,6 @@ html:not(.dark) .ghost-guide { --guide-ink: #4e4c36; --guide-bubble: #e7dfcc; --
 /* When Pip is on the road, the chat launcher only needs its label. */
 body:has(.career-strip[data-pip-visible]) .pip-call .pip-flight-space { display:none; }
 body:has(.career-strip[data-pip-visible]) .pip-call-label::after { display:none; }
-@media (max-width:1240px) {
-  body:has(.career-strip[data-pip-visible]) .pip-companion[data-reading="true"] .pip-call-label {
-    position:static; width:auto; height:auto; clip-path:none; border-radius:0;
-    background:none; box-shadow:none; color:hsl(var(--foreground)); font-size:.71rem; line-height:1.15;
-  }
-}
 @media(max-width:700px){
  .career-strip { --rail:1.1rem; --copy:3.05rem; --mobile-art:clamp(4.5rem,24vw,7rem); }
  .map-station:nth-child(3n + 2) { --bend:.28rem; }

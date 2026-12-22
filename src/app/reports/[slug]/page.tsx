@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowDownToLine, ArrowLeft, ArrowUpRight } from "lucide-react";
+import { premierLeague } from "@/data/portfolio";
 import CityReportMaps from "@/components/CityReportMaps";
 import { projectReports } from "@/data/reports";
 import { pageMetadata, reportImages } from "@/lib/pageMetadata";
@@ -40,6 +41,7 @@ export default async function ReportPage(props: Props) {
             {report.sections.map(({ title }, index) => <a key={title} href={"#section-" + (index + 1)}>{title}</a>)}
           </nav>
           <div className="report-originals">
+            {report.slug === "premier-league" && <Link href={premierLeague.explorer}>Explore match forecasts →</Link>}
             <a href={report.pdf}><ArrowDownToLine size={15} aria-hidden="true" />{report.pdfLabel}</a>
             <a href={report.code}>Source code <ArrowUpRight size={14} aria-hidden="true" /></a>
           </div>

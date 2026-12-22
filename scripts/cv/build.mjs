@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, copyFileSync, rmSync, writeFileSync } from "
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { clocksmithDescription, personalInfo as me, publication as paper, ragScholar, senidResearch, education, experience } from "../../src/data/portfolio.ts";
+import { clocksmithDescription, clocksmithRelease, personalInfo as me, publication as paper, ragScholar, senidResearch, education, experience } from "../../src/data/portfolio.ts";
 
 const link = url => `<a href="${url}">${url.replace(/^(https:\/\/(www\.)?|mailto:)/, "").replace(/\/$/, "")}</a>`;
 const heading = title => `<h2>${title}</h2>`;
@@ -48,7 +48,7 @@ const engineeringHeader = role => `<header>
 </header>`;
 const ai = [
   engineeringHeader("AI Engineer"),
-  intro("At AlphaX I design and build multi-agent systems that trace companies’ operations to individual sites. At Brown I developed the neural network behind TimeFlies, a single-cell ageing clock."),
+  intro(`At AlphaX I build multi-agent systems that map companies to physical sites. I also built and released <b>Clocksmith</b>, an open-source Python toolkit for ageing research. &nbsp; ${link(clocksmithRelease.pypi)}`),
   heading("Professional Experience"),
   alphaX,
   bullets(
@@ -135,11 +135,11 @@ const engineering = [
     "Moved a product ranking algorithm out of an API into a Python module and became its main maintainer.",
   ),
 ];
-const clocksmith = [
-  heading("Research in Progress"),
-  detail("<b>Clocksmith</b> · Research software in development"),
-  detail(clocksmithDescription),
-  detail(`${link("https://github.com/nikolaitennant/clocksmith")} &nbsp; | &nbsp; ${link("https://nikolaitennant.com/clocksmith/")}`),
+const clocksmith = contribution => [
+  heading("Open-source Research Software"),
+  entry(`Clocksmith · v${clocksmithRelease.version}`, clocksmithRelease.date, clocksmithRelease.pypi),
+  detail(contribution),
+  detail(`${link(clocksmithRelease.repository)} &nbsp; | &nbsp; ${link(clocksmithRelease.manual)}`),
 ];
 const research = [
   engineeringHeader("Research Engineer"),
@@ -157,7 +157,7 @@ const research = [
   heading("Peer-reviewed Publication"),
   fullPaper,
   detail(`${link(me.orcid)} &nbsp; | &nbsp; ${link(me.scholar)}`),
-  ...clocksmith,
+  ...clocksmith("Built and released a Python toolkit for training and evaluating single-cell ageing clocks. Implemented whole-sample validation, gene attribution and checks for transferring models between studies. Added seven Jupyter notebooks and automated tests on Linux, macOS and Windows."),
   nextPage("Research Engineering"),
   heading("Industry Experience"),
   ...engineering,
@@ -193,7 +193,7 @@ const academic = [
   ...timeflies,
   ...microscopy,
   nextPage("Academic CV"),
-  ...clocksmith,
+  ...clocksmith(clocksmithDescription + " I included six training examples across four species, from fruit flies to naked mole-rats."),
   heading("Teaching and Fellowship"),
   entry("Data Science Fellow · Brown University", "2021"),
   detail("Selected for Brown’s Data Science Fellows programme. Worked with Dr Karianne Bergen on a computing and sustainability module for <i>Machine Learning for the Earth and Environment</i>. Wrote activities on the ethics of machine learning in scientific research."),
@@ -230,7 +230,8 @@ function checkPdf(pdf, expectedPages, content) {
   const required = [
     me.name, "AI Engineer", "Research Engineer", "Brown University", "Co-first author with Ananya Pavuluri",
     "held-out nuclei", "Scientific Reports", "TimeFlies, a single-cell ageing clock",
-    ...(expectedPages === 2 ? ["Clocksmith", "Research software in development", "building, interpreting and testing ageing clocks"] : []),
+    "Clocksmith", "pypi.org/project/clocksmith",
+    ...(expectedPages === 2 ? ["Open-source Research Software", `v${clocksmithRelease.version}`, clocksmithRelease.date] : []),
     ...(content.includes("Living Landscapes") ? ["macOS and Windows", "Metal", "WebGL"] : []),
     ...Array.from(content.matchAll(/<a href="[^"]+">([^<]+)<\/a>/g), match => match[1]),
     ...Array.from(content.matchAll(/<h2>([^<]+)<\/h2>/g), match => match[1].replaceAll("&amp;", "&")),

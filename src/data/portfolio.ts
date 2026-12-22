@@ -11,7 +11,7 @@ export const personalInfo = {
   orcid: "https://orcid.org/0009-0006-0563-2105",
   openAlex: "https://openalex.org/A5114821001",
   semanticScholar: "https://www.semanticscholar.org/author/Nikolai-Tennant/2332751490",
-  bio: "Nikolai is an AI engineer in London. At AlphaX he designed and built the software that coordinates AI agents to find and verify companies’ physical assets. He and the platform engineer built the infrastructure for running investigations in parallel and benchmarking releases. Previously, he was a Research Engineer on dunnhumby’s Data Science Engineering team. At dunnhumby he rebuilt the grocery assortment logic for Tesco Mobile’s handset range. He studies why we age and how cellular and molecular changes influence health, longevity and susceptibility to disease. At Brown he developed SenID’s image classifiers and the neural network behind TimeFlies, a single-cell ageing clock. He turned the TimeFlies analysis scripts into a Python package, which gave him the idea for Clocksmith, a separate Python toolkit he is developing for ageing research. He continued working with the Singh Lab part-time while employed at dunnhumby and still maintains the model code. In TimeFlies, Nikolai and Ananya Pavuluri traced predictions back to genes. Their findings led Gunjan Singh and Pavuluri to test the role of CLAMP in adult flies. He is interested in pursuing similar questions in human health, including whether changes in gene activity that help predict an age-related disease can also point to its causes. This is an open research question. He and Ananya Pavuluri are co-first authors of the TimeFlies study in Scientific Reports. He also built RAG Scholar, a study app for web, iPhone and iPad, and Living Landscapes, a wallpaper app for macOS and Windows.",
+  bio: "Nikolai is an AI engineer in London. At AlphaX he designed and built the software that coordinates AI agents to find and verify companies’ physical assets. He and the platform engineer built the infrastructure for running investigations in parallel and benchmarking releases. Previously, he was a Research Engineer on dunnhumby’s Data Science Engineering team. At dunnhumby he rebuilt the grocery assortment logic for Tesco Mobile’s handset range. He studies why we age and how cellular and molecular changes influence health, longevity and susceptibility to disease. At Brown he developed SenID’s image classifiers and the neural network behind TimeFlies, a single-cell ageing clock. He turned the TimeFlies analysis scripts into a Python package. That work led him to build and release Clocksmith, an open-source toolkit for researchers studying ageing. He continued working with the Singh Lab part-time while employed at dunnhumby and still maintains the model code. In TimeFlies, Nikolai and Ananya Pavuluri traced predictions back to genes. Their findings led Gunjan Singh and Pavuluri to test the role of CLAMP in adult flies. He is interested in pursuing similar questions in human health, including whether changes in gene activity that help predict an age-related disease can also point to its causes. This is an open research question. He and Ananya Pavuluri are co-first authors of the TimeFlies study in Scientific Reports. He also built RAG Scholar, a study app for web, iPhone and iPad, and Living Landscapes, a wallpaper app for macOS and Windows.",
   citizenship: "Dual US/UK citizen",
 };
 
@@ -270,8 +270,15 @@ export const cityStudy = {
   report: "/reports/city-homicide-rates/",
 };
 
+export const clocksmithRelease = {
+  version: "0.1.0",
+  date: "Dec 2026",
+  pypi: "https://pypi.org/project/clocksmith/",
+  manual: "https://nikolaitennant.com/clocksmith/",
+  repository: "https://github.com/nikolaitennant/clocksmith",
+};
 export const clocksmithPurpose = "an open-source Python toolkit for building, interpreting and testing ageing clocks from single-cell and single-nucleus RNA sequencing data";
-export const clocksmithDescription = "I’m developing Clocksmith, " + clocksmithPurpose + ". It grew out of my work on TimeFlies. Researchers can trace predictions to genes and test a clock on new samples.";
+export const clocksmithDescription = "I built and released Clocksmith, " + clocksmithPurpose + ". Researchers can trace predictions to genes, hold out entire animals for testing and apply a trained clock to data from another study.";
 
 export const publication = {
   title: "An snRNA-seq aging clock for the fruit fly head sheds light on sex-biased aging",

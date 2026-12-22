@@ -1,6 +1,6 @@
 import { quotaDetails, quotaSummary } from "./quota";
 import { landscapeFacts, landscapePage, landscapePreview } from "./landscapeFacts";
-import { airbnb, alphaXResult, brownFellowship, cityStudy, clocksmithPurpose, dataFluency, earendil, education, experience, flowStudio, handsetStudy, personalInfo, premierLeague, programmingLanguages, publication, ragScholar, senidResearch, skillAreas } from "./portfolio";
+import { airbnb, alphaXResult, brownFellowship, cityStudy, clocksmithPurpose, clocksmithRelease, dataFluency, earendil, education, experience, flowStudio, handsetStudy, personalInfo, premierLeague, programmingLanguages, publication, ragScholar, senidResearch, skillAreas } from "./portfolio";
 import { mineSites } from "./mineSites";
 
 export type PortfolioLink = { href: string; label: string };
@@ -58,8 +58,13 @@ const clocksmith: Note = {
   id: "clocksmith",
   match: /\b(clock\s?smith|hold(?:ing)? out (?:a |an )?(?:whole |entire )?sample|held[- ]out samples?|whole samples?|sample split)\b/i,
   reference: { href: "/research/#clocksmith", label: "Clocksmith · Building and testing ageing clocks" },
-  summary: "Clocksmith is research software in development. Nikolai is developing " + clocksmithPurpose + ". The toolkit includes an optional Jupyter notebook. It grew out of his work packaging the research code behind TimeFlies, the published fruit fly ageing clock. Data checks, training, gene interpretation and testing on new samples are central. Comparing models is one feature. The proposed clock benchmark is a separate research question. The interactive example uses synthetic nuclei and reports no model scores.",
-  details: "The example uses four invented samples of 12 nuclei each. Holding out three nuclei per sample means all samples appear in training and testing. Holding out sample D means training on A, B and C and testing on D. Both examples use 36 training and 12 test nuclei.",
+  summary: `Nikolai built Clocksmith, ${clocksmithPurpose}. He released version ${clocksmithRelease.version} on PyPI in ${clocksmithRelease.date}. It grew out of his work packaging the research code behind TimeFlies, the published fruit fly ageing clock. Researchers can hold out whole animals, check which genes matter across training runs and test a trained clock on a new study. The proposed clock benchmark is a separate research question. The interactive example uses synthetic nuclei and reports no model scores.`,
+  details: [
+    `Package: ${clocksmithRelease.pypi} Manual: ${clocksmithRelease.manual} Code: ${clocksmithRelease.repository}`,
+    'Install with python -m pip install clocksmith. For the seven Jupyter notebooks use python -m pip install "clocksmith[lab]" and run clocksmith launch. The quickstart uses simulated data.',
+    "The six training examples cover fruit flies, worms, mice and naked mole-rats. They require training and include no fitted weights. Gene rankings explain predictions and cannot establish what causes ageing.",
+    "The illustration uses four samples of 12 nuclei each. Holding out three nuclei per sample puts all four samples in training and testing. Holding out D means training on A, B and C and testing on D. Both splits use 36 training and 12 test nuclei.",
+  ].join(" "),
 };
 const alzheimers: Note = {
   id: "alzheimers",

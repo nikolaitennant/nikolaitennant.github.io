@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Download } from "lucide-react";
 import { type CVBullet, cvEducation, cvExperience, cvLinkGroups, cvProfile, cvProjects, cvResearch, cvSenID, cvSkills } from "@/data/cv";
-import { clocksmithDescription, personalInfo } from "@/data/portfolio";
+import { clocksmithDescription, clocksmithRelease, personalInfo } from "@/data/portfolio";
 import { pageMetadata } from "@/lib/pageMetadata";
 
 export const metadata = pageMetadata(
@@ -120,15 +120,21 @@ export default function CVPage() {
             </div>
           </div>
         </div>
-        <CVEntry entry={cvSenID} />
         <div className="cv-entry" data-pip-view="clocksmith">
-          <p className="cv-date">In development</p>
+          <p className="cv-date">{clocksmithRelease.date}</p>
           <div>
             <h3>Clocksmith · Research software</h3>
             <p>{clocksmithDescription}</p>
-            <Link className="cv-evidence" href="/research/#clocksmith">Explore the training and test split</Link>
+            <p className="mt-2">The release includes six training examples across four species and seven Jupyter notebooks. I set up automated tests on Linux, macOS and Windows.</p>
+            <div className="flex flex-wrap gap-x-5">
+              <a className="cv-evidence" href={clocksmithRelease.pypi}>PyPI · v{clocksmithRelease.version}</a>
+              <a className="cv-evidence" href={clocksmithRelease.repository}>GitHub</a>
+              <a className="cv-evidence" href={clocksmithRelease.manual}>Manual</a>
+              <Link className="cv-evidence" href="/research/#clocksmith">Try the example</Link>
+            </div>
           </div>
         </div>
+        <CVEntry entry={cvSenID} />
       </section>
 
       <section aria-labelledby="cv-education" data-pip-view="education">

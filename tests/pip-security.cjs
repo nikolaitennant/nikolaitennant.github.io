@@ -456,10 +456,13 @@ test("Clocksmith's sample illustration stays separate from the published TimeFli
   const [software] = notesForQuestion("What is Clocksmith?", []);
   assert.equal(software.id, "clocksmith");
   assert.equal(pipView(software.id).link.href, "/research/#clocksmith");
-  assert.match(software.summary, /research software in development/);
+  assert.match(software.summary, /released version \d+\.\d+\.\d+ on PyPI/);
+  assert.doesNotMatch(software.summary + software.details, /in development/i);
   assert.match(software.summary, /open-source Python toolkit for building, interpreting and testing ageing clocks/);
   assert.match(software.summary, /single-cell and single-nucleus RNA sequencing/);
-  assert.match(software.summary, /optional Jupyter notebook/);
+  assert.match(software.details, /pypi\.org\/project\/clocksmith\//);
+  assert.match(software.details, /clocksmith\[lab\]/);
+  assert.match(software.details, /no fitted weights/);
   assert.match(software.summary, /proposed clock benchmark is a separate research question/);
   assert.match(software.summary, /synthetic/);
   assert.doesNotMatch(software.summary + software.details, /\d+\s*%|F1 score/);

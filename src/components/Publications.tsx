@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Download, Maximize2 } from "lucide-react";
-import { citation, personalInfo, publication, researchProfileLinks, senidResearch } from "@/data/portfolio";
+import { citation, clocksmithPurpose, clocksmithRelease, personalInfo, publication, researchProfileLinks, senidResearch } from "@/data/portfolio";
 import CopyCitation from "./CopyCitation";
 import { senidHumanResults } from "@/data/reports";
 import ResearchSplit from "./ResearchSplit";
@@ -45,7 +45,7 @@ export function ResearchHighlight() {
           <p className="work-credit">Singh Lab, Brown University</p>
           <h2 id="home-research-title">Can one cell tell us the age of a fly?</h2>
           <p className="work-description">Our ageing clock, TimeFlies, predicted the fly’s age group with 94.6% accuracy on held-out nuclei from the Aging Fly Cell Atlas. Ananya Pavuluri and I traced those predictions back to individual genes. That gave our team a lead to test in living flies.</p>
-          <p className="work-description" data-pip-view="clocksmith">Packaging the TimeFlies code gave me the idea for <Link href="/research/#clocksmith" className="underline underline-offset-4">Clocksmith</Link>, a Python toolkit I’m developing to help researchers build ageing clocks and test them on new samples.</p>
+          <p className="work-description" data-pip-view="clocksmith">I released <Link href="/research/#clocksmith" className="underline underline-offset-4">Clocksmith</Link> so other researchers can build ageing clocks with their own data and test how well they work on new samples.</p>
           <Link href="/research/#timeflies" className="work-link">Explore the study and code <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
         <figure data-pip-view="timeflies-ages">
@@ -167,15 +167,17 @@ export default function Publications() {
     </article>
     <section data-pip-view="clocksmith" id="clocksmith" className="research-toolkit mx-auto max-w-6xl px-5 sm:px-8" aria-labelledby="clocksmith-heading">
       <div className="toolkit-copy">
-        <p className="work-credit">Research software in development</p>
+        <p className="work-credit">Research software · v{clocksmithRelease.version} on PyPI</p>
         <h2 id="clocksmith-heading">Clocksmith</h2>
-        <p className="work-description">Clocksmith grew out of my work packaging the code behind TimeFlies. I’m developing it as an open-source Python toolkit for building, interpreting and testing ageing clocks from single-cell and single-nucleus RNA sequencing data.</p>
+        <p className="work-description">My work on TimeFlies led me to build Clocksmith, {clocksmithPurpose}.</p>
+        <p className="work-description">You can train a clock, see which genes consistently influence its predictions and test it on data from another study. I’ve included <a href={clocksmithRelease.manual + "guide/collection.html"} className="underline underline-offset-4">six examples</a> covering fruit flies, worms, mice and naked mole-rats.</p>
         <div className="toolkit-links">
-          <a href="https://nikolaitennant.com/clocksmith/">Read the manual <ArrowUpRight size={15} aria-hidden="true" /></a>
-          <a href="https://github.com/nikolaitennant/clocksmith">View on GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
+          <a href={clocksmithRelease.pypi}>Install from PyPI <ArrowUpRight size={15} aria-hidden="true" /></a>
+          <a href={clocksmithRelease.manual}>Manual <ArrowUpRight size={15} aria-hidden="true" /></a>
+          <a href={clocksmithRelease.repository}>GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
         </div>
         <h3>How well does the clock work on a new sample?</h3>
-        <p className="work-description">One sample can contain thousands of nuclei. If we use some for training and others for testing, the clock might recognise how they were prepared. Setting aside a whole sample lets us test whether the patterns it learnt carry over.</p>
+        <p className="work-description">One sample can contain thousands of nuclei. A clock that sees some of them during training might recognise how the sample was prepared. Try holding out a whole sample while keeping the number of test nuclei the same.</p>
       </div>
       <ResearchSplit />
     </section>

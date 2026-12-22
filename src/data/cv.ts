@@ -1,7 +1,7 @@
 import { landscapePage } from "./landscapeFacts";
 import { education, experience, livingLandscapes, personalInfo, programmingLanguages, publication, ragScholar, researchProfileLinks, senidResearch, skillAreas } from "./portfolio";
 
-export const cvProfile = "At AlphaX I design and build multi-agent systems that trace companies’ operations to individual sites. At Brown I developed the neural network behind TimeFlies, a single-cell ageing clock. I’m now developing Clocksmith, a Python toolkit for researchers studying the biology of ageing.";
+export const cvProfile = "At AlphaX I design and build multi-agent systems that trace companies’ operations to individual sites. At Brown I developed the neural network behind TimeFlies, a single-cell ageing clock. That research led me to release Clocksmith, an open-source Python toolkit for ageing research.";
 
 export const cvLinkGroups = [
   {

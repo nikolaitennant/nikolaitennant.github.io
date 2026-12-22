@@ -73,10 +73,10 @@ export default function LandscapePreview() {
 
   useEffect(() => {
     const codec = 'video/mp4; codecs="hvc1.1.6.L156.B0"';
-    // A paired preview usually occupies less than half the viewport. Use
-    // the 60 fps source pair when it already covers the displayed pixels.
+    // A 520 CSS pixel tile at 2x is just 16 pixels wider than the 1024px
+    // preview. Reserve the much heavier 4K export for larger tiles.
     const width = (canvas.current?.clientWidth ?? 0) * window.devicePixelRatio;
-    if (width <= 1024 || !document.createElement("video").canPlayType(codec)) setCompatibility(true);
+    if (width <= 1280 || !document.createElement("video").canPlayType(codec)) setCompatibility(true);
     if (new URLSearchParams(window.location.search).get("scene") === "skye") setScene(2);
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     const preference = () => {
@@ -267,6 +267,9 @@ export default function LandscapePreview() {
   function replay() {
     pinned.current = false;
     position.current = 0;
+    // Rewind both clips together instead of seeking the reference after
+    // the wallpaper has already started playing.
+    if (original.current?.readyState) original.current.currentTime = 0;
     if (video.current) video.current.currentTime = 0;
     changeTime(0);
     setEnded(false);

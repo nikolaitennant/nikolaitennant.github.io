@@ -7,7 +7,7 @@ import { ArrowLeft, ArrowRight, Moon, Sun } from "lucide-react";
 import { chapters } from "@/data/navigation";
 import { useGhostConversation } from "./ghost/GhostConversation";
 
-export default function Nav({ index, onStep }: { index: number; onStep: (direction: number) => void }) {
+export default function Nav({ index, onChapter }: { index: number; onChapter: (href: string, direction?: number) => void }) {
   const pathname = usePathname();
   const reportChapter = pathname.startsWith("/reports/") ? (pathname === "/reports/senid/" ? "/research/" : "/projects/") : undefined;
   const { reset } = useGhostConversation();
@@ -31,7 +31,7 @@ export default function Nav({ index, onStep }: { index: number; onStep: (directi
   return (
     <header className="site-header sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-xl">
       <nav aria-label="Main navigation" className="site-header-inner mx-auto max-w-6xl">
-        <Link href="/" onNavigate={() => { if (pathname === "/") reset(); }} aria-label="NT, Nikolai Tennant home" className="site-brand">
+        <Link href="/" onNavigate={() => { onChapter("/"); if (pathname === "/") reset(); }} aria-label="NT, Nikolai Tennant home" className="site-brand">
           NT<span aria-hidden="true">.</span>
         </Link>
 
@@ -41,7 +41,7 @@ export default function Nav({ index, onStep }: { index: number; onStep: (directi
 
             return (
               <li key={href}>
-                <Link href={href} onNavigate={() => { if (href === "/" && current) reset(); }} aria-current={current} className="site-page-link">
+                <Link href={href} onNavigate={() => { onChapter(href); if (href === "/" && current) reset(); }} aria-current={current} className="site-page-link">
                   {label}
                 </Link>
               </li>
@@ -50,8 +50,8 @@ export default function Nav({ index, onStep }: { index: number; onStep: (directi
         </ul>
 
         <div className="site-header-actions">
-          <Link href="/contact/" aria-current={pathname === "/contact/" ? "page" : undefined} className="site-cv-link">Contact</Link>
-          <Link href="/cv/" aria-current={pathname === "/cv/" ? "page" : undefined} className="site-cv-link">CV</Link>
+          <Link href="/contact/" onNavigate={() => onChapter("/contact/")} aria-current={pathname === "/contact/" ? "page" : undefined} className="site-cv-link">Contact</Link>
+          <Link href="/cv/" onNavigate={() => onChapter("/cv/")} aria-current={pathname === "/cv/" ? "page" : undefined} className="site-cv-link">CV</Link>
           <button
             type="button"
             onClick={toggleTheme}
@@ -65,7 +65,7 @@ export default function Nav({ index, onStep }: { index: number; onStep: (directi
             <Link
               key={name} href={page.href} aria-label={`${name} page, ${page.label}`}
               className={`page-arrow ${direction < 0 ? "page-arrow-back" : "page-arrow-next"}`}
-              onClick={event => { if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) onStep(direction); }}
+              onNavigate={() => onChapter(page.href, direction)}
             >
               <Icon size={23} strokeWidth={1.6} aria-hidden="true" />
               <span className="page-arrow-hint" aria-hidden="true">{page.label}</span>

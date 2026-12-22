@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type PointerEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, type PointerEvent } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { MotionConfig } from "framer-motion";
 import Nav from "@/components/Nav";
@@ -20,6 +20,24 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
   const pipPosition = useRef<HTMLDivElement>(null);
   const touchStart = useRef<{ id: number; x: number; y: number } | undefined>(undefined);
   const swipeDirection = useRef(0);
+  const chapterTarget = useRef<string | null>(null);
+
+  // On a short scroll Next can retain the previous offset, putting the new
+  // heading under the sticky nav. Leave fragment links and history alone.
+  function enterChapter(href: string, direction = 0) {
+    if (href === pathname) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
+    chapterTarget.current = href;
+    swipeDirection.current = direction;
+  }
+  useLayoutEffect(() => {
+    if (chapterTarget.current === pathname && !location.hash) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    chapterTarget.current = null;
+  }, [pathname]);
 
   useEffect(() => {
     const dock = pipPosition.current;
@@ -100,7 +118,7 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
     const destination = chapters[index + direction];
     if (!destination) return;
 
-    swipeDirection.current = direction;
+    enterChapter(destination.href, direction);
     router.push(destination.href);
   }
 
@@ -110,7 +128,7 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
         <a className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[1100] focus:bg-background focus:p-3" href="#main-content">
           Skip to content
         </a>
-        <Nav index={index} onStep={direction => { swipeDirection.current = direction; }} />
+        <Nav index={index} onChapter={enterChapter} />
         <main
           ref={main}
           id="main-content"

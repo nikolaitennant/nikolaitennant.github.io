@@ -53,6 +53,8 @@ export default function PipPerch({ arrive = true, reading = false }: { arrive?: 
       delete nest.dataset.destination;
     }
     function available() {
+      // The compact launcher is in the header, outside the flight path.
+      if (button && matchMedia("(max-width: 1240px)").matches) return false;
       const r = nest.getBoundingClientRect();
       return !reduced.matches && !document.hidden && !document.querySelector("dialog[open]")
         && !document.activeElement?.matches("input, textarea, [contenteditable=true]")

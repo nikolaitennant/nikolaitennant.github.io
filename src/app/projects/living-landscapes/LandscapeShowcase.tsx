@@ -122,19 +122,25 @@ function Comparison({ selection, split, setSplit, held, compact = false }: {
   useEffect(() => {
     const el = video.current!;
     let frame = 0;
+    // A 24 or 30 fps film can span several display refreshes. Redraw the
+    // two canvases once per new video frame. The clock still responds to input.
+    const followFilm = film && typeof el.requestVideoFrameCallback === "function";
+    const stop = () => {
+      if (followFilm) el.cancelVideoFrameCallback(frame);
+      else cancelAnimationFrame(frame);
+    };
     function tick() {
-      cancelAnimationFrame(frame);
       if (film) paintFilm();
       else if (!el.paused && !el.seeking) {
         const value = Math.min(1439, Math.floor(el.currentTime * 1440 / daySeconds));
         hour.current = value;
         setMinute(value);
       }
-      if (!el.paused) frame = requestAnimationFrame(tick);
+      if (!el.paused) frame = followFilm ? el.requestVideoFrameCallback(tick) : requestAnimationFrame(tick);
     }
-    const stop = () => cancelAnimationFrame(frame);
+    const start = () => { stop(); tick(); };
     const hide = () => { if (document.hidden) el.pause(); };
-    el.addEventListener("playing", tick);
+    el.addEventListener("playing", start);
     el.addEventListener("pause", stop);
     document.addEventListener("visibilitychange", hide);
     const observer = new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) el.pause(); });
@@ -145,7 +151,7 @@ function Comparison({ selection, split, setSplit, held, compact = false }: {
       stop();
       observer.disconnect();
       document.removeEventListener("visibilitychange", hide);
-      el.removeEventListener("playing", tick);
+      el.removeEventListener("playing", start);
       el.removeEventListener("pause", stop);
       el.pause();
     };

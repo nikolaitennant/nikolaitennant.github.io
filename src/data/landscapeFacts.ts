@@ -51,6 +51,6 @@ export const landscapeFacts = [
   "109 views, 89 with footage. No account required.",
   "DETR ResNet-50 maps sky, water and plants. Depth Anything V2 estimates terrain. Mac uses Swift and Metal. Windows uses WebView2 and WebGL.",
   landscapeUpdates,
-  "Projects opens on a photo. Tap for Painted Canyon, Redwood River or Skye video. Pyrenees is a still. Learn more opens an 8-second day in the Namib dunes, Sunset flight, Kelp forest video and Acadia film. The clock sets light. The divider compares views. How I built it shows masks and depth.",
+  "Projects opens on a photo. Tap for Painted Canyon, Redwood River or Skye video. The homepage and Learn more open on Damien Dufour’s Pyrenees photograph beside an 8-second day. Also available are the Namib dunes, Sunset flight, Kelp forest video and Acadia film. The clock sets light. The divider compares views. How I built it shows masks and depth.",
   "A week on my desktop, seven clips (20–24s). Mon Tuscany, Tue Iceland sunset, Wed Pyrenees, Thu centred AlphaX logo and water reflection at Neist Point on Skye, Fri Acadia cliffs, Sat imported Lake Tahoe JPEG with depth, Sun moonlit Namib.",
 ].join(" ");

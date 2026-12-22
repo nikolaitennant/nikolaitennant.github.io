@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { landscapePage } from "@/data/landscapeFacts";
 import { experience, ragScholar } from "@/data/portfolio";
 import FootprintGlobe from "./FootprintGlobe";
-import { HomeDunes } from "@/app/projects/living-landscapes/LandscapeShowcase";
+import { HomeLandscape } from "@/app/projects/living-landscapes/LandscapeShowcase";
 import { ResearchHighlight } from "./Publications";
 import RetailFigure from "./RetailFigure";
 import { ragScholarImage } from "@/lib/pageMetadata";
@@ -26,9 +26,15 @@ export default function HomeHighlights() {
             <p>AI Engineer</p>
           </div>
           <div className="work-lead-copy">
-            <h3>Mapping companies’ physical operations</h3>
+            <h3>Where does a company actually operate?</h3>
             <p className="work-description">
-              I designed and built the software that coordinates AI agents to find and verify companies’ physical assets. My orchestration code assigns the work, selects tools and sends agents back to investigate gaps. For a mine or a power plant, that can mean tracing the operator to its parent company and checking the site against satellite imagery.
+              If a river floods in Thailand, how does a pension fund in London know which of its investments are at risk? A company in its portfolio might depend on a factory in the floodplain, registered under the name of a subsidiary several layers down its corporate structure.
+            </p>
+            <p className="work-description">
+              I designed and built the multi-agent harness behind AlphaX’s asset-location data. It orchestrates how specialised agents investigate companies, trace corporate relationships and extract evidence from financial filings, public registries and the web. I developed probabilistic matching methods to reconcile that evidence across sources, alongside a separate system of agents that validates the findings and identifies gaps in coverage.
+            </p>
+            <p className="work-description">
+              The resulting data allows investors to connect individual assets to their portfolios and assess their exposure to nature, climate and geopolitical risks around the world.
             </p>
             <Link className="work-link" href="/experience/#naturealpha">My role at AlphaX <ArrowRight size={16} aria-hidden="true" /></Link>
             <p className="asset-data-note">Explore open power-plant and mine data on this globe, or visit <a href="https://alphax.ai/#platform">AlphaX’s own map</a>.</p>
@@ -71,11 +77,11 @@ export default function HomeHighlights() {
             <p className="work-credit">Live wallpaper <span>·</span> Mac and Windows</p>
             <h3>Living Landscapes</h3>
             <p className="work-description">
-              I turned Andrew Svk’s photograph of the Namib dunes into a wallpaper that follows the local sun. Drag the divider to compare the original with my wallpaper. Move the clock to watch the shadows cross the sand.
+              I turned Damien Dufour’s photograph of the French Pyrenees into a wallpaper that follows the sun. Drag the divider to compare it with the original, then move the clock to see the last light catch the mist.
             </p>
             <Link className="work-link" href={landscapePage}>Learn more <ArrowRight aria-hidden="true" size={16} /></Link>
           </div>
-          <HomeDunes />
+          <HomeLandscape />
         </article>
       </div>
     </section>

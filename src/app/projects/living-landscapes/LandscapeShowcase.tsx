@@ -7,7 +7,8 @@ import styles from "./landscapes.module.css";
 
 const preview = landscapePage + "preview/";
 const scenes = [
-  { id: "dunes", kind: "photo", name: "Namib dunes", file: "namib-day", minute: 1380, label: "The original Namib dunes photograph beside my wallpaper with moving sunlight, moon and stars" },
+  { id: "pyrenees", kind: "photo", name: "Pyrenees", original: "pyrenees-original.jpg", file: "pyrenees-day", minute: 1260, label: "Damien Dufour’s photograph of mist in the French Pyrenees beside my wallpaper as the light changes" },
+  { id: "dunes", kind: "photo", name: "Namib dunes", original: "namib-original.jpg", file: "namib-day", minute: 1380, label: "The original Namib dunes photograph beside my wallpaper with moving sunlight, moon and stars" },
   { id: "tea", kind: "video", name: "Sunset flight", file: "tea-light", minute: 1275, label: "A flight over the tea gardens with adjustable light" },
   { id: "kelp", kind: "video", name: "Kelp forest", file: "kelp-light", minute: 280, label: "Fish swimming through a Pacific kelp forest in two kinds of light" },
   { id: "acadia", kind: "video", name: "Acadia", file: "acadia-pair", minute: 0, label: "Waves in Acadia in daylight and moonlight" },
@@ -190,7 +191,7 @@ function Comparison({ selection, split, setSplit, held, compact = false }: {
       <div className={styles.layer} aria-hidden="true">
         {film ? <><img ref={poster} hidden alt="" src={file + ".jpg"} onLoad={() => paintFilm()} />
           <canvas ref={original} {...dimensions} /></> :
-          <img alt="" src={preview + "namib-original.jpg"} loading={compact ? "lazy" : "eager"} fetchPriority={compact ? "auto" : "high"} />}
+          <img alt="" src={preview + scene.original} loading={compact ? "lazy" : "eager"} fetchPriority={compact ? "auto" : "high"} />}
       </div>
       <div className={styles.layer} aria-hidden="true" style={{ clipPath: "inset(0 0 0 var(--split))" }}>
         {film ? <canvas ref={result} {...dimensions} /> : <img alt="" src={file + ".webp"} loading={compact ? "lazy" : "eager"} fetchPriority={compact ? "auto" : "high"} />}
@@ -223,6 +224,11 @@ function Comparison({ selection, split, setSplit, held, compact = false }: {
     </div>
     {!compact && <figcaption>
       <strong>What I did</strong>{" "}
+      {scene.id === "pyrenees" && <>
+        The mist is already in Damien Dufour’s photograph. I used a mask to separate the sky from the wooded slopes so the mist catches the last light at{" "}
+        <button type="button" disabled={failed} onClick={() => chooseTime(scene.minute, true)}>sunset</button>.
+        After dark, the same mask keeps the <button type="button" disabled={failed} onClick={() => chooseTime(1380, true)}>moon and stars</button> above the trees.
+      </>}
       {scene.id === "dunes" && <>
         I used the shape of the dunes in Andrew Svk’s photo to cast long shadows at{" "}
         <button type="button" disabled={failed} onClick={() => chooseTime(1260, true)}>sunset</button>.
@@ -235,19 +241,20 @@ function Comparison({ selection, split, setSplit, held, compact = false }: {
   </>;
 }
 
-const dunes: Selection = { scene: scenes[0], play: false };
+const initialPhoto = { scene: scenes[0], play: false };
+const dayFilm = preview + initialPhoto.scene.file + ".mp4";
 
-export function HomeDunes() {
+export function HomeLandscape() {
   const [split, setSplit] = useState(55);
   const held = useRef<number | null>(null);
-  return <figure aria-label={dunes.scene.label} className={styles.compact} data-no-swipe="">
-    <Comparison compact selection={dunes} split={split} setSplit={setSplit} held={held} />
-    <noscript><a href={preview + "namib-day.mp4"}>Watch a day in the dunes</a></noscript>
+  return <figure aria-label={initialPhoto.scene.label} className={styles.compact} data-no-swipe="">
+    <Comparison compact selection={initialPhoto} split={split} setSplit={setSplit} held={held} />
+    <noscript><a href={dayFilm}>Watch a day in the Pyrenees</a></noscript>
   </figure>;
 }
 
 export default function LandscapeShowcase() {
-  const [selection, select] = useState<Selection>(dunes);
+  const [selection, select] = useState<Selection>(initialPhoto);
   const [split, setSplit] = useState(55);
   const held = useRef<number | null>(null);
   useEffect(() => {
@@ -269,7 +276,7 @@ export default function LandscapeShowcase() {
     <div className={styles.tools}>
       <div role="group" aria-label="Choose a comparison">
         {scenes.map(item => (
-          <button key={item.id} id={anchorFor(item.id)} type="button" onClick={() => select({ scene: item, play: item.kind === "video" })}
+          <button key={item.id} id={anchorFor(item.id)} data-kind={item.kind} type="button" onClick={() => select({ scene: item, play: item.kind === "video" })}
             aria-label={item.id === "tea" ? "Sunset flight video over the tea gardens" : item.name + " " + item.kind} aria-pressed={scene === item}>
             {item.kind === "photo" ? <Photo size={16} aria-hidden="true" /> : <Film size={16} aria-hidden="true" />}
             {item.name}
@@ -279,6 +286,6 @@ export default function LandscapeShowcase() {
       <span><ChevronsLeftRight size={16} /> Drag to compare</span>
     </div>
     <Comparison key={scene.id} selection={selection} split={split} setSplit={setSplit} held={held} />
-    <noscript><p><a href={preview + "namib-day.mp4"}>Namib dunes from midnight to midnight</a> · <a href={preview + "acadia-moon.mp4"}>Acadia by moonlight</a></p></noscript>
+    <noscript><p><a href={dayFilm}>A day in the Pyrenees</a> · <a href={preview + "namib-day.mp4"}>Namib dunes from midnight to midnight</a> · <a href={preview + "acadia-moon.mp4"}>Acadia by moonlight</a></p></noscript>
   </figure>;
 }

@@ -41,11 +41,11 @@ async function check(name, origin) {
       assert.equal(await root.locator('#motion a[href$=".mp4"]').count(), 7);
       assert.equal(videos.length, 0, "comparison must not fetch video on load");
       const preview = root.locator("#preview");
-      assert.equal(await preview.getByRole("button", { name:"Namib dunes photo" }).getAttribute("aria-pressed"), "true");
-      for (const file of ["namib-original.jpg", "namib-day.webp"]) {
+      assert.equal(await preview.getByRole("button", { name:"Pyrenees photo" }).getAttribute("aria-pressed"), "true");
+      for (const file of ["pyrenees-original.jpg", "pyrenees-day.webp"]) {
         assert.deepEqual(await preview.locator('img[src$="' + file + '"]').evaluate(el => [el.naturalWidth, el.naturalHeight]), [1600,900]);
       }
-      assert.match(await preview.locator("video").getAttribute("src"), /namib-day\.mp4$/);
+      assert.match(await preview.locator("video").getAttribute("src"), /pyrenees-day\.mp4$/);
       if (js) {
         const slider = root.getByRole("slider", { name: /Compare/ });
         assert.equal(await root.locator("#preview").getByText("Original", {exact:true}).isVisible(), true);
@@ -58,7 +58,7 @@ async function check(name, origin) {
         await slider.press("ArrowLeft");
         assert.equal(await slider.inputValue(), "99");
         const clock = root.getByRole("slider", { name: "Time of day" });
-        assert.equal(await clock.getAttribute("aria-valuetext"), "23:00");
+        assert.equal(await clock.getAttribute("aria-valuetext"), "21:00");
         await clock.press("Home");
         assert.equal(await clock.getAttribute("aria-valuetext"), "00:00");
         await page.waitForFunction(() => {
@@ -149,6 +149,14 @@ async function check(name, origin) {
           await pause();
           assert.equal(await slider.inputValue(),"38");
         }
+        // Deep links and the secondary photo must still show the matching source and render.
+        await preview.getByRole("button", { name:"Namib dunes photo" }).click();
+        await page.waitForFunction(() => document.querySelector('#preview img[src$="namib-original.jpg"]')?.naturalWidth === 1600);
+        assert.match(await movie.getAttribute("src"), /namib-day\.mp4$/);
+        assert.equal(await slider.inputValue(), "38");
+        await preview.getByRole("button", { name:"Pyrenees photo" }).click();
+        await page.waitForFunction(() => document.querySelector('#preview img[src$="pyrenees-original.jpg"]')?.naturalWidth === 1600);
+        assert.match(await movie.getAttribute("src"), /pyrenees-day\.mp4$/);
         const study = root.locator("#process");
         for (const [name, file] of [["Sky","sky.png"],["Water","water.png"],["Depth","depth.png"],["East light","east.png"],["West light","west.png"],["Sunset","2115.jpg"],["Night","2300.jpg"]]) {
           await study.getByRole("button", { name,exact:true }).click();
@@ -170,11 +178,16 @@ async function check(name, origin) {
         await root.getByRole("link", { name: /Install guide/ }).click();
         await page.waitForSelector("#installation[open]");
         assert.equal(await size(), 0);
+        await page.goto(origin + "/projects/living-landscapes/#dunes");
+        await page.waitForSelector('#dunes[aria-pressed="true"]');
+        assert.match(await movie.getAttribute("src"), /namib-day\.mp4$/);
         await page.goto(origin + "/projects/living-landscapes/?day=thursday#motion");
         await page.waitForSelector('#motion video[src$="skye.mp4"]');
       } else {
         assert.equal(await root.locator('a[href$="/acadia-moon.mp4"]').count(), 1);
-        assert.equal(await preview.locator('a[href$="/namib-day.mp4"]').count(), 1);
+        for (const scene of ["pyrenees", "namib"]) {
+          assert.equal(await preview.locator('a[href$="/' + scene + '-day.mp4"]').count(), 1);
+        }
       }
       await page.goto(origin + "/projects/quota/");
       assert.equal(await size(), 0);
@@ -320,15 +333,16 @@ async function check(name, origin) {
         await project.screenshot({ path: resolve(process.env.REVIEW_DIR, name + "-projects-" + width + ".png") });
       }
       await page.goto(origin + "/");
-      const dunes = page.locator(".home-landscapes");
-      await dunes.scrollIntoViewIfNeeded();
+      const landscape = page.locator(".home-landscapes");
+      await landscape.scrollIntoViewIfNeeded();
+      assert.match(await landscape.locator("video").getAttribute("src"), /pyrenees-day\.mp4$/);
       await page.waitForFunction(() => [...document.querySelectorAll(".home-landscapes img")].filter(i => i.naturalWidth === 1600).length === 2);
       assert.equal(await size(), 0, "homepage overflow at " + width);
-      assert.equal(await dunes.locator("a.work-link").getAttribute("href"), "/projects/living-landscapes/");
+      assert.equal(await landscape.locator("a.work-link").getAttribute("href"), "/projects/living-landscapes/");
       if (js) {
-        const compare = dunes.getByRole("slider", { name: /Compare/ });
-        const clock = dunes.getByRole("slider", { name: "Time of day" });
-        assert.equal(await clock.getAttribute("aria-valuetext"), "23:00");
+        const compare = landscape.getByRole("slider", { name: /Compare/ });
+        const clock = landscape.getByRole("slider", { name: "Time of day" });
+        assert.equal(await clock.getAttribute("aria-valuetext"), "21:00");
         assert.equal(await compare.inputValue(), "55");
         const box = await compare.boundingBox();
         const y = box.y + box.height / 2;
@@ -338,7 +352,7 @@ async function check(name, origin) {
         await page.mouse.up();
         assert(Math.abs(Number(await compare.inputValue()) - 32) <= 1);
         const split = await compare.inputValue();
-        assert.equal(await clock.getAttribute("aria-valuetext"), "23:00");
+        assert.equal(await clock.getAttribute("aria-valuetext"), "21:00");
         const bar = await clock.boundingBox();
         await page.mouse.click(bar.x + bar.width / 2, bar.y + bar.height / 2);
         await page.waitForFunction(() => {
@@ -349,13 +363,13 @@ async function check(name, origin) {
         const hour = await clock.inputValue();
         await compare.press("ArrowRight");
         assert.equal(await clock.inputValue(), hour);
-        await dunes.getByRole("button", { name: "Play the day" }).click();
+        await landscape.getByRole("button", { name: "Play the day" }).click();
         await page.waitForFunction(() => document.querySelector(".home-landscapes video").currentTime > 4.1);
-        await dunes.getByRole("button", { name: "Pause", exact: true }).click();
-        assert(await dunes.locator("video").evaluate(el => el.paused));
+        await landscape.getByRole("button", { name: "Pause", exact: true }).click();
+        assert(await landscape.locator("video").evaluate(el => el.paused));
         assert.equal(new URL(page.url()).pathname, "/");
       } else {
-        assert.equal(await dunes.locator('a[href$="namib-day.mp4"]').count(), 1);
+        assert.equal(await landscape.locator('a[href$="pyrenees-day.mp4"]').count(), 1);
       }
 
       assert.deepEqual(failures, []);

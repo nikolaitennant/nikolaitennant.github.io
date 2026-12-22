@@ -22,8 +22,8 @@ export const quotaImage = {
   alt: "Quota in light and dark mode, showing sample Claude Code and Codex allowances and reset times.",
 };
 export const livingLandscapesImage = {
-  url: "/projects/living-landscapes/share-dunes.jpg", width: 1200, height: 630, type: "image/jpeg",
-  alt: "Early light on a Namib sand dune, one of the landscapes in Living Landscapes.",
+  url: "/projects/living-landscapes/share-pyrenees.jpg", width: 1200, height: 630, type: "image/jpeg",
+  alt: "Living Landscapes casts evening light across the mist in Damien Dufour’s photograph of the French Pyrenees.",
 };
 export const reportImages: Partial<Record<string, typeof identityImage>> = {
   senid: senidImage,

@@ -34,14 +34,18 @@
 .tools { justify-content: space-between; gap: .5rem; margin-bottom: .85rem; }
 .tools div { gap: .25rem; }
 .tools button { scroll-margin-top: 8rem; }
-@media(max-width: 845px) {
+@media(max-width: 975px) {
   .showcase .tools { display: block; }
   .showcase .tools > span { display: none; }
   .tools div { justify-content: space-between; }
 }
-@media(max-width: 665px) {
-  .showcase .tools div { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .showcase .tools button { padding-inline: .3rem; font-size: .81rem; }
+@media(max-width: 760px) {
+  .showcase .tools div { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .showcase .tools button { grid-column: span 2; padding-inline: .25rem; font-size: .81rem; }
+  .showcase .tools button[data-kind="photo"] { grid-column: span 3; }
+}
+@media(max-width: 390px) {
+  .showcase .tools button[data-kind="video"] svg { display: none; }
 }
 .tools button { color: var(--secondary-text); min-height: 2.5rem; padding-inline: 1rem; border: 1px solid transparent; border-radius: 2rem; }
 .tools button:hover { color: inherit; }
@@ -53,7 +57,7 @@
 .tag { position: absolute; top: 4%; left: 2.3%; color: white; background: #0c141caa; backdrop-filter: blur(12px); padding: .38rem .8rem; border-radius: 2em; font-size: clamp(.69rem, 1.2vw, .86rem); font-weight: 530; }
 @media(max-width: 700px) { .tag[data-tight=true] { display: none; } }
 .tag + .tag { right: 2.3%; left: auto; background: #dcf9e9; color: #10291e; font-weight: 670; }
-.stage[data-scene="dunes"] .tag { top: auto; bottom: 4%; }
+.stage:is([data-scene="pyrenees"], [data-scene="dunes"]) .tag { top: auto; bottom: 4%; }
 @media (scripting: enabled) {
   .showcase figcaption button:enabled { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
 }

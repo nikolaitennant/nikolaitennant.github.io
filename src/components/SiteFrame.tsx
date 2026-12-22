@@ -65,10 +65,12 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
     const footer = dock?.nextElementSibling;
     if (!dock || !footer) return;
     const compact = window.matchMedia("(max-width: 1240px)");
+    const mobile = window.matchMedia("(max-width: 767px), (pointer: coarse)");
     const viewport = window.visualViewport;
     const nearby = new Set<Element>();
     let measured = false;
     let frame = 0;
+    let settleTimer: number | undefined;
     function position() {
       frame = 0;
       if (!compact.matches || !dock || !footer) return;
@@ -79,7 +81,11 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
       // Allow pinch zoom and the onscreen keyboard to pan the page freely.
       const headerTop = viewport?.scale === 1 && viewport.height + top >= innerHeight - 1 ? Math.max(0, top) : 0;
       const pip = dock.querySelector<HTMLElement>('.pip-companion[data-open="false"]');
-      if (pip) pip.toggleAttribute("data-clear", measured && !coversContent(pip.getBoundingClientRect(), nearby));
+      if (pip) {
+        // Keep Pip in clear space, but don't reappear in gaps passing under it mid-scroll.
+        const canShow = settleTimer === undefined || pip.hasAttribute("data-clear");
+        pip.toggleAttribute("data-clear", measured && canShow && !coversContent(pip.getBoundingClientRect(), nearby));
+      }
       const inset = Math.max(0, bottom - visibleBottom) + "px";
       if (dock.style.getPropertyValue("--pip-bottom-inset") !== inset) schedule();
       document.documentElement.style.setProperty("--mobile-header-top", headerTop + "px");
@@ -88,6 +94,16 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(position);
+    }
+    function onScroll() {
+      if (compact.matches && mobile.matches) {
+        window.clearTimeout(settleTimer);
+        settleTimer = window.setTimeout(() => {
+          settleTimer = undefined;
+          schedule();
+        }, 220);
+      }
+      schedule();
     }
     // Track only the elements near the viewport. A long report can contain
     // hundreds of links, most of which need no layout reads while scrolling.
@@ -114,10 +130,10 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
     if (main.current) size.observe(main.current);
     const launch = new MutationObserver(schedule);
     launch.observe(dock, { childList: true, subtree: true });
-    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", schedule);
     viewport?.addEventListener("resize", schedule);
-    viewport?.addEventListener("scroll", schedule);
+    viewport?.addEventListener("scroll", onScroll);
     position();
     return () => {
       document.documentElement.style.removeProperty("--mobile-header-top");
@@ -125,11 +141,12 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
       launch.disconnect();
       visible.disconnect();
       compact.removeEventListener("change", refresh);
+      window.clearTimeout(settleTimer);
       cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", schedule);
       viewport?.removeEventListener("resize", schedule);
-      viewport?.removeEventListener("scroll", schedule);
+      viewport?.removeEventListener("scroll", onScroll);
     };
   }, [pathname]);
 

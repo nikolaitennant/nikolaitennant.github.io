@@ -2117,6 +2117,10 @@ html:not(.dark) .ghost-guide { --guide-ink: #4e4c36; --guide-bubble: #e7dfcc; --
 }
 @media (max-width: 1240px) and (prefers-reduced-motion: no-preference) {
   .pip-companion[data-open="false"][data-clear] { transition: opacity .16s ease-out .1s; }
+  @media (max-width: 767px), (pointer: coarse) {
+    .pip-companion[data-open="false"] { transition: opacity .09s ease-out; }
+    .pip-companion[data-open="false"][data-clear] { transition: opacity .22s ease-out; }
+  }
 }
 /* Stack the label and bird within the side margin on small laptops. */
 @media (1240px < width <= 1520px) {

@@ -81,7 +81,7 @@ export default function Projects() {
         <div>
           <p className="work-credit">Desktop widget for Mac and Windows · Free preview · v{quotaRelease.version}</p>
           <h2 id="quota-heading">Quota</h2>
-          <p className="work-description">Our AI team kept switching between Claude Code and Codex accounts. I built Quota so we could see how much we had left on each account and when its limits would reset.</p>
+          <p className="work-description">I built Quota for our AI team. We use Claude Code and Codex to assist with development, and keeping track of usage across multiple accounts was unnecessarily time-consuming. Quota brings usage limits and reset times together in a single desktop widget.</p>
           <div className="landscape-actions">
             <QuotaDownloads />
             <div className="landscape-links">

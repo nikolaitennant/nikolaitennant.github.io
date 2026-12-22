@@ -14,8 +14,8 @@ export default function Quota() {
     <div className={styles.layout}>
       <header>
         <h1>Quota</h1>
-        <p>I built Quota for our AI team. We worked across several Claude Code and Codex accounts, and checking how much we had left meant opening them one at a time.</p>
-        <p>Quota puts your accounts side by side in one desktop widget. Expand it to compare five-hour and weekly limits and see when each resets. Select an account for a closer look.</p>
+        <p>Claude Code and Codex are two of the tools our AI team uses during development. With several accounts, each with its own usage limits and reset times, checking what was available meant opening them individually.</p>
+        <p>I built Quota so we could see all of that at a glance, without interrupting our work.</p>
         <div className={styles.downloads}>
           <QuotaDownloads />
           <small>Free preview · Version {release.version} · <a href="#install">Installation guide</a></small>
@@ -45,7 +45,8 @@ export default function Quota() {
     <div className={styles.guide}>
       <details>
         <summary>What can I customise?</summary>
-        <p>Choose Compact, Standard or Expanded. Change the accent, tint opacity and order of your accounts. Show bars, percentages or both. You can hide the widget for a presentation without changing your layout.</p>
+        <p>Choose Compact, Standard or Expanded. Expand the widget to compare five-hour and weekly limits and see when each resets. Select an account for a closer look.</p>
+        <p>Change the accent, tint opacity and order of your accounts. Show bars, percentages or both. You can hide the widget for a presentation without changing your layout.</p>
         <p>Automatic follows your system’s light or dark appearance. Liquid Glass is available on macOS 26 and later. Earlier Macs and Windows use frosted glass.</p>
       </details>
       <details>

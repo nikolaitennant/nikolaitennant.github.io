@@ -367,6 +367,7 @@ test("Quota has independent project context, appearance options and direct downl
   const [origin] = notesForQuestion("Why did Nikolai build Quota for his team?", []);
   assert.equal(origin.id, "quota");
   assert.match(origin.summary, /built Quota for his AI team.*multiple Claude Code and Codex accounts/);
+  assert.match(origin.details, /two of the tools.*assist with development.*at a glance/);
   for (const [name, args] of [["lookup_portfolio", { ids: ["quota"] }], ["read_current_section", {}]]) {
     const steps = [];
     const reply = await runPipTurn({ question, page: "/projects/quota/", scope: "quota", history: [] }, async step => {

@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Download, Maximize2 } from "lucide-react";
-import { citation, clocksmithPurpose, clocksmithRelease, personalInfo, publication, researchProfileLinks, senidResearch } from "@/data/portfolio";
+import { citation, personalInfo, publication, researchProfileLinks, senidResearch } from "@/data/portfolio";
 import CopyCitation from "./CopyCitation";
 import { senidHumanResults } from "@/data/reports";
-import ResearchSplit from "./ResearchSplit";
+import ClocksmithShowcase from "./ClocksmithShowcase";
 import ResearchDetails from "./ResearchDetails";
 import { timefliesImage } from "@/lib/pageMetadata";
 
@@ -91,7 +91,7 @@ export default function Publications() {
       <nav aria-label="Research contents" className="page-contents research-contents">
         {[
           ["timeflies", "TimeFlies", "Single-cell ageing clock"],
-          ["clocksmith", "Clocksmith", "Python toolkit"],
+          ["clocksmith", "Clocksmith", "Python toolkit · 6 clock designs"],
           ["senid", "SenID", "Cellular senescence"],
           ["questions", "Open Questions", "Alzheimer’s and reproduction"],
           ["benchmark", "Clock Benchmark", "Proposed comparison"],
@@ -165,22 +165,7 @@ export default function Publications() {
         </footer>
       </ResearchDetails>
     </article>
-    <section data-pip-view="clocksmith" id="clocksmith" className="research-toolkit mx-auto max-w-6xl px-5 sm:px-8" aria-labelledby="clocksmith-heading">
-      <div className="toolkit-copy">
-        <p className="work-credit">Research software · v{clocksmithRelease.version} on PyPI</p>
-        <h2 id="clocksmith-heading">Clocksmith</h2>
-        <p className="work-description">My work on TimeFlies led me to build Clocksmith, {clocksmithPurpose}.</p>
-        <p className="work-description">You can train a clock, see which genes consistently influence its predictions and test it on data from another study. I’ve included <a href={clocksmithRelease.manual + "guide/collection.html"} className="underline underline-offset-4">six examples</a> covering fruit flies, worms, mice and naked mole-rats.</p>
-        <div className="toolkit-links">
-          <a href={clocksmithRelease.pypi}>Install from PyPI <ArrowUpRight size={15} aria-hidden="true" /></a>
-          <a href={clocksmithRelease.manual}>Manual <ArrowUpRight size={15} aria-hidden="true" /></a>
-          <a href={clocksmithRelease.repository}>GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
-        </div>
-        <h3>How well does the clock work on a new sample?</h3>
-        <p className="work-description">One sample can contain thousands of nuclei. A clock that sees some of them during training might recognise how the sample was prepared. Try holding out a whole sample while keeping the number of test nuclei the same.</p>
-      </div>
-      <ResearchSplit />
-    </section>
+    <ClocksmithShowcase />
     <section data-pip-view="senid" id="senid" className="senid-section" aria-labelledby="senid-heading">
       <div className="mx-auto grid max-w-6xl gap-7 px-5 sm:px-8 md:grid-cols-2 md:items-center md:gap-14">
         <div>

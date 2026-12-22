@@ -1342,12 +1342,9 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
 .research-profiles { border-bottom: 1px solid hsl(var(--border)); padding-bottom: .8rem; }
 .research-mast h1 { font-size: clamp(1.85rem, 3vw, 2.45rem); line-height: 1; font-weight: 650; letter-spacing: -.055em; }
 .research-fields { order: 1; flex-basis: 100%; margin-top: .45rem; color: hsl(var(--muted-foreground)); font-size: clamp(.82rem, 1.2vw, .96rem); line-height: 1.4; text-wrap: balance; }
-.research-toolkit {
-  display: grid;
-  gap: 1.8rem clamp(2.4rem, 5.5vw, 5rem);
-  align-items: center;
-  padding-block: clamp(2.5rem, 5vw, 4.5rem);
-}
+.research-toolkit { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+/* A native smooth jump can continue past the fragment after the study above reflows. */
+html:has(#clocksmith:target, #clocksmith :target) { scroll-behavior: auto; }
 #research-question, .research-toolkit, .research-toolkit [id], .paper-page, .paper-page [id], .senid-section [id], .research-questions [id], #benchmark-heading { scroll-margin-top: 7rem; }
 .research-lead { padding-block: clamp(1.8rem, 3.5vw, 3.1rem); }
 .research-lead h2 { font-size: clamp(2.1rem, 4.1vw, 3.55rem); font-weight: 600; letter-spacing: -.055em; line-height: 1.06; text-wrap: balance; }
@@ -1368,14 +1365,12 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
   .research-contents span { font-size: .76rem; text-wrap: pretty; }
 }
 .toolkit-copy h2 { margin-top: .35rem; font-size: clamp(1.9rem, 3.8vw, 3.3rem); line-height: 1.08; font-weight: 650; letter-spacing: -.05em; }
-.toolkit-copy h3, .research-followup h3 { font-size: clamp(1.35rem, 2vw, 1.72rem); line-height: 1.16; font-weight: 600; letter-spacing: -.04em; text-wrap: balance; }
-.toolkit-copy h3 { margin-top: 1.25rem; }
+.research-followup h3 { font-size: clamp(1.35rem, 2vw, 1.72rem); line-height: 1.16; font-weight: 600; letter-spacing: -.04em; text-wrap: balance; }
 .toolkit-links { display: flex; flex-wrap: wrap; gap: .25rem 1.3rem; margin-top: .55rem; }
 .toolkit-links a { display: inline-flex; align-items: center; gap: .22rem; min-height: 2.4rem; font-size: .88rem; font-weight: 570; }
 .toolkit-links a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .research-split { min-width: 0; padding: clamp(1.1rem, 2.3vw, 2rem); border: 1px solid hsl(var(--border)); background: hsl(var(--card)); }
 .split-heading { display: flex; gap: .3rem 1rem; flex-wrap: wrap; justify-content: space-between; align-items: baseline; }
-.split-heading h3 { font-size: clamp(1.25rem, 1.75vw, 1.5rem); line-height: 1.12; font-weight: 620; letter-spacing: -.04em; }
 .split-heading span { color: hsl(var(--muted-foreground)); font-size: .8rem; }
 .research-split fieldset { display: grid; grid-template-columns: 1fr 1fr; margin-top: 1.1rem; min-width: 0; }
 @media (scripting: none) { .research-split fieldset { display: none; } }
@@ -1396,11 +1391,7 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
 .research-split figcaption { min-height: 7rem; color: hsl(var(--muted-foreground)); border-top: 1px solid hsl(var(--border)); padding-top: .95rem; margin-top: 1.15rem; line-height: 1.55; font-size: .915rem; }
 .research-split figcaption strong { display: block; color: hsl(var(--foreground)); margin-bottom: .2rem; font-size: 1rem; font-weight: 600; }
 @media (min-width: 880px) {
-  .research-toolkit { grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr); }
   .paper-page, .research-toolkit, #senid.senid-section { scroll-margin-top: 4.25rem; }
-}
-@media (max-width: 879px) {
-  .toolkit-copy, .research-toolkit .research-split { width: 100%; max-width: 42rem; margin-inline: auto; }
 }
 @media (max-width: 699px) {
   .research-profiles ul { order: 1; width: 100%; gap: 1.05rem; }
@@ -1437,7 +1428,9 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
 .paper-header a:hover, .paper-links a:hover, .paper-figure figcaption a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .paper-byline { text-wrap: pretty; margin-top: 1.05rem; font-size: .95rem; line-height: 1.5; color: hsl(var(--muted-foreground)); }
 .paper-byline a, .paper-findings p a, .research-pair p a { text-decoration: underline; text-underline-offset: .2em; }
-.paper-findings p a[href*="/figures/"] { white-space: nowrap; }
+@media (min-width: 380px) {
+  .paper-findings p a[href*="/figures/"] { white-space: nowrap; }
+}
 .paper-byline strong, .paper-findings strong, .paper-findings p a, .research-pair p a, .senid-section .work-description strong { color: hsl(var(--foreground)); }
 #genes { grid-column: 1 / -1; margin-block: .2rem .45rem; }
 #genes-heading { font: 400 clamp(1.27rem, 1.95vw, 1.68rem)/1.4 Georgia, serif; letter-spacing: -.012em; text-wrap: pretty; }

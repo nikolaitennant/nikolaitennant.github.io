@@ -2,6 +2,7 @@ import { quotaDetails, quotaSummary } from "./quota";
 import { landscapeFacts, landscapePage, landscapePreview } from "./landscapeFacts";
 import { airbnb, alphaXResult, brownFellowship, cityStudy, clocksmithPurpose, clocksmithRelease, dataFluency, earendil, education, experience, flowStudio, handsetStudy, personalInfo, premierLeague, programmingLanguages, publication, ragScholar, senidResearch, skillAreas } from "./portfolio";
 import { mineSites } from "./mineSites";
+import { clocks, modelCount, modelGroups, species } from "./clocksmith";
 
 export type PortfolioLink = { href: string; label: string };
 
@@ -56,14 +57,16 @@ const research: Note = {
 };
 const clocksmith: Note = {
   id: "clocksmith",
-  match: /\b(clock\s?smith|hold(?:ing)? out (?:a |an )?(?:whole |entire )?sample|held[- ]out samples?|whole samples?|sample split)\b/i,
+  match: /\b(clock\s?smith|latebloomer|brainwave|earlybird|hickorydickory|peterpan|hold(?:ing)? out (?:a |an )?(?:whole |entire )?sample|held[- ]out samples?|whole samples?|sample split)\b/i,
   reference: { href: "/research/#clocksmith", label: "Clocksmith · Building and testing ageing clocks" },
   summary: `Nikolai built Clocksmith, ${clocksmithPurpose}. He released version ${clocksmithRelease.version} on PyPI in ${clocksmithRelease.date}. It grew out of his work packaging the research code behind TimeFlies, the published fruit fly ageing clock. Researchers can hold out whole animals, check which genes matter across training runs and test a trained clock on a new study. The proposed clock benchmark is a separate research question. The interactive example uses synthetic nuclei and reports no model scores.`,
   details: [
     `Package: ${clocksmithRelease.pypi} Manual: ${clocksmithRelease.manual} Code: ${clocksmithRelease.repository}`,
     'Install with python -m pip install clocksmith. For the seven Jupyter notebooks use python -m pip install "clocksmith[lab]" and run clocksmith launch. The quickstart uses simulated data.',
-    "The six training examples cover fruit flies, worms, mice and naked mole-rats. They require training and include no fitted weights. Gene rankings explain predictions and cannot establish what causes ageing.",
-    "The illustration uses four samples of 12 nuclei each. Holding out three nuclei per sample puts all four samples in training and testing. Holding out D means training on A, B and C and testing on D. Both splits use 36 training and 12 test nuclei.",
+    "Six training designs, no fitted weights. The paper held out nuclei. These fly examples hold out libraries.",
+    ...clocks.map(c => `${c.name} (${species[c.species].name}, ${c.tissue}): ${c.target}, ${c.model}.`),
+    `${modelCount} models include ${modelGroups.flatMap(group => group.models).join(", ")}.`,
+    "Gene rankings do not establish causality. The illustration holds out three nuclei per sample or all of D. Both splits use 36 training and 12 test nuclei.",
   ].join(" "),
 };
 const alzheimers: Note = {

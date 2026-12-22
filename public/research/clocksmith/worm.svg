@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 122" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="skin" x1=".2" y1="0" x2=".7" y2="1">
+      <stop stop-color="#a0d1cd"/><stop offset=".32" stop-color="#e2f1e5"/><stop offset=".62" stop-color="#a1cebd"/><stop offset="1" stop-color="#90baba"/>
+    </linearGradient>
+    <pattern id="granules" width="7" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="2" r=".8" fill="#6d9990"/><circle cx="5" cy="5" r="1" fill="#f6fce2"/>
+    </pattern>
+    <path id="cuticle" d="M17 42C25 22 66 8 90 31 103 43 110 70 125 80 142 92 164 80 174 60Q189 30 206 32C192 37 190 61 180 78 167 101 135 116 107 93 86 75 85 46 68 38 52 30 35 35 23 47Q14 52 17 42Z"/>
+    <g id="egg" stroke="#649992" stroke-width=".9"><ellipse rx="6" ry="3.5" fill="#edf0c7"/><ellipse cx=".5" rx="2.7" ry="2" fill="#b1c8a9" stroke-width=".5"/></g>
+  </defs>
+  <use href="#cuticle" stroke="#5e918b" stroke-width="1.8" fill="url(#skin)"/>
+  <use href="#cuticle" fill="url(#granules)" opacity=".6"/>
+  <path d="M19 42C31 22 66 13 88 34S112 95 141 88Q165 87 178 60" stroke="#f4ffef" stroke-width="2.2" opacity=".86"/>
+  <path d="M21 46Q40 24 66 34C90 40 88 76 114 94 133 108 159 100 174 82" stroke="#5b9895" opacity=".65"/>
+  <path d="M20 44Q29 33 40 32 47 31 56 28" stroke="#699695" stroke-width="2.9"/>
+  <path d="M20 43Q29 33 40 31 47 30 57 27" stroke="#e5ffe9" stroke-width=".9"/>
+  <ellipse cx="37" cy="31.7" rx="5.4" ry="3.1" transform="rotate(-24 37 32)" fill="#a3bca8" stroke="#709692"/>
+  <ellipse cx="55" cy="27.2" rx="6.2" ry="5" transform="rotate(-5 55 27)" fill="#a3bca8" stroke="#709692"/>
+  <path d="M52 27h6m-3-3v6" stroke="#ecffe9"/>
+  <path d="M61 28C94 26 99 72 117 87S161 99 179 62" stroke="#799678" stroke-width="5" opacity=".75"/>
+  <path d="M61 27C94 25 99 71 117 86S161 98 179 62" stroke="#d1cc94" stroke-width="2.1"/>
+  <path d="M92 63C82 43 73 36 77 33Q82 31 97 61M119 94C139 105 163 92 151 93Q138 98 127 91" stroke="#478b87" stroke-width="2" opacity=".7"/>
+  <use href="#egg" transform="translate(93 57) rotate(64)"/>
+  <use href="#egg" transform="translate(99 69) rotate(59)"/>
+  <use href="#egg" transform="translate(106 80) rotate(52)"/>
+  <use href="#egg" transform="translate(116 90) rotate(38)"/>
+  <use href="#egg" transform="translate(127 96) rotate(17)"/>
+  <path d="M178 63Q192 36 200 34" stroke="#689886"/>
+</svg>

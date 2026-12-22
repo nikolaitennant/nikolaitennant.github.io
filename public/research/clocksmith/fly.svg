@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 122" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <radialGradient id="thorax" cx=".35" cy=".24" r=".76">
+      <stop stop-color="#fff0bc"/><stop offset=".37" stop-color="#d9a062"/><stop offset=".72" stop-color="#b26d37"/><stop offset="1" stop-color="#65433c"/>
+    </radialGradient>
+    <radialGradient id="eye" cx=".32" cy=".25" r=".77">
+      <stop stop-color="#ffae74"/><stop offset=".4" stop-color="#dc4933"/><stop offset=".81" stop-color="#b33223"/><stop offset="1" stop-color="#61202a"/>
+    </radialGradient>
+    <linearGradient id="wing" x2=".45" y2="1">
+      <stop stop-color="#efffff" stop-opacity=".85"/><stop offset=".64" stop-color="#b3d7d8" stop-opacity=".73"/><stop offset="1" stop-color="#95aebc" stop-opacity=".64"/>
+    </linearGradient>
+    <pattern id="facets" width="3" height="3.5" patternUnits="userSpaceOnUse">
+      <path d="M0 1h.4m1.1 1.7h.4" stroke="#611414" stroke-width=".85" opacity=".6"/>
+    </pattern>
+    <g id="legs" stroke="#906449">
+      <path d="M78 73 54 84 35 100 21 102M86 75 95 89 83 105 73 109M97 74 128 80 153 99 169 103" stroke-width="2.25"/>
+      <path d="M78 72 54 83 35 99 21 101M86 74 95 88 83 104 73 108M97 73 128 79 153 98 169 102" stroke="#f8cf89" stroke-width=".9"/>
+      <path d="M21 102l-5 2m23-8-1-4m5 1v-4m5 0 .5-3M73 109l-6 1m23-13 3-2m-9 9 4-.5m81-.5 7 3m-33-15 4-.5m-9-4 4-.2"/>
+    </g>
+    <g id="membrane">
+      <path d="M90 56Q119 31 156 20C178 14 202 15 202 28 201 45 146 59 120 55L99 60Z" fill="url(#wing)" stroke="#89a2aa" stroke-width="1.5"/>
+      <path d="M93 55Q149 25 192 18M100 54 142 39Q169 32 202 27M109 55Q135 50 177 44M128 34 143 39 141 50M156 20 167 24 168 33M120 50 137 28" stroke="#537681" opacity=".7" stroke-width="1.05"/>
+      <path d="M112 41Q168 10 193 19" stroke="#f4fff6" opacity=".66" stroke-width="1.4"/>
+    </g>
+  </defs>
+  <use href="#legs" transform="translate(23 -7) skewX(-14)" opacity=".8"/>
+  <use href="#membrane" transform="rotate(-14 90 56) translate(1 2) scale(.88 1)"/>
+  <path d="M96 59C114 44 140 51 161 65Q171 74 155 82 120 95 98 75Z" stroke="#7e5035" fill="url(#thorax)"/>
+  <path d="M109 54Q120 69 109 82L114 84Q126 67 113 53ZM125 53Q138 69 122 85L128 86Q142 69 130 54ZM139 57Q150 70 135 85L141 85Q155 74 145 59ZM151 62Q162 73 148 84Q177 77 156 64Z" fill="#49302d"/>
+  <path d="M115 80Q136 89 155 78" stroke="#f1c986" opacity=".55" stroke-width="2"/>
+  <use href="#legs"/>
+  <path d="M65 57Q62 47 75 42C96 34 115 49 108 67Q101 82 80 79 66 78 65 57Z" fill="url(#thorax)" stroke="#8a5232"/>
+  <path d="M71 48Q87 41 102 52M73 51Q88 48 99 55M83 77Q98 68 93 59M104 69Q92 70 89 64" stroke="#764533" stroke-width="1.8" opacity=".75"/>
+  <path d="M57 76 53 85 59 87 65 77" fill="#895b42" stroke="#b78051" stroke-width="2"/>
+  <path d="M43 59C45 45 69 38 75 55 82 74 59 84 47 75Z" stroke="#955a34" fill="url(#thorax)"/>
+  <ellipse cx="59" cy="62" rx="13" ry="15" transform="rotate(31 59 62)" fill="url(#eye)" stroke="#70352c"/>
+  <ellipse cx="59" cy="62" rx="12.6" ry="14.8" transform="rotate(31 59 62)" fill="url(#facets)"/>
+  <path d="M51 57Q53 52 59 51" stroke="#ffd197" stroke-width="2" opacity=".75"/>
+  <path d="M46 56 37 50 33 39M41 53 29 49 23 43M36 47 31 45M34 43l2-4M47 74l-8 1m8-5-9-1M60 47l-3-8m8 8-1-7m13 2-5-6m15 4-4-7m12 10-4-8m15 25 7 3m37 19 5 3m4-5 5 2" stroke="#b48358" stroke-width="1.35"/>
+  <path d="M100 64 112 66" stroke="#805336" stroke-width="2"/>
+  <circle cx="113" cy="66" r="3" fill="#ffe6a4" stroke="#8c5a3a"/>
+  <use href="#membrane" transform="rotate(6 90 56)"/>
+</svg>

@@ -450,6 +450,23 @@ test("Pip leads with the requested ageing research topic", () => {
   ]) assert.equal(notesForQuestion(question, [])[0].id, topic, question);
 });
 
+test("Pip can identify all six Clocksmith designs within the portfolio lookup limit", () => {
+  const { notesForQuestion } = require(join(compiled, "src/data/ghostNotes.js"));
+  const { clocks, species, modelCount } = require(join(compiled, "src/data/clocksmith.js"));
+  const [software] = notesForQuestion("Show me the Clocksmith collection", []);
+  assert.equal(Object.keys(species).length, 4);
+  assert.equal(clocks.length, 6);
+  assert.equal(modelCount, 11);
+  assert.ok(software.details.length <= 1350, String(software.details.length));
+  for (const clock of clocks) {
+    assert.ok(software.details.includes(clock.name));
+    assert.ok(software.details.includes(clock.target));
+    if (clock.name !== "TimeFlies") assert.equal(notesForQuestion("What is " + clock.name + "?", [])[0].id, "clocksmith");
+  }
+  assert.match(software.details, /paper held out nuclei.*fly examples hold out libraries/);
+  assert.match(software.details, /PeterPan.*11 models.*gene-axis CNN/);
+});
+
 test("Clocksmith's sample illustration stays separate from the published TimeFlies result", () => {
   const { notesForQuestion } = require(join(compiled, "src/data/ghostNotes.js"));
   const { pipView } = require(join(compiled, "src/data/pipViews.js"));

@@ -2,7 +2,7 @@ import { Download } from "lucide-react";
 import { quotaDownload, quotaRelease } from "@/data/quota";
 
 export default function QuotaDownloads() {
-  return <div className="landscape-downloads" aria-label="Download Quota" role="group">
+  return <div className="landscape-downloads quota-downloads" aria-label="Download Quota" role="group">
     {(["mac", "windows"] as const).map(platform => {
       const name = platform === "mac" ? "Mac" : "Windows";
       return <a key={platform} className="hero-primary" href={quotaDownload(platform)}

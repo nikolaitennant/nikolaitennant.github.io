@@ -18,7 +18,7 @@ export const senidImage = {
   alt: "Fluorescence microscopy from SenID, showing a cycling human nucleus beside a senescent one.",
 };
 export const quotaImage = {
-  url: "/projects/quota/share.jpg", width: 1200, height: 630, type: "image/jpeg",
+  url: "/projects/quota/share.jpg?v=2", width: 1200, height: 630, type: "image/jpeg",
   alt: "Quota in light and dark mode, showing sample Claude Code and Codex allowances and reset times.",
 };
 export const livingLandscapesImage = {

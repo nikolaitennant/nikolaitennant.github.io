@@ -24,7 +24,7 @@ detail("living-landscapes", "living-landscapes", "Living Landscapes for Mac and 
   "A wallpaper that follows the local sun and changes landscape daily. " + appDetails, landscapePage,
   "How does the light change through the day?");
 detail("quota", "quota", "Quota · Claude Code and Codex",
-  quotaSummary + " " + quotaDetails, "/projects/quota/", "How often does the usage card refresh?");
+  quotaSummary + " " + quotaDetails, "/projects/quota/", "Why did Nikolai build Quota for his team?");
 detail("landscapes-library", "living-landscapes", "Living Landscapes · Personal library",
   appDetails, landscapePage + "#sync", "What can I take to a new Mac?");
 

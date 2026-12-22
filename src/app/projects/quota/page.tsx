@@ -13,12 +13,9 @@ export default function Quota() {
     <Link href="/projects/#quota" className={styles.back}><ArrowLeft size={15} /> Projects</Link>
     <div className={styles.layout}>
       <header>
-        <div className={styles.brand}>
-          <img src="/projects/quota/icon.png" width={76} height={76} alt="" />
-          <h1>Quota</h1>
-        </div>
-        <p>See how much Claude Code and Codex usage you have left and when each limit resets.</p>
-        <p>Keep your accounts side by side on the desktop. Expand the widget to check five-hour and weekly limits, or open one account for the details.</p>
+        <h1>Quota</h1>
+        <p>I built Quota for our AI team. We worked across several Claude Code and Codex accounts, and checking how much we had left meant opening them one at a time.</p>
+        <p>Quota puts your accounts side by side in one desktop widget. Expand it to compare five-hour and weekly limits and see when each resets. Select an account for a closer look.</p>
         <div className={styles.downloads}>
           <QuotaDownloads />
           <small>Free preview · Version {release.version} · <a href="#install">Installation guide</a></small>

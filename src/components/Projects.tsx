@@ -81,7 +81,7 @@ export default function Projects() {
         <div>
           <p className="work-credit">Desktop widget for Mac and Windows · Free preview · v{quotaRelease.version}</p>
           <h2 id="quota-heading">Quota</h2>
-          <p className="work-description">See your remaining Claude Code and Codex allowances and the next reset across all your accounts.</p>
+          <p className="work-description">Our AI team kept switching between Claude Code and Codex accounts. I built Quota so we could see how much we had left on each account and when its limits would reset.</p>
           <div className="landscape-actions">
             <QuotaDownloads />
             <div className="landscape-links">

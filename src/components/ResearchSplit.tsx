@@ -22,7 +22,7 @@ export default function ResearchSplit() {
   return (
     <figure className="research-split" id="split-example" data-pip-view="clocksmith" data-no-swipe="" aria-labelledby="split-heading">
       <div className="split-heading">
-        <h4 id="split-heading">What do we hold out?</h4>
+        <h4 id="split-heading">Four samples, 48 nuclei</h4>
         <span>Synthetic example</span>
       </div>
       <fieldset>

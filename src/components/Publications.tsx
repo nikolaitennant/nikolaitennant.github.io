@@ -85,7 +85,7 @@ export default function Publications() {
           <p>In <a href="#senid">SenID</a>, I trained a model to spot signs of senescence in images of cell nuclei. In our published study, we developed <a href="#timeflies">TimeFlies</a>, a single-cell ageing clock that predicts a fly’s age group from gene expression in one nucleus.</p>
           <h3>Clocksmith <span>Research software in development</span></h3>
           <p>{clocksmithDescription}</p>
-          <p>One question grew out of my work on TimeFlies with the Singh Lab at Brown. If a clock works on a new nucleus from a familiar sample, how well does it work on a sample it’s never seen?</p>
+          <p>One question stayed with me after developing TimeFlies with the Singh Lab at Brown. How do we know whether an ageing clock has learnt the biology of ageing or simply recognised patterns specific to the samples it was trained on? A single sample can contain thousands of nuclei, so testing a clock on an entirely new sample presents a different challenge.</p>
         </div>
         <ResearchSplit />
       </section>

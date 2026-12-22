@@ -26,7 +26,7 @@ export default function About() {
           <p>I joined <Link href="/experience/#dunnhumby-associate">dunnhumby</Link> in September 2023 and kept working with the Singh Lab part-time. I wanted to learn how to build models people use to make decisions. At Tesco Mobile, each shop had limited shelf space. I redesigned the score that estimates which phones shoppers would accept as substitutes, helping the team decide what to stock. I then moved into data engineering.</p>
           <p data-pip-view="alphax">At <Link href="/experience/#naturealpha">AlphaX (NatureAlpha)</Link>, I got to design and build a multi-agent AI system from the ground up. I wrote the software that coordinates agents as they trace companies’ operations, check the evidence for each site and go back to investigate gaps.</p>
           <p>What I keep coming back to with TimeFlies is how a prediction led to an <Link href="/research/#clamp-result">experiment</Link>. When Ananya Pavuluri and I looked at how the clock estimated age, two RNAs stood out. A protein called CLAMP regulates both. Gunjan Singh and Ananya reduced CLAMP in the neurons of adult flies. Both males and females lived shorter lives than the controls.</p>
-          <p>One day I’d like to start a health technology company that takes the same approach to age-related disease in people. If a change in our cells helps predict who develops a disease, could targeting that change help prevent or treat it?</p>
+          <p>I’m interested in pursuing similar questions in human health. Could the changes in gene activity that help predict an age-related disease also point us towards its causes?</p>
         </div>
       </>} outside={<>
         <div className="about-story" data-pip-view="outside-work">

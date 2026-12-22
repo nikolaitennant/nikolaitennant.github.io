@@ -189,7 +189,7 @@ const about: Note = {
   id: "about",
   match: /\b(who is (?:he|nikolai)|meet nikolai|about (?:him|nikolai)$|background|his story|about me|outside (?:of )?work|lacrosse|chelsea|films?|movies?|cinema|stained glass|art|watercolou?rs?|octopus|paintings?|solder\w*|electronics|los angeles|sports?|hobb(?:y|ies)|become an? (?:ai )?engineer)\b/i,
   reference: { href: "/about/", label: "About Nikolai" },
-  summary: "Nikolai grew up in a family of filmmakers in Los Angeles, studied history and data science at Brown and now works as an AI engineer at AlphaX in London. He built software for ageing research at Brown and continued the research while working in industry. Inspired by how TimeFlies predictions led to a lab experiment in flies, he would like to start a health technology company focused on age-related disease in people.",
+  summary: "Nikolai grew up in a family of filmmakers in Los Angeles, studied history and data science at Brown and now works as an AI engineer at AlphaX in London. He built software for ageing research at Brown and continued the research while working in industry. He is interested in health data science and in how predictions can guide experiments into the causes of age-related disease in people.",
   details: personalInfo.bio + " His BA in History focused on the Russian Revolution and the emergence of the Soviet Union. Alongside his degree he earned Brown’s Undergraduate Certificate in Data Fluency. He supports Chelsea FC, played club lacrosse at Brown, loves film and sport and spends a lot of time in the gym. He builds computers and repairs electronics. His watercolour Baby Octopus depicts a dish he liked to cook when visiting his grandmother in Australia. His lacrosse team won the D2 regionals and finished fifth at nationals.",
 };
 const career: Note = {
@@ -248,7 +248,7 @@ function searchNotes(question: string) {
 }
 
 function explicitNotes(question: string): Note[] {
-  if (/\b(?:health ?tech(?:nology)?|career (?:goals?|plans?)|long[- ]term (?:aim|ambition|goal)s?)\b/i.test(question)) return [about, research, clocksmith];
+  if (/\b(?:health ?tech(?:nology)?|health data science|human health|career (?:goals?|plans?)|long[- ]term (?:aim|ambition|goal)s?)\b/i.test(question)) return [about, research, clocksmith];
   const specific = namedNotes.filter(note => note.match.test(question));
   // A broad topic like "ageing" should not put the paper ahead of a named project.
   if (specific.includes(research) && !/\btime\s?flies\b/i.test(question)) {

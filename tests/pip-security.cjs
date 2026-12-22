@@ -413,11 +413,16 @@ test("Pip keeps other numbered figures and reports separate", async () => {
   }
 });
 
-test("Pip distinguishes research interests, software and the health technology ambition", () => {
+test("Pip describes human health as an open research direction", () => {
   const { notesForQuestion } = require(join(compiled, "src/data/ghostNotes.js"));
-  const [about] = notesForQuestion("What are his long-term goals in health technology?", []);
-  assert.equal(about.id, "about");
-  assert.match(about.summary, /would like to start a health technology company/);
+  const [about] = notesForQuestion("Where could this research lead in human health?", []);
+  for (const topic of ["health data science", "health technology", "human health"]) {
+    const [source] = notesForQuestion(`What interests Nikolai about ${topic}?`, []);
+    assert.equal(source.id, "about");
+    assert.doesNotMatch(source.summary + source.details, /health ?tech(?:nology)? (?:company|start-?up)/i);
+  }
+  assert.match(about.summary, /interested in health data science/);
+  assert.match(about.details, /changes in gene activity.*open research question/);
   assert.match(about.details, /TimeFlies analysis scripts into a Python package/);
   const [field] = notesForQuestion("What does he study in biogerontology?", []);
   assert.equal(field.id, "timeflies");

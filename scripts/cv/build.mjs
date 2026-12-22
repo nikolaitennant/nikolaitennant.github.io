@@ -28,7 +28,7 @@ const senid = entry("SenID · MSc research on cellular senescence", "Jan 2023 �
 const landscape = entry("Living Landscapes · macOS and Windows", "Dec 2026 – Present", "https://nikolaitennant.com/projects/living-landscapes/");
 const rag = entry("RAG Scholar · Web and iOS", "Jun 2025 – Present", ragScholar.reader);
 const impact = "Led customer profiling projects that generated over £829,000 in measured business value.";
-const assetSystem = "Built software to coordinate AI agents that map companies’ physical assets. In one run we processed 600 companies in a weekend. Manual validation alone had previously taken three weeks for the same number.";
+const assetSystem = "Designed and built the multi-agent system that maps companies to physical sites. It processed 600 companies in one internal run over a weekend.";
 const hackathon = "Our team placed second at Brown’s deep learning hackathon, which drew over 225 participants.";
 const ragResult = "I tested the app on 12 held-out questions about MIT course readings. It gave 10 correct, cited answers and flagged both unanswerable questions.";
 const course = education[0].coursework.join(", ");
@@ -66,7 +66,7 @@ const ai = [
   bullets(
     "Redesigned how Tesco Mobile estimates which handsets shoppers would buy in place of one another. Added customer embeddings from an autoencoder trained on data from five million customers.",
     impact,
-    "Co-developed and tested a Python package to predict how changes to a product range affect sales and profit.",
+    "Moved a product ranking algorithm from an API into a Python module and became its main maintainer.",
   ),
   heading("Technical Skills"),
   list([
@@ -77,7 +77,7 @@ const ai = [
   ]),
   heading("Selected Projects"),
   rag,
-  bullets("Combined keyword and vector search with automatic quotation checks. On 12 held-out questions about MIT readings, it gave 10 correct, cited answers and flagged both unanswerable questions."),
+  bullets("Ranked passages across groups of six papers using keywords and MiniLM. On 736 QASPER questions, the share with a complete evidence set in the top eight results rose from 42.8% to 58.0%."),
   landscape,
   bullets("Released a wallpaper app that relights 109 landscapes and users’ own photos and films. Wrote renderers in Metal for macOS and WebGL for Windows that cast moving shadows across a single photo."),
   heading("Research and Publications"),
@@ -165,7 +165,7 @@ const research = [
   rag,
   bullets(
     "Built a study app in React and SwiftUI. It searches readings by keyword and embedding, checks quotations against the source text and links each answer to the relevant page.",
-    "On 12 held-out questions about MIT readings, the app gave 10 correct, cited answers and flagged both unanswerable questions.",
+    "Ranked passages across all six papers instead of reserving slots in upload order. With MiniLM, the top eight results contained the full evidence for 58.0% of 736 QASPER questions, up from 42.8%.",
   ),
   landscape,
   bullets(

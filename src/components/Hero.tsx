@@ -297,10 +297,8 @@ export default function Hero() {
             <Link className="hero-degree" href="/experience/#brown-masters">MSc in Data Science, Brown University <ArrowRight size={13} aria-hidden="true" /></Link></div>
 
           <div className="hero-actions">
-            <Link href="/about/" className="hero-primary">
-              About me <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-            <Link href="/#selected-work" className="hero-secondary">Explore my work <ArrowDown size={16} aria-hidden="true" /></Link>
+            <Link href="/#selected-work" className="hero-primary">Explore my work <ArrowDown size={16} aria-hidden="true" /></Link>
+            <Link href="/about/" className="hero-secondary">About me <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
 
           <div className="hero-socials">

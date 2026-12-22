@@ -11,6 +11,13 @@ import { useGhostConversation } from "./GhostConversation";
 import GhostFlight from "./GhostFlight";
 import GhostSources from "./GhostSources";
 
+// This navigation shortcut works even when the chat service is unavailable.
+const highlights = [
+  { href: "/experience/#naturealpha", label: "Mapping company assets" },
+  { href: "/research/#timeflies", label: "TimeFlies at Brown" },
+  { href: "/projects/#rag-scholar-demo", label: "Try RAG Scholar" },
+];
+
 const prompts = [
   { label: "What does Nikolai build?", question: "What does Nikolai build at AlphaX?" },
   { label: "What did TimeFlies find?", question: "What did TimeFlies find, and what was Nikolai’s contribution?" },
@@ -193,7 +200,7 @@ export default function GhostGuide({ dock = false, mine, homeBird = false }: { d
       <div className="ghost-guide-controls">
         {!dock && !mine && !open && <div className="ghost-guide-heading">
           <h2 id={heading}>Ask Pip</h2>
-          {!hasThread && !mine && !dock && <button type="button" onClick={() => void send("Show me around")}>Show me around <ArrowRight size={13} aria-hidden="true" /></button>}
+          {!hasThread && !mine && !dock && <button type="button" onClick={() => startVisit(highlights)}>Show me around <ArrowRight size={13} aria-hidden="true" /></button>}
           {hasThread && (
             <button type="button" aria-expanded={open} aria-controls={scene} onClick={() => setMinimised(!minimised)}>
               {open ? <>Hide chat <ChevronUp /></> : <>Show chat <ChevronDown /></>}

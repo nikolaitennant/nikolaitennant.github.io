@@ -65,7 +65,7 @@ test("Pip attributes AlphaX validation to agents", () => {
   assert.doesNotMatch(role.summary + role.details, /\banalysts?\b/i);
 });
 
-test("Pip keeps the AlphaX result and its manual validation baseline in both lookup paths", async () => {
+test("Pip describes the scale of one AlphaX run without implying a speedup over a different task", async () => {
   for (const [name, args] of [["lookup_portfolio", { ids: ["alphax"] }], ["read_current_section", {}]]) {
     const steps = [];
     await runPipTurn({
@@ -77,7 +77,8 @@ test("Pip keeps the AlphaX result and its manual validation baseline in both loo
     });
     const [evidence] = JSON.parse(steps[1].input.split("\nPublished tool results\n")[1]);
     const facts = evidence.facts ?? evidence.summary + " " + evidence.details;
-    assert.match(facts, /600 companies in a single weekend\. Manual validation alone .*three weeks/, name);
+    assert.match(facts, /In one internal run, the system processed 600 companies in a single weekend/, name);
+    assert.doesNotMatch(facts, /three weeks/i, name);
   }
 });
 

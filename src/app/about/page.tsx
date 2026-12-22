@@ -5,7 +5,7 @@ import About from "@/components/About";
 export const metadata = pageMetadata(
   "/about/",
   "About me | Nikolai Tennant",
-  "I built software to study ageing at Brown and now design AI systems at AlphaX. An experiment in fruit flies led me to questions about age-related disease in people.",
+  "A watercolour, a Chelsea prediction and how I went from studying the Russian Revolution to the biology of ageing.",
   "About Nikolai Tennant",
 );
 

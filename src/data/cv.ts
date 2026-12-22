@@ -21,7 +21,7 @@ export type CVBullet = string | {
 
 const responsibilities: Record<string, { lead: string; bullets: CVBullet[] }> = {
   naturealpha: {
-    lead: "I designed and built the software that coordinates AI agents to find and verify companies’ physical assets. In one internal run, the system processed 600 companies in a weekend. Manual validation alone had previously taken three weeks for the same number.",
+    lead: "I designed and built the software that coordinates AI agents to find and verify companies’ physical assets. In one internal run, the system processed 600 companies in a weekend.",
     bullets: [
       {
         text: "Wrote the orchestration code and built tools for three stages of each investigation.",
@@ -99,7 +99,7 @@ export const cvProjects = [
     credit: "June 2025 – Present",
     bullets: [
       "Built a study app in React and SwiftUI. It combines keyword and vector search, checks each quotation against the original reading and links the answer to the page it came from. Firebase keeps class libraries in sync across devices.",
-      "Tested it on 12 held-out questions using MIT OpenCourseWare readings. It gave 10 correct answers with supporting pages and flagged the two questions the readings couldn’t answer.",
+      "Ranked passages across all six papers instead of reserving slots in upload order. With MiniLM, the top eight results contained the full evidence for 58.0% of 736 QASPER questions, up from 42.8%.",
     ],
     href: ragScholar.reader,
     linkLabel: "Open the study workspace",

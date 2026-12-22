@@ -44,7 +44,8 @@ export function ResearchHighlight() {
         <div>
           <p className="work-credit">Singh Lab, Brown University</p>
           <h2 id="home-research-title">Can one cell tell us the age of a fly?</h2>
-          <p className="work-description">Our ageing clock, TimeFlies, identified the fly’s age group with 94.6% accuracy on held-out nuclei. Ananya Pavuluri and I traced those predictions back to individual genes. That gave our team a lead to test in living flies.</p>
+          <p className="work-description">Our ageing clock, TimeFlies, predicted the fly’s age group with 94.6% accuracy on held-out nuclei from the Aging Fly Cell Atlas. Ananya Pavuluri and I traced those predictions back to individual genes. That gave our team a lead to test in living flies.</p>
+          <p className="work-description" data-pip-view="clocksmith">Packaging the TimeFlies code gave me the idea for <Link href="/research/#clocksmith" className="underline underline-offset-4">Clocksmith</Link>, a Python toolkit I’m developing to help researchers build ageing clocks and test them on new samples.</p>
           <Link href="/research/#timeflies" className="work-link">Explore the study and code <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
         <figure data-pip-view="timeflies-ages">
@@ -116,8 +117,8 @@ export default function Publications() {
         <div className="paper-copy">
           <section className="paper-findings" aria-labelledby="abstract">
             <h3 id="abstract">What we found</h3>
-            <p>In <a href="https://rsinghlab.org/121-2/">Ritambhara Singh’s lab</a> at Brown, I built the neural network behind TimeFlies. Using RNA from a single nucleus in a fruit fly’s head, it predicted the fly’s age group (5, 30, 50 or 70 days) with <strong>94.6% accuracy on held-out nuclei</strong>.</p>
-            <p>Ananya and I traced individual predictions back to the genes that influenced them. Different genes stood out in males and females. Two long noncoding RNAs, <i>roX1</i> and <i>roX2</i>, helped distinguish ages across cell types.</p>
+            <p>In <a href="https://rsinghlab.org/121-2/">Ritambhara Singh’s lab</a> at Brown, I built the neural network behind TimeFlies. Using RNA from a single nucleus in a fruit fly’s head, it predicted the fly’s age group (5, 30, 50 or 70 days) with <strong>94.6% accuracy on held-out nuclei</strong> from the Aging Fly Cell Atlas.</p>
+            <p>Ananya and I traced individual predictions back to the genes that influenced them. We compared the 100 highest-ranked genes in the male and female clocks. Depending on the cell type, <a href={publication.link + "/figures/3"}>43 to 58 genes appeared on both lists<ArrowUpRight size={14} aria-hidden="true" /></a>. Two long noncoding RNAs, <i>roX1</i> and <i>roX2</i>, helped distinguish ages across cell types.</p>
           </section>
           <section className="paper-findings" aria-labelledby="clamp-result">
             <h3 id="clamp-result">What happened in living flies?</h3>
@@ -147,6 +148,7 @@ export default function Publications() {
         <section className="paper-method" aria-labelledby="model-heading">
           <h3 id="model-heading">Inside the model</h3>
           <p>The one-dimensional convolutional network takes a gene expression profile as input. Figure 6 compares F1 scores across five models tested on the same held-out nuclei.</p>
+          <Link href="/blog/gene-order/" className="work-link">Does the order of the genes matter? <ArrowRight size={14} aria-hidden="true" /></Link>
           <ManuscriptFigure figure={figures.model} />
         </section>
         <section className="paper-software" data-pip-view="timeflies-software" aria-labelledby="timeflies-software">

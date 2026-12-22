@@ -48,7 +48,7 @@ export const handsetStudy = {
   method: "I rebuilt the assortment logic for handsets. That meant redesigning the inputs to the composite substitution score, which estimates how readily a shopper would choose one phone in place of another. Using an autoencoder trained on data from five million customers, I derived an embedding for each customer. These embeddings were one of the main inputs.",
 };
 
-export const alphaXResult = "In one internal run, the system processed 600 companies in a single weekend. Manual validation alone had previously taken three weeks for the same number.";
+export const alphaXResult = "In one internal run, the system processed 600 companies in a single weekend.";
 
 export const experience = [
   {
@@ -167,6 +167,7 @@ export const ragScholar = {
   title: "RAG Scholar",
   description: "I built RAG Scholar, a retrieval-augmented generation (RAG) app for students. Upload the lecture notes, handouts and readings for a class, ask a question in your own words, and open the page behind the answer.",
   longDescription: "A student can remember an idea and forget the words their lecturer used. I combined keyword search with embeddings so the app can find the passage either way. It checks each quotation against the original and tests whether the evidence supports the explanation. I built the web app in React and the iPhone and iPad app in SwiftUI. They share private class libraries and conversations through Firebase.",
+  rankingResult: "The order students uploaded their readings used to affect which passages came back. I changed the search to rank passages across all six papers together. On 736 QASPER questions, the first eight results contained a complete set of supporting passages 58.0% of the time, up from 42.8% with the same MiniLM model.",
   evaluationSummary: "I tested the tutor on four MIT OpenCourseWare readings. Of the 12 questions I held back, it answered ten correctly and identified the two the readings couldn’t answer.",
   evaluation: "/reports/rag-scholar/",
   reader: "https://ragscholar.nikolaitennant.com/",

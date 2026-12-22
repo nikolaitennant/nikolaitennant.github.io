@@ -120,7 +120,7 @@ export default function GhostVisit() {
         <p>Pip {visit.stops.length > 1 && <span> · {visit.index + 1} of {visit.stops.length}</span>}</p>
         <strong>{stop.label}</strong>
         <button onClick={() => visit.index < visit.stops.length - 1 ? nextStop() : endVisit(true)}>
-          {visit.index < visit.stops.length - 1 ? "Next stop" : "Back to chat"} <ArrowRight size={14} aria-hidden="true" />
+          {visit.index < visit.stops.length - 1 ? "Next stop" : messages.length ? "Back to chat" : "Back to Pip"} <ArrowRight size={14} aria-hidden="true" />
         </button>
       </div>
       <button className="visit-close" aria-label="End guided visit" onClick={() => endVisit()}><X size={16} aria-hidden="true" /></button>

@@ -28,7 +28,8 @@ export const landscapeAvailability = landscapeRelease
 export const landscapeEditions = "Everyone gets the same app and updater. Anyone can import their own logo. Verified company accounts load private artwork and collections.";
 export const landscapeUpdates = "Both apps check the same feed at launch, after your computer wakes and every 30 minutes. You choose when to install.";
 export const landscapePreview = [
-  "On Projects, recorded previews play a Metal export. Holding an hour uses simpler browser lighting so the film keeps moving. A mask keeps the moon and stars above the dunes. In Sunset flight, 24 masks follow the hills above the tea gardens. Kelp forest shows light fading with depth. Twelve angles record which directions are blocked. Both Mac and Windows use the solar position to shade the hills.",
+  "The Living Landscapes comparison on the homepage and project detail page opens on Damien Dufour’s photograph of mist in the French Pyrenees. The original is on the left and the wallpaper starts at 21:00 on the right. Drag the divider to compare them. The time slider changes the light independently. Play day runs for eight seconds.",
+  "On Projects, recorded previews play a Metal export. Holding an hour uses simpler browser lighting so the film keeps moving. A sky mask keeps the moon and stars above the trees in the Pyrenees. In Sunset flight, 24 masks follow the hills above the tea gardens. Kelp forest shows light fading with depth. Twelve angles record which directions are blocked. Both Mac and Windows use the solar position to shade the hills.",
   "Settings → Landscapes → Movement filters the current collection by water, mist, clouds or plants. It leaves the schedule alone. On Windows, use the mountains icon in the system tray to open Settings → General → Updates. Version 7.7.1 can update directly to 7.8.",
   "Menu bar → Preview opens Settings on Landscapes, or Motion for your own media. General holds Google sign-in. Check for Updates… is on the menu bar panel and under General.",
   "Selecting a scene defaults to Use for today. Save changes applies it now and the schedule resumes tomorrow. Keep this view pins the scene. Keep schedule saves other edits only. Display pins override the schedule.",
@@ -43,7 +44,7 @@ export const landscapePreview = [
   "Offline videos filters the current collection. Motion → Smoothness adjusts drawing separately from speed. Automatic aims for 60 fps video or 30 photos on power and 15 on battery. Manual limits 15/30/60/120. Recording and screen limit playback.",
   "Compact 1080p, Balanced 4K/60, Highest up to 4K/120. A smaller saved file can use the same download. Downloads has optional storage limits. Matching displays share playback. Displays → Live playback shows actual fps and limits.",
   "macOS caches a still for each Space. If Mission Control shows an old night scene, visit each desktop for a few seconds to refresh the still. Settings → Displays → Repair wallpaper preserves settings.",
-  "Logo contrast adapts locally. Shadows and reflections. Up to 120 fps depending on footage and display. Sunday uses Andrew Svk’s Namib photograph.",
+  "Logo contrast adapts locally. Shadows and reflections. Up to 120 fps depending on footage and display. The separate weekly gallery ends on Sunday with Andrew Svk’s Namib photograph.",
 ].join(" ");
 export const landscapeFacts = [
   livingLandscapes.origin,
@@ -51,6 +52,6 @@ export const landscapeFacts = [
   "109 views, 89 with footage. No account required.",
   "DETR ResNet-50 maps sky, water and plants. Depth Anything V2 estimates terrain. Mac uses Swift and Metal. Windows uses WebView2 and WebGL.",
   landscapeUpdates,
-  "Projects opens on a photo. Tap for Painted Canyon, Redwood River or Skye video. The homepage and Learn more open on Damien Dufour’s Pyrenees photograph beside an 8-second day. Also available are the Namib dunes, Sunset flight, Kelp forest video and Acadia film. The clock sets light. The divider compares views. How I built it shows masks and depth.",
+  "Projects opens on a photo. Tap for Painted Canyon, Redwood River or Skye video. The homepage and Learn more default to the Pyrenees at 21:00. Other comparisons include Namib dunes, Sunset flight, Kelp forest video and Acadia film. How I built it shows masks and depth.",
   "A week on my desktop, seven clips (20–24s). Mon Tuscany, Tue Iceland sunset, Wed Pyrenees, Thu centred AlphaX logo and water reflection at Neist Point on Skye, Fri Acadia cliffs, Sat imported Lake Tahoe JPEG with depth, Sun moonlit Namib.",
 ].join(" ");

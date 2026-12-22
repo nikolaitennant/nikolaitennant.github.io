@@ -139,7 +139,7 @@ const quota: Note = {
 };
 const landscapes: Note = {
   id: "living-landscapes",
-  match: /\b(living landscapes?|wallpapers?|menu[- ]bar app|mac app|metal shader|detr resnet-50|depth anything|namib dunes|a week on (?:your mac|my desktop)|neist point|isle of skye|patagonian peaks|sandstone pillars|scottish loch|moonlight on (the )?(water|waves)|play a day|snow on slopes|smart loops?|watch join|loop (?:a |my )?(?:video|film)|repair wallpaper|animated photos?|recorded videos?|landmannalaugar|acadia shoreline|tahiti (?:wave|reef)|moon and stars|living photos?|sparkle updates?|sample transfer|firebase library|(?:transfer|move|restore|sync)\b.{0,45}\b(?:new mac|second mac|another mac|photos? and logos?))\b/i,
+  match: /\b(living landscapes?|wallpapers?|menu[- ]bar app|mac app|metal shader|detr resnet-50|depth anything|pyrenees|namib dunes|a week on (?:your mac|my desktop)|neist point|isle of skye|patagonian peaks|sandstone pillars|scottish loch|moonlight on (the )?(water|waves)|play a day|snow on slopes|smart loops?|watch join|loop (?:a |my )?(?:video|film)|repair wallpaper|animated photos?|recorded videos?|landmannalaugar|acadia shoreline|tahiti (?:wave|reef)|moon and stars|living photos?|sparkle updates?|sample transfer|firebase library|(?:transfer|move|restore|sync)\b.{0,45}\b(?:new mac|second mac|another mac|photos? and logos?))\b/i,
   reference: { href: landscapePage, label: "Living Landscapes for Mac and Windows" },
   summary: "Living Landscapes is Nikolai’s wallpaper app for Mac and Windows. Each day’s landscape follows local daylight. " + landscapePreview,
   details: landscapeFacts,

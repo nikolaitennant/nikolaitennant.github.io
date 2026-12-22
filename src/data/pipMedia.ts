@@ -1,4 +1,6 @@
 export const pipMedia = [
+  { id: "landscapes-pyrenees", topic: "living-landscapes", label: "Living Landscapes · Homepage preview of the Pyrenees at sunset", src: "/projects/living-landscapes/preview/pyrenees-day.webp", href: "/projects/living-landscapes/",
+    caption: "The homepage opens with this 21:00 render beside Damien Dufour’s original photograph of mist in the French Pyrenees. The mist was in the photograph. Nikolai changed the light across the wooded slopes and sky." },
   { id: "landscapes-tahoe", topic: "living-landscapes", label: "Living Landscapes · Imported photo of Lake Tahoe", src: "/projects/living-landscapes/preview/tahoe/2030.webp", href: "/projects/living-landscapes/",
     caption: "Nikolai imported a JPEG of Emerald Bay by Blake Everett. His Mac estimated depth and rendered the photo at 20:30 in London. Compare the source with the rendered day on the page." },
   { id: "landscapes-night", topic: "living-landscapes", label: "Living Landscapes · Moon and stars over the Namib", src: "/projects/living-landscapes/dunes/2300.webp", href: "/projects/living-landscapes/",

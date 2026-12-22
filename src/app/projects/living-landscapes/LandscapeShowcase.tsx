@@ -71,6 +71,7 @@ function Comparison({ selection, split, setSplit, held, compact = false }: {
   const [started, setStarted] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
+  const showDay = !film && started && !failed;
   const stamp = clock(minute);
   const dimensions = coast ? { width: 1280, height: 720 } : { width: 960, height: 540 };
 
@@ -188,16 +189,18 @@ function Comparison({ selection, split, setSplit, held, compact = false }: {
         if (!start.moved && !start.handle && !failed) toggle();
       }}
       onLostPointerCapture={() => { drag.current = null; }}>
-      <div className={styles.layer} aria-hidden="true">
+      {/* Keep the two halves disjoint. Full-width stills can bleed through the
+          composited video along its rounded edges at fractional zoom. */}
+      <div className={styles.layer} aria-hidden="true" style={{ clipPath: "inset(0 calc(100% - var(--split)) 0 0)" }}>
         {film ? <><img ref={poster} hidden alt="" src={file + ".jpg"} onLoad={() => paintFilm()} />
           <canvas ref={original} {...dimensions} /></> :
           <img alt="" src={preview + scene.original} loading={compact ? "lazy" : "eager"} fetchPriority={compact ? "auto" : "high"} />}
       </div>
-      <div className={styles.layer} aria-hidden="true" style={{ clipPath: "inset(0 0 0 var(--split))" }}>
+      <div className={styles.layer} aria-hidden="true" hidden={showDay} style={{ clipPath: "inset(0 0 0 var(--split))" }}>
         {film ? <canvas ref={result} {...dimensions} /> : <img alt="" src={file + ".webp"} loading={compact ? "lazy" : "eager"} fetchPriority={compact ? "auto" : "high"} />}
       </div>
       <video muted playsInline loop={film} ref={video} src={file + ".mp4"} preload="none" aria-hidden="true"
-        style={{ opacity: !film && started && !failed ? 1 : 0, clipPath: "inset(0 0 0 var(--split))" }}
+        style={{ opacity: showDay ? 1 : 0, clipPath: "inset(0 0 0 var(--split))" }}
         onPlay={() => { frozen.current = null; setPlaying(true); if (!film) held.current = null; }}
         onLoadedData={() => { setStarted(true); if (film) paintFilm(); }}
         onPause={() => { setPlaying(false); if (film && !frozen.current) paintFilm(); }} onEnded={() => { setPlaying(false); if (!film) setMinute(1439); }}

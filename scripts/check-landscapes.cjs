@@ -66,6 +66,7 @@ async function check(name, origin) {
           return video.readyState > 1 && !video.seeking && video.paused;
         });
         assert.equal(await slider.inputValue(), "99", "Choosing an hour must not move the divider");
+        assert.equal(await preview.locator('img[src$="pyrenees-day.webp"]').isVisible(), false, "Hide the sunset poster once the day film is ready");
         for (const [name, stamp, seconds] of [["sunset","21:00",7],["moon and stars","23:00",23/3]]) {
           await preview.getByRole("button", { name, exact: true }).click();
           await page.waitForFunction(seconds => {
@@ -359,6 +360,7 @@ async function check(name, origin) {
           const v = document.querySelector(".home-landscapes video");
           return v.readyState >= 2 && !v.seeking && v.paused && Math.abs(v.currentTime - 4) < .15;
         });
+        assert.equal(await landscape.locator('img[src$="pyrenees-day.webp"]').isVisible(), false);
         assert.equal(await compare.inputValue(), split);
         const hour = await clock.inputValue();
         await compare.press("ArrowRight");

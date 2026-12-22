@@ -249,6 +249,7 @@ test("Pip retrieves the same Living Landscapes facts on a lookup and on the open
   const { landscapeFacts, landscapePage, landscapeRelease } = require(join(compiled, "src/data/landscapeFacts.js"));
   const { livingLandscapes } = require(join(compiled, "src/data/portfolio.js"));
   assert(landscapeFacts.length <= 1350);
+  assert.equal(notesForQuestion("Who took the Pyrenees photo?", [])[0].id, "living-landscapes");
   assert.equal(notesForQuestion("How does Smart Loop blend the ends of my video?", [])[0].id, "living-landscapes");
   assert.equal(notesForQuestion("How can I get the longer Patagonian Peaks clip?", [])[0].id, "living-landscapes");
   assert.equal(notesForQuestion("How does the moon move in Sandstone Pillars?", [])[0].id, "living-landscapes");
@@ -272,6 +273,7 @@ test("Pip retrieves the same Living Landscapes facts on a lookup and on the open
     assert(reply.references[0].href.startsWith(landscapePage));
     const evidence = steps[1].input;
     assert(evidence.includes(landscapeFacts));
+    assert.match(evidence, /homepage and project detail page opens on Damien Dufour’s photograph.*French Pyrenees.*21:00.*divider.*time slider.*eight seconds/);
     assert.match(evidence, /109 views, 89 with footage/);
     assert.match(evidence, /Movement filters.*water, mist, clouds or plants.*Windows.*system tray.*Updates/);
     assert.match(evidence, /Recorded videos.*Patagonian Peaks.*Get 72s video.*23 aerial glides.*38 forward shots/);
@@ -310,13 +312,14 @@ test("Pip retrieves the same Living Landscapes facts on a lookup and on the open
 test("Pip can show the published Living Landscapes render and guide visitors to its page", async () => {
   const page = "/projects/living-landscapes/";
   for (const [question, name, args] of [
-    ["Show me a picture of Living Landscapes", "show_figure", { id: "landscapes-dawn" }],
+    ["Show me the Living Landscapes homepage preview", "show_figure", { id: "landscapes-pyrenees" }],
+    ["Show me the Namib dunes at sunrise", "show_figure", { id: "landscapes-dawn" }],
     ["Take me to Living Landscapes", "guide_visit", { ids: ["living-landscapes"] }],
   ]) {
     const reply = await runPipTurn({ question, page: "/", history: [] }, async step =>
       step.tools ? { text: "", calls: [{ name, arguments: JSON.stringify(args) }] } : { text: "Model output", calls: [] });
     assert.equal(reply.references[0].href, page);
-    if (name === "show_figure") assert.equal(reply.mediaId, "landscapes-dawn");
+    if (name === "show_figure") assert.equal(reply.mediaId, args.id);
     else assert.equal(reply.stops[0].href, page);
   }
 });

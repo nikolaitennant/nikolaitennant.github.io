@@ -33,7 +33,7 @@ export default function GhostVisit() {
   const focusOnOpen = useRef(false);
   const [dismissed, setDismissed] = useState(false);
   const [pastHero, setPastHero] = useState(false);
-  const reading = ["/blog/", "/reports/", "/research/", "/experience/", "/cv/"].some(path => pathname.startsWith(path));
+  const reading = ["/about/", "/blog/", "/reports/", "/research/", "/experience/", "/cv/"].some(path => pathname.startsWith(path));
   const guidePage = pathname === "/" || pathname === "/guide/" || pathname === "/projects/ghost/";
   const arrived = useRef("");
   const stop = visit?.stops[visit.index];

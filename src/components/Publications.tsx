@@ -70,6 +70,7 @@ export default function Publications() {
     <header className="research-mast mx-auto max-w-6xl px-5 sm:px-8">
       <div className="research-profiles flex flex-wrap items-baseline gap-x-5">
         <h1 className="mr-auto">Research</h1>
+        <p className="research-fields">Biogerontology and computational biology</p>
         <ul aria-label="Research profiles" className="flex flex-wrap gap-x-4 md:gap-x-5">
           {researchProfileLinks.map(({ label, href }) => (
             <li key={href}>

@@ -1326,6 +1326,7 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
 .dark :is(.research-mast, .research-toolkit) { --training: #80d2c4; --test: #ffb875; }
 .research-profiles { border-bottom: 1px solid hsl(var(--border)); padding-bottom: .8rem; }
 .research-mast h1 { font-size: clamp(1.85rem, 3vw, 2.45rem); line-height: 1; font-weight: 650; letter-spacing: -.055em; }
+.research-fields { order: 1; flex-basis: 100%; margin-top: .45rem; color: hsl(var(--muted-foreground)); font-size: clamp(.82rem, 1.2vw, .96rem); line-height: 1.4; text-wrap: balance; }
 .research-toolkit {
   display: grid;
   gap: 1.8rem clamp(2.4rem, 5.5vw, 5rem);
@@ -1386,10 +1387,12 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
 @media (max-width: 879px) {
   .toolkit-copy, .research-toolkit .research-split { width: 100%; max-width: 42rem; margin-inline: auto; }
 }
-@media (max-width: 639px) {
+@media (max-width: 699px) {
   .research-profiles ul { order: 1; width: 100%; gap: 1.05rem; }
   .research-profiles { padding-bottom: .2rem; }
   .research-profiles .work-link { font-size: .8rem; gap: .18rem; }
+}
+@media (max-width: 639px) {
   .paper-header .paper-links { column-gap: clamp(.5rem, 3vw, 1rem); }
   .paper-header .paper-links a { font-size: .81rem; }
   .research-split { padding: .95rem; }
@@ -1553,6 +1556,11 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
   pointer-events: none;
 }
 .companion-position > aside { position: absolute; right: max(1rem, env(safe-area-inset-right)); bottom: max(.85rem, env(safe-area-inset-bottom)); pointer-events: auto; }
+/* Let the closed launcher follow the story when it won't fit in the outer margin. */
+@media (min-width: 768px) and (max-width: 98rem) {
+  .about-page { padding-bottom: clamp(4.75rem, 6vw, 5.5rem); }
+  main:has(.about-page) + .companion-position:has(.pip-companion[data-open="false"]) { position: relative; }
+}
 .pip-companion, .ghost-visit { --pip-paper: #f8f2e5; --pip-edge: #cabfa9; --pip-accent: #66593d; max-width: calc(100vw - 2rem); }
 .dark :is(.pip-companion,.ghost-visit) { --pip-paper: #151a20; --pip-edge: #404c57; --pip-accent: #b6cdd9; }
 .pip-launcher, .pip-call { display: flex; align-items: center; }

@@ -418,6 +418,10 @@ test("Pip distinguishes research interests, software and the health technology a
   const [about] = notesForQuestion("What are his long-term goals in health technology?", []);
   assert.equal(about.id, "about");
   assert.match(about.summary, /would like to start a health technology company/);
+  assert.match(about.details, /TimeFlies analysis scripts into a Python package/);
+  const [field] = notesForQuestion("What does he study in biogerontology?", []);
+  assert.equal(field.id, "timeflies");
+  assert.match(field.summary, /biogerontology and computational biology/);
   const [paper] = notesForQuestion("Why does he study ageing?", []);
   assert.match(paper.details, /molecular changes that predict age/);
   assert.match(paper.details, /cannot establish causality/);

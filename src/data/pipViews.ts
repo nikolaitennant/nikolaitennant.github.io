@@ -4,7 +4,7 @@ import { portfolioNotes, type PortfolioLink } from "./ghostNotes";
 import { mineSites } from "./mineSites";
 import { pipMedia } from "./pipMedia";
 import { brownFellowship, dataFluency, education, experience, publication, senidResearch } from "./portfolio";
-import { projectReports } from "./reports";
+import { projectReports, senidHumanResults } from "./reports";
 import { demoClasses, demoImage, demoScreenInfo, demoScreens, demoViewId, type DemoClass } from "./ragScholarDemo";
 
 type View = { noteId: string; label: string; fact?: string; link?: PortfolioLink; question?: string };
@@ -87,7 +87,12 @@ for (const course of Object.keys(demoClasses) as DemoClass[]) {
       screen === "excerpt" ? "How can I check this passage?" : "What can I do on this screen?");
   }
 }
-detail("senid-results", "senid", "SenID · Cross-species results", "The ResNet50 ROC AUC was 0.947 from human to human, and 0.848 from mouse to human. Training on both species and testing on mouse gave 0.960 in a later stratified split. Those evaluations used different splits.", "/research/#senid-results");
+detail("senid-results", "senid", "SenID · Cross-species results", [
+  senidResearch.description, senidHumanResults.caption,
+  ...senidHumanResults.rows.map(row => row.map((value, i) => senidHumanResults.headings[i] + ": " + value).join(", ")),
+  "The report text and the figure counts disagree for two accuracies. The cause is unknown. The figures show that mouse training detected 98 of 102 senescent human cells and gave 59 false alarms. Human training detected 88 of 102 with nine false alarms.",
+  "In Figure 8, the revised mouse test, the model identified 93 of 99 senescent cells and 84 of 99 cycling cells.",
+].join(" "), "/research/#senid-results");
 detail("senid-follow-up", "senid", "Anthony’s follow-up at Brown", senidResearch.followUp, senidResearch.followUpUrl);
 detail("art", "about", "Nikolai’s artwork", "There are two works here, Baby Octopus in watercolour and a charcoal still life. Nikolai painted a dish he liked to cook on visits to his grandmother in Australia.", "/about/#art");
 detail("timeflies-software", "timeflies", "TimeFlies model implementation", publication.software, "/research/#timeflies-software");

@@ -34,6 +34,10 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
       const bottom = dock.getBoundingClientRect().bottom;
       const top = viewport?.offsetTop ?? 0;
       const visibleBottom = Math.min(bottom, top + (viewport?.height ?? innerHeight), footer.getBoundingClientRect().top);
+      // Keep the sticky header and Pip aligned when the mobile browser bar moves.
+      // Allow pinch zoom and the onscreen keyboard to pan the page freely.
+      const headerTop = viewport?.scale === 1 && viewport.height + top >= innerHeight - 1 ? Math.max(0, top) : 0;
+      document.documentElement.style.setProperty("--mobile-header-top", headerTop + "px");
       dock.style.setProperty("--pip-bottom-inset", Math.max(0, bottom - visibleBottom) + "px");
       dock.style.setProperty("--pip-available-height", Math.max(0, visibleBottom - top) + "px");
     }
@@ -49,6 +53,7 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
     viewport?.addEventListener("scroll", schedule);
     position();
     return () => {
+      document.documentElement.style.removeProperty("--mobile-header-top");
       size.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);

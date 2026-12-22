@@ -39,7 +39,7 @@ export default function Writing() {
           <a className="work-link" href={feedPath}><Rss size={15} aria-hidden="true" /> RSS feed</a>
         </div>
         <p className="page-intro">{blogDescription}</p>
-        <nav aria-label="Writing contents" className={styles.contents}>
+        <nav aria-label="Writing contents" className={"page-contents " + styles.contents}>
           <a href="#articles"><strong>Articles <ArrowDown size={13} aria-hidden="true" /></strong></a>
           <a href="#notes"><strong>Notes <ArrowDown size={13} aria-hidden="true" /></strong></a>
           <a href="#reports"><strong>Reports &amp; studies <ArrowDown size={13} aria-hidden="true" /></strong></a>

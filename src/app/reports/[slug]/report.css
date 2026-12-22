@@ -27,6 +27,11 @@
 .report-table th, .report-table td { text-align: right; padding: .65rem .3rem; border-bottom: 1px solid hsl(var(--border)); }
 .report-table th:first-child { text-align: left; }
 .report-table tbody th { font-weight: 400; }
+.project-report[data-pip-view="report-senid"] .report-table thead th { text-wrap: balance; vertical-align: bottom; }
+@media (max-width: 480px) {
+  .project-report[data-pip-view="report-senid"] .report-table { font-size: clamp(.77rem, 3.45vw, .89rem); }
+  .project-report[data-pip-view="report-senid"] .report-table :is(th,td) { padding-inline: .2rem; }
+}
 .city-report-map fieldset { border: none; display: flex; gap: .65rem; align-items: center; flex-wrap: wrap; margin-bottom: .65rem; }
 .city-report-map legend { float: left; font-size: .9rem; padding: .55rem .55rem .55rem 0; }
 .city-report-map label { cursor: pointer; position: relative; }

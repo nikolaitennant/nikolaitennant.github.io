@@ -11,7 +11,7 @@ export const personalInfo = {
   orcid: "https://orcid.org/0009-0006-0563-2105",
   openAlex: "https://openalex.org/A5114821001",
   semanticScholar: "https://www.semanticscholar.org/author/Nikolai-Tennant/2332751490",
-  bio: "Nikolai is an AI engineer in London. At AlphaX he designed and built the software that coordinates AI agents to find and verify companies’ physical assets. He and the platform engineer built the infrastructure for running investigations in parallel and benchmarking releases. Previously, he was a Research Engineer on dunnhumby’s Data Science Engineering team. At dunnhumby he rebuilt the grocery assortment logic for Tesco Mobile’s handset range. He uses machine learning to study the biology of ageing. At Brown he developed SenID’s image classifiers and the neural network behind TimeFlies, a single-cell ageing clock. He still maintains the research software with the Singh Lab. He and Ananya Pavuluri are co-first authors of the TimeFlies study in Scientific Reports. He also built RAG Scholar, a study app for web, iPhone and iPad, and Living Landscapes, a wallpaper app for macOS and Windows.",
+  bio: "Nikolai is an AI engineer in London. At AlphaX he designed and built the software that coordinates AI agents to find and verify companies’ physical assets. He and the platform engineer built the infrastructure for running investigations in parallel and benchmarking releases. Previously, he was a Research Engineer on dunnhumby’s Data Science Engineering team. At dunnhumby he rebuilt the grocery assortment logic for Tesco Mobile’s handset range. He studies why we age and how cellular and molecular changes influence health, longevity and susceptibility to disease. At Brown he developed SenID’s image classifiers and the neural network behind TimeFlies, a single-cell ageing clock. He continued the research part-time while at dunnhumby and still maintains the model code. He is developing Clocksmith, a Python toolkit for ageing research. In the longer term he would like to start a health technology company bringing together biologists and engineers to study and treat age-related diseases. He and Ananya Pavuluri are co-first authors of the TimeFlies study in Scientific Reports. He also built RAG Scholar, a study app for web, iPhone and iPad, and Living Landscapes, a wallpaper app for macOS and Windows.",
   citizenship: "Dual US/UK citizen",
 };
 
@@ -114,7 +114,7 @@ export const experience = [
     description:
       "In Ritambhara Singh’s lab at Brown, we studied how gene expression changes with age in male and female fruit flies. I joined in summer 2023 and developed the neural network behind TimeFlies, our single-cell ageing clock. I continued the research part-time when I joined dunnhumby that September. My appointment ended in 2025. I worked with the team through publication in April 2026 and still help maintain the model code.",
     highlights: [
-      { label: "TimeFlies", text: "From gene expression in a single nucleus, our model identified the donor fly’s age group with 94.6% test accuracy." },
+      { label: "TimeFlies", text: "Our model predicted a fly’s age group from gene expression in a single nucleus with 94.6% accuracy on held-out nuclei." },
       { label: "Interpreting the model", text: "Ananya Pavuluri and I used SHAP to identify which genes contributed to an age prediction. She and Gunjan Singh then tested one of those leads in living flies." },
       { label: "Published work", text: "Ananya Pavuluri and I share first authorship of the TimeFlies paper in Scientific Reports." },
     ],
@@ -244,7 +244,7 @@ export const senidResearch = {
   background: "One of the hallmarks of ageing is the gradual build-up of senescent cells in our tissues. Although these cells have stopped dividing, they can still release signals that promote inflammation. Researchers are investigating whether this inflammation contributes to age-related diseases such as Alzheimer’s.",
   motivation: "To study that link, researchers first need to identify senescent cells, usually by looking for a combination of molecular markers. We asked whether a neural network could recognise a senescent cell from a single image of its nucleus.",
   credits: "Nikolai developed the image classifiers and evaluated how well they worked across species. Anthony Agudelo carried out the wet-lab work, culturing the cells and imaging their nuclei. Matt Murakami was the third member of the MSc project team.",
-  description: "During his MSc at Brown, Nikolai developed SenID’s image classifiers. The team used Cellpose to isolate individual nuclei and compared a custom CNN with a fine-tuned ResNet50. In the revised evaluation, training on both species and testing on mouse nuclei gave a ROC AUC of 0.960. The earlier mouse-to-human evaluation gave 0.848. LIME frequently highlighted the nuclear rim. The team placed second at a hackathon with over 225 participants. The study is unpublished.",
+  description: "During his MSc at Brown, Nikolai developed SenID’s image classifiers. The team used Cellpose to isolate individual nuclei and compared a custom CNN with a fine-tuned ResNet50. On human nuclei, ResNet50 achieved a ROC AUC of 0.947 after training on human cells, 0.919 after training on both species and 0.848 after training on mouse cells. A separate mouse evaluation with a revised split gave 0.960. LIME frequently highlighted the nuclear rim. The team placed second at a hackathon with over 225 participants. The study is unpublished.",
   followUp: "After we built SenID, Anthony Agudelo continued investigating how to recognise a senescent cell. At Brown, he and Nicola Neretti studied hundreds of molecular markers in human cells. Anthony built a classifier using those measurements, taking the question we first explored through nuclear shape into spatial omics.",
   followUpUrl: "https://aging.brown.edu/news/2026-10-15/students-identifying-senescent-cells",
   github: "https://github.com/nikolaitennant/SenID",
@@ -268,8 +268,8 @@ export const cityStudy = {
   report: "/reports/city-homicide-rates/",
 };
 
-export const clocksmithPurpose = "a Python package for building, interpreting and testing ageing clocks from single-cell and single-nucleus RNA sequencing data";
-export const clocksmithDescription = "I’m developing Clocksmith, " + clocksmithPurpose + ". Researchers can check their data, train a clock, examine which genes influence its predictions and test it on new samples.";
+export const clocksmithPurpose = "an open-source Python toolkit for building, interpreting and testing ageing clocks from single-cell and single-nucleus RNA sequencing data";
+export const clocksmithDescription = "I’m developing Clocksmith, " + clocksmithPurpose + ". It grew out of my work on TimeFlies. Researchers can trace predictions to genes and test a clock on new samples.";
 
 export const publication = {
   title: "An snRNA-seq aging clock for the fruit fly head sheds light on sex-biased aging",

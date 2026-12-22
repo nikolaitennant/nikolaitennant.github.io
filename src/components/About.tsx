@@ -10,7 +10,7 @@ export default function About() {
         <div>
           <h1>About me</h1>
           <p className="about-opening">I’m Nikolai.</p>
-          <p className="about-lede">I grew up in a family of filmmakers in Los Angeles. I went to Brown to study history and stayed for data science. I’m now an AI engineer in London. My research uses machine learning to study the biology of ageing.</p>
+          <p className="about-lede">I grew up in a family of filmmakers in Los Angeles. I went to Brown to study history and stayed for an MSc in Data Science. I now build AI systems in London and study the biology of ageing.</p>
         </div>
         <Image src="/nikolai-tennant-garden.webp?v=2" alt="Nikolai Tennant in a garden" width={240} height={240} sizes="(max-width: 699px) 70px, 165px" priority className="about-portrait" />
       </header>
@@ -18,12 +18,14 @@ export default function About() {
         <div className="about-story">
           <p>My BA in History focused on the Russian Revolution and the emergence of the Soviet Union. Alongside my degree, I earned Brown’s Undergraduate Certificate in Data Fluency and led a team in the Data Science Club.</p>
           <p id="brown-fellowship">I also applied to Brown’s <a href={brownFellowship.programme}>Data Science Fellows programme</a> and was selected for the 2021 cohort. I worked with <a href={brownFellowship.facultyProfile}>Dr Karianne Bergen</a> to develop a module on computing and sustainability for her course <a href={brownFellowship.course}>Machine Learning for the Earth and Environment</a>. Her <a href={brownFellowship.facultyCv}>faculty CV lists the fellowship on page 7</a> under my earlier name, {brownFellowship.creditedName}.</p>
+          <p>During my MSc, I worked on <Link href="/research/#senid">SenID</Link> with Anthony Agudelo and Matt Murakami. I trained neural networks to recognise senescent cells from images of their nuclei.</p>
+          <p>In summer 2023 I joined Brown’s Singh Lab to study how ageing differs between male and female fruit flies. I developed the neural network behind <Link href="/research/#timeflies">TimeFlies</Link>, a single-cell ageing clock that predicts a fly’s age group from gene expression in one nucleus.</p>
         </div>
         <div className="about-story">
-          <p>During my MSc in Data Science, I worked on <Link href="/research/#senid">SenID</Link> with Anthony Agudelo and Matt Murakami. I trained neural networks to recognise senescent cells from images of their nuclei.</p>
-          <p>In summer 2023, after finishing my MSc coursework, I joined Brown’s Singh Lab to study how ageing differs between male and female fruit flies. I developed the neural network behind <Link href="/research/#timeflies">TimeFlies</Link>, a single-cell ageing clock that predicts a fly’s age group from gene expression in one nucleus.</p>
-          <p>After graduating with a 4.0, I continued the research part-time alongside my work at <Link href="/experience/#dunnhumby-associate">dunnhumby</Link>. I still help maintain the TimeFlies software.</p>
-          <p data-pip-view="alphax">Today I build multi-agent systems at <Link href="/experience/#naturealpha">AlphaX (NatureAlpha)</Link>. The full story is on the <Link href="/experience/">Experience page</Link>.</p>
+          <p>I joined <Link href="/experience/#dunnhumby-associate">dunnhumby</Link> to learn how to build models people use to make decisions. I redesigned how Tesco Mobile estimates which phones shoppers would buy in place of one another, then moved into data engineering. Alongside that job, I kept working with the Singh Lab part-time.</p>
+          <p data-pip-view="alphax">I wanted to design an AI system from the ground up. At <Link href="/experience/#naturealpha">AlphaX (NatureAlpha)</Link>, I built the software that coordinates agents as they trace companies’ operations, check the evidence for each site and go back to investigate gaps.</p>
+          <p>That engineering experience now feeds back into my research. I’m developing <Link href="/research/#clocksmith">Clocksmith</Link> so researchers can build ageing clocks, see which genes influence their predictions and test them on new samples.</p>
+          <p>One day I’d like to start a health technology company where biologists and engineers work together to understand what drives age-related diseases and find new ways to treat them.</p>
         </div>
       </>} outside={<>
         <div className="about-story" data-pip-view="outside-work">

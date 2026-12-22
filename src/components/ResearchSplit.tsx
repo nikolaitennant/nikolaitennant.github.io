@@ -20,7 +20,7 @@ export default function ResearchSplit() {
   const whole = unit === "Whole samples";
 
   return (
-    <figure className="research-split" id="split-example" data-no-swipe="" aria-labelledby="split-heading">
+    <figure className="research-split" id="split-example" data-pip-view="clocksmith" data-no-swipe="" aria-labelledby="split-heading">
       <div className="split-heading">
         <h3 id="split-heading">What do we hold out?</h3>
         <span>Synthetic example</span>

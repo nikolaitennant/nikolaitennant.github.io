@@ -161,6 +161,15 @@ test("a general project lookup on an open report includes the report's measured 
   assert(reply.references.some(link => link.href === "/reports/senid/"));
 });
 
+test("Pip distinguishes SenID's reported accuracy from the figure counts on both pages", () => {
+  const { pipView } = require(join(compiled, "src/data/pipViews.js"));
+  for (const id of ["senid-results", "report-senid"]) {
+    const { fact } = pipView(id);
+    assert.match(fact, /Training images: Mouse and human, ROC AUC: 0\.919, Accuracy in text: 85\.92%, Accuracy from counts: 81\.55%/, id);
+    assert.match(fact, /Training images: Mouse, ROC AUC: 0\.848, Accuracy in text: 69\.92%, Accuracy from counts: 69\.42%/, id);
+  }
+});
+
 function ledger() {
   const records = new Map();
   let lock = Promise.resolve();
@@ -404,6 +413,18 @@ test("Pip keeps other numbered figures and reports separate", async () => {
   }
 });
 
+test("Pip distinguishes research interests, software and the health technology ambition", () => {
+  const { notesForQuestion } = require(join(compiled, "src/data/ghostNotes.js"));
+  const [about] = notesForQuestion("What are his long-term goals in health technology?", []);
+  assert.equal(about.id, "about");
+  assert.match(about.summary, /would like to start a health technology company/);
+  const [paper] = notesForQuestion("Why does he study ageing?", []);
+  assert.match(paper.details, /molecular changes that predict age/);
+  assert.match(paper.details, /cannot establish causality/);
+  const [software] = notesForQuestion("What is Clocksmith?", []);
+  assert.match(software.summary, /packaging the research code behind TimeFlies/);
+});
+
 test("Pip leads with the requested ageing research topic", () => {
   const { notesForQuestion } = require(join(compiled, "src/data/ghostNotes.js"));
   for (const [question, topic] of [
@@ -422,7 +443,7 @@ test("Clocksmith's sample illustration stays separate from the published TimeFli
   assert.equal(software.id, "clocksmith");
   assert.equal(pipView(software.id).link.href, "/research/#clocksmith");
   assert.match(software.summary, /research software in development/);
-  assert.match(software.summary, /Python package for building, interpreting and testing ageing clocks/);
+  assert.match(software.summary, /open-source Python toolkit for building, interpreting and testing ageing clocks/);
   assert.match(software.summary, /single-cell and single-nucleus RNA sequencing/);
   assert.match(software.summary, /optional Jupyter notebook/);
   assert.match(software.summary, /proposed clock benchmark is a separate research question/);

@@ -33,7 +33,7 @@ export default function GhostVisit() {
   const focusOnOpen = useRef(false);
   const [dismissed, setDismissed] = useState(false);
   const [pastHero, setPastHero] = useState(false);
-  const reading = ["/blog/", "/reports/", "/research/", "/cv/"].some(path => pathname.startsWith(path));
+  const reading = ["/blog/", "/reports/", "/research/", "/experience/", "/cv/"].some(path => pathname.startsWith(path));
   const guidePage = pathname === "/" || pathname === "/guide/" || pathname === "/projects/ghost/";
   const arrived = useRef("");
   const stop = visit?.stops[visit.index];
@@ -88,7 +88,7 @@ export default function GhostVisit() {
   if (!visit || !stop || !here) {
     if ((guidePage && !(pathname === "/" && pastHero)) || dismissed) return null;
     return (
-      <aside ref={companion} className="pip-companion" aria-label="Pip companion" data-open={chatOpen} data-no-swipe
+      <aside ref={companion} className="pip-companion" aria-label="Pip companion" data-open={chatOpen} data-reading={reading} data-no-swipe
         onKeyDown={event => {
           if (event.key === "Escape" && chatOpen) { event.stopPropagation(); closeChat(); }
         }}>

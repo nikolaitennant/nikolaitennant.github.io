@@ -1,7 +1,7 @@
 import { landscapePage } from "./landscapeFacts";
 import { education, experience, livingLandscapes, personalInfo, programmingLanguages, publication, ragScholar, researchProfileLinks, senidResearch, skillAreas } from "./portfolio";
 
-export const cvProfile = "At AlphaX, I build AI agents that trace companies’ operations through filings, maps and satellite images. At Brown, I developed a neural network to study how ageing differs between male and female fruit flies.";
+export const cvProfile = "At AlphaX I design and build multi-agent systems that trace companies’ operations to individual sites. At Brown I developed the neural network behind TimeFlies, a single-cell ageing clock. I’m now developing Clocksmith, a Python toolkit for researchers studying the biology of ageing.";
 
 export const cvLinkGroups = [
   {
@@ -72,7 +72,7 @@ export const cvResearch = {
   repository: publication.repository,
   bullets: [
     "Developed the convolutional neural network behind TimeFlies, a single-cell ageing clock. The model predicts a fruit fly’s age group from gene expression in one nucleus. Our paper reports 94.6% accuracy on held-out nuclei across four age groups (F1 0.945).",
-    "Used SHAP with Pavuluri to identify genes that influenced age predictions. In follow-up experiments, Gunjan Singh and Pavuluri found that reducing CLAMP in adult neurons shortened lifespan in both sexes, with a larger effect in males.",
+    "Used SHAP with Ananya Pavuluri to identify genes that influenced age predictions. Two RNAs stood out across cell types. Gunjan Singh and Pavuluri reduced CLAMP, a protein that regulates both RNAs, in the neurons of adult flies. Both males and females lived shorter lives than the controls.",
   ],
 };
 

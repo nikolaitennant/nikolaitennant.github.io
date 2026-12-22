@@ -48,13 +48,13 @@ const engineeringHeader = role => `<header>
 </header>`;
 const ai = [
   engineeringHeader("AI Engineer"),
-  intro("At AlphaX, I build AI agents that trace companies’ operations through filings, maps and satellite images. At Brown, I developed a neural network to study how ageing differs between male and female fruit flies."),
+  intro("At AlphaX I design and build multi-agent systems that trace companies’ operations to individual sites. At Brown I developed the neural network behind TimeFlies, a single-cell ageing clock."),
   heading("Professional Experience"),
   alphaX,
   bullets(
     assetSystem,
-    "Wrote the orchestration logic that sends agents back to investigate missing sites by region or asset type.",
-    "Built tools to match company records, geocode sites and verify locations against satellite imagery.",
+    "Wrote the orchestration logic for discovery, validation and coverage checks that trigger searches for missing sites.",
+    "Built tools to resolve company identities, geocode sites and check filings against maps and satellite imagery.",
     "Co-developed the review platform and cloud services for parallel investigations with our platform engineer.",
   ),
   dh,
@@ -94,11 +94,11 @@ const ai = [
 
 const timeflies = [
   lab,
-  detail("I joined Ritambhara Singh’s lab during my MSc and continued part-time alongside my work at dunnhumby. The research was part of the NSF-funded IISAGE initiative."),
+  detail("I joined Ritambhara Singh’s lab during my MSc and continued part-time alongside my work at dunnhumby. The study was part of the NSF-funded IISAGE initiative. I still maintain the model code."),
   bullets(
     "Developed the 1D convolutional neural network behind TimeFlies, a single-cell ageing clock. It uses gene expression in one nucleus from a fruit fly’s head to predict the fly’s age group.",
     "Our paper reports 94.6% accuracy and an F1 score of 0.945 on held-out nuclei across four age groups (5, 30, 50 and 70 days).",
-    "Used SHAP with Ananya Pavuluri to identify genes that influenced age predictions. In follow-up experiments, Gunjan Singh and Pavuluri found that reducing CLAMP in adult neurons shortened lifespan in both sexes, with a larger effect in males.",
+    "Used SHAP with Ananya Pavuluri to identify genes that influenced age predictions. Two RNAs led us to their regulator, CLAMP. Gunjan Singh and Pavuluri found that reducing CLAMP in adult neurons shortened lifespan in both sexes.",
   ),
   detail(`<b>Code</b> &nbsp; ${link(paper.repository)} &nbsp; <b>Documentation</b> &nbsp; ${link(paper.softwareGuide)}`),
 ];
@@ -139,11 +139,11 @@ const clocksmith = [
   heading("Research in Progress"),
   detail("<b>Clocksmith</b> · Research software in development"),
   detail(clocksmithDescription),
-  detail(link("https://nikolaitennant.com/research/#clocksmith")),
+  detail(`${link("https://github.com/nikolaitennant/clocksmith")} &nbsp; | &nbsp; ${link("https://nikolaitennant.com/clocksmith/")}`),
 ];
 const research = [
   engineeringHeader("Research Engineer"),
-  intro("I build multi-agent systems at AlphaX and study the biology of ageing. At Brown, I developed the neural network behind TimeFlies to study how ageing differs between male and female fruit flies."),
+  intro("I build machine learning systems for research and industry. I developed the neural network behind TimeFlies at Brown and now design multi-agent orchestration software at AlphaX."),
   heading("Research Experience"),
   ...timeflies,
   ...microscopy,
@@ -180,7 +180,7 @@ const academic = [
   header,
   `<p class="identifiers">${link(me.orcid)} &nbsp; | &nbsp; ${link("https://nikolaitennant.com/research/")}</p>`,
   heading("Research Interests"),
-  detail("I study how gene expression changes with age in male and female fruit flies. During my MSc, I used computer vision to identify senescent cells from images of their nuclei."),
+  detail("I study the biology of ageing using interpretable machine learning, single-cell transcriptomics and biological imaging. I’m interested in whether the molecular changes that predict age also contribute to ageing and susceptibility to disease."),
   heading("Education"),
   brown, masters,
   detail("Selected coursework in " + course + "."),
@@ -195,10 +195,8 @@ const academic = [
   ...clocksmith,
   heading("Teaching and Fellowship"),
   entry("Data Science Fellow · Brown University", "2021"),
-  detail("Selected for Brown’s Data Science Fellows programme. Worked with Dr Karianne Bergen on a computing and sustainability module for <i>Machine Learning for the Earth and Environment</i>. Selected readings and wrote activities on the ethics of using machine learning in scientific research."),
-  heading("Selected Research Software and Projects"),
-  entry("TimeFlies · Single-cell ageing clock", "Singh Lab"),
-  detail("I wrote and maintain the Python code for training and evaluating the clock. It compares five model families on the same held-out nuclei and uses SHAP to identify genes that influence individual predictions."),
+  detail("Selected for Brown’s Data Science Fellows programme. Worked with Dr Karianne Bergen on a computing and sustainability module for <i>Machine Learning for the Earth and Environment</i>. Wrote activities on the ethics of machine learning in scientific research."),
+  heading("Selected Projects"),
   rag,
   detail("Developed a retrieval-augmented generation (RAG) study app with keyword and vector search. It checks quotations against the source readings. " + ragResult),
   entry("Estimating nightly prices for Los Angeles Airbnb listings", "Brown University, 2023"),
@@ -213,7 +211,7 @@ const academic = [
   detail("Rebuilt grocery assortment logic for Tesco Mobile, where repeat handset purchases were rare. I restructured data from five million customers and used an autoencoder to derive embeddings as a key input to the new composite handset substitution score."),
   heading("Methods and Software"),
   list([
-    ["Methods", "Statistical learning, computer vision, convolutional neural networks, SHAP, LIME"],
+    ["Methods", "Single-cell transcriptomics, statistical learning, computer vision, CNNs, SHAP, LIME"],
     ["Tools", "Python, R, SQL, PyTorch, TensorFlow, scikit-learn, pandas, PySpark, BigQuery, Git"],
   ]),
 ];

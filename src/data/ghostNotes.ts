@@ -52,13 +52,13 @@ const research: Note = {
   match: /\b(time\s?flies|scientific reports|fruit fl(?:y|ies)|ageing|aging|singh lab|iisage|snrna-seq|roX[12]|CLAMP|Gunjan Singh|Ananya Pavuluri)\b/i,
   reference: { href: "/research/#timeflies", label: "TimeFlies ageing clock and paper" },
   summary: "Nikolai uses machine learning to study the biology of ageing. In Brown’s Singh Lab, he developed the neural network behind TimeFlies, a single-cell ageing clock for fruit flies. The team studied how ageing differs between the sexes. The paper reports 94.6% accuracy on held-out nuclei when classifying the donor fly into one of four age groups. Nikolai and Ananya Pavuluri are co-first authors of the paper in Scientific Reports.",
-  details: [roleFacts(experience.find(role => role.id === "singh-lab")!), publication.title, publication.status, publication.contribution, publication.software, "The study classified four donor ages with an F1 score of 0.945. Two long noncoding RNAs, roX1 and roX2, helped distinguish ages across cell types. Both help regulate X-chromosome dosage compensation. Gunjan Singh and Ananya Pavuluri performed the survival experiment. Adult flies with reduced neuronal CLAMP, a protein regulating both RNAs, had shorter lifespans than controls. Kaitlyn Cortez, Ananya Pavuluri and Gunjan Singh analysed the experimental results."].join(" "),
+  details: ["Nikolai studies why we age. His research combines interpretable machine learning, single-cell transcriptomics and biological imaging. He asks whether molecular changes that predict age might also help explain ageing and susceptibility to disease. Identifying a predictor alone cannot establish causality.", roleFacts(experience.find(role => role.id === "singh-lab")!), publication.title, publication.status, publication.contribution, publication.software, "The study classified four donor ages with an F1 score of 0.945. Two long noncoding RNAs, roX1 and roX2, helped distinguish ages across cell types. Both help regulate X-chromosome dosage compensation. Gunjan Singh and Ananya Pavuluri performed the survival experiment. Adult flies with reduced neuronal CLAMP, a protein regulating both RNAs, had shorter lifespans than controls. Kaitlyn Cortez, Ananya Pavuluri and Gunjan Singh analysed the experimental results."].join(" "),
 };
 const clocksmith: Note = {
   id: "clocksmith",
   match: /\b(clock\s?smith|hold(?:ing)? out (?:a |an )?(?:whole |entire )?sample|held[- ]out samples?|whole samples?|sample split)\b/i,
   reference: { href: "/research/#clocksmith", label: "Clocksmith · Building and testing ageing clocks" },
-  summary: "Clocksmith is research software in development. Nikolai is developing " + clocksmithPurpose + ". The toolkit includes an optional Jupyter notebook. It grew out of his work with colleagues in Brown’s Singh Lab on TimeFlies, the published fruit fly ageing clock. Data checks, training, gene interpretation and testing on new samples are central. Comparing models is one feature. The proposed clock benchmark is a separate research question. The interactive example uses synthetic nuclei and reports no model scores.",
+  summary: "Clocksmith is research software in development. Nikolai is developing " + clocksmithPurpose + ". The toolkit includes an optional Jupyter notebook. It grew out of his work packaging the research code behind TimeFlies, the published fruit fly ageing clock. Data checks, training, gene interpretation and testing on new samples are central. Comparing models is one feature. The proposed clock benchmark is a separate research question. The interactive example uses synthetic nuclei and reports no model scores.",
   details: "The example uses four invented samples of 12 nuclei each. Holding out three nuclei per sample means all samples appear in training and testing. Holding out sample D means training on A, B and C and testing on D. Both examples use 36 training and 12 test nuclei.",
 };
 const alzheimers: Note = {
@@ -189,8 +189,8 @@ const about: Note = {
   id: "about",
   match: /\b(who is (?:he|nikolai)|meet nikolai|about (?:him|nikolai)$|background|his story|about me|outside (?:of )?work|lacrosse|chelsea|films?|movies?|cinema|stained glass|art|watercolou?rs?|octopus|paintings?|solder\w*|electronics|los angeles|sports?|hobb(?:y|ies)|become an? (?:ai )?engineer)\b/i,
   reference: { href: "/about/", label: "About Nikolai" },
-  summary: "Nikolai grew up in Los Angeles in a family that worked in film, studied history and data science at Brown, and now works as an AI engineer at AlphaX in London. He uses machine learning to study the biology of ageing. He supports Chelsea FC, loves film and storytelling, and played club lacrosse at Brown.",
-  details: personalInfo.bio + " His BA in History focused on the Russian Revolution and the emergence of the Soviet Union. Alongside his degree he earned Brown’s Undergraduate Certificate in Data Fluency. He is a Chelsea fan, loves sport and spends a lot of time in the gym. He builds computers and repairs electronics. His watercolour Baby Octopus depicts a dish he liked to cook when visiting his grandmother in Australia. His lacrosse team won the D2 regionals and finished fifth at nationals.",
+  summary: "Nikolai grew up in a family of filmmakers in Los Angeles, studied history and data science at Brown and now works as an AI engineer at AlphaX in London. He continued his ageing research while working in industry. He would like to start a health technology company bringing biologists and engineers together to study age-related diseases.",
+  details: personalInfo.bio + " His BA in History focused on the Russian Revolution and the emergence of the Soviet Union. Alongside his degree he earned Brown’s Undergraduate Certificate in Data Fluency. He supports Chelsea FC, played club lacrosse at Brown, loves film and sport and spends a lot of time in the gym. He builds computers and repairs electronics. His watercolour Baby Octopus depicts a dish he liked to cook when visiting his grandmother in Australia. His lacrosse team won the D2 regionals and finished fifth at nationals.",
 };
 const career: Note = {
   id: "career",
@@ -248,6 +248,7 @@ function searchNotes(question: string) {
 }
 
 function explicitNotes(question: string): Note[] {
+  if (/\b(?:health ?tech(?:nology)?|career (?:goals?|plans?)|long[- ]term (?:aim|ambition|goal)s?)\b/i.test(question)) return [about, research, clocksmith];
   const specific = namedNotes.filter(note => note.match.test(question));
   // A broad topic like "ageing" should not put the paper ahead of a named project.
   if (specific.includes(research) && !/\btime\s?flies\b/i.test(question)) {

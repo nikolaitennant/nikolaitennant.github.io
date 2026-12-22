@@ -149,10 +149,10 @@ const ParticleField: React.FC = () => {
       const dy = mouse.y - p.y;
       const dist = Math.sqrt(dx * dx + dy * dy);
 
-      if (mouse.isActive && dist > 0 && dist < 150) {
-        const force = (150 - dist) / 150;
-        p.vx -= (dx / dist) * force * 4;
-        p.vy -= (dy / dist) * force * 4;
+      if (mouse.isActive && dist > 0 && dist < 120) {
+        const force = 0.65 * (1 - dist / 120) ** 2;
+        p.vx -= (dx / dist) * force;
+        p.vy -= (dy / dist) * force;
       }
 
       // Gentle ambient drift — origins slowly wander
@@ -163,8 +163,8 @@ const ParticleField: React.FC = () => {
 
       p.vx += (p.originX - p.x) * 0.02;
       p.vy += (p.originY - p.y) * 0.02;
-      p.vx *= 0.96;
-      p.vy *= 0.96;
+      p.vx *= 0.88;
+      p.vy *= 0.88;
       p.x += p.vx;
       p.y += p.vy;
 
@@ -180,8 +180,22 @@ const ParticleField: React.FC = () => {
   useEffect(() => {
     const container = containerRef.current;
     const canvas = canvasRef.current;
-    const hero = container?.closest("#hero");
+    const hero = container?.closest<HTMLElement>("#hero");
     if (!container || !canvas || !hero) return;
+
+    // Listen above the canvas so the stars still react over Pip and the grid.
+    // The canvas never intercepts a click, drag or touch gesture.
+    const follow = (event: PointerEvent) => {
+      if (!event.isPrimary || event.pointerType === "touch") return;
+      const { left, top } = container.getBoundingClientRect();
+      mouseRef.current = { x: event.clientX - left, y: event.clientY - top, isActive: true };
+    };
+    const release = () => { mouseRef.current.isActive = false; };
+    hero.addEventListener("pointermove", follow, { passive: true });
+    hero.addEventListener("pointerleave", release);
+    hero.addEventListener("pointercancel", release);
+    window.addEventListener("blur", release);
+    window.addEventListener("scroll", release, { passive: true });
 
     // Measure at layout changes, never in the animation loop.
     const measure = () => {
@@ -212,6 +226,11 @@ const ParticleField: React.FC = () => {
     return () => {
       layout.disconnect();
       conversation.disconnect();
+      hero.removeEventListener("pointermove", follow);
+      hero.removeEventListener("pointerleave", release);
+      hero.removeEventListener("pointercancel", release);
+      window.removeEventListener("blur", release);
+      window.removeEventListener("scroll", release);
       window.removeEventListener("resize", measure);
     };
   }, [initParticles]);
@@ -251,19 +270,8 @@ const ParticleField: React.FC = () => {
     };
   }, [animate]);
 
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    mouseRef.current = { x: e.clientX - rect.left, y: e.clientY - rect.top, isActive: true };
-  };
-
   return (
-    <div
-      ref={containerRef}
-      className="absolute inset-0 z-[1]"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => { mouseRef.current.isActive = false; }}
-    >
+    <div ref={containerRef} className="pointer-events-none absolute inset-0 z-[1]">
       <canvas ref={canvasRef} className="block w-full h-full" aria-hidden="true" />
     </div>
   );
@@ -284,7 +292,7 @@ export default function Hero() {
           </div>
           <h1 className="hero-name font-bold" aria-label={personalInfo.name}>{personalInfo.name.replace(" ", "\n").toUpperCase()}</h1>
           <p className="hero-specialty">{personalInfo.subtitle}</p>
-          <p className="hero-bio">I like starting with a question and taking it all the way from the first experiment to working software. At AlphaX, I design and build multi-agent AI systems that help investors understand where companies operate. In my research, I use machine learning to study the biology of ageing and explore what a single cell can tell us about the passage of time.</p>
+          <p className="hero-bio">I like starting with a question and taking it all the way from the first experiment to working software. At AlphaX, I design and build multi-agent AI systems that help investors understand where companies operate. In my research, I use machine learning to study why we age and how that affects our health.</p>
           <div className="hero-credentials"><Link className="hero-paper" href="/research/#timeflies">Co-first author · <i>Scientific Reports</i> (2026) <ArrowRight size={15} aria-hidden="true" /></Link>
             <Link className="hero-degree" href="/experience/#brown-masters">MSc in Data Science, Brown University <ArrowRight size={13} aria-hidden="true" /></Link></div>
 

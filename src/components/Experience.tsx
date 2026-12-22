@@ -18,7 +18,7 @@ const roleIcons: Record<string, typeof Microscope> = {
 };
 const stops = [
   { id: "brown-history", icon: null, label: "Brown University", title: "BA in History", period: education[1].period.replace(" - ", " – "), summary: "The Russian Revolution, the early Soviet Union and a certificate in data fluency." },
-  { id: "brown-masters", icon: null, label: "Brown University", title: "MSc in Data Science", period: education[0].period.replace(" - ", " – "), summary: "SenID recognised signs of cellular ageing across species." },
+  { id: "brown-masters", icon: null, label: "Brown University", title: "MSc in Data Science", period: education[0].period.replace(" - ", " – "), summary: "I tested whether SenID could recognise senescent cells across species." },
   ...[...experience].reverse().map(role => ({
     id: role.id, label: role.company, title: role.title, period: role.period, summary: role.mapSummary,
     icon: roleIcons[role.id] ?? Waypoints,
@@ -32,41 +32,75 @@ const landmarks = [
   { id: "naturealpha", short: "AlphaX", art: "mine", caption: "An open-pit copper mine" },
 ];
 
+function Highlights({ items }: { items?: { label: string; text: string }[] }) {
+  return items && <ul className="timeline-facts">{items.map(item => <li key={item.label}>{item.text}</li>)}</ul>;
+}
+
 function Role({ id, repeatEmployer }: { id: string; repeatEmployer: boolean }) {
   const role = experience.find(item => item.id === id);
   if (!role) return <Education level={id === "brown-masters" ? "masters" : "bachelors"} />;
+  const study = "study" in role ? role.study : undefined;
+  const highlights = "highlights" in role ? role.highlights : undefined;
   return <>
     {!repeatEmployer && <p className="employer-context"><a href={role.companyUrl}>{role.company}<ArrowUpRight size={13} aria-hidden="true" /></a> {role.companyContext}</p>}
-    {"study" in role && role.study ? <>
-      <h3 className="timeline-subheading">Applied data science rotation</h3>
-      <p>{role.description}</p>
-      <p>{role.study.problem}</p>
-      <p>{role.study.method}</p>
-      <RetailFigure />
-      <p>{role.profiling}</p>
-      <h3 className="timeline-subheading">Data engineering rotation</h3>
-    </> : role.story ? <div className="role-story">
-      <div className="role-prose">
+    <div className="station-body">
+      <div className="station-prose">
+        {study && <h3 className="timeline-subheading">Applied data science rotation</h3>}
         <p>{role.description}</p>
-        {role.story.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+        {study && "profiling" in role && <>
+          <p>{study.problem}</p>
+          <p>{study.method}</p>
+          <RetailFigure />
+          <p>{role.profiling}</p>
+        </>}
+        {role.story?.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+        {id === "singh-lab" && <Highlights items={highlights} />}
       </div>
-      {id === "naturealpha" && <SystemFigure />}
-    </div> : <p>{role.description}</p>}
-    {"highlights" in role && role.highlights && <ul className="timeline-facts">{role.highlights.map(item => <li key={item.label}>{item.text}</li>)}</ul>}
-    {role.product && <div className="station-links">
-      <a href={role.product.href} className="work-link">{role.product.name} <ArrowUpRight size={14} aria-hidden="true" /></a>
-      <Link className="degree-project" href="/#asset-globe">
-        <Image src="/models/escondida-satellite.webp" width={768} height={768} sizes="92px" alt="Satellite view of the terraced Escondida copper mine in Chile" />
-        <span>Explore an operating site on my public-data globe <ArrowRight size={14} aria-hidden="true" /></span>
-      </Link>
-    </div>}
-    {id === "singh-lab" && <figure className="career-paper" data-pip-view="timeflies-6">
-      <Link href="/research/#model-heading" aria-label="Explore the published TimeFlies model">
-        <Image src="/research/timeflies/figure-6.webp" width={2008} height={902} sizes="(max-width:600px) 78vw, 350px" alt="Figure 6 compares five model families and diagrams the neural network that predicts donor age." />
-      </Link>
-      <figcaption><Link href="/research/#model-heading">TimeFlies, Fig. 6 <ArrowRight size={13} aria-hidden="true" /></Link><br />Tennant, Pavuluri et al. · <i>Scientific Reports</i> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></figcaption>
-    </figure>}
+      {highlights && id !== "singh-lab" && <div>
+        {study && <h3 className="timeline-subheading">Data engineering rotation</h3>}
+        <Highlights items={highlights} />
+      </div>}
+      {role.product && <div className="station-links">
+        <SystemFigure />
+        <a href={role.product.href} className="work-link">{role.product.name} <ArrowUpRight size={14} aria-hidden="true" /></a>
+        <Link className="degree-project" href="/#asset-globe">
+          <Image src="/models/escondida-satellite.webp" width={768} height={768} sizes="92px" alt="Satellite view of the terraced Escondida copper mine in Chile" />
+          <span>Explore an operating site on my public-data globe <ArrowRight size={14} aria-hidden="true" /></span>
+        </Link>
+      </div>}
+      {id === "singh-lab" && <figure className="career-paper" data-pip-view="timeflies-6">
+        <Link href="/research/#model-heading" aria-label="Explore the published TimeFlies model">
+          <Image src="/research/timeflies/figure-6.webp" width={2008} height={902} sizes="(max-width:600px) 78vw, 350px" alt="Figure 6 compares five model families and diagrams the neural network that predicts donor age." />
+        </Link>
+        <figcaption><Link href="/research/#model-heading">TimeFlies, Fig. 6 <ArrowRight size={13} aria-hidden="true" /></Link><br />Tennant, Pavuluri et al. · <i>Scientific Reports</i> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></figcaption>
+      </figure>}
+    </div>
   </>;
+}
+
+type Pin = { x: number; y: number };
+
+// Split the resting S-curve at its midpoint. As the panel opens, the two
+// halves bend around the story and a straight section grows between them.
+function roadSegment(a: Pin, b: Pin, inset: number, top: number, bottom: number, progress: number) {
+  const dx = b.x - a.x, dy = b.y - a.y;
+  if (inset >= a.x || progress <= 0) {
+    const mid = a.y + dy / 2;
+    return ` C${a.x} ${mid}, ${b.x} ${mid}, ${b.x} ${b.y}`;
+  }
+  const t = Math.min(1, progress * 2);
+  const blend = t * t * (3 - 2 * t);
+  const mix = (start: number, end: number) => start + (end - start) * blend;
+  top = Math.min(top, bottom);
+  const edge = inset / 3, turn = Math.min(48, (bottom - top) / 2);
+  const x = mix(a.x + dx / 2, edge);
+  return [
+    ` V${mix(a.y, top)}`,
+    ` C${a.x} ${mix(a.y + dy / 4, top + turn)}, ${mix(a.x + dx / 4, edge)} ${mix(a.y + dy * .375, top)}, ${x} ${mix(a.y + dy / 2, top + turn)}`,
+    ` V${mix(a.y + dy / 2, bottom - turn)}`,
+    ` C${mix(b.x - dx / 4, edge)} ${mix(b.y - dy * .375, bottom)}, ${b.x} ${mix(b.y - dy / 4, bottom - turn)}, ${b.x} ${mix(b.y, bottom)}`,
+    ` V${b.y}`,
+  ].join("");
 }
 
 export default function Experience() {
@@ -75,9 +109,9 @@ export default function Experience() {
   const selected = openStops.at(-1) ?? null;
   const strip = useRef<HTMLDivElement>(null);
   const bird = useRef<HTMLSpanElement>(null);
-  const previous = useRef(current);
+  const perch = useRef(current);
+  const position = useRef<Pin | null>(null);
   const jump = useRef<string | null>(null);
-  const clickedTitle = useRef<{ element: HTMLElement; top: number } | null>(null);
   function readStop(id: string) {
     const panel = document.getElementById(id);
     const stop = panel?.closest(".map-station")?.querySelector<HTMLButtonElement>(".map-stop");
@@ -95,6 +129,7 @@ export default function Experience() {
         if (!hash) setOpenStops(open => open.length ? [] : open);
         return;
       }
+      perch.current = index;
       setOpenStops(open => open.at(-1) === index ? open : [...open.filter(item => item !== index), index]);
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => readStop(id));
@@ -104,64 +139,80 @@ export default function Experience() {
     window.addEventListener("popstate", fromLocation);
     return () => { cancelAnimationFrame(frame); window.removeEventListener("hashchange", fromLocation); window.removeEventListener("popstate", fromLocation); };
   }, []);
+  useEffect(() => {
+    const route = strip.current, pip = bird.current?.querySelector("svg");
+    if (!route || !pip) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      route.toggleAttribute("data-pip-visible", entry.isIntersecting);
+    }, { rootMargin: "-80px 0px 0px" });
+    observer.observe(pip);
+    return () => observer.disconnect();
+  }, []);
   useLayoutEffect(() => {
     const root = strip.current, token = bird.current;
     if (!root || !token) return;
-    const markers = Array.from(root.querySelectorAll<HTMLElement>(".map-pin"));
+    const stations = Array.from(root.querySelectorAll<HTMLElement>(".map-station"), station => ({
+      pin: station.querySelector<HTMLElement>(".map-pin")!,
+      clip: station.querySelector<HTMLElement>(".station-clip")!,
+      detail: station.querySelector<HTMLElement>(".map-detail")!,
+      body: station.querySelector<HTMLElement>(".station-body")!,
+    }));
     const track = root.querySelector<SVGPathElement>(".map-track")!;
-    let frame = 0;
-    const origin = previous.current, destination = selected ?? current;
-    let positions: number[] = [];
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const destination = perch.current;
+    let end = { x: 0, y: 0 };
     function measure() {
       const bounds = root!.getBoundingClientRect();
-      const points = markers.map(marker => { const r = marker.getBoundingClientRect(); return { x: r.left + r.width / 2 - bounds.left, y: r.top + r.height / 2 - bounds.top }; });
-      let d = "M" + points[0].x + " " + points[0].y;
-      positions = [0];
-      for (let i = 1; i < points.length; i++) {
-        const a = points[i - 1], b = points[i], mid = (a.y + b.y) / 2;
-        d += " C" + a.x + " " + mid + " " + b.x + " " + mid + " " + b.x + " " + b.y;
-        track.setAttribute("d", d);
-        positions.push(track.getTotalLength());
+      const points = stations.map(({ pin }) => {
+        const rect = pin.getBoundingClientRect();
+        return { x: rect.left + rect.width / 2 - bounds.left, y: rect.top + rect.height / 2 - bounds.top };
+      });
+      end = points[destination];
+      let path = `M${points[0].x} ${points[0].y}`;
+      for (let i = 0; i < points.length - 1; i++) {
+        const { clip, detail, body } = stations[i];
+        const panel = clip.getBoundingClientRect(), story = body.getBoundingClientRect();
+        const progress = panel.height / Math.max(1, detail.getBoundingClientRect().height);
+        path += roadSegment(points[i], points[i + 1], story.left - bounds.left,
+          story.top - bounds.top, Math.min(panel.bottom, story.bottom) - bounds.top, progress);
       }
+      track.setAttribute("d", path);
     }
     measure();
+
+    // A second click can redirect Pip in mid-flight. Start at the last
+    // painted position, independent of the length of the unfolding road.
+    const start = position.current ?? end;
+    const distance = Math.hypot(end.x - start.x, end.y - start.y);
+    const duration = distance < 1 ? 0 : Math.min(680, 290 + distance * .55);
     const begin = performance.now();
-    const duration = origin === destination || matchMedia("(prefers-reduced-motion: reduce)").matches
-      ? 0 : Math.min(900, 330 + Math.abs(positions[destination] - positions[origin]) * .6);
+    let frame = 0;
     function place(now: number) {
-      const t = duration ? Math.min(1, (now - begin) / duration) : 1;
-      const distance = positions[origin] + (positions[destination] - positions[origin]) * t * t * (3 - 2 * t);
-      const point = track.getPointAtLength(distance);
-      token!.style.transform = "translate(" + point.x + "px," + point.y + "px)";
-      return t;
+      const t = reduced.matches || !duration ? 1 : Math.min(1, Math.max(0, (now - begin) / duration));
+      const ease = t * t * (3 - 2 * t);
+      const lift = Math.sin(t * Math.PI);
+      const x = start.x + (end.x - start.x) * ease - lift * Math.min(18, end.x * .24);
+      const y = start.y + (end.y - start.y) * ease - lift * Math.min(distance * .12, 18);
+      position.current = { x, y };
+      token!.style.transform = `translate3d(${x}px,${y}px,0) rotate(${lift * 8}deg)`;
+      token!.toggleAttribute("data-flying", t < 1);
+      return t < 1;
     }
-    function tick(now: number) { if (place(now) < 1) frame = requestAnimationFrame(tick); }
-    tick(begin);
-    previous.current = destination;
-    const observer = new ResizeObserver(() => {
-      measure();
-      place(performance.now());
-    });
+    function fly(now: number) { if (place(now)) frame = requestAnimationFrame(fly); }
+    fly(begin);
+    const observer = new ResizeObserver(() => { measure(); place(performance.now()); });
     observer.observe(root);
+    stations.forEach(({ clip }) => observer.observe(clip));
     if (jump.current) { readStop(jump.current); jump.current = null; }
-    else if (clickedTitle.current) {
-      const { element, top } = clickedTitle.current;
-      const delta = element.getBoundingClientRect().top - top;
-      if (Math.abs(delta) > 1) window.scrollBy({ top:delta, behavior:"instant" });
-    }
-    clickedTitle.current = null;
     return () => { cancelAnimationFrame(frame); observer.disconnect(); };
-  }, [openStops, selected]);
+  }, [openStops]);
   function choose(index: number, scroll = false) {
     const id = stops[index].id;
-    if (scroll && selected === index) { readStop(id); return; }
+    if (scroll && selected === index && perch.current === index) { readStop(id); return; }
     const remaining = openStops.filter(item => item !== index);
     const next = !scroll && remaining.length < openStops.length ? remaining : [...remaining, index];
+    perch.current = index;
     if (scroll) jump.current = id;
-    else {
-      const element = strip.current?.querySelectorAll<HTMLElement>(".map-label strong")[index];
-      if (element) clickedTitle.current = { element, top: element.getBoundingClientRect().top };
-    }
     const last = next.at(-1);
     window.history.replaceState(window.history.state, "", last === undefined ? location.pathname : "#" + stops[last].id);
     setOpenStops(next);
@@ -169,7 +220,7 @@ export default function Experience() {
   return <section data-pip-view="career" className="career-path mx-auto max-w-6xl px-5 sm:px-8" id="experience" aria-labelledby="path-heading">
     <header className="path-intro">
       <div className="path-title"><p>Providence <span aria-hidden="true">⟶</span> London</p><h1 id="path-heading">Experience</h1></div>
-      <div className="path-preface"><p>I studied history at Brown University. Since then I’ve built an ageing clock with biologists, rebuilt the assortment logic for Tesco Mobile’s handset range and designed a multi-agent system that maps companies’ physical operations.</p>
+      <div className="path-preface"><p>I started studying ageing at Brown and kept working with the Singh Lab as I moved into industry. At dunnhumby I went from building models for Tesco Mobile to engineering data pipelines. At AlphaX I design the software that coordinates teams of AI agents.</p>
         <a className="work-link" href="#naturealpha" onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); choose(current, true); }}>My current role at AlphaX <ArrowDown size={15} aria-hidden="true" /></a>
       </div>
       <svg className="path-tide" aria-hidden="true" viewBox="0 0 360 96" preserveAspectRatio="none">
@@ -210,7 +261,7 @@ export default function Experience() {
                       <svg className="brown-logo-dark" viewBox="0 0 166 288"><use href="/brown-university.svg#logo_white" width="576" height="288" /></svg>
                     </span>}
               </span>
-              <span className="map-label"><span>{stop.label}</span><strong>{stop.title}</strong>{!active && <span className="map-summary">{stop.summary}</span>}</span>
+              <span className="map-label"><span>{stop.label}</span><strong>{stop.title}</strong><span className="map-summary" aria-hidden={active}><span><span>{stop.summary}</span></span></span></span>
               <ChevronDown className="map-chevron" size={16} aria-hidden="true" />
             </button></h2>
             <section id={stop.id} data-pip-view={stop.id} className="station-reveal" data-open={active}

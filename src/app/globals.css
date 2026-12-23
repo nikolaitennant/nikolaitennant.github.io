@@ -2013,9 +2013,10 @@ html:not(.dark) .ghost-guide { --guide-ink: #4e4c36; --guide-bubble: #e7dfcc; --
     to { transform: none; }
   }
   @keyframes pip-content { from { opacity: 0; transform: translateY(.24rem); } }
-  .pip-perch[data-motion="arrival"]:not([data-approach="edge"]) svg { animation: pip-turn-in var(--flight-duration, 1350ms) linear both; }
+  .pip-perch[data-motion="arrival"][data-approach="sweep"] svg { animation: pip-turn-in var(--flight-duration, 1350ms) linear both; }
   .pip-perch[data-motion] .pip-wing { animation: pip-wingbeat 270ms ease-in-out 3; }
   .pip-perch[data-motion] .pip-far-wing { animation: pip-far-beat 270ms 25ms ease-in-out 3; }
+  .pip-perch[data-motion="arrival"][data-approach="far-left"] :is(.pip-wing, .pip-far-wing) { animation-iteration-count: 6; }
   .pip-perch[data-motion="peek"] .pip-head, .pip-call:is(:hover,:focus-visible) .pip-head { transform-origin: 46px 66px; transform: rotate(-12deg); }
   @keyframes pip-turn-in { 0%,72% { scale: -1 1; } 87%,100% { scale: 1 1; } }
   .pip-dots i { animation: pip-dot 950ms ease-in-out infinite alternate; }
@@ -2150,13 +2151,36 @@ html:not(.dark) .ghost-guide { --guide-ink: #4e4c36; --guide-bubble: #e7dfcc; --
 @media (pointer: fine) and (768px <= width <= 1240px) {
   main:not(.chapter-swipe-surface) { margin-inline: 2.75rem; }
 }
-@media (pointer: fine) and (768px <= width <= 1520px) {
+/* Keep the dismiss button, speech bubble and Pip together in the page margin.
+   Allow the longer "Continue with Pip" label to wrap inside its bubble. */
+@media (pointer: fine) and (1520px < width < 1632px) {
+  .pip-call-label { max-width: 5.75rem; line-height: 1.2; }
+}
+@media (pointer: fine) and (1360px <= width <= 1520px) {
+  .companion-position > .pip-companion[data-open="false"] { right: clamp(.35rem, 10vw - 8.25rem, .75rem); }
+  .pip-launcher, .pip-call { gap: clamp(.05rem, 3vw - 2.55rem, .15rem); }
+  .pip-call { padding: 0; }
+  .pip-dismiss { min-width: 1.5rem; min-height: 2.3rem; }
+  .pip-call-label { max-width: 4.6rem; padding: .35rem .57rem; font-size: .77rem; line-height: 1.2; }
+  .pip-companion :is(.pip-flight-space, .pip-perch) { width: clamp(2.6rem, 12vw - 7.65rem, 3.1rem); }
+  @media (width < 1424px) {
+    .pip-call-label { max-width: 3.9rem; padding-inline: .3rem; font-size: .72rem; }
+  }
+}
+@media (pointer: fine) and (768px <= width < 1360px) {
   .companion-position > .pip-companion[data-open="false"] { right: clamp(.35rem, (100vw - 74rem) / 4 - 2rem, 1.25rem); }
-  .pip-launcher, .pip-call { flex-direction: column; gap: .18rem; }
+  .pip-launcher, .pip-call { flex-direction: var(--pip-direction, column); gap: .18rem; }
   .pip-call { padding: 0; }
   .pip-dismiss { min-height: 1.65rem; }
   .pip-call-label { max-width: 4rem; padding: .3rem .45rem; font-size: .72rem; line-height: 1.2; }
-  .pip-call-label::after { display: none; }
+  .pip-call-label::after { display: var(--pip-tip, none); }
+  /* These two narrower text columns leave enough room earlier. */
+  @media (min-width: 1120px) {
+    main:has(.about-page) + .companion-position { --pip-direction: row; --pip-tip: block; }
+  }
+  @media (min-width: 1312px) {
+    main:has(.web-cv) + .companion-position { --pip-direction: row; --pip-tip: block; }
+  }
 }
 .pip-error { padding: .4rem .15rem; font-size: .8rem; color: hsl(var(--muted-foreground)); }
 .pip-error-links { display: flex; flex-wrap: wrap; gap: .15rem 1rem; margin-top: .2rem; }

@@ -10,19 +10,21 @@ import { compactPip } from "./pipLayout";
 let lastRestOnLeft = false;
 const pose = (x: number, y: number, angle = 0) => `translate(${x}px, ${y}px) rotate(${angle}deg)`;
 
-function alongCurve(path: string, start: number, end: number): Keyframe[] {
+function alongCurve(path: string, start: number, end: number, arrival = false): Keyframe[] {
   const curve = document.createElementNS("http://www.w3.org/2000/svg", "path");
   curve.setAttribute("d", path);
   const length = curve.getTotalLength();
   return Array.from({ length: 37 }, (_, index) => {
     const t = index / 36;
-    const distance = (1 - Math.cos(Math.PI * t)) * .5 * length;
+    // An arriving bird is already in flight. Ease to a stop only at the perch.
+    const progress = arrival ? t + t * t * (1 - t) : (1 - Math.cos(Math.PI * t)) * .5;
+    const distance = progress * length;
     const p = curve.getPointAtLength(distance);
     const before = curve.getPointAtLength(Math.max(0, distance - 2));
     const after = curve.getPointAtLength(Math.min(length, distance + 2));
     const dx = after.x - before.x, dy = after.y - before.y;
     const roll = 14 * Math.tanh(dy / 2.5) * (dx > 0 ? 1 : -1);
-    const facing = dx > 0 ? -1 : 1;
+    const facing = dx > 0 && (!arrival || t < .96) ? -1 : 1;
     return { offset: start + t * (end - start), transform: pose(p.x, p.y, roll) + " scaleX(" + facing + ")" };
   });
 }
@@ -80,14 +82,31 @@ export default function PipPerch({ arrive = true, reading = false }: { arrive?: 
         ], between(1300, 1700));
         return;
       }
-      const route = nextArrival();
+      const choice = nextArrival();
+      const route = choice === "far-left" && compact.matches ? "sweep" : choice;
       el.dataset.approach = route;
-      const fromX = route === "edge" ? edge : route === "bank" ? -dx * .48 : -dx;
-      const fromY = route === "bank" ? -dy * 1.4 : -dy * .7;
+      if (route === "bank" || route === "far-left") {
+        const across = route === "far-left";
+        const run = across ? bounds.right + 10 : dx * .58;
+        const rise = across ? Math.min(bounds.top * .48, innerHeight * .38) : dy * 1.4;
+        // Both curves move steadily to the right and level out at touchdown.
+        const path = across
+          ? `M${-run} ${-rise} C${-run * .74} ${-rise * 1.22} ${-run * .31} 0 0 0`
+          : `M${-run} ${-rise} C${-run * .88} ${-rise * .48} ${-run * .62} 0 0 0`;
+        const frames = alongCurve(path, 0, 1, true);
+        if (!across) {
+          frames[0].opacity = 0;
+          frames[6].opacity = 1;
+        }
+        play("arrival", frames, across ? Math.min(3200, 1250 + run * .8) : between(1200, 1650));
+        return;
+      }
+      const fromX = route === "edge" ? edge : -dx;
+      const fromY = -dy * .7;
       play("arrival", [
         { transform:pose(fromX, fromY, 8), opacity:0 },
         { transform:pose(fromX * .78, fromY - dy * .14, 2), opacity:1, offset:.22 },
-        { transform:pose(route === "bank" ? -dx * .55 : fromX * .18, -dy * .34, -9), offset:.63 },
+        { transform:pose(fromX * .18, -dy * .34, -9), offset:.63 },
         { transform:pose(1, 2, -3), offset:.92 }, { transform:"none", opacity:1 },
       ], between(1200, 1650));
     }

@@ -15,7 +15,7 @@ function shuffledChoice<T extends string>(choices: readonly T[]) {
   };
 }
 
-export const nextArrival = shuffledChoice(["sweep", "bank", "edge"] as const);
+export const nextArrival = shuffledChoice(["sweep", "bank", "edge", "far-left"] as const);
 export const nextHomeFlight = shuffledChoice(["sweep", "circle", "hover", "branch"] as const);
 export const nextChapterFlight = shuffledChoice(["sweep", "circle", "ledge", "peek", "branch"] as const);
 export const nextBranch = shuffledChoice(["sprig", "fork", "willow"] as const);

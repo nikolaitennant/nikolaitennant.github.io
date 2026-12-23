@@ -3,13 +3,13 @@ const assert = require("node:assert/strict");
 const { attachBranch, homeBranch, findBranch, photoEdgeVisible } = require("../src/components/ghost/branchPlacement.ts");
 const { nextArrival } = require("../src/components/ghost/flightChoices.ts");
 
-test("Every set of three arrivals includes all approaches without consecutive repeats", () => {
+test("Every set of four arrivals includes all approaches without consecutive repeats", () => {
   let previous;
   for (let i = 0; i < 12; i++) {
-    const routes = [nextArrival(), nextArrival(), nextArrival()];
+    const routes = Array.from({ length: 4 }, () => nextArrival());
     assert.notEqual(routes[0], previous);
-    assert.deepEqual([...routes].sort(), ["bank", "edge", "sweep"]);
-    previous = routes[2];
+    assert.deepEqual([...routes].sort(), ["bank", "edge", "far-left", "sweep"]);
+    previous = routes.at(-1);
   }
 });
 

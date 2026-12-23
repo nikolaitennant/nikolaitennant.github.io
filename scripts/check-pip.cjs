@@ -22,7 +22,7 @@ async function check(browser, origin, width, hasTouch = false, reducedMotion = "
   const approaches = new Set();
   assert.equal(await bird.count(), 0, "Do not duplicate the large homepage bird");
   await page.evaluate(() => scrollTo({ top: document.querySelector("#hero").offsetHeight + 150, behavior: "instant" }));
-  for (const path of ["/", "/about/", "/research/"]) {
+  for (const path of ["/", "/about/", "/research/", "/projects/"]) {
     if (path !== "/") {
       await page.locator('nav a[href="' + path + '"]').first().click();
       await page.waitForURL(origin + path);
@@ -33,7 +33,17 @@ async function check(browser, origin, width, hasTouch = false, reducedMotion = "
         const pip = document.querySelector('.pip-perch[data-motion="arrival"]');
         return pip && pip.getBoundingClientRect().top < pip.parentElement.getBoundingClientRect().top - 15;
       });
-      approaches.add(await bird.getAttribute("data-approach"));
+      const approach = await bird.getAttribute("data-approach");
+      approaches.add(approach);
+      if (approach === "bank" || approach === "far-left") {
+        const { x, right } = await bird.evaluate(el => ({
+          x: el.getAnimations()[0].effect.getKeyframes().map(frame => new DOMMatrix(frame.transform).m41),
+          right: el.parentElement.getBoundingClientRect().right,
+        }));
+        assert(x.every((value, i) => !i || value >= x[i - 1]), "Pip doubled back during " + approach);
+        assert(Math.abs(x.at(-1)) < 1, "Pip missed the perch");
+        if (approach === "far-left") assert(x[0] + right <= 0, "Start beyond the left edge");
+      }
       for (const control of [".pip-call-label", ".pip-dismiss"]) {
         assert(await page.locator(control).evaluate(el => getComputedStyle(el).opacity === "0" &&
           getComputedStyle(el).visibility === "hidden"), "Controls appeared before landing on " + path);
@@ -46,9 +56,18 @@ async function check(browser, origin, width, hasTouch = false, reducedMotion = "
       await page.waitForFunction(() => getComputedStyle(document.querySelector(".pip-call-label")).opacity === "1");
       assert(await call.evaluate(el => el.checkVisibility({ opacityProperty: true }) &&
         el.getBoundingClientRect().bottom <= innerHeight), "Pip must stay on screen on " + path);
+      const row = await page.evaluate(() => {
+        const [close, label, perch] = [".pip-dismiss", ".pip-call-label", ".pip-flight-space"]
+          .map(selector => document.querySelector(selector).getBoundingClientRect());
+        const centre = r => r.top + r.height / 2;
+        return close.right <= label.left && label.right <= perch.left &&
+          Math.abs(centre(close) - centre(perch)) < 1 && Math.abs(centre(label) - centre(perch)) < 1;
+      });
+      assert.equal(row, width >= 1360 || (path === "/about/" && width >= 1120),
+        "Use a single row where the margin allows on " + path);
     }
   }
-  if (!hasTouch && reducedMotion !== "reduce") assert.deepEqual(approaches, new Set(["sweep", "bank", "edge"]));
+  if (!hasTouch && reducedMotion !== "reduce") assert.deepEqual(approaches, new Set(["sweep", "bank", "edge", "far-left"]));
   await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
   await page.waitForFunction(() => getComputedStyle(document.querySelector(".pip-companion")).opacity === "1");
   await call.click();
@@ -58,6 +77,8 @@ async function check(browser, origin, width, hasTouch = false, reducedMotion = "
   await call.waitFor();
   assert.equal(await bird.getAttribute("data-motion"), null, "Closing chat must not replay the flight");
   assert(await call.evaluate(el => document.activeElement === el));
+  await page.locator(".pip-dismiss").click();
+  await call.waitFor({ state: "detached" });
   assert.deepEqual(failures, []);
   console.log(browser.browserType().name(), width, hasTouch ? "touch" : "mouse", reducedMotion, "OK");
   await page.close();
@@ -71,7 +92,8 @@ server.listen(0, "127.0.0.1", async () => {
       try {
         await check(browser, origin, 1100);
         await check(browser, origin, 1440);
-        await check(browser, origin, 1440, false, "reduce");
+        await check(browser, origin, 1280, false, "reduce");
+        await check(browser, origin, 1366, false, "reduce");
         await check(browser, origin, 390, true);
       } finally { await browser.close(); }
     }

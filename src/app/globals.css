@@ -2090,26 +2090,21 @@ html:not(.dark) .ghost-guide { --guide-ink: #4e4c36; --guide-bubble: #e7dfcc; --
 .pip-companion .ghost-guide-form { background: transparent; border: 0; border-bottom: 1px solid var(--pip-edge); border-radius: 0; padding-inline: .1rem; }
 .pip-companion .ghost-guide-form:focus-within { box-shadow: 0 1px var(--pip-accent); }
 .pip-companion .ghost-guide-prompts:empty { display: none; }
-/* Keep the header steady at the foot of the page. At the top, leave
-   pull-to-refresh and the browser's normal scroll behaviour intact. */
-@media (max-width: 1240px) and (pointer: coarse) {
-  html[data-scrolled] { overscroll-behavior-y: none; }
-}
 @media (max-width: 767px) {
-  .companion-position { position: fixed; inset: 0; height: auto; margin-top: 0; }
+  .companion-position:has(.pip-chat-panel, .ghost-visit) { position: fixed; inset: 0; height: auto; margin-top: 0; }
   .companion-position > aside { bottom: calc(var(--pip-bottom-inset, 0px) + max(.7rem, env(safe-area-inset-bottom))); }
   .pip-chat-panel { max-height: calc(var(--pip-available-height, 100dvh) - 1.5rem); overflow-y: auto; overscroll-behavior: contain; }
   .pip-companion .ghost-guide-log { max-height: clamp(4rem, calc(var(--pip-available-height, 100dvh) - 11rem), 40dvh); }
 }
-/* Keep a single bottom-right target. When a control passes underneath,
-   leave that control usable and bring Pip back in the same spot. */
+/* Let the sticky launcher travel with the footer during a native bottom pull.
+   Reserve the same space when the conversation opens to avoid a page jump. */
 @media (max-width: 1240px) {
-  .companion-position:has(.pip-companion[data-open="false"]) { position: fixed; inset: 0; height: auto; margin-top: 0; }
+  .companion-position:has(.pip-launcher) { margin-top: calc(2.25rem + env(safe-area-inset-bottom) - 100dvh); }
   .companion-position > .pip-companion[data-open="false"] {
     right: max(.8rem, env(safe-area-inset-right));
-    bottom: calc(var(--pip-bottom-inset, 0px) + max(.7rem, env(safe-area-inset-bottom)));
+    bottom: max(.7rem, env(safe-area-inset-bottom));
   }
-  .companion-position:has(.pip-companion) + .portfolio-footer { margin-top: calc(2.25rem + env(safe-area-inset-bottom)); }
+  .companion-position:has(.pip-chat-panel) + .portfolio-footer { margin-top: calc(2.25rem + env(safe-area-inset-bottom)); }
   .pip-companion .pip-launcher {
     gap: 0; padding: 0 .5rem 0 .06rem; border: 1px solid var(--pip-edge); border-radius: 2rem;
     background: var(--pip-paper); box-shadow: 0 3px 12px #0002;
@@ -2125,8 +2120,11 @@ html:not(.dark) .ghost-guide { --guide-ink: #4e4c36; --guide-bubble: #e7dfcc; --
 @media (max-width: 1240px) and (prefers-reduced-motion: no-preference) {
   .pip-companion[data-open="false"][data-clear] { transition: opacity .16s ease-out .1s; }
   @media (max-width: 767px), (pointer: coarse) {
-    .pip-companion[data-open="false"] { transition: opacity .09s ease-out; }
-    .pip-companion[data-open="false"][data-clear] { transition: opacity .22s ease-out; }
+    .pip-companion[data-open="false"] { transition: opacity .14s ease-out; }
+    .pip-companion[data-open="false"][data-clear] { transition: opacity .42s ease-in-out; }
+    @starting-style {
+      .pip-companion[data-open="false"][data-clear] { opacity: 0; }
+    }
   }
 }
 /* Stack the label and bird within the side margin on small laptops. */

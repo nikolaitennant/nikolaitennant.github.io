@@ -22,12 +22,12 @@ test("Pip has room to land without adding space above the footer", () => {
 
 // Safari's visual viewport offset can spike as a swipe hits the footer.
 // Moving the sticky header by that offset makes it jump when the page rebounds.
-test("mobile navigation stays pinned and pull-to-refresh is available at the top", () => {
+test("mobile navigation stays pinned without suppressing the native bounce", () => {
   const frame = readFileSync(join(__dirname, "../src/components/SiteFrame.tsx"), "utf8");
   const css = readFileSync(join(__dirname, "../src/app/globals.css"), "utf8");
+  const nav = readFileSync(join(__dirname, "../src/components/Nav.tsx"), "utf8");
+  assert.match(nav, /site-header sticky top-0/);
   assert.doesNotMatch(frame + css, /--mobile-header-top/);
   assert.match(css, /@media \(pointer: fine\)\s*\{\s*::-webkit-scrollbar\s*\{/);
-  assert.match(css, /@media [^{]*\(pointer: coarse\)\s*\{\s*html\[data-scrolled\]\s*\{\s*overscroll-behavior-y:\s*none;/);
-  assert.match(frame, /window\.scrollY > 0/);
-  assert.match(frame, /toggleAttribute\("data-scrolled", scrolled\)/);
+  assert.doesNotMatch(css, /(?:html|body)\b[^{}]*\{[^}]*overscroll-behavior(?:-y)?:\s*none/);
 });

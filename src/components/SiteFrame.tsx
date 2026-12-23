@@ -73,23 +73,22 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
     let settleTimer: number | undefined;
     function position() {
       frame = 0;
-      if (!compact.matches || !dock || !footer) return;
-      const bottom = dock.getBoundingClientRect().bottom;
-      const top = viewport?.offsetTop ?? 0;
-      const visibleBottom = Math.min(bottom, top + (viewport?.height ?? innerHeight), footer.getBoundingClientRect().top);
-      const scrolled = window.scrollY > 0;
+      if (!compact.matches || !dock?.firstElementChild || !footer) return;
       const pip = dock.querySelector<HTMLElement>('.pip-companion[data-open="false"]');
       if (pip) {
         // Keep Pip in clear space, but don't reappear in gaps passing under it mid-scroll.
         const canShow = settleTimer === undefined || pip.hasAttribute("data-clear");
         pip.toggleAttribute("data-clear", measured && canShow && !coversContent(pip.getBoundingClientRect(), nearby));
+        return;
       }
+      // Only the open conversation and guided visits need to track the keyboard.
+      const bottom = dock.getBoundingClientRect().bottom;
+      const top = viewport?.offsetTop ?? 0;
+      const visibleBottom = Math.min(bottom, top + (viewport?.height ?? innerHeight), footer.getBoundingClientRect().top);
       const inset = Math.max(0, bottom - visibleBottom) + "px";
       const height = Math.max(0, visibleBottom - top) + "px";
-      document.documentElement.toggleAttribute("data-scrolled", scrolled);
       if (dock.style.getPropertyValue("--pip-bottom-inset") !== inset) {
         dock.style.setProperty("--pip-bottom-inset", inset);
-        schedule();
       }
       if (dock.style.getPropertyValue("--pip-available-height") !== height) {
         dock.style.setProperty("--pip-available-height", height);
@@ -140,7 +139,6 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
     viewport?.addEventListener("scroll", onScroll);
     position();
     return () => {
-      document.documentElement.removeAttribute("data-scrolled");
       size.disconnect();
       launch.disconnect();
       visible.disconnect();

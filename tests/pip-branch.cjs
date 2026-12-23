@@ -1,6 +1,23 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { attachBranch, homeBranch, findBranch } = require("../src/components/ghost/branchPlacement.ts");
+const { attachBranch, homeBranch, findBranch, photoEdgeVisible } = require("../src/components/ghost/branchPlacement.ts");
+const { nextArrival } = require("../src/components/ghost/flightChoices.ts");
+
+test("Every set of three arrivals includes all approaches without consecutive repeats", () => {
+  let previous;
+  for (let i = 0; i < 12; i++) {
+    const routes = [nextArrival(), nextArrival(), nextArrival()];
+    assert.notEqual(routes[0], previous);
+    assert.deepEqual([...routes].sort(), ["bank", "edge", "sweep"]);
+    previous = routes[2];
+  }
+});
+
+test("The homepage and corner birds cannot claim a second branch", () => {
+  global.document = { querySelector: () => ({}) };
+  assert.equal(homeBranch({}, {}), null);
+  assert.equal(findBranch(55, false), null);
+});
 
 test("Pip's feet and the thick end of the branch match the requested positions on either side", () => {
   const properties = {};
@@ -21,7 +38,7 @@ test("Pip's feet and the thick end of the branch match the requested positions o
 
 test("The homepage bird avoids navigation arrows and skips a blocked edge", () => {
   const arrow = { left: 1381, right: 1425, top: 403, bottom: 447, width: 44, height: 44 };
-  global.document = { documentElement: { clientWidth: 1440 }, querySelectorAll: () => [{ getBoundingClientRect: () => arrow }] };
+  global.document = { documentElement: { clientWidth: 1440 }, querySelector: () => null, querySelectorAll: () => [{ getBoundingClientRect: () => arrow }] };
   global.innerHeight = 850;
   const field = { left: 774, right: 1264, top: 250, bottom: 466, height: 216 };
   const bird = { offsetWidth: 168, offsetHeight: 139 };
@@ -38,12 +55,18 @@ test("A photograph must have a visible side and space to land", () => {
   global.innerHeight = 800;
   global.document = {
     documentElement: { clientWidth: 900 },
+    querySelector: () => null,
     elementFromPoint: () => photo,
     querySelectorAll: query => query.includes("img") ? [photo] : [],
   };
   assert.equal(findBranch(55, true).root, 600);
   assert.equal(findBranch(55, false).root, 300);
+  photo.checkVisibility = () => false;
+  assert.equal(photoEdgeVisible(photo, 600, 200, true), false);
+  assert.equal(findBranch(55, true).root, 0);
+  photo.checkVisibility = () => true;
   document.elementFromPoint = () => null;
+  assert.equal(photoEdgeVisible(photo, 300, 200, false), false);
   assert.equal(findBranch(55, true).root, 0);
   assert.equal(findBranch(55, false).root, 900);
   Object.assign(rect, { left: 0, right: 900, width: 900, bottom: 800 });

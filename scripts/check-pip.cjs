@@ -19,6 +19,7 @@ async function check(browser, origin, width, hasTouch = false, reducedMotion = "
   await page.goto(origin + "/");
   const bird = page.locator(".pip-companion .pip-perch");
   const call = page.locator(".pip-call");
+  const approaches = new Set();
   assert.equal(await bird.count(), 0, "Do not duplicate the large homepage bird");
   await page.evaluate(() => scrollTo({ top: document.querySelector("#hero").offsetHeight + 150, behavior: "instant" }));
   for (const path of ["/", "/about/", "/research/"]) {
@@ -32,15 +33,22 @@ async function check(browser, origin, width, hasTouch = false, reducedMotion = "
         const pip = document.querySelector('.pip-perch[data-motion="arrival"]');
         return pip && pip.getBoundingClientRect().top < pip.parentElement.getBoundingClientRect().top - 15;
       });
+      approaches.add(await bird.getAttribute("data-approach"));
+      for (const control of [".pip-call-label", ".pip-dismiss"]) {
+        assert(await page.locator(control).evaluate(el => getComputedStyle(el).opacity === "0" &&
+          getComputedStyle(el).visibility === "hidden"), "Controls appeared before landing on " + path);
+      }
       await page.locator('.pip-perch[data-motion="arrival"]').waitFor({ state: "detached" });
     } else {
       assert.equal(await bird.getAttribute("data-motion"), null);
     }
     if (!hasTouch) {
+      await page.waitForFunction(() => getComputedStyle(document.querySelector(".pip-call-label")).opacity === "1");
       assert(await call.evaluate(el => el.checkVisibility({ opacityProperty: true }) &&
         el.getBoundingClientRect().bottom <= innerHeight), "Pip must stay on screen on " + path);
     }
   }
+  if (!hasTouch && reducedMotion !== "reduce") assert.deepEqual(approaches, new Set(["sweep", "bank", "edge"]));
   await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
   await page.waitForFunction(() => getComputedStyle(document.querySelector(".pip-companion")).opacity === "1");
   await call.click();

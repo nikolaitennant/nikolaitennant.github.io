@@ -1597,6 +1597,20 @@ html:has(#clocksmith:target, #clocksmith :target) { scroll-behavior: auto; }
 .ghost-visit .pip-twig { display:none; }
 .visit-character { display: block; width: 100%; height: auto; }
 .pip-perch > svg { filter: drop-shadow(0 3px 7px #0003); }
+/* Reserve the landing spot before hydration. Reveal the controls when the
+   flight finishes or is cancelled, regardless of the approach or duration. */
+@media (min-width: 768px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pip-launcher :is(.pip-call-label, .pip-dismiss) { transition: opacity 180ms ease-out; }
+  .pip-companion:has(.pip-flight-space[data-pending], .pip-perch[data-motion="arrival"]) {
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .pip-companion:has(.pip-flight-space[data-pending], .pip-perch[data-motion="arrival"]) :is(.pip-call-label, .pip-dismiss) {
+    opacity: 0;
+    transition: none;
+  }
+  .pip-perch[data-motion="arrival"] { visibility: visible; }
+}
 .pip-chat-panel { position: relative; width: min(24rem, calc(100vw - 2rem)); border-radius: 1.25rem 1.25rem .32rem 1.25rem; padding: .3rem .95rem .7rem; }
 .pip-chat-panel::after { right: .5rem; bottom: -.31rem; transform: skew(12deg, 12deg) rotate(35deg); }
 .pip-chat-header { display: flex; align-items: center; gap: .35rem; border-bottom: 1px solid var(--pip-edge); margin-bottom: .5rem; }

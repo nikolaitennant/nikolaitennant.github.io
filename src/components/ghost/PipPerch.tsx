@@ -2,13 +2,11 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import GhostArtwork from "./GhostArtwork";
-import { attachBranch, findBranch } from "./branchPlacement";
+import { attachBranch, findBranch, photoEdgeVisible } from "./branchPlacement";
 import PaperBranch from "./PaperBranch";
-import { between, nextBranch, nextChapterFlight, type BranchShape } from "./flightChoices";
+import { between, nextArrival, nextBranch, nextChapterFlight, type BranchShape } from "./flightChoices";
 import { compactPip } from "./pipLayout";
 
-const approaches = ["sweep", "bank", "edge"] as const;
-let lastApproach: (typeof approaches)[number] | undefined;
 let lastRestOnLeft = false;
 const pose = (x: number, y: number, angle = 0) => `translate(${x}px, ${y}px) rotate(${angle}deg)`;
 
@@ -82,9 +80,7 @@ export default function PipPerch({ arrive = true, reading = false }: { arrive?: 
         ], between(1300, 1700));
         return;
       }
-      const availableRoutes = approaches.filter(route => route !== lastApproach);
-      const route = availableRoutes[Math.floor(Math.random() * availableRoutes.length)];
-      lastApproach = route;
+      const route = nextArrival();
       el.dataset.approach = route;
       const fromX = route === "edge" ? edge : route === "bank" ? -dx * .48 : -dx;
       const fromY = route === "bank" ? -dy * 1.4 : -dy * .7;
@@ -123,15 +119,20 @@ export default function PipPerch({ arrive = true, reading = false }: { arrive?: 
         play(route, frames, between(3200, 4600));
       }
       if (kind === "sweep" || kind === "circle") { flyPast(kind); return; }
+      let support: HTMLElement | null;
+      let checkEdge: (() => boolean) | undefined;
       if (kind === "ledge") {
         const ledges = Array.from(document.querySelectorAll<HTMLElement>("main figure img, main .cv-entry, main .skill-examples > section, main .map-station + .map-station, main .work-index, main hr"))
-          .map(item => item.getBoundingClientRect())
-          .filter(r => r.width >= box.width + 24 && r.top > 90 + box.height && r.top < innerHeight * .84 && r.right > 70 && r.left < innerWidth - 70);
-        const ledge = ledges[Math.floor(Math.random() * ledges.length)];
-        if (ledge) {
-          toX = Math.max(8, Math.min(innerWidth - box.width - 8, ledge.left + ledge.width * between(.15, .82) - box.width / 2)) - box.left;
-          toY = ledge.top - box.height * .8 - box.top;
-        } else { flyPast("sweep"); return; }
+          .filter(item => {
+            const r = item.getBoundingClientRect();
+            return r.width >= box.width + 24 && r.top > 90 + box.height && r.top < innerHeight * .84 && r.right > 70 && r.left < innerWidth - 70
+              && item.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) !== false;
+          });
+        support = ledges[Math.floor(Math.random() * ledges.length)];
+        if (!support) { flyPast("sweep"); return; }
+        const ledge = support.getBoundingClientRect();
+        toX = Math.max(8, Math.min(innerWidth - box.width - 8, ledge.left + ledge.width * between(.15, .82) - box.width / 2)) - box.left;
+        toY = ledge.top - box.height * .8 - box.top;
       } else {
         const anchor = findBranch(box.width, left);
         if (!anchor) { flyPast("sweep"); return; }
@@ -140,20 +141,23 @@ export default function PipPerch({ arrive = true, reading = false }: { arrive?: 
         toX = attachBranch(nest, root, top, box.width, right) - box.left;
         toY = top - box.top;
         setBranch(nextBranch());
-        const initial = photo?.getBoundingClientRect();
-        function checkAnchor() {
-          const current = nest.getBoundingClientRect();
-          const image = photo?.getBoundingClientRect();
-          if (current.left !== box.left || current.top !== box.top || current.width !== box.width ||
-              (initial && image && (initial.left !== image.left || initial.right !== image.right ||
-                initial.top !== image.top || initial.bottom !== image.bottom))) {
-            clearFlight();
-            return;
-          }
-          watch = requestAnimationFrame(checkAnchor);
+        support = photo;
+        if (photo) checkEdge = () => photoEdgeVisible(photo, root, top + box.width * .84, right);
+      }
+      const initial = support?.getBoundingClientRect();
+      function checkAnchor() {
+        const current = nest.getBoundingClientRect();
+        const r = support?.getBoundingClientRect();
+        if (current.left !== box.left || current.top !== box.top || current.width !== box.width ||
+            (initial && r && (initial.left !== r.left || initial.right !== r.right ||
+              initial.top !== r.top || initial.bottom !== r.bottom)) ||
+            (checkEdge ? !checkEdge() : support?.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) === false)) {
+          clearFlight();
+          return;
         }
         watch = requestAnimationFrame(checkAnchor);
       }
+      watch = requestAnimationFrame(checkAnchor);
       nest.dataset.destination = kind;
       const duration = between(5700, 8000);
       nest.dataset.rest = "approaching";
@@ -190,6 +194,7 @@ export default function PipPerch({ arrive = true, reading = false }: { arrive?: 
     }
     function reset() { clearFlight(); schedule(true); }
     if (arrive) arriveOrPeek(true);
+    delete nest.dataset.pending;
     schedule(true);
     window.addEventListener("scroll", scrolled, { passive:true });
     window.addEventListener("pointermove", look, { passive:true });
@@ -208,7 +213,7 @@ export default function PipPerch({ arrive = true, reading = false }: { arrive?: 
     };
   }, [arrive, reading]);
 
-  return <span ref={anchor} aria-hidden="true" className="pip-flight-space">
+  return <span ref={anchor} aria-hidden="true" className="pip-flight-space" data-pending={arrive ? "" : undefined}>
     <span className="pip-landing-site"><PaperBranch className="pip-twig" shape={branch} /></span>
     <span className="pip-perch" ref={bird}><svg className="visit-character" viewBox="0 0 160 132"><GhostArtwork /></svg></span>
   </span>;

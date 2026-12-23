@@ -13,9 +13,21 @@ export function attachBranch(host: HTMLElement, rootX: number, birdTop: number, 
   return birdLeft;
 }
 
+// The hero and corner birds have separate timers. Reserve the branch during
+// the approach and departure as well as the time spent sitting on it.
+function branchInUse() {
+  return document.querySelector('.ghost-flight[data-flight="branch"], .pip-flight-space[data-destination="branch"]');
+}
+
+export function photoEdgeVisible(photo: HTMLImageElement, root: number, y: number, growsRight: boolean) {
+  return photo.naturalWidth > 0 && photo.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) !== false
+    && document.elementFromPoint(root + (growsRight ? -2 : 2), y) === photo;
+}
+
 // The home bird flies within a transparent grid cell. Reach out to the
 // viewport only if there is room for the whole bird and branch beside the controls.
 export function homeBranch(bounds: DOMRect, bird: HTMLElement) {
+  if (branchInUse()) return null;
   const screen = document.documentElement.clientWidth;
   const width = bird.offsetWidth;
   const centre = bounds.top + (bounds.height - bird.offsetHeight) / 2;
@@ -37,6 +49,7 @@ export function homeBranch(bounds: DOMRect, bird: HTMLElement) {
 }
 
 export function findBranch(width: number, preferLeft: boolean) {
+  if (branchInUse()) return null;
   const screen = document.documentElement.clientWidth;
   const height = innerHeight;
   const span = width * 1.3;
@@ -59,8 +72,7 @@ export function findBranch(width: number, preferLeft: boolean) {
       && !obstacles.some(r => r.left < left + span && r.right > left && r.top < top + width && r.bottom > top);
   }
   const sides = [preferLeft, !preferLeft];
-  const photos = Array.from(document.querySelectorAll<HTMLImageElement>("main figure img,main article img"))
-    .filter(img => img.naturalWidth && img.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) !== false);
+  const photos = document.querySelectorAll<HTMLImageElement>("main figure img,main article img");
   for (const img of photos) {
     const r = img.getBoundingClientRect();
     if (r.width < 140 || r.height < 100 || r.bottom < 90 || r.top > height) continue;
@@ -71,7 +83,7 @@ export function findBranch(width: number, preferLeft: boolean) {
         const top = y - width * .84;
         if (!clear(root, top, right)) continue;
         // Avoid clipped images, hidden slides and edges covered by another element.
-        if (document.elementFromPoint(root + (right ? -2 : 2), y) === img)
+        if (photoEdgeVisible(img, root, y, right))
           return { root, top, right, photo: img };
       }
     }

@@ -148,7 +148,7 @@ export default function GhostGuide({ dock = false, mine, homeBird = false }: { d
         {showEarlier ? "Hide earlier messages" : "Earlier messages (" + latestUser + ")"}
       </button>}
       <div id={scene} className="ghost-guide-stage" data-thread={open} data-history={showEarlier} data-mood={thinking ? "thinking" : reaction === "idle" && draft.trim() ? "listening" : reaction} hidden={Boolean((dock || mine) && !open)}>
-        {!mine && !dock && !open && <GhostFlight compact={false} flip={homeBird} chirps={homeBird && chirps} onGreet={() => { if (!thinking) setReaction("hello"); }} />}
+        {!mine && !dock && !open && <GhostFlight compact={false} flip chirps={homeBird && chirps} onGreet={() => { if (!thinking) setReaction("hello"); }} />}
         {homeBird && !open && <button type="button" className="pip-sound-switch" aria-label="Pip’s chirp" aria-pressed={chirps} onClick={toggleChirps}>
           {chirps ? <Volume2 size={15} aria-hidden="true" /> : <VolumeX size={15} aria-hidden="true" />}
           <span>Chirps</span>

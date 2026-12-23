@@ -56,6 +56,11 @@ async function check(browser, origin, width, hasTouch = false, reducedMotion = "
       await page.waitForFunction(() => getComputedStyle(document.querySelector(".pip-call-label")).opacity === "1");
       assert(await call.evaluate(el => el.checkVisibility({ opacityProperty: true }) &&
         el.getBoundingClientRect().bottom <= innerHeight), "Pip must stay on screen on " + path);
+      assert(await call.locator(".pip-call-label").evaluate(label => {
+        const text = document.createRange();
+        text.selectNodeContents(label);
+        return text.getClientRects().length === 1 && label.getBoundingClientRect().right - text.getBoundingClientRect().right >= 8;
+      }), "Leave room between the last letter of Ask Pip and the tail of the bubble");
       const row = await page.evaluate(() => {
         const [close, label, perch] = [".pip-dismiss", ".pip-call-label", ".pip-flight-space"]
           .map(selector => document.querySelector(selector).getBoundingClientRect());
@@ -79,6 +84,14 @@ async function check(browser, origin, width, hasTouch = false, reducedMotion = "
   assert(await call.evaluate(el => document.activeElement === el));
   await page.locator(".pip-dismiss").click();
   await call.waitFor({ state: "detached" });
+  await page.goto(origin + "/guide/");
+  const guide = page.getByRole("button", { name: "Call Pip over" });
+  await page.waitForFunction(() => document.querySelector(".ghost-flight-body")?.style.getPropertyValue("--pip-idle-cycle"));
+  if (hasTouch) await guide.tap();
+  else await guide.click();
+  const greeting = await guide.locator(".ghost-flight-float").evaluate(el =>
+    el.getAnimations().map(animation => animation.id).filter(id => id === "pip-hop" || id === "pip-flip"));
+  assert.deepEqual(greeting, reducedMotion === "reduce" ? [] : ["pip-flip"], "Check the About Pip greeting");
   assert.deepEqual(failures, []);
   console.log(browser.browserType().name(), width, hasTouch ? "touch" : "mouse", reducedMotion, "OK");
   await page.close();

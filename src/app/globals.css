@@ -1571,9 +1571,9 @@ html:has(#clocksmith:target, #clocksmith :target) { scroll-behavior: auto; }
 .pip-launcher { gap: .1rem; }
 .pip-call { gap: .45rem; min-height: 44px; padding-right: .12rem; }
 .pip-call-label, .pip-chat-panel, .ghost-visit { background: var(--pip-paper); border: 1px solid var(--pip-edge); box-shadow: 0 5px 18px #0002; }
-.pip-call-label { position: relative; padding: .48rem .86rem; border-radius: 1.15rem 1rem .3rem 1rem; font-size: .82rem; font-weight: 550; }
+.pip-call-label { position: relative; isolation: isolate; padding: .48rem 1rem; border-radius: 1.15rem 1rem .3rem 1rem; font-size: .82rem; font-weight: 550; }
 .pip-call-label::after, .pip-chat-panel::after { content: ""; position: absolute; width: .53rem; height: .53rem; background: var(--pip-paper); border-right: 1px solid var(--pip-edge); border-bottom: 1px solid var(--pip-edge); }
-.pip-call-label::after { right: -.23rem; bottom: .2rem; transform: skew(25deg, 16deg); }
+.pip-call-label::after { z-index: -1; right: -.23rem; bottom: .2rem; transform: skew(25deg, 16deg); }
 .pip-dismiss, .pip-chat-header button, .visit-close { display: grid; place-items: center; min-width: 2.25rem; min-height: 2.75rem; color: hsl(var(--muted-foreground)); }
 .pip-dismiss { opacity: .78; }
 .pip-call:focus-visible, .pip-dismiss:focus-visible, .pip-chat-header :focus-visible { outline: 2px solid var(--pip-accent); outline-offset: 3px; border-radius: .5rem; }
@@ -2157,14 +2157,14 @@ html:not(.dark) .ghost-guide { --guide-ink: #4e4c36; --guide-bubble: #e7dfcc; --
   .pip-call-label { max-width: 5.75rem; line-height: 1.2; }
 }
 @media (pointer: fine) and (1360px <= width <= 1520px) {
-  .companion-position > .pip-companion[data-open="false"] { right: clamp(.35rem, 10vw - 8.25rem, .75rem); }
+  .companion-position > .pip-companion[data-open="false"] { right: clamp(.25rem, 10vw - 8.25rem, .75rem); }
   .pip-launcher, .pip-call { gap: clamp(.05rem, 3vw - 2.55rem, .15rem); }
   .pip-call { padding: 0; }
   .pip-dismiss { min-width: 1.5rem; min-height: 2.3rem; }
-  .pip-call-label { max-width: 4.6rem; padding: .35rem .57rem; font-size: .77rem; line-height: 1.2; }
+  .pip-call-label { width: 4.6rem; padding: .35rem .57rem; font-size: .77rem; line-height: 1.2; }
   .pip-companion :is(.pip-flight-space, .pip-perch) { width: clamp(2.6rem, 12vw - 7.65rem, 3.1rem); }
   @media (width < 1424px) {
-    .pip-call-label { max-width: 3.9rem; padding-inline: .3rem; font-size: .72rem; }
+    .pip-call-label { width: 3.75rem; padding-inline: .2rem; font-size: .72rem; }
   }
 }
 @media (pointer: fine) and (768px <= width < 1360px) {
@@ -2176,6 +2176,7 @@ html:not(.dark) .ghost-guide { --guide-ink: #4e4c36; --guide-bubble: #e7dfcc; --
   .pip-call-label::after { display: var(--pip-tip, none); }
   /* These two narrower text columns leave enough room earlier. */
   @media (min-width: 1120px) {
+    .pip-call-label { width: 4rem; }
     main:has(.about-page) + .companion-position { --pip-direction: row; --pip-tip: block; }
   }
   @media (min-width: 1312px) {

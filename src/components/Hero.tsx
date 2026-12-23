@@ -292,7 +292,7 @@ export default function Hero() {
           </div>
           <h1 className="hero-name font-bold" aria-label={personalInfo.name}>{personalInfo.name.replace(" ", "\n").toUpperCase()}</h1>
           <p className="hero-specialty">{personalInfo.subtitle}</p>
-          <p className="hero-bio">I like starting with a question and taking it all the way from the first experiment to working software. At AlphaX, I design and build multi-agent AI systems that help investors understand where companies operate. In my research, I use machine learning to study how our cells change with age and what those changes can tell us about why we age.</p>
+          <p className="hero-bio">I like starting with a question and taking it all the way from the first experiment to working software. At AlphaX, I design and build multi-agent AI systems that help investors understand where companies operate. In my research, I use machine learning to study the biology of ageing, looking for clues in individual cells that might help explain why we age.</p>
           <div className="hero-credentials"><Link className="hero-paper" href="/research/#timeflies">Co-first author · <i>Scientific Reports</i> (2026) <ArrowRight size={15} aria-hidden="true" /></Link>
             <Link className="hero-degree" href="/experience/#brown-masters">MSc in Data Science, Brown University <ArrowRight size={13} aria-hidden="true" /></Link></div>
 

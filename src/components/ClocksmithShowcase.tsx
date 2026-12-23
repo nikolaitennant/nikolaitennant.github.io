@@ -31,7 +31,7 @@ function ClockProfile({ clock }: { clock: Clock }) {
         <div><dt>Predicts</dt><dd>{clock.target}</dd></div>
         <div><dt>Model</dt><dd>{clock.model}</dd></div>
         <div><dt>Held out</dt><dd>{clock.heldOut}</dd></div>
-        <div><dt>Code</dt><dd><Source href={release.repository + "/blob/v" + release.version + "/examples/" + clock.script}>Training script</Source></dd></div>
+        <div><dt>Code</dt><dd><Source href={release.repository + "/blob/main/examples/" + clock.script}>Training script</Source></dd></div>
       </dl>
     </article>
   );
@@ -210,7 +210,7 @@ export default function ClocksmithShowcase() {
     <section data-pip-view="clocksmith" id="clocksmith" className="research-toolkit mx-auto max-w-6xl px-5 sm:px-8" aria-labelledby="clocksmith-heading">
       <div className={styles.inner}>
         <div className="toolkit-copy">
-          <p className="work-credit">Research software · v{release.version} on PyPI</p>
+          <p className="work-credit">Research software</p>
           <div className={styles.row}>
             <h2 id="clocksmith-heading">Clocksmith</h2>
             <div className="toolkit-links">
@@ -219,7 +219,7 @@ export default function ClocksmithShowcase() {
               <Source href={release.repository}>GitHub</Source>
             </div>
           </div>
-          <p className="work-description">Packaging our TimeFlies research code gave me the idea for Clocksmith, {clocksmithPurpose}.</p>
+          <p className="work-description">Packaging our TimeFlies research code gave me the idea for Clocksmith. I released it as {clocksmithPurpose}.</p>
         </div>
         <Collection />
         <Walkthrough />

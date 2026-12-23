@@ -125,9 +125,9 @@ export default function CVPage() {
           <div>
             <h3>Clocksmith · Research software</h3>
             <p>{clocksmithDescription}</p>
-            <p className="mt-2">The release includes six training examples across four species and seven Jupyter notebooks. I set up automated tests on Linux, macOS and Windows.</p>
+            <p className="mt-2">I included six training examples across four species and seven Jupyter notebooks. I set up automated tests on Linux, macOS and Windows.</p>
             <div className="flex flex-wrap gap-x-5">
-              <a className="cv-evidence" href={clocksmithRelease.pypi}>PyPI · v{clocksmithRelease.version}</a>
+              <a className="cv-evidence" href={clocksmithRelease.pypi}>Install from PyPI</a>
               <a className="cv-evidence" href={clocksmithRelease.repository}>GitHub</a>
               <a className="cv-evidence" href={clocksmithRelease.manual}>Manual</a>
               <Link className="cv-evidence" href="/research/#clocksmith">Try the example</Link>

@@ -60,9 +60,9 @@ const clocksmith: Note = {
   id: "clocksmith",
   match: /\b(clock\s?smith|latebloomer|brainwave|earlybird|hickorydickory|peterpan|hold(?:ing)? out (?:a |an )?(?:whole |entire )?sample|held[- ]out samples?|whole samples?|sample split)\b/i,
   reference: { href: "/research/#clocksmith", label: "Clocksmith · Building and testing ageing clocks" },
-  summary: `Nikolai built Clocksmith, ${clocksmithPurpose}. He released version ${clocksmithRelease.version} on PyPI in ${clocksmithRelease.date}. It grew out of his work packaging the research code behind TimeFlies, the published fruit fly ageing clock. Researchers can hold out whole animals, check which genes matter across training runs and test a trained clock on a new study. The proposed clock benchmark is a separate research question. The interactive example uses synthetic nuclei and reports no model scores.`,
+  summary: `Nikolai built Clocksmith, ${clocksmithPurpose}. He first released it on PyPI in ${clocksmithRelease.date}. It grew out of his work packaging the research code behind TimeFlies, the published fruit fly ageing clock. Researchers can hold out whole animals, check which genes matter across training runs and test a trained clock on a new study. The proposed clock benchmark is a separate research question. The interactive example uses synthetic nuclei and reports no model scores.`,
   details: [
-    `Package: ${clocksmithRelease.pypi} Manual: ${clocksmithRelease.manual} Code: ${clocksmithRelease.repository}`,
+    `PyPI lists the current release at ${clocksmithRelease.pypi} Manual: ${clocksmithRelease.manual} Code: ${clocksmithRelease.repository}`,
     'Install with python -m pip install clocksmith. For the seven Jupyter notebooks use python -m pip install "clocksmith[lab]" and run clocksmith launch. The quickstart uses simulated data.',
     "Six training designs, no fitted weights. The paper held out nuclei. These fly examples hold out libraries.",
     ...clocks.map(c => `${c.name} (${species[c.species].name}, ${c.tissue}): ${c.target}, ${c.model}.`),

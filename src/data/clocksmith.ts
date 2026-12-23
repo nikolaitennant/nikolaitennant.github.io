@@ -1,4 +1,4 @@
-// Clocksmith 0.1.0, cs.catalog() and guide/collection.html. These are study
+// Clocksmith's cs.catalog() and guide/collection.html describe these study
 // designs. Keep them separate from the results of the published fly study.
 export const species = {
   fly: { name: "Fruit fly", scientific: "Drosophila melanogaster" },

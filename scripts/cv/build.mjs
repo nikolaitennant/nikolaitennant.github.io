@@ -137,7 +137,7 @@ const engineering = [
 ];
 const clocksmith = contribution => [
   heading("Open-source Research Software"),
-  entry(`Clocksmith · v${clocksmithRelease.version}`, clocksmithRelease.date, clocksmithRelease.pypi),
+  entry("Clocksmith", clocksmithRelease.date, clocksmithRelease.pypi),
   detail(contribution),
   detail(`${link(clocksmithRelease.repository)} &nbsp; | &nbsp; ${link(clocksmithRelease.manual)}`),
 ];
@@ -231,12 +231,13 @@ function checkPdf(pdf, expectedPages, content) {
     me.name, "AI Engineer", "Research Engineer", "Brown University", "Co-first author with Ananya Pavuluri",
     "held-out nuclei", "Scientific Reports", "TimeFlies, a single-cell ageing clock",
     "Clocksmith", "pypi.org/project/clocksmith",
-    ...(expectedPages === 2 ? ["Open-source Research Software", `v${clocksmithRelease.version}`, clocksmithRelease.date] : []),
+    ...(expectedPages === 2 ? ["Open-source Research Software", clocksmithRelease.date] : []),
     ...(content.includes("Living Landscapes") ? ["macOS and Windows", "Metal", "WebGL"] : []),
     ...Array.from(content.matchAll(/<a href="[^"]+">([^<]+)<\/a>/g), match => match[1]),
     ...Array.from(content.matchAll(/<h2>([^<]+)<\/h2>/g), match => match[1].replaceAll("&amp;", "&")),
   ];
   const flat = text.replace(/\s+/g, " ");
+  if (/Clocksmith\s*(?:·\s*)?v?\d+\.\d+/i.test(flat)) throw new Error(`${pdf} pins a Clocksmith version`);
   const missing = required.filter(value => !flat.includes(value));
   if (missing.length) throw new Error(`${pdf} is missing text: ${missing.join(", ")}`);
 }

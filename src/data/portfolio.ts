@@ -271,7 +271,6 @@ export const cityStudy = {
 };
 
 export const clocksmithRelease = {
-  version: "0.1.0",
   date: "Dec 2026",
   pypi: "https://pypi.org/project/clocksmith/",
   manual: "https://nikolaitennant.com/clocksmith/",

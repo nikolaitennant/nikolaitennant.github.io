@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import { chapters } from "@/data/navigation";
 import { GhostConversationProvider } from "@/components/ghost/GhostConversation";
 import GhostVisit from "@/components/ghost/GhostVisit";
+import { compactPip } from "@/components/ghost/pipLayout";
 
 const interactive = "a, button, input, select, textarea, [contenteditable], [data-no-swipe]";
 const keepClear = [
@@ -64,8 +65,7 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
     const dock = pipPosition.current;
     const footer = dock?.nextElementSibling;
     if (!dock || !footer) return;
-    const compact = window.matchMedia("(max-width: 1240px)");
-    const mobile = window.matchMedia("(max-width: 767px), (pointer: coarse)");
+    const compact = window.matchMedia(compactPip);
     const viewport = window.visualViewport;
     const nearby = new Set<Element>();
     let measured = false;
@@ -99,13 +99,11 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
     }
     function onScroll() {
       if (!compact.matches) return;
-      if (mobile.matches) {
-        window.clearTimeout(settleTimer);
-        settleTimer = window.setTimeout(() => {
-          settleTimer = undefined;
-          schedule();
-        }, 220);
-      }
+      window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(() => {
+        settleTimer = undefined;
+        schedule();
+      }, 220);
       schedule();
     }
     // Track only the elements near the viewport. A long report can contain
@@ -131,8 +129,16 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
     });
     size.observe(footer);
     if (main.current) size.observe(main.current);
-    const launch = new MutationObserver(schedule);
-    launch.observe(dock, { childList: true, subtree: true });
+    const launch = new MutationObserver(changes => {
+      if (!compact.matches) return;
+      // Switching from sticky to fixed at the footer changes the available
+      // height. Measure before the first frame of the opening animation.
+      if (changes.some(change => change.attributeName === "data-open")) {
+        cancelAnimationFrame(frame);
+        position();
+      } else schedule();
+    });
+    launch.observe(dock, { childList: true, subtree: true, attributeFilter: ["data-open"] });
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", schedule);
     viewport?.addEventListener("resize", schedule);

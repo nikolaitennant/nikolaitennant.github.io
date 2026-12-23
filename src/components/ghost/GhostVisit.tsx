@@ -8,6 +8,7 @@ import GhostArtwork from "./GhostArtwork";
 import PipPerch from "./PipPerch";
 import { useGhostConversation } from "./GhostConversation";
 import GhostGuide from "./GhostGuide";
+import { compactPip } from "./pipLayout";
 
 export default function GhostVisit() {
   const { visit, nextStop, endVisit, messages } = useGhostConversation();
@@ -45,16 +46,36 @@ export default function GhostVisit() {
     }
   }, [chatOpen]);
   useEffect(() => {
-    if (pathname !== "/") return;
+    if (pathname !== "/") {
+      setPastHero(false);
+      return;
+    }
     const hero = document.getElementById("hero");
     if (!hero) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      const past = entry.boundingClientRect.bottom <= 0;
-      setPastHero(past);
-      if (!past) setChatOpen(false);
-    });
-    observer.observe(hero);
-    return () => observer.disconnect();
+    const compact = matchMedia(compactPip);
+    const stage = hero.querySelector(".ghost-guide-stage") ?? hero;
+    let observer: IntersectionObserver;
+    const watchPip = () => {
+      observer?.disconnect();
+      // Hand over as the large bird passes behind the sticky header. On
+      // phones keep waiting for the whole introduction to scroll away.
+      const top = compact.matches ? 0 : document.querySelector(".site-header")?.clientHeight ?? 0;
+      observer = new IntersectionObserver(([entry]) => {
+        const past = entry.boundingClientRect.bottom <= top;
+        setPastHero(past);
+        if (!past) {
+          setChatOpen(false);
+          setClosedOn("");
+        }
+      }, { rootMargin: `-${top}px 0px 0px` });
+      observer.observe(compact.matches ? hero : stage);
+    };
+    watchPip();
+    compact.addEventListener("change", watchPip);
+    return () => {
+      observer.disconnect();
+      compact.removeEventListener("change", watchPip);
+    };
   }, [pathname]);
 
   useEffect(() => {

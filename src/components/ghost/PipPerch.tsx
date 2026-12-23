@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import GhostArtwork from "./GhostArtwork";
 import { attachBranch, findBranch } from "./branchPlacement";
 import PaperBranch from "./PaperBranch";
 import { between, nextBranch, nextChapterFlight, type BranchShape } from "./flightChoices";
+import { compactPip } from "./pipLayout";
 
 const approaches = ["sweep", "bank", "edge"] as const;
 let lastApproach: (typeof approaches)[number] | undefined;
@@ -33,11 +34,11 @@ export default function PipPerch({ arrive = true, reading = false }: { arrive?: 
   const bird = useRef<HTMLSpanElement>(null);
   const [branch, setBranch] = useState<BranchShape>("sprig");
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const nest = anchor.current!, el = bird.current!;
     el.style.setProperty("--pip-idle-cycle", between(11, 16) + "s");
-    if (reading) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const compact = matchMedia(compactPip);
     const button = el.closest("button");
     let animation: Animation | undefined;
     let watch = 0;
@@ -53,8 +54,7 @@ export default function PipPerch({ arrive = true, reading = false }: { arrive?: 
       delete nest.dataset.destination;
     }
     function available() {
-      // Keep the compact button still while reading or using touch controls.
-      if (button && matchMedia("(max-width: 1240px)").matches) return false;
+      if (button && compact.matches) return false;
       const r = nest.getBoundingClientRect();
       return !reduced.matches && !document.hidden && !document.querySelector("dialog[open]")
         && !document.activeElement?.matches("input, textarea, [contenteditable=true]")
@@ -169,7 +169,8 @@ export default function PipPerch({ arrive = true, reading = false }: { arrive?: 
     }
     function schedule(first = false) {
       clearTimeout(idle);
-      if (!button || reduced.matches || document.hidden) return;
+      // Reading pages get the same arrival, then stay quiet.
+      if (!button || reading || compact.matches || reduced.matches || document.hidden) return;
       idle = window.setTimeout(() => {
         if (available() && !button.matches(":hover, :focus-visible") && performance.now() - lastMove > 7000) {
           explore(first);
@@ -195,6 +196,7 @@ export default function PipPerch({ arrive = true, reading = false }: { arrive?: 
     window.addEventListener("resize", reset);
     document.addEventListener("visibilitychange", reset);
     reduced.addEventListener("change", reset);
+    compact.addEventListener("change", reset);
     return () => {
       clearFlight(); clearTimeout(idle);
       window.removeEventListener("scroll", scrolled);
@@ -202,6 +204,7 @@ export default function PipPerch({ arrive = true, reading = false }: { arrive?: 
       window.removeEventListener("resize", reset);
       document.removeEventListener("visibilitychange", reset);
       reduced.removeEventListener("change", reset);
+      compact.removeEventListener("change", reset);
     };
   }, [arrive, reading]);
 

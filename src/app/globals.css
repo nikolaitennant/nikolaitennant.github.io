@@ -1565,11 +1565,6 @@ html:has(#clocksmith:target, #clocksmith :target) { scroll-behavior: auto; }
   pointer-events: none;
 }
 .companion-position > aside { position: absolute; right: max(1rem, env(safe-area-inset-right)); bottom: max(.85rem, env(safe-area-inset-bottom)); pointer-events: auto; }
-/* Let the closed launcher follow the story when it won't fit in the outer margin. */
-@media (1240px < width <= 98rem) {
-  .about-page { padding-bottom: clamp(4.75rem, 6vw, 5.5rem); }
-  main:has(.about-page) + .companion-position:has(.pip-companion[data-open="false"]) { position: relative; }
-}
 .pip-companion, .ghost-visit { --pip-paper: #f8f2e5; --pip-edge: #cabfa9; --pip-accent: #66593d; max-width: calc(100vw - 2rem); }
 .dark :is(.pip-companion,.ghost-visit) { --pip-paper: #151a20; --pip-edge: #404c57; --pip-accent: #b6cdd9; }
 .pip-launcher, .pip-call { display: flex; align-items: center; }
@@ -1666,7 +1661,8 @@ html:has(#clocksmith:target, #clocksmith :target) { scroll-behavior: auto; }
 @media (min-width: 1000px) and (hover: hover) {
   .page-arrow:hover .page-arrow-hint { opacity: 1; }
 }
-@media (min-width: 1000px) and (max-width: 1240px) {
+/* Pip shares the arrow margin on laptops, including narrow desktop windows. */
+@media (min-width: 1000px) and (max-width: 1240px), (pointer: fine) and (768px <= width < 1000px) {
   .chapter-swipe-surface {
     --arrow-gutter: 2.75rem;
     margin-inline: var(--arrow-gutter);
@@ -1992,6 +1988,17 @@ html:not(.dark) .ghost-guide { --guide-ink: #4e4c36; --guide-bubble: #e7dfcc; --
 .mine-ask .ghost-guide-log { width: 100%; height: auto; overflow: visible; padding: 0; }
 .mine-ask .ghost-guide-controls { width: 100%; margin: .35rem 0 0; }
 @media (prefers-reduced-motion: no-preference) {
+  .pip-chat-panel {
+    transform-origin: calc(100% - 1.75rem) calc(100% - 1rem);
+    animation: pip-open 300ms cubic-bezier(.2,.85,.25,1);
+  }
+  .pip-chat-panel > .ghost-guide { animation: pip-content 200ms 60ms ease-out backwards; }
+  @keyframes pip-open {
+    from { opacity: 0; transform: translateY(.45rem) scale(.82); }
+    68% { opacity: 1; }
+    to { transform: none; }
+  }
+  @keyframes pip-content { from { opacity: 0; transform: translateY(.24rem); } }
   .pip-perch[data-motion="arrival"]:not([data-approach="edge"]) svg { animation: pip-turn-in var(--flight-duration, 1350ms) linear both; }
   .pip-perch[data-motion] .pip-wing { animation: pip-wingbeat 270ms ease-in-out 3; }
   .pip-perch[data-motion] .pip-far-wing { animation: pip-far-beat 270ms 25ms ease-in-out 3; }
@@ -2099,7 +2106,7 @@ html:not(.dark) .ghost-guide { --guide-ink: #4e4c36; --guide-bubble: #e7dfcc; --
 }
 /* Let the sticky launcher travel with the footer during a native bottom pull.
    Reserve the same space when the conversation opens to avoid a page jump. */
-@media (max-width: 1240px) {
+@media (max-width: 767px), (pointer: coarse) {
   .companion-position:has(.pip-launcher) { margin-top: calc(2.25rem + env(safe-area-inset-bottom) - 100dvh); }
   .companion-position > .pip-companion[data-open="false"] {
     right: max(.8rem, env(safe-area-inset-right));
@@ -2117,10 +2124,7 @@ html:not(.dark) .ghost-guide { --guide-ink: #4e4c36; --guide-bubble: #e7dfcc; --
   .pip-companion .pip-dismiss { min-width: 2.15rem; }
   body:has(.career-strip[data-pip-visible]) .pip-launcher { padding-right: .95rem; }
   .pip-companion[data-open="false"]:not([data-clear], :has(:focus-visible)) { opacity: 0; pointer-events: none; }
-}
-@media (max-width: 1240px) and (prefers-reduced-motion: no-preference) {
-  .pip-companion[data-open="false"][data-clear] { transition: opacity .16s ease-out .1s; }
-  @media (max-width: 767px), (pointer: coarse) {
+  @media (prefers-reduced-motion: no-preference) {
     .pip-companion[data-open="false"] { transition: opacity .14s ease-out; }
     .pip-companion[data-open="false"][data-clear] { transition: opacity .42s ease-in-out; }
     @starting-style {
@@ -2128,8 +2132,11 @@ html:not(.dark) .ghost-guide { --guide-ink: #4e4c36; --guide-bubble: #e7dfcc; --
     }
   }
 }
-/* Stack the label and bird within the side margin on small laptops. */
-@media (1240px < width <= 1520px) {
+/* Pages without chapter arrows also need room for the bird and label. */
+@media (pointer: fine) and (768px <= width <= 1240px) {
+  main:not(.chapter-swipe-surface) { margin-inline: 2.75rem; }
+}
+@media (pointer: fine) and (768px <= width <= 1520px) {
   .companion-position > .pip-companion[data-open="false"] { right: clamp(.35rem, (100vw - 74rem) / 4 - 2rem, 1.25rem); }
   .pip-launcher, .pip-call { flex-direction: column; gap: .18rem; }
   .pip-call { padding: 0; }

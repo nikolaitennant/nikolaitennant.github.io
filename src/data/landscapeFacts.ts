@@ -1,5 +1,6 @@
 import { livingLandscapes } from "./portfolio";
 import publication from "./landscapesRelease.json";
+import store from "./windowsStore.json";
 
 export const landscapePage = "/projects/living-landscapes/";
 export const landscapeRepository = "https://github.com/nikolaitennant/living-landscapes-releases";
@@ -22,15 +23,18 @@ function publishedRelease(release: Release | null) {
 }
 
 export const landscapeRelease = publishedRelease(publication.release);
+export const landscapeStore = store.livingLandscapes;
+export const landscapeWindowsDownload = landscapeStore || landscapeRelease?.windows?.url;
 export const landscapeAvailability = landscapeRelease
-  ? `Free download v${landscapeRelease.version} from GitHub Releases. Developer ID signed Mac app, notarised by Apple.${landscapeRelease.windows ? " Windows 10 and 11." : ""} Private source.`
+  ? `Free download for Mac v${landscapeRelease.version} from GitHub Releases. Developer ID signed, notarised by Apple.${landscapeStore ? " Microsoft Store installs and updates the free Windows app." : landscapeRelease.windows ? " Windows 10 and 11." : ""} Private source.`
   : "The interactive preview is available now. The first public Mac download is still in preparation.";
-export const landscapeEditions = "Everyone gets the same app and updater. Anyone can import their own logo. Verified company accounts load private artwork and collections.";
-export const landscapeUpdates = "Both apps check the same feed at launch, after your computer wakes and every 30 minutes. You choose when to install.";
+export const landscapeEditions = "Each channel gives teams and individuals the same app and updater. Anyone can import their own logo. Verified company accounts load private artwork and collections.";
+export const landscapeUpdates = "Website copies check for updates at launch, after your computer wakes and every 30 minutes. You choose when to install.";
 export const landscapePreview = [
+  ...(landscapeStore ? ["The Windows Store edition offers full-screen playback without installing a screen saver. Quit any website copy and disable its startup option before switching."] : []),
   "The Living Landscapes comparison on the homepage and project detail page opens on Damien Dufour’s photograph of mist in the French Pyrenees. The original is on the left and the wallpaper starts at 21:00 on the right. Drag the divider to compare them. The time slider changes the light independently. Play day runs for eight seconds.",
   "On Projects, recorded previews play a Metal export. Holding an hour uses simpler browser lighting so the film keeps moving. A sky mask keeps the moon and stars above the trees in the Pyrenees. In Sunset flight, 24 masks follow the hills above the tea gardens. Kelp forest shows light fading with depth. Twelve angles record which directions are blocked. Both Mac and Windows use the solar position to shade the hills.",
-  "Settings → Landscapes → Movement filters the current collection by water, mist, clouds or plants. It leaves the schedule alone. On Windows, use the mountains icon in the system tray to open Settings → General → Updates. Choose Check for Updates, then Update now to install the current Windows release.",
+  "Settings → Landscapes → Movement filters the current collection by water, mist, clouds or plants. It leaves the schedule alone. For the Windows website edition, use the mountains icon in the system tray to open Settings → General → Updates. Choose Check for Updates, then Update now.",
   "Menu bar → Preview opens Settings on Landscapes, or Motion for your own media. General holds Google sign-in. Check for Updates… is on the menu bar panel and under General.",
   "Selecting a scene defaults to Use for today. Save changes applies it now and the schedule resumes tomorrow. Keep this view pins the scene. Keep schedule saves other edits only. Display pins override the schedule.",
   "Import photos and films, trim silent loops. The Tahiti wave has a 56-second Full wave option. Settings → Landscapes → Recorded videos shows offline clips. For Patagonian Peaks use Download video or Get 72s video. 23 aerial glides turn slowly. 38 forward shots hold after a minute.",

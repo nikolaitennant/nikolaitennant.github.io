@@ -6,6 +6,7 @@ const { resolve } = require("node:path");
 const send = require("next/dist/compiled/send");
 const pw = require("playwright");
 const quotaRelease = require("../src/data/quotaRelease.json");
+const store = require("../src/data/windowsStore.json");
 const { release } = require("../src/data/landscapesRelease.json");
 
 const server = createServer((req, res) => {
@@ -31,11 +32,14 @@ async function check(name, origin) {
       const size = () => page.evaluate(() => Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth));
       assert.equal(await size(), 0, name + " overflow at " + width);
       if (release) {
-        for (const file of [release.file, release.windows?.file].filter(Boolean)) {
+        for (const file of [release.file, !store.livingLandscapes && release.windows?.file].filter(Boolean)) {
           assert.equal(await root.locator('a[href$="/v' + release.version + '/' + file + '"]').count(), 1);
         }
         assert.match(await root.locator("#installation").textContent(), new RegExp(release.sha256));
-        if (release.windows) assert.match(await root.locator("#installation").textContent(), new RegExp(release.windows.sha256));
+        if (store.livingLandscapes) {
+          assert.equal(await root.locator('a[href="' + store.livingLandscapes + '"]').count(), 1);
+          assert.match(await root.locator("#installation").textContent(), /Microsoft Store handles updates/);
+        } else if (release.windows) assert.match(await root.locator("#installation").textContent(), new RegExp(release.windows.sha256));
       }
       assert.doesNotMatch(await root.innerText(), /Claude|Codex|usage widget/i);
       assert.equal(await root.locator('#motion a[href$=".mp4"]').count(), 7);
@@ -196,22 +200,28 @@ async function check(name, origin) {
       const quotaLinks = async q => {
         assert.doesNotMatch(await q.innerText(), /Living Landscapes|in development|coming soon/i);
         for (const [os,asset] of [["Mac",quotaRelease.mac],["Windows",quotaRelease.windows]]) {
-          const link = q.getByRole("link",{name:"Download Quota for " + os,exact:true});
-          assert.equal(await link.getAttribute("download"),asset.file);
-          assert.equal(await link.getAttribute("href"),"/downloads/quota/" + quotaRelease.version + "/" + asset.file);
+          const fromStore = os === "Windows" && store.quota;
+          const link = q.getByRole("link",{name:"Download Quota for " + os + (fromStore ? " from Microsoft Store" : ""),exact:true});
+          assert.equal(await link.getAttribute("download"),fromStore ? null : asset.file);
+          assert.equal(await link.getAttribute("href"),fromStore || "/downloads/quota/" + quotaRelease.version + "/" + asset.file);
         }
       };
       await quotaLinks(quota);
       assert.match(await quota.innerText(), /Quota.*Claude Code and Codex/s);
-      assert.match(await quota.innerText(), /unsigned/);
-      assert.match(await quota.innerText(), /QuotaSetup\.exe.*Installed apps/s);
+      if (store.quota) {
+        assert.match(await quota.innerText(), /Microsoft Store.*Startup/s);
+        assert.doesNotMatch(await quota.innerText(), /unsigned|QuotaSetup\.exe/);
+      } else {
+        assert.match(await quota.innerText(), /unsigned/);
+        assert.match(await quota.innerText(), /QuotaSetup\.exe.*Installed apps/s);
+      }
       assert.doesNotMatch(await quota.innerText(), /Free preview|Extract all four files|Quota-Windows\.zip/);
       const updates = quota.locator("details").filter({ hasText: "How do I update Quota?" });
       await updates.locator("summary").click();
       assert.match(await updates.innerText(), /checks for updates daily and asks before installing/);
       const verify = quota.locator("details").filter({ hasText: "Verify the downloads" });
       await verify.locator("summary").click();
-      for (const asset of [quotaRelease.mac, quotaRelease.windows]) {
+      for (const asset of store.quota ? [quotaRelease.mac] : [quotaRelease.mac, quotaRelease.windows]) {
         assert((await verify.innerText()).includes(asset.sha256));
       }
       assert.equal(await size(), 0);
@@ -265,6 +275,7 @@ async function check(name, origin) {
         assert(a.width > 0 && a.right < b.left && Math.abs(a.y-b.y) < 1 && Math.abs(a.height-b.height) < 1, selector + " should line up");
       };
       if (release?.windows) {
+        if (store.livingLandscapes) assert.equal(await project.locator('a[href="' + store.livingLandscapes + '"]').count(), 1);
         await checkRow(".landscape-downloads .hero-primary");
         assert(await project.locator(".landscape-downloads a > span").evaluateAll(labels => labels.length === 2 && labels.every(label => {
           const style = getComputedStyle(label);

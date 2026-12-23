@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { pageMetadata, quotaImage } from "@/lib/pageMetadata";
-import { quotaSummary, quotaRelease as release } from "@/data/quota";
+import { quotaSummary, quotaRelease as release, quotaStore } from "@/data/quota";
 import QuotaDownloads from "@/components/QuotaDownloads";
 import Widget from "./Widget";
 import styles from "./quota.module.css";
@@ -26,7 +26,9 @@ export default function Quota() {
 
     <section id="install" className={styles.install}>
       <h2>Get started</h2>
-      <p><strong>Upgrading from the 0.1 preview?</strong> Quit Quota from the widget menu on Mac or the system tray on Windows. Install the new version once using the download above. Your settings stay in place.</p>
+      {quotaStore
+        ? <p><strong>Switching to the Microsoft Store edition?</strong> Turn off startup in your old Windows copy and quit it from the system tray first. The Store edition keeps its own settings and can copy your display preferences.</p>
+        : <p><strong>Upgrading from the 0.1 preview?</strong> Quit Quota from the widget menu on Mac or the system tray on Windows. Install the new version once using the download above. Your settings stay in place.</p>}
       <div>
         <section>
           <h3>Mac</h3>
@@ -36,18 +38,24 @@ export default function Quota() {
         </section>
         <section>
           <h3>Windows</h3>
-          <small>Windows 10 or 11 · 64-bit · WebView2</small>
-          <p>Run <strong>{release.windows.file}</strong> to install Quota for your Windows account. Open it from Start or the system tray. To remove it, go to Settings → Apps → Installed apps.</p>
-          <p>The Windows installer is unsigned, so Windows may show an unknown publisher warning. You can verify the download using the SHA-256 value below.</p>
+          <small>{quotaStore ? "Windows 10 version 2004 or later, or Windows 11" : "Windows 10 or 11"} · x64 · WebView2</small>
+          {quotaStore ? <>
+            <p>Choose Windows above to get Quota from the Microsoft Store. Open it from Start, then use the system tray to change your settings.</p>
+            <p>To start Quota when you sign in, turn it on in Settings → Apps → Startup. To remove it, go to Settings → Apps → Installed apps.</p>
+          </> : <>
+            <p>Run <strong>{release.windows.file}</strong> to install Quota for your Windows account. Open it from Start or the system tray. To remove it, go to Settings → Apps → Installed apps.</p>
+            <p>The Windows installer is unsigned, so Windows may show an unknown publisher warning. You can verify the download using the SHA-256 value below.</p>
+          </>}
         </section>
       </div>
       <p>Sign in to Claude Code or Codex on your computer, then turn on the desktop widget in Quota. Choose which accounts to show and give each one a name and colour.</p>
-      <p>Closing the window keeps the card running. Choose <strong>Start at login</strong> on Mac or <strong>Start with Windows</strong> in the tray menu to start the card quietly when you sign in.</p>
+      <p>Closing the window keeps the card running. Choose <strong>Start at login</strong> on Mac{!quotaStore && <> or <strong>Start with Windows</strong> in the tray menu</>} to start the card quietly when you sign in.</p>
     </section>
     <div className={styles.guide}>
       <details>
         <summary>How do I update Quota?</summary>
-        <p>From version 0.2, Quota checks for updates daily and asks before installing. You can turn automatic checks off or choose <strong>Check for Updates</strong> in the app. Quota verifies the signed update feed and the download before installation.</p>
+        {quotaStore && <p>Microsoft Store updates the Windows Store edition. Open the Store library to check manually.</p>}
+        <p>From version 0.2, Quota downloaded from this website checks for updates daily and asks before installing. You can turn automatic checks off or choose <strong>Check for Updates</strong> in the app. Quota verifies the signed update feed and the download before installation.</p>
       </details>
       <details>
         <summary>What can I customise?</summary>
@@ -62,8 +70,8 @@ export default function Quota() {
       </details>
       <details>
         <summary>Verify the downloads</summary>
-        <p>From the folder containing your download, run <code>shasum -a 256 {release.mac.file}</code> in Terminal on Mac or <code>Get-FileHash {release.windows.file}</code> in PowerShell on Windows. Compare the SHA-256 result with the value for your file below.</p>
-        {[release.mac, release.windows].map(file =>
+        <p>From the folder containing your download, run <code>shasum -a 256 {release.mac.file}</code> in Terminal on Mac{!quotaStore && <> or <code>Get-FileHash {release.windows.file}</code> in PowerShell on Windows</>}. Compare the SHA-256 result with the value for your file below.</p>
+        {(quotaStore ? [release.mac] : [release.mac, release.windows]).map(file =>
           <p key={file.file}><strong>{file.file}</strong> · {file.bytes.toLocaleString("en-GB")} bytes<br/><code>{file.sha256}</code></p>)}
       </details>
     </div>

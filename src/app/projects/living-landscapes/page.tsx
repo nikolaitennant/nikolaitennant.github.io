@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, Download } from "lucide-react";
 import LandscapeShowcase from "./LandscapeShowcase";
 import { livingLandscapes as app } from "@/data/portfolio";
-import { landscapeAvailability, landscapePage, landscapeRepository, landscapeRelease as release, landscapeUpdates } from "@/data/landscapeFacts";
+import { landscapeAvailability, landscapePage, landscapeRepository, landscapeRelease as release, landscapeStore, landscapeUpdates, landscapeWindowsDownload } from "@/data/landscapeFacts";
 import { livingLandscapesImage, pageMetadata } from "@/lib/pageMetadata";
 import Process from "./Process";
 import Effects from "./Effects";
@@ -27,7 +27,7 @@ export default function LivingLandscapesPage() {
         {release ? <div className={styles.downloads}>
           <div>
             <a href={release.url} aria-label="Download for Mac"><Download size={16} />Mac</a>
-            {release.windows && <a href={release.windows.url} aria-label="Download for Windows"><Download size={16} />Windows</a>}
+            {landscapeWindowsDownload && <a href={landscapeWindowsDownload} aria-label={landscapeStore ? "Download for Windows from Microsoft Store" : "Download for Windows"}><Download size={16} />Windows</a>}
           </div>
           <a href="#installation">Free · Version {release.version} · Install guide</a>
         </div> : <p>{landscapeAvailability}</p>}
@@ -55,9 +55,12 @@ export default function LivingLandscapesPage() {
         <details id="installation"><summary>Install, update and verify downloads</summary>
           {release ? <>
             <p><strong>Mac · {release.size}</strong> · macOS 13 or later, Intel or Apple silicon. {release.file.endsWith(".zip") ? "Unzip the file" : "Open the disk image"} and drag the app to Applications. The app is Developer ID signed and notarised by Apple.</p>
-            {release.windows && <p><strong>Windows · {release.windows.size}</strong> · 64-bit Windows 10 or 11. The installer has no publisher signature. Before opening it, run <code>Get-FileHash {release.windows.file}</code> in PowerShell and compare the SHA-256 value below.</p>}
-            <p>Already installed? Open the mountains icon in the menu bar or system tray. Choose <strong>Settings → General → Updates → Check for Updates</strong>. {landscapeUpdates}</p>
-            {[release, release.windows].map(item => item && <p key={item.file}><strong>{item.file}</strong> · SHA-256<br /><code>{item.sha256}</code></p>)}
+            {landscapeStore ? <>
+              <p><strong>Windows · Microsoft Store</strong> · Windows 10 version 2004 or later, or Windows 11, x64 with WebView2. Choose Windows above to install. Microsoft Store handles updates.</p>
+              <p>Switching from the website edition? Turn off its startup option and quit it first. The Store edition keeps its own settings and offers full-screen playback without installing a Windows screen saver.</p>
+            </> : release.windows && <p><strong>Windows · {release.windows.size}</strong> · 64-bit Windows 10 or 11. The installer has no publisher signature. Before opening it, run <code>Get-FileHash {release.windows.file}</code> in PowerShell and compare the SHA-256 value below.</p>}
+            <p>For a copy installed from this website, open the mountains icon in the menu bar or system tray. Choose <strong>Settings → General → Updates → Check for Updates</strong>. {landscapeUpdates}</p>
+            {(landscapeStore ? [release] : [release, release.windows]).map(item => item && <p key={item.file}><strong>{item.file}</strong> · SHA-256<br /><code>{item.sha256}</code></p>)}
           </> : <p>{landscapeAvailability}</p>}
         </details>
         <details><summary>Photography and film credits</summary>

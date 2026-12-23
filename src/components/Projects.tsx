@@ -9,7 +9,7 @@ import QuotaDownloads from "./QuotaDownloads";
 import QuotaWidget from "@/app/projects/quota/Widget";
 import { quotaRelease } from "@/data/quota";
 import LandscapePreview from "./LandscapePreview";
-import { landscapePage, landscapeRelease } from "@/data/landscapeFacts";
+import { landscapePage, landscapeRelease, landscapeStore, landscapeWindowsDownload } from "@/data/landscapeFacts";
 
 const projectIndex = [
   ["rag-scholar", ragScholar.title], ["living-landscapes", livingLandscapes.title],
@@ -63,8 +63,9 @@ export default function Projects() {
                 <a className="hero-primary" href={landscapeRelease.url} aria-label="Download for Mac">
                   <Download size={16} aria-hidden="true" /><span>Download <span className="download-for">for </span>Mac</span>
                 </a>
-                {landscapeRelease.windows && (
-                  <a className="hero-primary" href={landscapeRelease.windows.url} aria-label="Download for Windows">
+                {landscapeWindowsDownload && (
+                  <a className="hero-primary" href={landscapeWindowsDownload}
+                    aria-label={landscapeStore ? "Download for Windows from Microsoft Store" : "Download for Windows"}>
                     <Download size={16} aria-hidden="true" /><span>Download <span className="download-for">for </span>Windows</span>
                   </a>
                 )}

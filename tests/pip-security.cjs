@@ -4,6 +4,7 @@ const { execFileSync } = require("node:child_process");
 const { mkdtempSync, rmSync } = require("node:fs");
 const { tmpdir } = require("node:os");
 const { join } = require("node:path");
+const store = require("../src/data/windowsStore.json");
 
 const compiled = mkdtempSync(join(tmpdir(), "pip-test-"));
 after(() => rmSync(compiled, { recursive: true, force: true }));
@@ -394,7 +395,11 @@ test("Quota has independent project context, appearance options and direct downl
       return steps.length === 1 ? { text: "", calls: [{ name, arguments: JSON.stringify(args) }] } : { text: "Model output", calls: [] };
     });
     assert.equal(reply.references[0].href, "/projects/quota/");
-    assert.match(steps[1].input, /Quota.*for free.*Mac or Windows.*QuotaSetup\.exe.*signed update feed daily.*Liquid Glass/s);
+    assert.match(steps[1].input, /Quota.*for free.*Mac or Windows.*signed update feed daily.*Liquid Glass/s);
+    if (store.quota) {
+      assert.match(steps[1].input, /Microsoft Store.*Startup/s);
+      assert.doesNotMatch(steps[1].input, /QuotaSetup\.exe|Windows installer is unsigned/);
+    } else assert.match(steps[1].input, /QuotaSetup\.exe.*Windows installer is unsigned/);
     assert.doesNotMatch(steps[1].input, /Quota-Windows\.zip|Windows ZIP is portable/);
     assert.doesNotMatch(steps[1].input, /Living Landscapes|7\.8|in development|no standalone public download/i);
     assert.match(steps[1].input, /15 seconds.*five minutes.*New accounts start separate.*reviewed excerpt.*sharing history and memory/s);

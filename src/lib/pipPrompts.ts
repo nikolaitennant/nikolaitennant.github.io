@@ -1,4 +1,4 @@
-import { portfolioNotes } from "../data/ghostNotes";
+import { portfolioNotes } from "../data/pipNotes";
 import { pipMedia, type PipMedia } from "../data/pipMedia";
 
 const catalogue = portfolioNotes.map(note => note.id + " — " + note.reference.label).join("\n");

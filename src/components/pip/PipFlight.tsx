@@ -3,14 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useSpring, useTransform, useVelocity } from "framer-motion";
 
-import GhostArtwork from "./GhostArtwork";
+import PipArtwork from "./PipArtwork";
 import { attachBranch, homeBranch } from "./branchPlacement";
 import PaperBranch from "./PaperBranch";
 import { between, nextBranch, nextHomeFlight, type BranchShape } from "./flightChoices";
 
 const glide = { stiffness: 135, damping: 19, mass: 0.85, restDelta: 0.15 };
 
-export default function GhostFlight({ compact, flip = false, chirps = false, onGreet }: { compact: boolean; flip?: boolean; chirps?: boolean; onGreet: () => void }) {
+export default function PipFlight({ compact, flip = false, chirps = false, onGreet }: { compact: boolean; flip?: boolean; chirps?: boolean; onGreet: () => void }) {
   const field = useRef<HTMLDivElement>(null);
   const figure = useRef<HTMLButtonElement>(null);
   const audio = useRef<AudioContext | null>(null);
@@ -31,7 +31,7 @@ export default function GhostFlight({ compact, flip = false, chirps = false, onG
   async function greet() {
     onGreet();
     if (flip && field.current && figure.current && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const cloth = figure.current.querySelector(".ghost-flight-float");
+      const cloth = figure.current.querySelector(".pip-flight-float");
       const busy = cloth?.getAnimations().some(animation => animation.id === "pip-flip" && animation.playState === "running");
       if (cloth && !busy) {
         const turn = x.get() > 0 ? -1 : 1;
@@ -76,9 +76,9 @@ export default function GhostFlight({ compact, flip = false, chirps = false, onG
     const surface = field.current;
     const body = figure.current;
     body.style.setProperty("--pip-idle-cycle", between(11, 16) + "s");
-    const world = surface.closest<HTMLElement>("[data-ghost-world]") ?? surface;
+    const world = surface.closest<HTMLElement>("[data-pip-world]") ?? surface;
     const interaction = world.id === "hero" ? surface : world;
-    const eyes = body.querySelector(".guide-ghost-eyes");
+    const eyes = body.querySelector(".pip-eyes");
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const clamp = (v: number, limit: number) => Math.max(-limit, Math.min(limit, v));
     let blinkTimer: number | undefined;
@@ -215,7 +215,7 @@ export default function GhostFlight({ compact, flip = false, chirps = false, onG
       fly();
       if (flip) return;
       const turn = x.get() > 0 ? -1 : 1;
-      const cloth = body.querySelector(".ghost-flight-float");
+      const cloth = body.querySelector(".pip-flight-float");
       cloth?.getAnimations().filter(animation => animation.id === "pip-hop").forEach(animation => animation.cancel());
       const hop = cloth?.animate([
         { translate: "0 0", rotate: "0deg" },
@@ -269,13 +269,13 @@ export default function GhostFlight({ compact, flip = false, chirps = false, onG
   }, [compact, flip, x, y]);
 
   return (
-    <div ref={field} className="ghost-flight">
-      {!compact && <PaperBranch className="ghost-landing-twig" shape={branch} />}
-      <motion.span aria-hidden="true" className="ghost-flight-shadow" style={{ x, scale: shadowScale }} />
-      <motion.button ref={figure} type="button" aria-label="Call Pip over" className="ghost-flight-body" style={{ x, y, rotate: lean }} onClick={greet}>
-        <span className="ghost-flight-float">
-          <svg className="guide-ghost" viewBox="0 0 160 132" aria-hidden="true">
-            <GhostArtwork drag={drag} />
+    <div ref={field} className="pip-flight">
+      {!compact && <PaperBranch className="pip-landing-twig" shape={branch} />}
+      <motion.span aria-hidden="true" className="pip-flight-shadow" style={{ x, scale: shadowScale }} />
+      <motion.button ref={figure} type="button" aria-label="Call Pip over" className="pip-flight-body" style={{ x, y, rotate: lean }} onClick={greet}>
+        <span className="pip-flight-float">
+          <svg className="pip-artwork" viewBox="0 0 160 132" aria-hidden="true">
+            <PipArtwork drag={drag} />
           </svg>
         </span>
       </motion.button>

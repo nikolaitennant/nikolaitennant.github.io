@@ -2,10 +2,13 @@
 
 import { useCallback } from "react";
 import { usePathname } from "next/navigation";
-import type { ChatMessage } from "@/data/ghostNotes";
+import type { ChatMessage } from "@/data/pipNotes";
 import type { ModelStep, PipReply, Turn } from "@/lib/pipAgent";
 
-const proxy = process.env.NEXT_PUBLIC_GHOST_PROXY_URL ?? "https://pip.nikolaitennant.workers.dev";
+// Keep existing preview environments working when only the old key is set.
+const proxy = process.env.NEXT_PUBLIC_PIP_PROXY_URL
+  ?? process.env.NEXT_PUBLIC_GHOST_PROXY_URL
+  ?? "https://pip.nikolaitennant.workers.dev";
 const endpoint = proxy.replace(/\/+$/, "") + "/api/chat";
 const local = /^http:\/\/(?:127\.0\.0\.1|localhost):/.test(proxy);
 
@@ -15,7 +18,7 @@ async function post(body: unknown, signal: AbortSignal) {
   return response.json();
 }
 
-export function useGhostAI() {
+export function usePipAI() {
   const pathname = usePathname();
   const requestReply = useCallback(async (question: string, history: ChatMessage[], scope: string | undefined, signal: AbortSignal): Promise<PipReply> => {
     const turn: Turn = { question, page: pathname, scope, history: history.slice(-6).map(({ role, text }) => ({ role, text: text.slice(0, 500) })) };

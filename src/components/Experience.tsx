@@ -6,7 +6,7 @@ import Image from "next/image";
 import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, LineChart, Microscope, Smartphone, Waypoints } from "lucide-react";
 import { education, experience } from "@/data/portfolio";
 import Education from "./Education";
-import GhostArtwork from "./ghost/GhostArtwork";
+import PipArtwork from "./pip/PipArtwork";
 import RetailFigure from "./RetailFigure";
 import SystemFigure from "./SystemFigure";
 
@@ -242,7 +242,7 @@ export default function Experience() {
         <defs><path id="career-road-path" className="map-track"/></defs>
         <use href="#career-road-path" className="map-edge"/><use href="#career-road-path" className="map-paving"/><use href="#career-road-path" className="map-centre"/>
       </svg>
-      <span ref={bird} className="strip-bird journey-piece" aria-hidden="true"><svg viewBox="0 0 160 132"><GhostArtwork /></svg></span>
+      <span ref={bird} className="strip-bird journey-piece" aria-hidden="true"><svg viewBox="0 0 160 132"><PipArtwork /></svg></span>
       <ol className="map-stations" aria-label="Career stops" aria-describedby="road-instruction">
         {stops.map((stop, index) => {
           const active = openStops.includes(index), Icon = stop.icon;

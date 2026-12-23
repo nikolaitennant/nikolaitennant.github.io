@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Headphones, X } from "lucide-react";
-import GhostArtwork from "@/components/ghost/GhostArtwork";
+import PipArtwork from "@/components/pip/PipArtwork";
 import type { Guide } from "./guides";
 import styles from "./ArticleTools.module.css";
 
@@ -55,7 +55,7 @@ export default function ArticleTools({ slug, guide }: { slug: string; guide: Gui
           <Headphones size={17} aria-hidden="true" />{open ? "Close audio" : "Listen to this article"}
         </button>
         <button type="button" ref={pip} aria-expanded={step >= 0} aria-controls={id + "guide"} onClick={() => setStep(step < 0 ? 0 : -1)}>
-          <span className={styles.pip}><svg className="visit-character" viewBox="0 0 160 132" aria-hidden="true"><GhostArtwork /></svg></span>
+          <span className={styles.pip}><svg className="visit-character" viewBox="0 0 160 132" aria-hidden="true"><PipArtwork /></svg></span>
           Summarise with Pip
         </button>
       </div>

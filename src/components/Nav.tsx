@@ -5,12 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowLeft, ArrowRight, Moon, Sun } from "lucide-react";
 import { chapters } from "@/data/navigation";
-import { useGhostConversation } from "./ghost/GhostConversation";
+import { usePipConversation } from "./pip/PipConversation";
 
 export default function Nav({ index, onChapter }: { index: number; onChapter: (href: string, direction?: number) => void }) {
   const pathname = usePathname();
   const reportChapter = pathname.startsWith("/reports/") ? (pathname === "/reports/senid/" ? "/research/" : "/projects/") : undefined;
-  const { reset } = useGhostConversation();
+  const { reset } = usePipConversation();
   const [dark, setDark] = useState(true);
   const directions = index < 0 ? [] : [
     { page: chapters[index - 1], direction: -1, name: "Previous", icon: ArrowLeft },

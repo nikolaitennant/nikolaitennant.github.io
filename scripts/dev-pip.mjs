@@ -57,7 +57,7 @@ bridge.listen(0, "127.0.0.1", () => {
   const require = createRequire(import.meta.url);
   const server = spawn(process.execPath, [require.resolve("next/dist/bin/next"), "dev", "--hostname", "localhost", "--port", String(previewPort)], {
     stdio: "inherit",
-    env: { ...process.env, NEXT_PUBLIC_GHOST_PROXY_URL: `http://127.0.0.1:${bridge.address().port}` },
+    env: { ...process.env, NEXT_PUBLIC_PIP_PROXY_URL: `http://127.0.0.1:${bridge.address().port}` },
   });
   for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => server.kill(signal));
   server.on("exit", code => { bridge.close(); process.exit(code ?? 0); });

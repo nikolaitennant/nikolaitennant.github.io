@@ -4,14 +4,14 @@ import Link from "next/link";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowRight, X } from "lucide-react";
-import GhostArtwork from "./GhostArtwork";
+import PipArtwork from "./PipArtwork";
 import PipPerch from "./PipPerch";
-import { useGhostConversation } from "./GhostConversation";
-import GhostGuide from "./GhostGuide";
+import { usePipConversation } from "./PipConversation";
+import PipGuide from "./PipGuide";
 import { compactPip } from "./pipLayout";
 
-export default function GhostVisit() {
-  const { visit, nextStop, endVisit, messages } = useGhostConversation();
+export default function PipVisit() {
+  const { visit, nextStop, endVisit, messages } = usePipConversation();
   const pathname = usePathname();
   const [chatOpen, setChatOpen] = useState(false);
   const panelId = useId();
@@ -53,7 +53,7 @@ export default function GhostVisit() {
     const hero = document.getElementById("hero");
     if (!hero) return;
     const compact = matchMedia(compactPip);
-    const stage = hero.querySelector(".ghost-guide-stage") ?? hero;
+    const stage = hero.querySelector(".pip-guide-stage") ?? hero;
     let observer: IntersectionObserver;
     const watchPip = () => {
       observer?.disconnect();
@@ -115,12 +115,12 @@ export default function GhostVisit() {
         }}>
         {chatOpen ? <div className="pip-chat-panel" id={panelId}>
           <header className="pip-chat-header">
-            <svg className="visit-character" viewBox="0 0 160 132" aria-hidden="true"><GhostArtwork /></svg>
+            <svg className="visit-character" viewBox="0 0 160 132" aria-hidden="true"><PipArtwork /></svg>
             <h2>Pip</h2>
             <Link href="/guide/" aria-label="About Pip">About</Link>
             <button type="button" aria-label="Close conversation" onClick={closeChat}><X size={18} /></button>
           </header>
-          <GhostGuide dock />
+          <PipGuide dock />
         </div> : <div className="pip-launcher">
           <button type="button" aria-label="Dismiss Pip" className="pip-dismiss" onClick={() => setDismissed(true)}><X size={13} /></button>
           <button type="button" ref={launcher} className="pip-call" aria-expanded={false} onClick={event => {
@@ -135,7 +135,7 @@ export default function GhostVisit() {
     );
   }
   return (
-    <aside className="ghost-visit" aria-label="Pip guided visit" data-no-swipe>
+    <aside className="pip-visit" aria-label="Pip guided visit" data-no-swipe>
       <PipPerch key={stop.href} />
       <div className="pip-tour-copy">
         <p>Pip {visit.stops.length > 1 && <span> · {visit.index + 1} of {visit.stops.length}</span>}</p>

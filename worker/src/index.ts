@@ -1,4 +1,4 @@
-import { notesForQuestion, portfolioNotes, type ChatMessage } from "../../src/data/ghostNotes";
+import { notesForQuestion, portfolioNotes, type ChatMessage } from "../../src/data/pipNotes";
 import { selectInstructions, answerInstructions, answerInput, lookupTool, usableAnswer } from "../../src/lib/pipPrompts";
 import { asksAboutView, pipView, registerGlobeCells, viewLine, withViewSource, type GlobeCell } from "../../src/data/pipViews";
 import { mediaById } from "../../src/data/pipMedia";

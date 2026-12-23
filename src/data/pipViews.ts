@@ -1,6 +1,6 @@
 import { quotaDetails, quotaSummary } from "./quota";
 import { landscapeFacts, landscapePage, landscapePreview } from "./landscapeFacts";
-import { portfolioNotes, type PortfolioLink } from "./ghostNotes";
+import { portfolioNotes, type PortfolioLink } from "./pipNotes";
 import { mineSites } from "./mineSites";
 import { octopusStory, pipMedia } from "./pipMedia";
 import { brownFellowship, dataFluency, education, experience, publication, senidResearch } from "./portfolio";

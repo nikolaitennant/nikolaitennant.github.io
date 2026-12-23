@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import GhostGuide from "./GhostGuide";
+import PipGuide from "./PipGuide";
 
 export default function GuidePageContent() {
   return (
-    <section data-ghost-world data-pip-view="pip" className="mx-auto grid max-w-6xl items-center gap-9 px-6 py-12 md:grid-cols-2 md:gap-16 md:px-8 md:py-16">
+    <section data-pip-world data-pip-view="pip" className="mx-auto grid max-w-6xl items-center gap-9 px-6 py-12 md:grid-cols-2 md:gap-16 md:px-8 md:py-16">
       <div className="max-w-md space-y-5">
         <Link href="/#pip" className="inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft size={15} aria-hidden="true" /> Back to the homepage
@@ -19,7 +19,7 @@ export default function GuidePageContent() {
           <p>Your chat follows you between chapters. Home starts a fresh thread. At the end of a tour, “Back to chat” reopens the conversation you started.</p>
         </details>
       </div>
-      <GhostGuide />
+      <PipGuide />
     </section>
   );
 }

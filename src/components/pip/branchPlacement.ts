@@ -16,7 +16,7 @@ export function attachBranch(host: HTMLElement, rootX: number, birdTop: number, 
 // The hero and corner birds have separate timers. Reserve the branch during
 // the approach and departure as well as the time spent sitting on it.
 function branchInUse() {
-  return document.querySelector('.ghost-flight[data-flight="branch"], .pip-flight-space[data-destination="branch"]');
+  return document.querySelector('.pip-flight[data-flight="branch"], .pip-flight-space[data-destination="branch"]');
 }
 
 export function photoEdgeVisible(photo: HTMLImageElement, root: number, y: number, growsRight: boolean) {

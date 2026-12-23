@@ -84,12 +84,16 @@ async function check(browser, origin, width, hasTouch = false, reducedMotion = "
   assert(await call.evaluate(el => document.activeElement === el));
   await page.locator(".pip-dismiss").click();
   await call.waitFor({ state: "detached" });
-  await page.goto(origin + "/guide/");
+  // Old bookmarks should reach the same guide without a second, corner bird.
+  const guidePath = reducedMotion === "reduce" ? "/projects/ghost/#ghost-guide" : "/guide/";
+  await page.goto(origin + guidePath);
+  if (guidePath.includes("#")) await page.locator("#pip #ghost-guide:target").waitFor({ state: "attached" });
   const guide = page.getByRole("button", { name: "Call Pip over" });
-  await page.waitForFunction(() => document.querySelector(".ghost-flight-body")?.style.getPropertyValue("--pip-idle-cycle"));
+  await page.waitForFunction(() => document.querySelector(".pip-flight-body")?.style.getPropertyValue("--pip-idle-cycle"));
+  assert.equal(await bird.count(), 0, "The guide must show only one Pip");
   if (hasTouch) await guide.tap();
   else await guide.click();
-  const greeting = await guide.locator(".ghost-flight-float").evaluate(el =>
+  const greeting = await guide.locator(".pip-flight-float").evaluate(el =>
     el.getAnimations().map(animation => animation.id).filter(id => id === "pip-hop" || id === "pip-flip"));
   assert.deepEqual(greeting, reducedMotion === "reduce" ? [] : ["pip-flip"], "Check the About Pip greeting");
   assert.deepEqual(failures, []);

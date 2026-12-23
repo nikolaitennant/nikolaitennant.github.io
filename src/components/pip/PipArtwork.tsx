@@ -3,7 +3,7 @@
 import { useId } from "react";
 import { motion, type MotionValue } from "framer-motion";
 
-export default function GhostArtwork({ drag }: { drag?: MotionValue<number> }) {
+export default function PipArtwork({ drag }: { drag?: MotionValue<number> }) {
   const id = useId().replace(/:/g, "");
   return (
     <>
@@ -40,9 +40,9 @@ export default function GhostArtwork({ drag }: { drag?: MotionValue<number> }) {
           <path d="m45 74 11-8 6-16-15 13Z" fill="var(--wisp-fold)" />
           <path d="m9 65 19-10 4 8Z" fill="#bc9863" stroke="#806e55" />
           <path d="m9 65 23-2-3 5Z" fill="#887052" stroke="#806e55" />
-          <g className="guide-ghost-eyes" stroke="none">
+          <g className="pip-eyes" stroke="none">
             <ellipse cx="37" cy="54" rx="3.55" ry="4" fill="var(--wisp-eye)" />
-            <g className="guide-ghost-gaze">
+            <g className="pip-gaze">
               <circle cx="36.2" cy="52.9" r="1" fill="#fff" />
             </g>
           </g>

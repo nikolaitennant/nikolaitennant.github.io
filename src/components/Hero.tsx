@@ -6,7 +6,7 @@ import React, { useEffect, useRef, useCallback } from "react";
 import { ArrowDown, ArrowRight, Github, Linkedin, Mail } from "lucide-react";
 import { createNoise3D } from "simplex-noise";
 import { personalInfo } from "@/data/portfolio";
-import GhostGuide from "@/components/ghost/GhostGuide";
+import PipGuide from "@/components/pip/PipGuide";
 
 // ── Layer 1: Wavy Canvas Background ──────────────────────────────
 const WavyCanvas: React.FC = () => {
@@ -209,8 +209,8 @@ const ParticleField: React.FC = () => {
         initParticles(width, height);
       }
       const selector = hero.querySelector('[data-thread="true"]')
-        ? ".hero-intro, .ghost-guide"
-        : ".hero-intro, .ghost-guide-controls, .ghost-flight-hint, .pip-sound-switch";
+        ? ".hero-intro, .pip-guide"
+        : ".hero-intro, .pip-guide-controls, .pip-flight-hint, .pip-sound-switch";
       readingAreas.current = Array.from(hero.querySelectorAll(selector), el => {
         const r = el.getBoundingClientRect();
         return new DOMRect(r.left - left - 12, r.top - top - 12, r.width + 24, r.height + 24);
@@ -218,7 +218,7 @@ const ParticleField: React.FC = () => {
     };
     const layout = new ResizeObserver(measure);
     layout.observe(container);
-    hero.querySelectorAll(".hero-intro, .ghost-guide, .ghost-guide-controls").forEach(el => layout.observe(el));
+    hero.querySelectorAll(".hero-intro, .pip-guide, .pip-guide-controls").forEach(el => layout.observe(el));
     const conversation = new MutationObserver(measure);
     conversation.observe(hero, { subtree: true, attributeFilter: ["data-thread"] });
     window.addEventListener("resize", measure);
@@ -279,7 +279,7 @@ const ParticleField: React.FC = () => {
 
 export default function Hero() {
   return (
-    <section data-pip-view="about" id="hero" data-ghost-world aria-label="About Nikolai Tennant" className="hero-home relative isolate overflow-hidden bg-background">
+    <section data-pip-view="about" id="hero" data-pip-world aria-label="About Nikolai Tennant" className="hero-home relative isolate overflow-hidden bg-background">
       <WavyCanvas />
       <ParticleField />
       <div className="absolute inset-x-0 bottom-0 z-[2] h-[32%] bg-gradient-to-t from-background to-transparent pointer-events-none" />
@@ -314,7 +314,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <GhostGuide homeBird />
+        <PipGuide homeBird />
       </div>
     </section>
   );

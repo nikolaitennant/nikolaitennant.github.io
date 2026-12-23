@@ -3,13 +3,13 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, ChevronUp, Volume2, VolumeX } from "lucide-react";
-import { useGhostAI } from "@/hooks/useGhostAI";
+import { usePipAI } from "@/hooks/usePipAI";
 import { pipView } from "@/data/pipViews";
 import { mediaById } from "@/data/pipMedia";
 import { visiblePipView } from "@/lib/visiblePipView";
-import { useGhostConversation } from "./GhostConversation";
-import GhostFlight from "./GhostFlight";
-import GhostSources from "./GhostSources";
+import { usePipConversation } from "./PipConversation";
+import PipFlight from "./PipFlight";
+import PipSources from "./PipSources";
 
 // This navigation shortcut works even when the chat service is unavailable.
 const highlights = [
@@ -22,13 +22,13 @@ const prompts = [
   { label: "What does Nikolai build?", question: "What does Nikolai build at AlphaX?" },
   { label: "What did TimeFlies find?", question: "What did TimeFlies find, and what was Nikolai’s contribution?" },
 ];
-export default function GhostGuide({ dock = false, mine, homeBird = false }: { dock?: boolean; mine?: string; homeBird?: boolean }) {
+export default function PipGuide({ dock = false, mine, homeBird = false }: { dock?: boolean; mine?: string; homeBird?: boolean }) {
   const heading = useId();
   const scene = useId();
-  const { messages: thread, setMessages, thinking, setThinking, error, setError, pending, startVisit } = useGhostConversation();
+  const { messages: thread, setMessages, thinking, setThinking, error, setError, pending, startVisit } = usePipConversation();
   const messages = useMemo(() => mine ? thread.filter(message => message.viewId === mine) : thread, [mine, thread]);
   const currentTurn = !mine || thread.at(-1)?.viewId === mine;
-  const { requestReply } = useGhostAI();
+  const { requestReply } = usePipAI();
   const [draft, setDraft] = useState("");
   const [minimised, setMinimised] = useState(false);
   const [showEarlier, setShowEarlier] = useState(false);
@@ -138,17 +138,18 @@ export default function GhostGuide({ dock = false, mine, homeBird = false }: { d
   }
 
   return (
-    <section id={mine || dock ? undefined : "pip"} className="ghost-guide" data-chat={open} data-display={dock ? "dock" : mine ? "mine" : "scene"} data-embedded={mine ? true : undefined} data-no-swipe aria-label={mine ? "Conversation about " + subject?.label : dock ? "Conversation" : undefined} aria-labelledby={dock || mine ? undefined : heading}>
+    <section id={mine || dock ? undefined : "pip"} className="pip-guide" data-chat={open} data-display={dock ? "dock" : mine ? "mine" : "scene"} data-embedded={mine ? true : undefined} data-no-swipe aria-label={mine ? "Conversation about " + subject?.label : dock ? "Conversation" : undefined} aria-labelledby={dock || mine ? undefined : heading}>
+      {/* Preserve bookmarks made before the guide moved to #pip. */}
       {!mine && !dock && <span id="ghost-guide" aria-hidden="true" className="block h-0" />}
       {open && !mine && !dock && <header className="pip-scene-header">
-        <GhostFlight compact onGreet={() => setReaction("hello")} /><h2 id={heading}>Ask Pip</h2>
+        <PipFlight compact onGreet={() => setReaction("hello")} /><h2 id={heading}>Ask Pip</h2>
         <button type="button" aria-controls={scene} onClick={() => setMinimised(true)}>Hide chat <ChevronUp size={14}/></button>
       </header>}
       {open && latestUser > 0 && <button className="pip-history" type="button" onClick={() => { followLog.current = false; setShowEarlier(!showEarlier); }} aria-expanded={showEarlier}>
         {showEarlier ? "Hide earlier messages" : "Earlier messages (" + latestUser + ")"}
       </button>}
-      <div id={scene} className="ghost-guide-stage" data-thread={open} data-history={showEarlier} data-mood={thinking ? "thinking" : reaction === "idle" && draft.trim() ? "listening" : reaction} hidden={Boolean((dock || mine) && !open)}>
-        {!mine && !dock && !open && <GhostFlight compact={false} flip chirps={homeBird && chirps} onGreet={() => { if (!thinking) setReaction("hello"); }} />}
+      <div id={scene} className="pip-guide-stage" data-thread={open} data-history={showEarlier} data-mood={thinking ? "thinking" : reaction === "idle" && draft.trim() ? "listening" : reaction} hidden={Boolean((dock || mine) && !open)}>
+        {!mine && !dock && !open && <PipFlight compact={false} flip chirps={homeBird && chirps} onGreet={() => { if (!thinking) setReaction("hello"); }} />}
         {homeBird && !open && <button type="button" className="pip-sound-switch" aria-label="Pip’s chirp" aria-pressed={chirps} onClick={toggleChirps}>
           {chirps ? <Volume2 size={15} aria-hidden="true" /> : <VolumeX size={15} aria-hidden="true" />}
           <span>Chirps</span>
@@ -156,7 +157,7 @@ export default function GhostGuide({ dock = false, mine, homeBird = false }: { d
         {open ? (
           <div
             ref={log}
-            className="ghost-guide-log"
+            className="pip-guide-log"
             role="log"
             aria-label="Pip conversation"
             tabIndex={0}
@@ -168,13 +169,13 @@ export default function GhostGuide({ dock = false, mine, homeBird = false }: { d
             {visibleMessages.map(({ role, text, references, mediaId }, index) => {
               const media = mediaById(mediaId);
               return (
-              <div className="ghost-guide-message" data-role={role} key={(showEarlier ? 0 : latestUser) + index}>
+              <div className="pip-guide-message" data-role={role} key={(showEarlier ? 0 : latestUser) + index}>
                 <span className="sr-only">{role === "ai" ? "Pip" : "You"}</span>
                 <p>{text}</p>
                 {media && <a className="pip-media" href={media.src} target="_blank" rel="noopener noreferrer" aria-label={`Open ${media.label} at full size`}>
                   <img src={media.src} alt={media.label} /><span>{media.label} ↗</span>
                 </a>}
-                <GhostSources references={references} />
+                <PipSources references={references} />
               </div>
               );
             })}
@@ -188,17 +189,17 @@ export default function GhostGuide({ dock = false, mine, homeBird = false }: { d
                 </div>
               </div>
             )}
-            {currentTurn && thinking && <p className="ghost-guide-wait" role="status"><span className="pip-dots" aria-hidden="true"><i /><i /><i /></span> Thinking…</p>}
+            {currentTurn && thinking && <p className="pip-guide-wait" role="status"><span className="pip-dots" aria-hidden="true"><i /><i /><i /></span> Thinking…</p>}
           </div>
         ) : !mine && (
-          <p className="ghost-flight-hint" aria-hidden="true">
+          <p className="pip-flight-hint" aria-hidden="true">
             {preview || <span className="tap-hint">Tap to call Pip over</span>}
           </p>
         )}
       </div>
 
-      <div className="ghost-guide-controls">
-        {!dock && !mine && !open && <div className="ghost-guide-heading">
+      <div className="pip-guide-controls">
+        {!dock && !mine && !open && <div className="pip-guide-heading">
           <h2 id={heading}>Ask Pip</h2>
           {!hasThread && !mine && !dock && <button type="button" onClick={() => startVisit(highlights)}>Show me around <ArrowRight size={13} aria-hidden="true" /></button>}
           {hasThread && (
@@ -207,8 +208,8 @@ export default function GhostGuide({ dock = false, mine, homeBird = false }: { d
             </button>
           )}
         </div>}
-        {mine && !currentTurn && thinking && <p className="ghost-guide-wait" role="status">Finishing your previous question…</p>}
-        <form className="ghost-guide-form" onSubmit={event => {
+        {mine && !currentTurn && thinking && <p className="pip-guide-wait" role="status">Finishing your previous question…</p>}
+        <form className="pip-guide-form" onSubmit={event => {
           event.preventDefault();
           if (mine && draft.trim() && !pending.current && window.matchMedia("(pointer: coarse)").matches) {
             event.currentTarget.querySelector("input")?.blur();
@@ -224,9 +225,9 @@ export default function GhostGuide({ dock = false, mine, homeBird = false }: { d
             value={draft}
             onChange={event => setDraft(event.target.value)}
           />
-          {draft && <kbd aria-hidden="true" className="ghost-enter-hint">Enter ↵</kbd>}
+          {draft && <kbd aria-hidden="true" className="pip-enter-hint">Enter ↵</kbd>}
         </form>
-        {(!hasThread || suggestAgain) && !thinking && <div className="ghost-guide-prompts" aria-label="Suggested questions">
+        {(!hasThread || suggestAgain) && !thinking && <div className="pip-guide-prompts" aria-label="Suggested questions">
           {suggestions.map(({ label, question }) => (
             <button
               type="button" key={label}

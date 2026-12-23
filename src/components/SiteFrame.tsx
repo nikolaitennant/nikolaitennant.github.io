@@ -6,9 +6,9 @@ import { MotionConfig } from "framer-motion";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { chapters } from "@/data/navigation";
-import { GhostConversationProvider } from "@/components/ghost/GhostConversation";
-import GhostVisit from "@/components/ghost/GhostVisit";
-import { compactPip } from "@/components/ghost/pipLayout";
+import { PipConversationProvider } from "@/components/pip/PipConversation";
+import PipVisit from "@/components/pip/PipVisit";
+import { compactPip } from "@/components/pip/pipLayout";
 
 const interactive = "a, button, input, select, textarea, [contenteditable], [data-no-swipe]";
 const keepClear = [
@@ -201,7 +201,7 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <GhostConversationProvider>
+      <PipConversationProvider>
         <a className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[1100] focus:bg-background focus:p-3" href="#main-content">
           Skip to content
         </a>
@@ -218,9 +218,9 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
           {(pathname === "/about/" || pathname === "/experience/") && <div className="page-sky" aria-hidden="true" />}
           {children}
         </main>
-        <div ref={pipPosition} className="companion-position"><GhostVisit /></div>
+        <div ref={pipPosition} className="companion-position"><PipVisit /></div>
         <Footer closing={pathname === "/contact/"} />
-      </GhostConversationProvider>
+      </PipConversationProvider>
     </MotionConfig>
   );
 }

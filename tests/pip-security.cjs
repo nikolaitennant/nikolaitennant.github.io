@@ -15,7 +15,7 @@ const { runPipTurn } = require(join(compiled, "src/lib/pipAgent.js"));
 
 test("Pip receives every toolkit area through lookup and current-section reads", async () => {
   const { skillAreas, programmingLanguages } = require(join(compiled, "src/data/portfolio.js"));
-  const { portfolioNotes } = require(join(compiled, "src/data/ghostNotes.js"));
+  const { portfolioNotes } = require(join(compiled, "src/data/pipNotes.js"));
   const note = portfolioNotes.find(item => item.id === "skills");
   for (const [name, args] of [["lookup_portfolio", { ids: ["skills"] }], ["read_current_section", {}]]) {
     const steps = [];
@@ -35,7 +35,7 @@ test("Pip receives every toolkit area through lookup and current-section reads",
 });
 
 test("Pip distinguishes Brown fellowship selection from the Data Fluency certificate", () => {
-  const { notesForQuestion } = require(join(compiled, "src/data/ghostNotes.js"));
+  const { notesForQuestion } = require(join(compiled, "src/data/pipNotes.js"));
   const { pipView } = require(join(compiled, "src/data/pipViews.js"));
   const [entry] = notesForQuestion("Was the Data Science Fellowship part of the Data Fluency certificate?", []);
   assert.equal(entry.id, "education");
@@ -48,7 +48,7 @@ test("Pip distinguishes Brown fellowship selection from the Data Fluency certifi
 });
 
 test("Pip attributes AlphaX validation to agents", () => {
-  const { notesForQuestion } = require(join(compiled, "src/data/ghostNotes.js"));
+  const { notesForQuestion } = require(join(compiled, "src/data/pipNotes.js"));
   const [role] = notesForQuestion("How does AlphaX validate assets?", []);
   assert.equal(role.id, "alphax");
   assert.match(role.summary, /multi-agent orchestration/);
@@ -83,7 +83,7 @@ test("Pip describes the scale of one AlphaX run without implying a speedup over 
 });
 
 test("Pip can look up the handset research separately from profiling and impact prediction", async () => {
-  const { notesForQuestion } = require(join(compiled, "src/data/ghostNotes.js"));
+  const { notesForQuestion } = require(join(compiled, "src/data/pipNotes.js"));
   const { pipView } = require(join(compiled, "src/data/pipViews.js"));
   const question = "Why use autoencoders for Tesco Mobile?";
   assert.equal(notesForQuestion(question, [])[0].id, "tesco-mobile");
@@ -114,7 +114,7 @@ test("Pip can look up the handset research separately from profiling and impact 
 });
 
 test("Pip distinguishes reusable module validation from the supported data formats", () => {
-  const { notesForQuestion } = require(join(compiled, "src/data/ghostNotes.js"));
+  const { notesForQuestion } = require(join(compiled, "src/data/pipNotes.js"));
   const [retail] = notesForQuestion("How did the validation framework work?", []);
   assert.equal(retail.id, "dunnhumby");
   assert.match(retail.details, /validate outputs across retail analytics modules/);
@@ -273,7 +273,7 @@ test("visitor, daily and monthly limits apply across windows and roll over at UT
 });
 
 test("Pip retrieves the same Living Landscapes facts on a lookup and on the open page", async () => {
-  const { notesForQuestion } = require(join(compiled, "src/data/ghostNotes.js"));
+  const { notesForQuestion } = require(join(compiled, "src/data/pipNotes.js"));
   const { landscapeFacts, landscapePage, landscapeRelease } = require(join(compiled, "src/data/landscapeFacts.js"));
   const { livingLandscapes } = require(join(compiled, "src/data/portfolio.js"));
   assert(landscapeFacts.length <= 1350);
@@ -380,7 +380,7 @@ test("Pip reads the published article even when a lookup selects adjacent resear
 });
 
 test("Quota has independent project context, appearance options and direct downloads", async () => {
-  const { notesForQuestion } = require(join(compiled, "src/data/ghostNotes.js"));
+  const { notesForQuestion } = require(join(compiled, "src/data/pipNotes.js"));
   const question = "How often does the usage card refresh?";
   assert.equal(notesForQuestion(question, [])[0].id, "quota");
   const [origin] = notesForQuestion("Why did Nikolai build Quota for his team?", []);
@@ -437,7 +437,7 @@ test("Pip keeps other numbered figures and reports separate", async () => {
 });
 
 test("Pip describes human health as an open research direction", () => {
-  const { notesForQuestion } = require(join(compiled, "src/data/ghostNotes.js"));
+  const { notesForQuestion } = require(join(compiled, "src/data/pipNotes.js"));
   const [about] = notesForQuestion("Where could this research lead in human health?", []);
   for (const topic of ["health data science", "health technology", "human health"]) {
     const [source] = notesForQuestion(`What interests Nikolai about ${topic}?`, []);
@@ -458,7 +458,7 @@ test("Pip describes human health as an open research direction", () => {
 });
 
 test("Pip leads with the requested ageing research topic", () => {
-  const { notesForQuestion } = require(join(compiled, "src/data/ghostNotes.js"));
+  const { notesForQuestion } = require(join(compiled, "src/data/pipNotes.js"));
   for (const [question, topic] of [
     ["What is Clocksmith for ageing research?", "clocksmith"],
     ["What is Clocksmith for aging research?", "clocksmith"],
@@ -469,7 +469,7 @@ test("Pip leads with the requested ageing research topic", () => {
 });
 
 test("Pip can identify all six Clocksmith designs within the portfolio lookup limit", () => {
-  const { notesForQuestion } = require(join(compiled, "src/data/ghostNotes.js"));
+  const { notesForQuestion } = require(join(compiled, "src/data/pipNotes.js"));
   const { clocks, species, modelCount } = require(join(compiled, "src/data/clocksmith.js"));
   const [software] = notesForQuestion("Show me the Clocksmith collection", []);
   assert.equal(Object.keys(species).length, 4);
@@ -486,7 +486,7 @@ test("Pip can identify all six Clocksmith designs within the portfolio lookup li
 });
 
 test("Clocksmith's sample illustration stays separate from the published TimeFlies result", () => {
-  const { notesForQuestion } = require(join(compiled, "src/data/ghostNotes.js"));
+  const { notesForQuestion } = require(join(compiled, "src/data/pipNotes.js"));
   const { pipView } = require(join(compiled, "src/data/pipViews.js"));
   const [software] = notesForQuestion("What is Clocksmith?", []);
   assert.equal(software.id, "clocksmith");

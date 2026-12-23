@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
-import GhostArtwork from "./GhostArtwork";
+import PipArtwork from "./PipArtwork";
 import { attachBranch, findBranch, photoEdgeVisible } from "./branchPlacement";
 import PaperBranch from "./PaperBranch";
 import { between, nextArrival, nextBranch, nextChapterFlight, type BranchShape } from "./flightChoices";
@@ -234,6 +234,6 @@ export default function PipPerch({ arrive = true, reading = false }: { arrive?: 
 
   return <span ref={anchor} aria-hidden="true" className="pip-flight-space" data-pending={arrive ? "" : undefined}>
     <span className="pip-landing-site"><PaperBranch className="pip-twig" shape={branch} /></span>
-    <span className="pip-perch" ref={bird}><svg className="visit-character" viewBox="0 0 160 132"><GhostArtwork /></svg></span>
+    <span className="pip-perch" ref={bird}><svg className="visit-character" viewBox="0 0 160 132"><PipArtwork /></svg></span>
   </span>;
 }

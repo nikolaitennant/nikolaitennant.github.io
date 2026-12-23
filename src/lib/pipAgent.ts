@@ -1,5 +1,5 @@
 import { articleFacts, articleForPage } from "./pipArticles";
-import { alphaMethodology, portfolioNotes, type ChatMessage, type PortfolioLink } from "../data/ghostNotes";
+import { alphaMethodology, portfolioNotes, type ChatMessage, type PortfolioLink } from "../data/pipNotes";
 import { mediaById, pipMedia, type PipMedia } from "../data/pipMedia";
 import { asksAboutView, pipView } from "../data/pipViews";
 import { portfolioScope, portfolioSpelling, usableAnswer } from "./pipPrompts";

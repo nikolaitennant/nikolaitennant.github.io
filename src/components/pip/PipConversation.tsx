@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useLayoutEffect, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import type { ChatMessage, PortfolioLink } from "@/data/ghostNotes";
+import type { ChatMessage, PortfolioLink } from "@/data/pipNotes";
 
 type Visit = { stops: PortfolioLink[]; index: number; from: string };
 
@@ -21,9 +21,9 @@ interface Conversation {
   reset: () => void;
 }
 
-const GhostConversation = createContext<Conversation | null>(null);
+const PipConversation = createContext<Conversation | null>(null);
 
-export function GhostConversationProvider({ children }: { children: ReactNode }) {
+export function PipConversationProvider({ children }: { children: ReactNode }) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [thinking, setThinking] = useState(false);
   const [error, setError] = useState("");
@@ -69,14 +69,14 @@ export function GhostConversationProvider({ children }: { children: ReactNode })
   }
 
   return (
-    <GhostConversation.Provider value={{ messages, setMessages, pending, thinking, setThinking, error, setError, visit, startVisit, nextStop, endVisit, reset }}>
+    <PipConversation.Provider value={{ messages, setMessages, pending, thinking, setThinking, error, setError, visit, startVisit, nextStop, endVisit, reset }}>
       {children}
-    </GhostConversation.Provider>
+    </PipConversation.Provider>
   );
 }
 
-export function useGhostConversation() {
-  const conversation = useContext(GhostConversation);
-  if (!conversation) throw new Error("GhostConversationProvider is missing");
+export function usePipConversation() {
+  const conversation = useContext(PipConversation);
+  if (!conversation) throw new Error("PipConversationProvider is missing");
   return conversation;
 }

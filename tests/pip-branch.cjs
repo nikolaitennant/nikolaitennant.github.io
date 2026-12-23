@@ -1,7 +1,7 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { attachBranch, homeBranch, findBranch, photoEdgeVisible } = require("../src/components/ghost/branchPlacement.ts");
-const { nextArrival } = require("../src/components/ghost/flightChoices.ts");
+const { attachBranch, homeBranch, findBranch, photoEdgeVisible } = require("../src/components/pip/branchPlacement.ts");
+const { nextArrival } = require("../src/components/pip/flightChoices.ts");
 
 test("Every set of four arrivals includes all approaches without consecutive repeats", () => {
   let previous;

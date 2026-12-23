@@ -153,7 +153,7 @@ const landscapes: Note = {
   summary: "Living Landscapes is Nikolai’s wallpaper app for Mac and Windows. Each day’s landscape follows local daylight. " + landscapePreview,
   details: landscapeFacts,
 };
-const ghost: Note = {
+const pip: Note = {
   id: "pip",
   match: /\b(pip|ghost|paper bird|origami|this (?:chatbot|assistant|chat)|cursor)\b/i,
   reference: { href: "/guide/", label: "How Pip works" },
@@ -243,7 +243,7 @@ const orcid: Note = {
   summary: "Nikolai Tennant’s ORCID iD is " + personalInfo.orcid.split("/").pop() + ".",
   details: "Nikolai and Ananya Pavuluri are co-first authors of the TimeFlies study. The 2024 bioRxiv preprint and 2026 Scientific Reports article are versions of the same study. " + publication.preprint + " " + publication.doi,
 };
-const namedNotes = [currentRole, tescoMobile, pastRoles, research, clocksmith, alzheimers, benchmark, scholarProfile, orcid, rag, senid, experiments, cities, pricing, simulation, flow, quota, landscapes, atlas, ghost];
+const namedNotes = [currentRole, tescoMobile, pastRoles, research, clocksmith, alzheimers, benchmark, scholarProfile, orcid, rag, senid, experiments, cities, pricing, simulation, flow, quota, landscapes, atlas, pip];
 export const portfolioNotes = [...namedNotes, about, background, methods, toolkit, career, cv, contact];
 
 const commonWords = new Set("the and with how who what which where when why his him her you your for can could would should tell take please show find from about that this work project projects portfolio nikolai tennant".split(" "));

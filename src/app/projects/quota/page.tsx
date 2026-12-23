@@ -18,7 +18,7 @@ export default function Quota() {
         <p>I built Quota so we could see all of that at a glance, without interrupting our work.</p>
         <div className={styles.downloads}>
           <QuotaDownloads />
-          <small>Free preview · Version {release.version} · <a href="#install">Installation guide</a></small>
+          <small>Free · Version {release.version} · <a href="#install">Installation guide</a></small>
         </div>
       </header>
       <Widget />
@@ -26,23 +26,29 @@ export default function Quota() {
 
     <section id="install" className={styles.install}>
       <h2>Get started</h2>
+      <p><strong>Upgrading from the 0.1 preview?</strong> Quit Quota from the widget menu on Mac or the system tray on Windows. Install the new version once using the download above. Your settings stay in place.</p>
       <div>
         <section>
           <h3>Mac</h3>
           <small>macOS 13 or later · Apple silicon and Intel</small>
-          <p>Unzip the download, drag Quota into Applications and open it. Apple has notarised the signed app. Usage checks need Python 3. Quota offers setup help if it’s missing.</p>
-          <p>Right-click the widget or open Quota from Spotlight for Settings. Turn on <strong>Show in menu bar</strong> if you want a shortcut.</p>
+          <p>Unzip <strong>{release.mac.file}</strong> and drag Quota into Applications. Replace the previous copy if prompted. Apple has notarised the signed app.</p>
+          <p>Open Quota from Spotlight or right-click the widget for settings. Usage checks need Python 3. Quota offers setup help if it’s missing.</p>
         </section>
         <section>
           <h3>Windows</h3>
           <small>Windows 10 or 11 · 64-bit · WebView2</small>
-          <p>Extract all four files into one folder and open <strong>Quota.exe</strong>. Use the system tray icon for Settings. Keep the three supporting files beside the app.</p>
-          <p>This portable preview is unsigned. Windows may show an unknown publisher warning. You can verify the ZIP against the SHA-256 value below.</p>
+          <p>Run <strong>{release.windows.file}</strong> to install Quota for your Windows account. Open it from Start or the system tray. To remove it, go to Settings → Apps → Installed apps.</p>
+          <p>The Windows installer is unsigned, so Windows may show an unknown publisher warning. You can verify the download using the SHA-256 value below.</p>
         </section>
       </div>
       <p>Sign in to Claude Code or Codex on your computer, then turn on the desktop widget in Quota. Choose which accounts to show and give each one a name and colour.</p>
+      <p>Closing the window keeps the card running. Choose <strong>Start at login</strong> on Mac or <strong>Start with Windows</strong> in the tray menu to start the card quietly when you sign in.</p>
     </section>
     <div className={styles.guide}>
+      <details>
+        <summary>How do I update Quota?</summary>
+        <p>From version 0.2, Quota checks for updates daily and asks before installing. You can turn automatic checks off or choose <strong>Check for Updates</strong> in the app. Quota verifies the signed update feed and the download before installation.</p>
+      </details>
       <details>
         <summary>What can I customise?</summary>
         <p>Choose Compact, Standard or Expanded. Expand the widget to compare five-hour and weekly limits and see when each resets. Select an account for a closer look.</p>
@@ -56,7 +62,7 @@ export default function Quota() {
       </details>
       <details>
         <summary>Verify the downloads</summary>
-        <p>Compare the SHA-256 of the ZIP you downloaded with the corresponding value below. On Mac, use <code>shasum -a 256 Quota-Mac.zip</code> in Terminal. On Windows, use <code>Get-FileHash Quota-Windows.zip</code> in PowerShell.</p>
+        <p>From the folder containing your download, run <code>shasum -a 256 {release.mac.file}</code> in Terminal on Mac or <code>Get-FileHash {release.windows.file}</code> in PowerShell on Windows. Compare the SHA-256 result with the value for your file below.</p>
         {[release.mac, release.windows].map(file =>
           <p key={file.file}><strong>{file.file}</strong> · {file.bytes.toLocaleString("en-GB")} bytes<br/><code>{file.sha256}</code></p>)}
       </details>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+  <channel>
+    <title>Quota</title>
+    <link>https://nikolaitennant.com/projects/quota/</link>
+    <item>
+      <title>Quota 0.2.0</title>
+      <pubDate>Wed, 23 Dec 2026 16:37:37 GMT</pubDate>
+      <description sparkle:format="plain-text">Open Quota from Applications, Spotlight or the Windows Start menu to see your accounts and card settings. Closing the window keeps your card running. Start at login opens Quota quietly.
+
+Windows now has a per-user installer and an entry in Installed apps. On Mac, Quota appears in the Dock while its window is open.
+
+Quota can check for updates daily on both platforms. You choose when to install them. Change automatic checks or check manually in the app.</description>
+      <sparkle:version>2</sparkle:version>
+      <sparkle:shortVersionString>0.2.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://nikolaitennant.com/downloads/quota/0.2.0/Quota-Mac.zip" length="3328192" type="application/octet-stream" sparkle:edSignature="phkSLIJwsljP6wFBd8LTxezjXDmfCmHFJXl6KeilhN/NxLiVPu3y3VayJqwjzzZ7zUe6XLHM2WfLUQWTlSiRAg=="></enclosure>
+    </item>
+    <item>
+      <title>Quota 0.2.0</title>
+      <pubDate>Wed, 23 Dec 2026 16:37:37 GMT</pubDate>
+      <description sparkle:format="plain-text">Open Quota from Applications, Spotlight or the Windows Start menu to see your accounts and card settings. Closing the window keeps your card running. Start at login opens Quota quietly.
+
+Windows now has a per-user installer and an entry in Installed apps. On Mac, Quota appears in the Dock while its window is open.
+
+Quota can check for updates daily on both platforms. You choose when to install them. Change automatic checks or check manually in the app.</description>
+      <sparkle:version>2</sparkle:version>
+      <sparkle:shortVersionString>0.2.0</sparkle:shortVersionString>
+      <enclosure url="https://nikolaitennant.com/downloads/quota/0.2.0/QuotaSetup.exe" length="473959" type="application/octet-stream" sparkle:os="windows" sparkle:edSignature="/WfC3EXpZEBnReSokVJd2803lLSedaN1b3s4EfoaHGs6BsJhUFYMi5dwZatQd4NONoAbYu4ijZOEOTsbTnr3Aw=="></enclosure>
+    </item>
+  </channel>
+</rss><!-- sparkle-signatures:
+edSignature: HJf7RZagNm/f8IEhh+xax4syZE3nuCWaBxNj5D38LldSmU1PBAI0G/8Vu0NwLa80wm8TODgXOAdgG7fZ8v5ZDA==
+length: 2588
+-->

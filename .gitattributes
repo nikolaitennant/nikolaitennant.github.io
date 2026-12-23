@@ -1,2 +1,3 @@
 # Signed feeds: their exact bytes are signed, so no line-ending conversion.
 public/updates/** -text
+public/downloads/quota/appcast.xml -text

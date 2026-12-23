@@ -394,7 +394,8 @@ test("Quota has independent project context, appearance options and direct downl
       return steps.length === 1 ? { text: "", calls: [{ name, arguments: JSON.stringify(args) }] } : { text: "Model output", calls: [] };
     });
     assert.equal(reply.references[0].href, "/projects/quota/");
-    assert.match(steps[1].input, /Quota.*free .* preview directly.*Mac or Windows.*Liquid Glass/s);
+    assert.match(steps[1].input, /Quota.*for free.*Mac or Windows.*QuotaSetup\.exe.*signed update feed daily.*Liquid Glass/s);
+    assert.doesNotMatch(steps[1].input, /Quota-Windows\.zip|Windows ZIP is portable/);
     assert.doesNotMatch(steps[1].input, /Living Landscapes|7\.8|in development|no standalone public download/i);
     assert.match(steps[1].input, /15 seconds.*five minutes.*New accounts start separate.*reviewed excerpt.*sharing history and memory/s);
   }

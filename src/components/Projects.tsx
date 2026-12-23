@@ -81,7 +81,7 @@ export default function Projects() {
       </article>
       <article data-pip-view="quota" id="quota" aria-labelledby="quota-heading" className="quota-project">
         <div>
-          <p className="work-credit">Desktop widget for Mac and Windows · Free preview · v{quotaRelease.version}</p>
+          <p className="work-credit">Desktop app for Mac and Windows · Free · v{quotaRelease.version}</p>
           <h3 id="quota-heading">Quota</h3>
           <p className="work-description">I built Quota for our AI team. We use Claude Code and Codex to assist with development, and keeping track of usage across multiple accounts was unnecessarily time-consuming. Quota brings usage limits and reset times together in a single desktop widget.</p>
           <div className="landscape-actions">

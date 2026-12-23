@@ -1,14 +1,14 @@
 {
-  "version": "0.1.0",
-  "build": 1,
+  "version": "0.2.0",
+  "build": 2,
   "mac": {
     "file": "Quota-Mac.zip",
-    "bytes": 2205424,
-    "sha256": "88588a26279b57b1eb2103e61aa07ee15838dc5310995f2ca2fba795644ba2ca"
+    "bytes": 3328192,
+    "sha256": "7163bd4d4e696f446b35e7d8f40dc02113b98e6c8d8e4ce6decae9bf92843749"
   },
   "windows": {
-    "file": "Quota-Windows.zip",
-    "bytes": 411895,
-    "sha256": "b817f4cfe97c9ffd9b3cbd21d568185d035f5ff864f4ba897ac66fcc9fb30e97"
+    "file": "QuotaSetup.exe",
+    "bytes": 473959,
+    "sha256": "f5600fdf3b11960174f9d3871d264d2d48910ea3d77851d1bb746c56b161c04d"
   }
 }

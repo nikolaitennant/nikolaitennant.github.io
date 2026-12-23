@@ -204,6 +204,17 @@ async function check(name, origin) {
       await quotaLinks(quota);
       assert.match(await quota.innerText(), /Quota.*Claude Code and Codex/s);
       assert.match(await quota.innerText(), /unsigned/);
+      assert.match(await quota.innerText(), /QuotaSetup\.exe.*Installed apps/s);
+      assert.doesNotMatch(await quota.innerText(), /Free preview|Extract all four files|Quota-Windows\.zip/);
+      const updates = quota.locator("details").filter({ hasText: "How do I update Quota?" });
+      await updates.locator("summary").click();
+      assert.match(await updates.innerText(), /checks for updates daily and asks before installing/);
+      const verify = quota.locator("details").filter({ hasText: "Verify the downloads" });
+      await verify.locator("summary").click();
+      for (const asset of [quotaRelease.mac, quotaRelease.windows]) {
+        assert((await verify.innerText()).includes(asset.sha256));
+      }
+      assert.equal(await size(), 0);
       if (js) {
         const show = async (name, file) => {
           await quota.getByRole("button", {name,exact:true}).click();
@@ -237,7 +248,8 @@ async function check(name, origin) {
       if (width === 820) await page.emulateMedia({ reducedMotion: "no-preference" });
       await page.goto(origin + "/projects/#living-landscapes");
       const order = ["rag-scholar", "living-landscapes", "quota", "premier-league", "airbnb", "earendil", "flow-studio"];
-      assert.deepEqual(await page.locator("#projects > article").evaluateAll(items => items.map(item => item.id)), order);
+      const articles = page.locator("#projects > article, #projects > details.early-projects > article");
+      assert.deepEqual(await articles.evaluateAll(items => items.map(item => item.id)), order);
       assert.deepEqual(await page.locator(".project-index a").evaluateAll(items => items.map(item => item.hash.slice(1))), order);
       const project = page.locator("#living-landscapes");
       const more = project.locator(".landscape-links a");

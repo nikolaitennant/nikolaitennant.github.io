@@ -1227,14 +1227,13 @@ html:not(.dark) .thought::after { background: rgba(231, 236, 238, 0.94); }
 .work-lead .work-byline { grid-area: credit; }
 .work-lead-copy { grid-area: copy; }
 @media (max-width: 699px) {
-  .work-lead { grid-template-areas: "credit" "copy" "question" "summary" "role" "note" "globe" "method"; }
+  .work-lead { grid-template-areas: "credit" "copy" "question" "summary" "role" "note" "globe"; }
   .work-lead-copy { display: contents; }
   .work-lead-copy > .work-description { grid-area: summary; margin: 0; }
   .work-lead-copy > h3 { grid-area: copy; }
   .work-lead-copy > p:first-of-type { grid-area: question; }
   .work-lead-copy > .work-link { grid-area: role; justify-self: start; margin: 0; }
   .work-lead-copy > .asset-data-note { grid-area: note; margin: 0; }
-  .work-lead-method { grid-area: method; }
 }
 .home-scholar-preview { width: min(100%, 28rem); margin-top: 0.8rem; }
 .home-scholar-preview a, .home-scholar-preview img { display: block; }

@@ -31,16 +31,8 @@ export default function HomeHighlights() {
               If a river floods in Thailand, how does a pension fund in London know which of its investments are at risk? A company in its portfolio might depend on a factory in the floodplain, registered under the name of a subsidiary several layers down its corporate structure.
             </p>
             <p className="work-description">
-              I designed and built the multi-agent harness behind AlphaX’s asset-location data. In one internal run, it processed 600 companies over a weekend.
+              I designed and built the multi-agent harness behind AlphaX’s asset-location data. This data allows investors to link individual sites to companies in their portfolios and assess their exposure to nature, climate and geopolitical risks.
             </p>
-            <div className="work-lead-method">
-              <p className="work-description">
-                Specialised agents trace subsidiaries and extract evidence from financial filings, public registries and the web. I developed probabilistic matching methods to reconcile records across sources. A separate set of agents checks the evidence for each site. Coverage checks flag gaps by region and asset type, sending the agents back to investigate.
-              </p>
-              <p className="work-description">
-                Investors can then connect individual sites to their portfolios and assess their exposure to nature, climate and geopolitical risks.
-              </p>
-            </div>
             <Link className="work-link" href="/experience/#naturealpha">My role at AlphaX <ArrowRight size={16} aria-hidden="true" /></Link>
             <p className="asset-data-note">Explore open power-plant and mine data on this globe, or visit <a href="https://alphax.ai/#platform">AlphaX’s own map</a>.</p>
           </div>

@@ -70,18 +70,21 @@ html {
   scroll-behavior: smooth;
 }
 
-::-webkit-scrollbar {
-  width: 4px;
-}
-::-webkit-scrollbar-track {
-  background: hsl(var(--background));
-}
-::-webkit-scrollbar-thumb {
-  background: hsl(var(--border));
-  border-radius: 2px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--muted-foreground));
+/* Custom scrollbars can take space away from the mobile visual viewport. */
+@media (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+  }
 }
 
 /* Glass effect */
@@ -2087,8 +2090,12 @@ html:not(.dark) .ghost-guide { --guide-ink: #4e4c36; --guide-bubble: #e7dfcc; --
 .pip-companion .ghost-guide-form { background: transparent; border: 0; border-bottom: 1px solid var(--pip-edge); border-radius: 0; padding-inline: .1rem; }
 .pip-companion .ghost-guide-form:focus-within { box-shadow: 0 1px var(--pip-accent); }
 .pip-companion .ghost-guide-prompts:empty { display: none; }
+/* Keep the header steady at the foot of the page. At the top, leave
+   pull-to-refresh and the browser's normal scroll behaviour intact. */
+@media (max-width: 1240px) and (pointer: coarse) {
+  html[data-scrolled] { overscroll-behavior-y: none; }
+}
 @media (max-width: 767px) {
-  .site-header { top: var(--mobile-header-top, 0px); }
   .companion-position { position: fixed; inset: 0; height: auto; margin-top: 0; }
   .companion-position > aside { bottom: calc(var(--pip-bottom-inset, 0px) + max(.7rem, env(safe-area-inset-bottom))); }
   .pip-chat-panel { max-height: calc(var(--pip-available-height, 100dvh) - 1.5rem); overflow-y: auto; overscroll-behavior: contain; }

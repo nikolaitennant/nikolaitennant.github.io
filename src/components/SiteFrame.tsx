@@ -77,9 +77,7 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
       const bottom = dock.getBoundingClientRect().bottom;
       const top = viewport?.offsetTop ?? 0;
       const visibleBottom = Math.min(bottom, top + (viewport?.height ?? innerHeight), footer.getBoundingClientRect().top);
-      // Keep the sticky header and Pip aligned when the mobile browser bar moves.
-      // Allow pinch zoom and the onscreen keyboard to pan the page freely.
-      const headerTop = viewport?.scale === 1 && viewport.height + top >= innerHeight - 1 ? Math.max(0, top) : 0;
+      const scrolled = window.scrollY > 0;
       const pip = dock.querySelector<HTMLElement>('.pip-companion[data-open="false"]');
       if (pip) {
         // Keep Pip in clear space, but don't reappear in gaps passing under it mid-scroll.
@@ -87,16 +85,22 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
         pip.toggleAttribute("data-clear", measured && canShow && !coversContent(pip.getBoundingClientRect(), nearby));
       }
       const inset = Math.max(0, bottom - visibleBottom) + "px";
-      if (dock.style.getPropertyValue("--pip-bottom-inset") !== inset) schedule();
-      document.documentElement.style.setProperty("--mobile-header-top", headerTop + "px");
-      dock.style.setProperty("--pip-bottom-inset", inset);
-      dock.style.setProperty("--pip-available-height", Math.max(0, visibleBottom - top) + "px");
+      const height = Math.max(0, visibleBottom - top) + "px";
+      document.documentElement.toggleAttribute("data-scrolled", scrolled);
+      if (dock.style.getPropertyValue("--pip-bottom-inset") !== inset) {
+        dock.style.setProperty("--pip-bottom-inset", inset);
+        schedule();
+      }
+      if (dock.style.getPropertyValue("--pip-available-height") !== height) {
+        dock.style.setProperty("--pip-available-height", height);
+      }
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(position);
     }
     function onScroll() {
-      if (compact.matches && mobile.matches) {
+      if (!compact.matches) return;
+      if (mobile.matches) {
         window.clearTimeout(settleTimer);
         settleTimer = window.setTimeout(() => {
           settleTimer = undefined;
@@ -136,7 +140,7 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
     viewport?.addEventListener("scroll", onScroll);
     position();
     return () => {
-      document.documentElement.style.removeProperty("--mobile-header-top");
+      document.documentElement.removeAttribute("data-scrolled");
       size.disconnect();
       launch.disconnect();
       visible.disconnect();

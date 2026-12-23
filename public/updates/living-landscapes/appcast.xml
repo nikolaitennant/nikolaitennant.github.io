@@ -5,34 +5,32 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <title>Living Landscapes</title>
     <link>https://nikolaitennant.com/projects/living-landscapes/</link>
     <item>
-      <title>Living Landscapes 7.8</title>
-      <pubDate>Mon, 21 Dec 2026 02:07:57 GMT</pubDate>
-      <description sparkle:format="plain-text">Living Landscapes 7.8
+      <title>Living Landscapes 7.9</title>
+      <pubDate>Wed, 23 Dec 2026 15:56:32 GMT</pubDate>
+      <description sparkle:format="plain-text">Living Landscapes 7.9
 
-• Living Landscapes now runs on Windows 10 and 11. Download LivingLandscapesSetup.exe from this release. It has the same landscapes, daylight, weather and motion as the Mac app, with your own photos, videos and logos, sync, the usage card and a Windows screen saver. It installs for your account without administrator rights. Windows copies of 7.7.1 update to this version from Settings → General → Updates.
-• Movement beside the library search shows only the views where water, mist, clouds or plants move. It works within the chosen collection and isn't saved, like search.
-• The usage card forgets the names, colours and readings of account folders you have deleted.</description>
-      <sparkle:version>88</sparkle:version>
-      <sparkle:shortVersionString>7.8</sparkle:shortVersionString>
+• On Mac and Windows, Living Landscapes no longer includes the account usage card, Claude Code or Codex checks, or chat handoff. Your wallpaper settings stay in place. If you used the card, Quota is available separately at https://nikolaitennant.com/projects/quota/ and can copy your display preferences.
+• Fixed thin lines that could appear around the transparent edges of logos.</description>
+      <sparkle:version>89</sparkle:version>
+      <sparkle:shortVersionString>7.9</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-      <sparkle:fullReleaseNotesLink>https://github.com/nikolaitennant/living-landscapes-releases/releases/tag/v7.8</sparkle:fullReleaseNotesLink>
-      <enclosure url="https://github.com/nikolaitennant/living-landscapes-releases/releases/download/v7.8/Living-Landscapes.zip" length="263803339" type="application/octet-stream" sparkle:edSignature="wiXQjCAQ1csHkDR06urtIgzeTeOq8yT6w6eQZIZKsw8XJLBFk3iWp5YEQPkaCiaAYwVsrwrX+5zWISpCY0oCDA=="></enclosure>
+      <sparkle:fullReleaseNotesLink>https://github.com/nikolaitennant/living-landscapes-releases/releases/tag/v7.9</sparkle:fullReleaseNotesLink>
+      <enclosure url="https://github.com/nikolaitennant/living-landscapes-releases/releases/download/v7.9/Living-Landscapes.zip" length="262919744" type="application/octet-stream" sparkle:edSignature="6NpGxY43sPpZaiQTnxh0yygZHmRqK1epr8de4t++nFnUrBgNZIW64CIKWSBYH2ZS99AlinMDqE2RRgFeRuq2Ag=="></enclosure>
     </item>
     <item>
-      <title>Living Landscapes 7.8</title>
-      <pubDate>Mon, 21 Dec 2026 02:07:57 GMT</pubDate>
-      <description sparkle:format="plain-text">Living Landscapes 7.8
+      <title>Living Landscapes 7.9</title>
+      <pubDate>Wed, 23 Dec 2026 15:56:32 GMT</pubDate>
+      <description sparkle:format="plain-text">Living Landscapes 7.9
 
-• Living Landscapes now runs on Windows 10 and 11. Download LivingLandscapesSetup.exe from this release. It has the same landscapes, daylight, weather and motion as the Mac app, with your own photos, videos and logos, sync, the usage card and a Windows screen saver. It installs for your account without administrator rights. Windows copies of 7.7.1 update to this version from Settings → General → Updates.
-• Movement beside the library search shows only the views where water, mist, clouds or plants move. It works within the chosen collection and isn't saved, like search.
-• The usage card forgets the names, colours and readings of account folders you have deleted.</description>
-      <sparkle:version>88</sparkle:version>
-      <sparkle:shortVersionString>7.8</sparkle:shortVersionString>
-      <sparkle:fullReleaseNotesLink>https://github.com/nikolaitennant/living-landscapes-releases/releases/tag/v7.8</sparkle:fullReleaseNotesLink>
-      <enclosure url="https://github.com/nikolaitennant/living-landscapes-releases/releases/download/v7.8/LivingLandscapesSetup.exe" length="466493952" type="application/octet-stream" sparkle:os="windows" sparkle:edSignature="U2iojPyALuaozwkiSrSwp1soSowb9Xl8n9YUolFPGITEJywik4HpIGTDsFqrzt5RJ06hSyoEjT2lsELFslv3Bg=="></enclosure>
+• On Mac and Windows, Living Landscapes no longer includes the account usage card, Claude Code or Codex checks, or chat handoff. Your wallpaper settings stay in place. If you used the card, Quota is available separately at https://nikolaitennant.com/projects/quota/ and can copy your display preferences.
+• Fixed thin lines that could appear around the transparent edges of logos.</description>
+      <sparkle:version>89</sparkle:version>
+      <sparkle:shortVersionString>7.9</sparkle:shortVersionString>
+      <sparkle:fullReleaseNotesLink>https://github.com/nikolaitennant/living-landscapes-releases/releases/tag/v7.9</sparkle:fullReleaseNotesLink>
+      <enclosure url="https://github.com/nikolaitennant/living-landscapes-releases/releases/download/v7.9/LivingLandscapesSetup.exe" length="466438144" type="application/octet-stream" sparkle:os="windows" sparkle:edSignature="EYSd8NyJWAwAw+mCOLglJUm1U96kmZ9YX2hZFYzzLXEZcrlNYjJvnIHYHQ+V+WK84EGdhnFqKsOBsqtUtw7sCg=="></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: iCUIEq19WiPoTUWd3jpKs9NulynZjob02mgGA6mLPA+QPO9whYlTgwLJAQtWAED1ZrJntgkrpBVVPoBL1u7KAw==
-length: 3508
+edSignature: XTOckXp5Mbyai6eobmtshWFi9lzkpl8O/fh7H+7w870v+NO3N+OidwmvxcVG+2nk59QIijs76zGHTThj4gDCDg==
+length: 2918
 -->

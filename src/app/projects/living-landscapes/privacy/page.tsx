@@ -18,7 +18,7 @@ export default function LandscapePrivacy() {
         <p className={styles.kicker}>Living Landscapes for Mac and Windows</p>
         <h1>Privacy policy</h1>
         <p className={styles.intro}>You can use the wallpaper without an account. Your computer works out the daylight from its time zone and keeps your wallpaper settings locally.</p>
-        <p className={styles.system}>Nikolai Tennant · 21 December 2026</p>
+        <p className={styles.system}>Nikolai Tennant · 23 December 2026</p>
       </header>
       <section className={styles.section}>
         <h2>Downloads and updates</h2>
@@ -28,10 +28,11 @@ export default function LandscapePrivacy() {
         </div>
       </section>
       <section className={styles.section}>
-        <h2>Claude Code and Codex in 7.8</h2>
+        <h2>Account usage in earlier versions</h2>
         <div>
-          <p>The optional usage card included in version 7.8 starts off. If you turn it on, the app uses existing sign-ins on your computer to request your remaining allowance from Anthropic or OpenAI. It uses local account details to distinguish profiles and caches readings locally. Switch the card off to stop its checks.</p>
-          <p>If you hand off a chat, review the text before copying it. Closing the window clears the draft. Your clipboard and the receiving chat can retain a copy. Sharing history and memory gives the selected accounts access to each other’s local conversations in the same tool.</p>
+          <p>From version 7.9, Living Landscapes has no account usage card. It doesn’t check Claude Code or Codex allowances, manage their sign-ins or transfer chats. Updating leaves any existing card preferences on your computer. <Link href="/projects/quota/">Quota</Link> is a separate app and can copy those preferences if you choose.</p>
+          <p>In version 7.8, the card starts off. If you turn it on, Living Landscapes uses existing sign-ins to request allowances from Anthropic or OpenAI. It uses local account details to distinguish profiles and caches readings locally. Switch the card off to stop the checks.</p>
+          <p>In 7.8, closing a chat handoff window clears its draft. The clipboard and receiving chat can retain a copy. If you enabled history and memory sharing, the selected accounts can still access each other’s local conversations in the same tool.</p>
         </div>
       </section>
       <section className={styles.section}>

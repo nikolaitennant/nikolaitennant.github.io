@@ -18,7 +18,7 @@ export default function Quota() {
         <p>I built Quota so we could see all of that at a glance, without interrupting our work.</p>
         <div className={styles.downloads}>
           <QuotaDownloads />
-          <small>Free · Version {release.version} · <a href="#install">Installation guide</a></small>
+          <small>Free · Version {release.version} · <a href="#install">Installation guide</a> · <Link href="/projects/quota/privacy/">Privacy</Link></small>
         </div>
       </header>
       <Widget />

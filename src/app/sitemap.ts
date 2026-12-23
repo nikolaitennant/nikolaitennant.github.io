@@ -10,7 +10,7 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     ...chapters.map(chapter => chapter.href), ...posts.map(post => post.path),
-    "/cv/", "/guide/", "/projects/living-landscapes/", "/projects/quota/", premierLeague.explorer, "/projects/living-landscapes/privacy/", ragScholar.evaluation,
+    "/cv/", "/guide/", "/projects/living-landscapes/", "/projects/quota/", "/projects/quota/privacy/", premierLeague.explorer, "/projects/living-landscapes/privacy/", ragScholar.evaluation,
     ...projectReports.map(report => report.href),
   ];
   return paths.map(path => ({ url: new URL(path, siteOrigin).href }));

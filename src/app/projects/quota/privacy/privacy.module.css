@@ -1,0 +1,12 @@
+.header { padding: clamp(2rem,5vw,4rem) 0; max-width: 47rem; }
+.header h1 { margin: .55rem 0 1.1rem; font-size: clamp(2.6rem,6vw,4.8rem); font-weight: 610; letter-spacing: -.05em; line-height: 1.04; }
+.header p { font-size: clamp(1.12rem,2vw,1.38rem); line-height: 1.48; text-wrap: pretty; margin-bottom: 1.3rem; }
+.body section { display: grid; grid-template-columns: minmax(12rem,1fr) minmax(0,2fr); gap: 1.5rem; padding: 2rem 0; border-top: 1px solid hsl(var(--border)); }
+.body h2 { font-size: 1.35rem; font-weight: 600; letter-spacing: -.02em; }
+.body p { max-width: 70ch; line-height: 1.68; overflow-wrap: anywhere; }
+.body p + p { margin-top: 1rem; }
+.body code { font-size: .9em; }
+.body a { text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 720px) {
+  .body section { grid-template-columns: minmax(0,1fr); gap: .8rem; padding: 1.5rem 0; }
+}

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Info } from "lucide-react";
 import { brownFellowship } from "@/data/portfolio";
 
 export default function About() {
@@ -7,14 +8,18 @@ export default function About() {
     <article id="nikolai-tennant" data-pip-view="about" className="about-page mx-auto px-5 sm:px-8">
       <header id="background" className="about-mast">
         <h1>About me</h1>
-        <Image src="/nikolai-tennant-garden.webp?v=2" alt="Nikolai Tennant in a garden" width={640} height={640} sizes="(max-width: 639px) 23vw, (max-width: 960px) 26vw, 250px" priority className="about-portrait" />
-        <div className="about-story">
-          <p>I grew up in Los Angeles in a family of filmmakers and now live in London. I’ve always loved a good story, which might explain why I originally went to Brown University to study history, with a particular interest in the Russian Revolution.</p>
-          <p>Somewhere along the way, I discovered how much I enjoyed programming. I started taking data science courses alongside my history degree and ended up staying at Brown for a master’s.</p>
-          <details className="about-fellowship">
-            <summary>Brown Data Science Fellowship, 2021</summary>
-            <p id="brown-fellowship">As a <a href={brownFellowship.programme}>Brown Data Science Fellow</a>, I helped develop a teaching module on computing and sustainability. <a href={brownFellowship.facultyCv}>Dr Karianne Bergen’s CV</a> lists the fellowship under my earlier name, {brownFellowship.creditedName}.</p>
-          </details>
+        <Image src="/nikolai-tennant-garden.webp?v=2" alt="Nikolai Tennant in a garden" width={640} height={640} sizes="(max-width: 639px) 23vw, (max-width: 860px) 24vw, 208px" priority className="about-portrait" />
+        <p className="about-story">I grew up in Los Angeles in a family of filmmakers and now live in London. I’ve always loved a good story, which might explain why I went to Brown University to study history, with a particular interest in the Russian Revolution.</p>
+        <div className="about-story about-brown">
+          I started taking data science courses alongside history and discovered how much I enjoyed programming. As a <a className="inline-block" href={brownFellowship.programme}>Data Science Fellow</a> in 2021, I helped Dr Karianne Bergen design a module on computing and{" "}
+          <div className="inline whitespace-nowrap">
+            sustainability.
+            <details className="about-fellowship">
+              <summary><Info size={15} aria-hidden="true" /><span className="sr-only">More about my fellowship at Brown</span></summary>
+              <p id="brown-fellowship" className="whitespace-normal">I chose readings and wrote activities for Dr Bergen’s course <a href={brownFellowship.course}>Machine Learning for the Earth and Environment</a>. <a href={brownFellowship.facultyCv}>Her CV</a> lists the fellowship under my earlier name, {brownFellowship.creditedName}.</p>
+            </details>
+          </div>{" "}
+          I ended up staying at Brown for a master’s in data science.
         </div>
       </header>
 
@@ -25,11 +30,11 @@ export default function About() {
 
         <div id="art" data-pip-view="art" className="about-art">
           <figure>
-            <Image src="/art/baby-octopus.webp" width={756} height={972} alt="Red octopuses with a slice of lemon and capers" sizes="(max-width: 490px) 62vw, (max-width: 800px) 35vw, 260px" />
-            <figcaption><i>Baby Octopus</i>, watercolour. I used to cook this dish when I visited my grandmother in Australia.</figcaption>
+            <Image src="/art/baby-octopus.webp" width={756} height={972} alt="Red octopuses with a slice of lemon and capers" sizes="(max-width: 490px) 56vw, (max-width: 832px) 36vw, 282px" />
+            <figcaption><i>Baby Octopus</i>, watercolour. I used to cook octopus when I visited my grandmother in Australia.</figcaption>
           </figure>
           <figure>
-            <Image src="/art/charcoal-still-life.webp" width={760} height={591} alt="A takeaway carton, a mirror and objects arranged on a tabletop" sizes="(max-width: 490px) 90vw, (max-width: 800px) 56vw, 425px" />
+            <Image src="/art/charcoal-still-life.webp" width={760} height={591} alt="A takeaway carton, a mirror and objects arranged on a tabletop" sizes="(max-width: 490px) 90vw, (max-width: 832px) 58vw, 465px" />
             <figcaption><i>Still life</i>, charcoal. I drew the objects on the table and their reflections in the mirror behind them.</figcaption>
           </figure>
         </div>

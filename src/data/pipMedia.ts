@@ -28,7 +28,7 @@ export const pipMedia = [
   { id: "senid-cell", topic: "senid", label: "SenID · Microscopy", src: "/research/senid/senescent.jpg", href: "/research/#senid",
     caption: "Anthony Agudelo imaged this senescent cell nucleus for SenID. Nikolai’s classifier used the shape of the nucleus to distinguish senescent from cycling cells." },
   { id: "art", topic: "about", label: "Baby Octopus · Watercolour", src: "/art/baby-octopus.webp", href: "/about/#art",
-    caption: "Nikolai’s watercolour shows red octopuses, a slice of lemon and capers. It depicts a dish he liked to cook on visits to his grandmother in Australia." },
+    caption: "Nikolai’s watercolour shows red octopuses, a slice of lemon and capers. He used to cook octopus when he visited his grandmother in Australia." },
   { id: "art-charcoal", topic: "about", label: "Charcoal still life", src: "/art/charcoal-still-life.webp", href: "/about/#art",
     caption: "A charcoal study of objects on a tabletop, with a takeaway carton at the left and a mirror reflecting part of the arrangement." },
   { id: "airbnb-results", topic: "airbnb", label: "Airbnb · Regression results", src: "/projects/airbnb/regression.webp", href: "/projects/#airbnb",

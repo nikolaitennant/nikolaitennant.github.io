@@ -34,8 +34,8 @@ export default function About() {
             <figcaption><i>Baby Octopus</i>, watercolour. I used to cook octopus when I visited my grandmother in Australia.</figcaption>
           </figure>
           <figure>
-            <Image src="/art/charcoal-still-life.webp" width={760} height={591} alt="A takeaway carton, a mirror and objects arranged on a tabletop" sizes="(max-width: 490px) 90vw, (max-width: 832px) 58vw, 465px" />
-            <figcaption><i>Still life</i>, charcoal. I drew the objects on the table and their reflections in the mirror behind them.</figcaption>
+            <Image src="/art/charcoal-still-life.webp" width={760} height={591} alt="A pear beside an open carton on a table, with dark, rounded shapes in the foreground" sizes="(max-width: 490px) 90vw, (max-width: 832px) 58vw, 465px" />
+            <figcaption><i>Still life</i>, charcoal.</figcaption>
           </figure>
         </div>
       </section>

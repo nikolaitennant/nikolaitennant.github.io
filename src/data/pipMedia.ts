@@ -32,7 +32,7 @@ export const pipMedia = [
   { id: "art", topic: "about", label: "Baby Octopus · Watercolour", src: "/art/baby-octopus.webp", href: "/about/#art",
     caption: "Nikolai’s watercolour shows red octopuses, a slice of lemon and capers. " + octopusStory },
   { id: "art-charcoal", topic: "about", label: "Charcoal still life", src: "/art/charcoal-still-life.webp", href: "/about/#art",
-    caption: "A charcoal study of objects on a tabletop, with a takeaway carton at the left and a mirror reflecting part of the arrangement." },
+    caption: "A pear beside an open carton on a table, with dark, rounded shapes in the foreground." },
   { id: "airbnb-results", topic: "airbnb", label: "Airbnb · Regression results", src: "/projects/airbnb/regression.webp", href: "/projects/#airbnb",
     caption: "This figure comes from the team’s Los Angeles Airbnb pricing poster. The Lasso model’s mean absolute error was about $50 per night." },
   { id: "football-results", topic: "football", label: "Premier League · Model results", src: "/premier-league-matrix.png", href: "/projects/#premier-league",

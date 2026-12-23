@@ -133,6 +133,24 @@ test("Pip can redirect an unrelated request in one model call without opening po
   assert.deepEqual(reply, { text, references: [], sourceIds: [], stops: [] });
 });
 
+test("Pip can find the watercolour story from About, the artwork section and the image", async () => {
+  for (const [scope, name, args] of [
+    ["art", "lookup_portfolio", { ids: ["about"] }],
+    ["about", "read_current_section", {}],
+    ["art", "read_current_section", {}],
+    ["art", "show_figure", { id: "art" }],
+  ]) {
+    const steps = [];
+    await runPipTurn({ question: "What is the story behind the Baby Octopus watercolour?", page: "/about/", scope, history: [] }, async step => {
+      steps.push(step);
+      return steps.length === 1 ? { text: "", calls: [{ name, arguments: JSON.stringify(args) }] } : { text: "Model output", calls: [] };
+    });
+    const evidence = steps[1].input.split("\nPublished tool results\n")[1];
+    assert.match(evidence, /cook octopus.*grandmother in Australia/i, name + " missed the artwork caption");
+    assert.doesNotMatch(evidence, /\bdish\b/i);
+  }
+});
+
 test("an artwork request can return a published image or report that it is unavailable", async () => {
   for (const id of ["art", null]) {
     const steps = [];

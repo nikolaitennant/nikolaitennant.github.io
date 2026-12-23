@@ -1,4 +1,5 @@
 import { quotaDetails, quotaSummary } from "./quota";
+import { octopusStory } from "./pipMedia";
 import { landscapeFacts, landscapePage, landscapePreview } from "./landscapeFacts";
 import { airbnb, alphaXResult, brownFellowship, cityStudy, clocksmithPurpose, clocksmithRelease, dataFluency, earendil, education, experience, flowStudio, handsetStudy, personalInfo, premierLeague, programmingLanguages, publication, ragScholar, senidResearch, skillAreas } from "./portfolio";
 import { mineSites } from "./mineSites";
@@ -197,8 +198,14 @@ const about: Note = {
   id: "about",
   match: /\b(who is (?:he|nikolai)|meet nikolai|about (?:him|nikolai)$|background|his story|about me|outside (?:of )?work|lacrosse|chelsea|films?|movies?|cinema|stained glass|art|watercolou?rs?|octopus|paintings?|solder\w*|electronics|los angeles|sports?|hobb(?:y|ies)|become an? (?:ai )?engineer)\b/i,
   reference: { href: "/about/", label: "About Nikolai" },
-  summary: "Nikolai grew up in a family of filmmakers in Los Angeles, studied history and data science at Brown and now works as an AI engineer at AlphaX in London. He built software for ageing research at Brown and continued the research while working in industry. He is interested in health data science and in how predictions can guide experiments into the causes of age-related disease in people.",
-  details: personalInfo.bio + " His BA in History focused on the Russian Revolution and the emergence of the Soviet Union. Alongside his degree he earned Brown’s Undergraduate Certificate in Data Fluency. He supports Chelsea FC, played club lacrosse at Brown, loves film and sport and spends a lot of time in the gym. He builds computers and repairs electronics. His watercolour Baby Octopus recalls the octopus he used to cook when visiting his grandmother in Australia. His lacrosse team won the D2 regionals and finished fifth at nationals.",
+  summary: [
+    "Nikolai grew up in a family of filmmakers in Los Angeles, studied history and data science at Brown and now works as an AI engineer at AlphaX in London.",
+    "As a Data Science Fellow in 2021, he helped Dr Karianne Bergen design a module on computing and sustainability.",
+    "He built software for ageing research at Brown and continued the research while working in industry. He is interested in health data science and in how predictions can guide experiments into the causes of age-related disease in people.",
+    "He supports Chelsea FC, played club lacrosse at Brown and enjoys drawing and painting. His About page shows his watercolour Baby Octopus and a charcoal still life.",
+    octopusStory,
+  ].join(" "),
+  details: "His BA in History focused on the Russian Revolution and the emergence of the Soviet Union. Alongside his degree he earned Brown’s Undergraduate Certificate in Data Fluency. His lacrosse team won the D2 regionals and finished fifth at nationals. He loves film and sport, spends a lot of time in the gym, builds computers and repairs electronics. " + personalInfo.bio,
 };
 const career: Note = {
   id: "career",

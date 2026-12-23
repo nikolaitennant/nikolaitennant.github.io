@@ -2,7 +2,7 @@ import { quotaDetails, quotaSummary } from "./quota";
 import { landscapeFacts, landscapePage, landscapePreview } from "./landscapeFacts";
 import { portfolioNotes, type PortfolioLink } from "./ghostNotes";
 import { mineSites } from "./mineSites";
-import { pipMedia } from "./pipMedia";
+import { octopusStory, pipMedia } from "./pipMedia";
 import { brownFellowship, dataFluency, education, experience, publication, senidResearch } from "./portfolio";
 import { projectReports, senidHumanResults } from "./reports";
 import { demoClasses, demoImage, demoScreenInfo, demoScreens, demoViewId, type DemoClass } from "./ragScholarDemo";
@@ -94,7 +94,7 @@ detail("senid-results", "senid", "SenID · Cross-species results", [
   "In Figure 8, the revised mouse test, the model identified 93 of 99 senescent cells and 84 of 99 cycling cells.",
 ].join(" "), "/research/#senid-results");
 detail("senid-follow-up", "senid", "Anthony’s follow-up at Brown", senidResearch.followUp, senidResearch.followUpUrl);
-detail("art", "about", "Nikolai’s artwork", "There are two works here, Baby Octopus in watercolour and a charcoal still life. Nikolai used to cook octopus on visits to his grandmother in Australia.", "/about/#art");
+detail("art", "about", "Nikolai’s artwork", "There are two works here, Baby Octopus in watercolour and a charcoal still life. " + octopusStory, "/about/#art");
 detail("timeflies-software", "timeflies", "TimeFlies model implementation", publication.software, "/research/#timeflies-software");
 detail("outside-work", "about", "Outside work", "Nikolai grew up in Los Angeles in a family that worked in film. He follows Chelsea FC, loves sport, played club lacrosse at Brown and spends a lot of time in the gym. He also builds computers, repairs electronics, draws and paints.", "/about/#outside-work");
 detail("cv", "cv", "Nikolai’s CV", "The web CV covers his engineering roles, TimeFlies paper and research contributions, Brown degrees, SenID and RAG Scholar. It links to Google Scholar, ORCID, ResearchGate and the downloadable PDF.", "/cv/");

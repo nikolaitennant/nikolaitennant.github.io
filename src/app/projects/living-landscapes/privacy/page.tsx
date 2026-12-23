@@ -23,7 +23,9 @@ export default function LandscapePrivacy() {
       <section className={styles.section}>
         <h2>Downloads and updates</h2>
         <div>
-          <p>The app downloads Aerial films from Apple as needed. Both apps check this website for updates and download releases from GitHub. The Mac app uses Sparkle. The Windows app reads the same update feed. You can switch off automatic checks in Settings → General → Updates.</p>
+          <p>If you choose an Aerial film, the app downloads it from Apple. On Windows, preparing a film or importing a video may also download FFmpeg from gyan.dev. Your computer uses it to process the video locally.</p>
+          <p>Copies downloaded from this website check here for updates and download releases from GitHub. The Mac app uses Sparkle. The Windows installer uses the same update feed. You can switch off automatic checks in Settings → General → Updates.</p>
+          <p>Microsoft handles downloads and updates for the Microsoft Store edition. That edition keeps its settings, films and other local files in its own Windows app data folder.</p>
           <p>When the app connects to an online service, that service and its hosting providers can see network information such as your IP address.</p>
         </div>
       </section>

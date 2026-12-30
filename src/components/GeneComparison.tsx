@@ -3,24 +3,7 @@
 import { useState } from "react";
 import styles from "./GeneComparison.module.css";
 
-// Invented observations shared by every scenario. The trend in each group
-// belongs to the gene, independently of the model that selected it.
-const trends = {
-  A: [1, 1], B: [-1, -1], C: [1, -1], D: [-1, 1], E: [1, 1], F: [-1, -1],
-} as const;
-type Gene = keyof typeof trends;
-const models = ["Neural network", "Linear model"] as const;
-const inputs = ["Raw counts", "Log-normalised"] as const;
-const scenarios: Record<typeof models[number], Record<typeof inputs[number], { correct: number; ranking: Gene[] }>> = {
-  "Neural network": {
-    "Raw counts": { correct: 18, ranking: ["C", "A", "D", "B"] },
-    "Log-normalised": { correct: 18, ranking: ["B", "E", "A", "D"] },
-  },
-  "Linear model": {
-    "Raw counts": { correct: 17, ranking: ["A", "B", "F", "E"] },
-    "Log-normalised": { correct: 16, ranking: ["F", "B", "C", "A"] },
-  },
-};
+import { geneComparison, inputs, models, trends } from "@/data/geneComparison";
 
 function Choices<T extends string>({ label, options, value, select }: {
   label: string; options: readonly T[]; value: T; select: (option: T) => void;
@@ -35,8 +18,7 @@ function Choices<T extends string>({ label, options, value, select }: {
 export default function GeneComparison() {
   const [model, setModel] = useState<typeof models[number]>(models[0]);
   const [input, setInput] = useState<typeof inputs[number]>(inputs[0]);
-  const { correct, ranking } = scenarios[model][input];
-  const repeated = ranking.filter(gene => trends[gene][0] === trends[gene][1]).length;
+  const { correct, ranking, repeated, accuracy } = geneComparison(model, input);
 
   return <figure aria-labelledby="comparison-title" className={styles.demo}>
     <figcaption id="comparison-title">A worked example <span>Simulated data</span></figcaption>
@@ -45,7 +27,7 @@ export default function GeneComparison() {
       <Choices label="RNA input" options={inputs} value={input} select={setInput} />
     </div>
     <div className={styles.metrics} role="status" aria-atomic="true">
-      <div><strong>{correct * 5}%</strong> accuracy<span>{correct} of 20 predictions correct</span></div>
+      <div><strong>{accuracy}%</strong> accuracy<span>{correct} of 20 predictions correct</span></div>
       <div><strong>{repeated} / 4</strong> genes<span>Same trend in both groups</span></div>
       <span className="sr-only">Genes ranked {ranking.join(", ")}</span>
     </div>

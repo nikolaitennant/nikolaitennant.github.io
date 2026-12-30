@@ -50,7 +50,11 @@ export async function runPipTurn(turn: Turn, generate: Generate): Promise<PipRep
   const greeting = /^(?:[a-z]|hi+|hey+|hello|hiya|howdy|yo|good (?:morning|evening)|thanks?|thank you)(?:[, ]+pip)?[!.?\s]*$/i.test(turn.question.trim());
   const wantsImage = /\b(?:show|see|display|open|pull up|bring up)\b/i.test(turn.question) && /\b(?:diagrams?|figures?|images?|photos?|screenshots?|pictures?|plots?|charts?|paintings?|watercolou?rs?|drawing|artwork|microscopy)\b/i.test(turn.question);
   const wantsVisit = /\b(?:show me around|(?:take|give) me (?:to|a tour)|tour (?:the|this)|guide me|go to|open the .+ page)\b/i.test(turn.question);
-  const preferredTool = linkedComparison ? "read_current_section" : wantsImage ? "show_figure" : wantsVisit ? "guide_visit" : undefined;
+  // The worked example is synthetic. Use its own evidence when the visitor
+  // points at it so a similarly named comparison in the paper cannot replace it.
+  const readingExample = view?.noteId === "current-research" && !wantsVisit && !wantsImage &&
+    (asksAboutView(turn.question) || /\b(?:gene comparison|simulat\w*|worked example|raw counts|log.normalised|top four)\b/i.test(turn.question));
+  const preferredTool = linkedComparison || readingExample ? "read_current_section" : wantsImage ? "show_figure" : wantsVisit ? "guide_visit" : undefined;
   const decision = greeting
     ? await generate({ instructions: "Greet this visitor to a professional portfolio in a few everyday words. A single stray letter can be a tentative hello. Use normal sentence case. Skip personal questions, introductions and wordplay.", input: turn.question, max_output_tokens: 100 })
     : await generate({ instructions: article ? firstStep + " Use read_current_section for the open article, its examples, diagrams and follow-up questions." : firstStep, input, tools, tool_choice: preferredTool ? { type: "function", name: preferredTool } : "required", max_output_tokens: 350 });
@@ -89,7 +93,7 @@ export async function runPipTurn(turn: Turn, generate: Generate): Promise<PipRep
   const inReport = view?.link?.href.startsWith("/reports/");
   if (article && decision.calls.some(call => call.name === "read_current_section" ||
     (call.name === "lookup_portfolio" && /\b(article|post|passage|example|here|this)\b/i.test(turn.question)))) includeSection();
-  if (inReport && asksAboutView(turn.question)) includeSection();
+  if (readingExample || (inReport && asksAboutView(turn.question))) includeSection();
   for (const call of decision.calls.slice(0, 4)) {
     let args;
     try { args = JSON.parse(call.arguments); } catch { continue; }

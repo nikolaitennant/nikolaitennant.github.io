@@ -1,3 +1,4 @@
+import { simulatedComparisons } from "./geneComparison";
 import { quotaDetails, quotaSummary } from "./quota";
 import { octopusStory } from "./pipMedia";
 import { landscapeFacts, landscapePage, landscapePreview } from "./landscapeFacts";
@@ -58,10 +59,10 @@ const research: Note = {
 };
 const independentResearch: Note = {
   id: "current-research",
-  match: /\b(current research|independent research|better (?:ageing |aging )?clock|gene (?:selection|lists?|rankings?)|reproducible genes|cell division|divide again|time.lapse|simulated genes)\b/i,
-  reference: { href: "/research/#current-research", label: "Current independent research" },
+  match: /\b(current research|independent research|better (?:ageing |aging )?clock|gene (?:selection|lists?|rankings?|comparison)|reproducible genes|cell division|divide again|time.lapse|simulated genes)\b/i,
+  reference: { href: "/research/#current-research", label: "Independent research and simulated gene comparison" },
   summary: "Nikolai independently studies whether more accurate ageing clocks identify genes whose expression changes in the same direction with age in other animals. He compares neural and simpler models, preprocessing, sequencing depth and direct age comparisons while holding out whole biological samples. The gene comparison on the page uses four invented scenarios. None of those numbers is a TimeFlies or Clocksmith result. A repeated association cannot establish causality.",
-  details: "The example changes the model and RNA input, showing age-group accuracy on 20 simulated predictions and how often the top four genes show the same direction of change in two groups. Separate exploratory time-lapse microscopy work asks whether a cell’s appearance helps predict subsequent division across treatment and imaging conditions. It is distinct from the 2023 SenID MSc project. Both are open questions.",
+  details: "The example changes the model and RNA input, showing age-group accuracy on 20 simulated predictions and how often the top four genes show the same direction of change in two groups. Separate exploratory time-lapse microscopy work asks whether a cell’s appearance helps predict subsequent division across treatment and imaging conditions. It is distinct from the 2023 SenID MSc project. Both are open questions. Simulated examples only. " + simulatedComparisons,
 };
 const clocksmith: Note = {
   id: "clocksmith",

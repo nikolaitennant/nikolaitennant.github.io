@@ -531,3 +531,21 @@ test("Pip distinguishes independent work and simulated gene rankings from publis
   assert.match(pipView("current-research").fact, /four invented scenarios.*cannot establish causality/);
   assert.match(pipView("naturealpha").fact, /scheduling and recovery.*unrelated investigations can continue/);
 });
+
+test("Pip uses the synthetic example for a question about the on-page gene comparison", async () => {
+  const reply = await runPipTurn({
+    question: "Is the gene comparison on this page a published result?",
+    scope: "current-research", page: "/research/", history: [],
+  }, async step => {
+    if (step.tools) {
+      assert.equal(step.tool_choice.name, "read_current_section");
+      return { text: "", calls: [{ name: "read_current_section", arguments: "{}" }] };
+    }
+    const [section] = JSON.parse(step.input.split("\nPublished tool results\n")[1]);
+    assert.match(section.facts, /Simulated examples only/);
+    assert.match(section.facts, /Neural network, Raw counts: 90% accuracy.*2 of 4 trends match/);
+    assert.match(section.facts, /Linear model, Raw counts: 85% accuracy.*4 of 4 trends match/);
+    return { text: "The numbers are simulated.", calls: [] };
+  });
+  assert.deepEqual(reply.sourceIds, ["current-research"]);
+});

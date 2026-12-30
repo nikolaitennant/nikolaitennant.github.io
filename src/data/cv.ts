@@ -1,7 +1,7 @@
 import { landscapePage } from "./landscapeFacts";
 import { education, experience, livingLandscapes, personalInfo, programmingLanguages, publication, ragScholar, researchProfileLinks, senidResearch, skillAreas } from "./portfolio";
 
-export const cvProfile = "At AlphaX I design and build multi-agent systems that trace companies’ operations to individual sites. At Brown I developed the neural network behind TimeFlies, a single-cell ageing clock. That research led me to release Clocksmith, an open-source Python toolkit for ageing research.";
+export const cvProfile = "I build multi-agent systems at AlphaX and study the biology of ageing independently. At Brown I developed the neural network behind TimeFlies, a single-cell ageing clock. I built and released Clocksmith to help researchers compare ageing clocks and investigate which genes drive their predictions.";
 
 export const cvLinkGroups = [
   {
@@ -21,17 +21,18 @@ export type CVBullet = string | {
 
 const responsibilities: Record<string, { lead: string; bullets: CVBullet[] }> = {
   naturealpha: {
-    lead: "I designed and built the software that coordinates AI agents to find and verify companies’ physical assets. In one internal run, the system processed 600 companies in a weekend.",
+    lead: "I designed and built the multi-agent orchestration software behind AlphaX’s Asset Location Data (ALD) product. In one internal run, the system processed 600 companies in a weekend.",
     bullets: [
       {
         text: "Wrote the orchestration code and built tools for three stages of each investigation.",
         stages: [
           { name: "Discovery and extraction", description: "Company and subsidiary profiling, web and filings research, probabilistic entity resolution, asset classification, geocoding and deduplication." },
-          { name: "Validation", description: "Geospatial analysis, satellite imagery and cross-source verification." },
+          { name: "Validation", description: "Check coordinates against maps and satellite imagery, then verify the operator and activity status across sources." },
           { name: "Coverage", description: "Identifying gaps by region and asset type and directing further searches for missing sites." },
         ],
       },
-      "Co-developed the review and delivery platform with our platform engineer.",
+      "Built scheduling and recovery logic to run new investigations, corrections and rechecks concurrently within external service limits. Isolated failures between jobs and developed workload forecasts.",
+      "Co-developed the review and delivery platform and parallel cloud services with our platform engineer. We benchmark releases before deployment.",
       "Use BigQuery on Google Cloud to help prepare data from several AlphaX products for monthly delivery to financial institutions.",
     ],
   },

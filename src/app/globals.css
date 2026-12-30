@@ -1359,7 +1359,7 @@ html:has(#clocksmith:target, #clocksmith :target) { scroll-behavior: auto; }
 .page-contents strong svg { flex: none; }
 .page-contents a:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: .2em; }
 .page-contents span { font-size: .79rem; line-height: 1.45; color: hsl(var(--muted-foreground)); }
-@media (max-width: 819px) {
+@media (max-width: 1040px) {
   .research-contents { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 580px) {

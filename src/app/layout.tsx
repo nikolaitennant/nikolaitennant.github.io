@@ -4,7 +4,7 @@ import SiteFrame from "@/components/SiteFrame";
 import { pageMetadata, siteOrigin } from "@/lib/pageMetadata";
 
 const title = "Nikolai Tennant | AI Engineer";
-const description = "Nikolai Tennant is an AI engineer in London. He builds AI agents at AlphaX and uses machine learning to study the biology of ageing.";
+const description = "Nikolai Tennant is an AI engineer in London. He builds multi-agent systems at AlphaX and independently studies the biology of ageing.";
 
 // Announce both palettes before first paint. The saved choice is applied below.
 export const viewport: Viewport = { colorScheme: "light dark" };

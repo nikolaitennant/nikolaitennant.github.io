@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Download, Maximize2 } from "lucide-react";
-import { citation, personalInfo, publication, researchProfileLinks, senidResearch } from "@/data/portfolio";
+import { citation, clocksmithRelease, personalInfo, publication, researchProfileLinks, senidResearch } from "@/data/portfolio";
+import GeneComparison from "./GeneComparison";
+import comparison from "./GeneComparison.module.css";
 import CopyCitation from "./CopyCitation";
 import { senidHumanResults } from "@/data/reports";
 import ClocksmithShowcase from "./ClocksmithShowcase";
@@ -85,21 +87,38 @@ export default function Publications() {
       </div>
       <div className="research-lead">
         <h2 id="research-question">What can one cell tell us about ageing?</h2>
-        <p>I study the biology of ageing. I’m interested in understanding why we age, what drives the cellular and molecular changes that accompany ageing, and how these changes influence our health, longevity and susceptibility to disease.</p>
-        <p>My research combines interpretable machine learning, single-cell transcriptomics and biological imaging. One question I’m particularly interested in is whether the same molecular changes that allow us to predict an organism’s age might also help explain why it ages.</p>
+        <p>Some of the molecular changes that happen as we age are predictable enough to tell us how old an animal is. Can they also help explain why it ages?</p>
+        <p>I study that question using interpretable machine learning, single-cell transcriptomics and biological imaging. I’m especially interested in why some people remain healthy into old age while others develop disease much earlier.</p>
       </div>
       <nav aria-label="Research contents" className="page-contents research-contents">
         {[
+          ["current-research", "Current research", "Comparing gene lists"],
           ["timeflies", "TimeFlies", "Single-cell ageing clock"],
           ["clocksmith", "Clocksmith", "Python toolkit · 6 clock designs"],
           ["senid", "SenID", "Cellular senescence"],
-          ["questions", "Open Questions", "Alzheimer’s and reproduction"],
-          ["benchmark", "Clock Benchmark", "Proposed comparison"],
+          ["questions", "Open questions", "Flies and clock design"],
+          ["references", "Paper & software", "Links and citation"],
         ].map(([id, label, subject]) => (
           <a href={"#" + id} key={id}><strong>{label} <ArrowDown size={13} aria-hidden="true" /></strong><span>{subject}</span></a>
         ))}
       </nav>
     </header>
+    <section id="current-research" aria-labelledby="current-heading" data-pip-view="current-research" className={comparison.section + " mx-auto max-w-6xl px-5 sm:px-8"}>
+      <div>
+        <p className="work-credit">Current independent research</p>
+        <h2 id="current-heading">Does a better ageing clock identify more useful genes?</h2>
+        <p>In <a href="#timeflies">TimeFlies</a>, Ananya Pavuluri and I traced age predictions back to individual genes. That work led Gunjan Singh and Ananya to <a href="#clamp-result">test one of our leads in living flies</a>. It made me wonder how often a different model would send us in a different direction.</p>
+        <p>I’m comparing neural networks with simpler clocks using the same training data and holding out whole biological samples. I want to know how much depends on the model, how we process the RNA counts and how much RNA we measure in each cell.</p>
+        <h3>What would count as a useful lead?</h3>
+        <p>One test is to look in a separate group of animals. Do the same genes change with age in the same direction, within the same cell type? Would I do as well by simply comparing younger and older animals?</p>
+        <p>A repeated pattern gives me a reason to investigate a gene. Establishing whether it changes the course of ageing takes a different experiment.</p>
+      </div>
+      <GeneComparison />
+      <div className={comparison.imaging}>
+        <h3>Can we see a cell’s next division coming?</h3>
+        <p>My <a href="#senid">MSc work on SenID</a> used still images to classify cells. In separate exploratory work with time-lapse microscopy, I’m asking whether a cell’s appearance helps predict whether it will divide again, and how much that depends on the treatment and imaging conditions.</p>
+      </div>
+    </section>
     <article data-pip-view="timeflies" id="timeflies" aria-labelledby="timeflies-title" className="paper-page mx-auto max-w-6xl px-5 sm:px-8">
       <header id="publications" className="paper-header">
         <p className="paper-journal"><a href="https://www.nature.com/srep/about"><i>Scientific Reports</i>, a Nature Portfolio journal</a><time dateTime="2026-04-14">14 April 2026</time></p>
@@ -252,6 +271,15 @@ export default function Publications() {
       <div>
         <h3>How do you compare an age group with an age in days?</h3>
         <p>{publication.benchmark}</p>
+      </div>
+    </section>
+    <section id="references" className="research-followup mx-auto max-w-6xl px-5 sm:px-8" aria-labelledby="references-heading">
+      <header><h2 id="references-heading">Paper &amp; software</h2></header>
+      <div className="[&_a]:underline [&_a]:underline-offset-4">
+        <p>{publication.authors} (2026). <a href={publication.doi}>{publication.title}</a>. <i>Scientific Reports, 16</i>, 17434.</p>
+        <p><a href={publication.repository}>TimeFlies</a> · Code for the study and <a href={publication.softwareGuide}>analysis guide</a></p>
+        <p><a href={clocksmithRelease.repository}>Clocksmith</a> · <a href={clocksmithRelease.pypi}>Python package</a> and <a href={clocksmithRelease.manual}>manual</a></p>
+        <p><a href={senidResearch.github}>SenID</a> · <Link href={senidResearch.report}>MSc project report</Link> (2023, unpublished)</p>
       </div>
     </section>
     </>

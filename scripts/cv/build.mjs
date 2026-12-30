@@ -28,7 +28,7 @@ const senid = entry("SenID · MSc research on cellular senescence", "Jan 2023 �
 const landscape = entry("Living Landscapes · macOS and Windows", "Dec 2026 – Present", "https://nikolaitennant.com/projects/living-landscapes/");
 const rag = entry("RAG Scholar · Web and iOS", "Jun 2025 – Present", ragScholar.reader);
 const impact = "Led customer profiling projects that generated over £829,000 in measured business value.";
-const assetSystem = "Designed and built the multi-agent system that maps companies to physical sites. It processed 600 companies in one internal run over a weekend.";
+const assetSystem = "Designed and built the multi-agent orchestration software behind Asset Location Data (ALD). In one internal run, the system processed 600 companies in a weekend.";
 const hackathon = "Our team placed second at Brown’s deep learning hackathon, which drew over 225 participants.";
 const ragResult = "I tested the app on 12 held-out questions about MIT course readings. It gave 10 correct, cited answers and flagged both unanswerable questions.";
 const course = education[0].coursework.join(", ");
@@ -48,14 +48,15 @@ const engineeringHeader = role => `<header>
 </header>`;
 const ai = [
   engineeringHeader("AI Engineer"),
-  intro(`At AlphaX I build multi-agent systems that map companies to physical sites. I also built and released <b>Clocksmith</b>, an open-source Python toolkit for ageing research. &nbsp; ${link(clocksmithRelease.pypi)}`),
+  intro("I build multi-agent systems for financial institutions and open-source software for research on ageing."),
   heading("Professional Experience"),
   alphaX,
   bullets(
     assetSystem,
-    "Wrote the orchestration logic for discovery, validation and coverage checks that trigger searches for missing sites.",
-    "Built tools to resolve company identities, geocode sites and check filings against maps and satellite imagery.",
-    "Co-developed the review platform and cloud services for parallel investigations with our platform engineer.",
+    "Built tools to verify operators from filings and check site coordinates against maps and satellite imagery.",
+    "Directed further searches when coverage checks flagged missing regions or types of facility.",
+    "Scheduled parallel investigations and rechecks within service limits. Isolated job failures and automated recovery.",
+    "Co-developed the review platform and cloud services with our platform engineer. We benchmark releases.",
   ),
   dh,
   bullets(
@@ -78,8 +79,8 @@ const ai = [
   heading("Selected Projects"),
   rag,
   bullets("Ranked passages across groups of six papers using keywords and MiniLM. On 736 QASPER questions, the share with a complete evidence set in the top eight results rose from 42.8% to 58.0%."),
-  landscape,
-  bullets("Released a wallpaper app that relights 109 landscapes and users’ own photos and films. Wrote renderers in Metal for macOS and WebGL for Windows that cast moving shadows across a single photo."),
+  entry("Clocksmith · Open-source Python toolkit", clocksmithRelease.date, clocksmithRelease.pypi),
+  bullets("Built and released a toolkit for comparing single-cell ageing clocks across 11 model families. Implemented whole-sample validation, gene attribution and automated tests on Linux, macOS and Windows."),
   heading("Research and Publications"),
   lab,
   bullets("Developed the neural network behind TimeFlies, a single-cell ageing clock for fruit flies. It classified four age groups with 94.6% accuracy on held-out nuclei (F1 0.945)."),
@@ -94,7 +95,7 @@ const ai = [
 
 const timeflies = [
   lab,
-  detail("I joined Ritambhara Singh’s lab during my MSc and continued part-time alongside my work at dunnhumby. The study was part of the NSF-funded IISAGE initiative. I still maintain the model code."),
+  detail("I joined during my MSc and continued part-time at Brown while working at dunnhumby. I still maintain the model code for this NSF-funded IISAGE study."),
   bullets(
     "Developed the 1D convolutional neural network behind TimeFlies, a single-cell ageing clock. It uses gene expression in one nucleus from a fruit fly’s head to predict the fly’s age group.",
     "Our paper reports 94.6% accuracy and an F1 score of 0.945 on held-out nuclei across four age groups (5, 30, 50 and 70 days).",
@@ -117,7 +118,8 @@ const engineering = [
     assetSystem,
     "Wrote the orchestration code and built tools to identify subsidiaries, extract locations from filings and match records that refer to the same site.",
     "Built geospatial tools to check sites against maps and satellite imagery. Coverage checks directed agents to search for missing sites by region and asset type.",
-    "Our platform engineer and I built the review platform and the cloud services that run investigations in parallel.",
+    "Built scheduling and recovery logic to run investigations alongside corrections and rechecks within service limits. Isolated failures between jobs and developed workload forecasts.",
+    "Our platform engineer and I built the review platform and parallel cloud services. We benchmark releases.",
     "Use BigQuery to help prepare monthly data deliveries to financial institutions.",
   ),
   dh,
@@ -143,10 +145,13 @@ const clocksmith = contribution => [
 ];
 const research = [
   engineeringHeader("Research Engineer"),
-  intro("I build machine learning systems for research and industry. I developed the neural network behind TimeFlies at Brown and now design multi-agent orchestration software at AlphaX."),
+  intro("I develop research software for single-cell biology and build multi-agent systems at AlphaX."),
   heading("Research Experience"),
+  entry("Independent research · Computational biology of ageing", "2026 – Present"),
+  detail("I compare neural networks with simpler clocks to test whether better age prediction helps identify genes whose expression changes consistently with age across studies."),
   ...timeflies,
   ...microscopy,
+  ...clocksmith("Released a Python toolkit for comparing single-cell ageing clocks across 11 model families. Implemented whole-sample validation, gene attribution, seven tutorials and tests on Linux, macOS and Windows."),
   heading("Technical Skills"),
   list([
     ["Languages", "Python, R, SQL, TypeScript, Swift"],
@@ -157,7 +162,6 @@ const research = [
   heading("Peer-reviewed Publication"),
   fullPaper,
   detail(`${link(me.orcid)} &nbsp; | &nbsp; ${link(me.scholar)}`),
-  ...clocksmith("Built and released a Python toolkit for training and evaluating single-cell ageing clocks. Implemented whole-sample validation, gene attribution and checks for transferring models between studies. Added seven Jupyter notebooks and automated tests on Linux, macOS and Windows."),
   nextPage("Research Engineering"),
   heading("Industry Experience"),
   ...engineering,
@@ -193,19 +197,19 @@ const academic = [
   ...timeflies,
   ...microscopy,
   nextPage("Academic CV"),
-  ...clocksmith(clocksmithDescription + " I included six training examples across four species, from fruit flies to naked mole-rats."),
+  heading("Current Independent Research"),
+  entry("Computational biology of ageing", "2026 – Present", "https://nikolaitennant.com/research/"),
+  bullets(
+    "Do more accurate clocks identify more reproducible age-related changes in gene expression? I compare neural networks with simpler models on the same biological samples, examine sensitivity to preprocessing and sequencing depth, and test whether comparing younger and older animals directly would identify the same genes.",
+    "In exploratory work with time-lapse microscopy, I’m investigating whether cell morphology helps predict subsequent division and how this depends on treatment and imaging conditions.",
+  ),
+  ...clocksmith(clocksmithDescription + " The toolkit supports 11 model families and compares gene rankings across training runs. I included six training examples across four species and seven notebooks."),
   heading("Teaching and Fellowship"),
   entry("Data Science Fellow · Brown University", "2021"),
   detail("Selected for Brown’s Data Science Fellows programme. Worked with Dr Karianne Bergen on a computing and sustainability module for <i>Machine Learning for the Earth and Environment</i>. Wrote activities on the ethics of machine learning in scientific research."),
-  heading("Selected Projects"),
-  rag,
-  detail("Developed a retrieval-augmented generation (RAG) study app with keyword and vector search. It checks quotations against the source readings. " + ragResult),
-  entry("Estimating nightly prices for Los Angeles Airbnb listings", "Brown University, 2023"),
-  detail("Turned descriptions of amenities into model inputs and compared linear regression with lasso. Lasso reduced the average absolute error from about $88 per night for the mean-price baseline to $50."),
-  detail(link("https://nikolaitennant.com/reports/airbnb/")),
   heading("Industry Experience"),
   alphaX,
-  detail("Designed and built the multi-agent orchestration software that helps locate and verify companies’ physical assets. Developed tools for entity resolution, geocoding and satellite imagery checks. Our platform engineer and I built the review platform and cloud services for parallel investigations."),
+  detail("Designed and built the multi-agent orchestration software for Asset Location Data, including geospatial checks, coverage analysis, scheduling and failure recovery. Co-developed the review platform and parallel cloud services with our platform engineer."),
   dh,
   detail("Built a validation framework for pandas and PySpark. Developed and tested rules to quantify the effect of price changes on sales for a reporting system that used large language models."),
   associate,
@@ -231,7 +235,7 @@ function checkPdf(pdf, expectedPages, content) {
     me.name, "AI Engineer", "Research Engineer", "Brown University", "Co-first author with Ananya Pavuluri",
     "held-out nuclei", "Scientific Reports", "TimeFlies, a single-cell ageing clock",
     "Clocksmith", "pypi.org/project/clocksmith",
-    ...(expectedPages === 2 ? ["Open-source Research Software", clocksmithRelease.date] : []),
+    ...(expectedPages === 2 ? ["Open-source Research Software", "Computational biology of ageing", clocksmithRelease.date] : []),
     ...(content.includes("Living Landscapes") ? ["macOS and Windows", "Metal", "WebGL"] : []),
     ...Array.from(content.matchAll(/<a href="[^"]+">([^<]+)<\/a>/g), match => match[1]),
     ...Array.from(content.matchAll(/<h2>([^<]+)<\/h2>/g), match => match[1].replaceAll("&amp;", "&")),

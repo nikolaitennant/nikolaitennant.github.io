@@ -107,6 +107,15 @@ export default function CVPage() {
 
       <section aria-labelledby="cv-research">
         <h2 id="cv-research">Publications &amp; Research</h2>
+        <div className="cv-entry" data-pip-view="current-research">
+          <p className="cv-date">2026 – Present</p>
+          <div>
+            <h3>Independent research · Computational biology of ageing</h3>
+            <p>I’m investigating whether more accurate ageing clocks identify genes whose age-related changes recur in independent samples. I compare neural networks with simpler models and examine how preprocessing affects the genes they rank highest.</p>
+            <p className="mt-2">In exploratory work with time-lapse microscopy, I’m asking whether a cell’s appearance helps predict whether it will divide again.</p>
+            <Link className="cv-evidence" href="/research/#current-research">Research questions and interactive example</Link>
+          </div>
+        </div>
         <div className="cv-entry" data-pip-view="timeflies">
           <p className="cv-date">{cvResearch.dates}</p>
           <div>
@@ -125,7 +134,7 @@ export default function CVPage() {
           <div>
             <h3>Clocksmith · Research software</h3>
             <p>{clocksmithDescription}</p>
-            <p className="mt-2">I included six training examples across four species and seven Jupyter notebooks. I set up automated tests on Linux, macOS and Windows.</p>
+            <p className="mt-2">The toolkit supports 11 model families. I included six training examples across four species and seven Jupyter notebooks. I set up automated tests on Linux, macOS and Windows.</p>
             <div className="flex flex-wrap gap-x-5">
               <a className="cv-evidence" href={clocksmithRelease.pypi}>Install from PyPI</a>
               <a className="cv-evidence" href={clocksmithRelease.repository}>GitHub</a>

@@ -220,6 +220,7 @@ export default function ClocksmithShowcase() {
             </div>
           </div>
           <p className="work-description">Packaging our TimeFlies research code gave me the idea for Clocksmith. I released it as {clocksmithPurpose}.</p>
+          <p className="work-description">I wanted to be able to change the model while keeping the test animals the same. With Clocksmith, researchers can compare a neural network with a simpler model, vary how they process RNA counts and see which genes keep appearing across runs.</p>
         </div>
         <Collection />
         <Walkthrough />

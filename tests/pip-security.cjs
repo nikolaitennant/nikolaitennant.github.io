@@ -519,3 +519,15 @@ test("Clocksmith's sample illustration stays separate from the published TimeFli
   assert.match(question.summary, /older or younger/);
   assert.match(question.summary, /Figure 4 .*gene expression/);
 });
+
+test("Pip distinguishes independent work and simulated gene rankings from published results", () => {
+  const { notesForQuestion } = require(join(compiled, "src/data/pipNotes.js"));
+  const { pipView } = require(join(compiled, "src/data/pipViews.js"));
+  for (const question of ["What is his current research?", "Does a better ageing clock find better genes?", "Will a cell divide again?"]) {
+    const [note] = notesForQuestion(question, []);
+    assert.equal(note.id, "current-research");
+    assert.match(note.details, /exploratory time-lapse.*distinct from the 2023 SenID/);
+  }
+  assert.match(pipView("current-research").fact, /four invented scenarios.*cannot establish causality/);
+  assert.match(pipView("naturealpha").fact, /scheduling and recovery.*unrelated investigations can continue/);
+});
